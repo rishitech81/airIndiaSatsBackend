@@ -2,6 +2,7 @@ import Sequelize from "sequelize";
 import { sequelize } from "../config/index.js";
 import * as emailTemplate from "./emailTemplate.js";
 import * as user from "./user.js";
+import * as siteSetting from "./siteSetting.js";
 import * as userRole from "./userRole.js";
 import * as role from "./role.js";
 import * as cmsPage from "./cmsPage.js";
@@ -10,10 +11,11 @@ import * as contactUs from "./contactUs.js";
 const db = {
   emailTemplate: emailTemplate.default(sequelize, Sequelize.DataTypes),
   user: user.default(sequelize, Sequelize.DataTypes),
+  siteSetting: siteSetting.default(sequelize, Sequelize.DataTypes),
   userRole: userRole.default(sequelize, Sequelize.DataTypes),
   role: role.default(sequelize, Sequelize.DataTypes),
   cmsPage: cmsPage.default(sequelize, Sequelize.DataTypes),
-  contactUs: contactUs.default(sequelize, Sequelize.DataTypes)
+  contactUs: contactUs.default(sequelize, Sequelize.DataTypes),
 };
 
 Object.keys(db).forEach((modelName) => {

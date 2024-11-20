@@ -37,11 +37,6 @@ export const login = async (req, res, next) => {
       where: { user_id: userDetails.id, status: "active" },
     });
 
-    // Fetching the user_theme from "edb_css_themes"
-    const userTheme = await models.cssTheme.findOne({
-      where: { user_id: userDetails.id, status: "active" },
-    });
-
     //update last login
     const updateDate = await customDateTimeHelper.getCurrentDateTime();
     const updateUserData = {
@@ -67,7 +62,6 @@ export const login = async (req, res, next) => {
           getUserRole.role.role_name == "editor")
           ? "y"
           : "n",
-      theme: userTheme ? userTheme.name : "dark",
       profile_image: userDetails.avatar,
       token: result.access_token,
       token_expiry: result.access_token_expiry,

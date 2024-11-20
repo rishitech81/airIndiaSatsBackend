@@ -1,4 +1,5 @@
 const TABLES = {
+  SITE_SETTING: "site_settings",
   USER_TABLE: "users",
   USER_ROLE_TABLE: "user_role",
   ROLE_TABLE: "roles",
