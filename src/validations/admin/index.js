@@ -1,4 +1,6 @@
 import * as userValidation from "../admin/user/index.js";
+import * as authValidation from "./auth/index.js";
 import * as settingValidation from "../admin/setting/index.js";
+import * as menuValidation from "../admin/menu/index.js";
 
-export { userValidation, settingValidation };
+export { userValidation, authValidation, settingValidation, menuValidation };

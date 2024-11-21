@@ -7,10 +7,10 @@
   },
   "servers": [
     {
-      "url": "/api/v1"
+      "url": "/api/v1/admin"
     },
     {
-      "url": "/api/v1/admin"
+      "url": "/api/v1"
     }
   ],
   "tags": [
@@ -30,9 +30,7 @@
   "paths": {
     "/auth/login": {
       "post": {
-        "tags": [
-          "Auth"
-        ],
+        "tags": ["Auth"],
         "summary": "User Login: Validate Credentials: Login",
         "description": "Used for user login",
         "parameters": [
@@ -104,9 +102,7 @@
     },
     "/auth/signup": {
       "post": {
-        "tags": [
-          "Auth"
-        ],
+        "tags": ["Auth"],
         "summary": "User Signup: Validate Credentials: Signup",
         "description": "Used for new user registration",
         "parameters": [
@@ -178,9 +174,7 @@
     },
     "/auth/check-email": {
       "post": {
-        "tags": [
-          "Auth"
-        ],
+        "tags": ["Auth"],
         "summary": "User Signup: Validate Credentials: Email",
         "description": "Used for new user registration user given email check",
         "parameters": [
@@ -252,9 +246,7 @@
     },
     "/auth/email-verify": {
       "post": {
-        "tags": [
-          "Auth"
-        ],
+        "tags": ["Auth"],
         "summary": "User Signup: Validate Credentials: Validate Email",
         "description": "Used for new user registration user given email validate by sending verification code if mail is available",
         "parameters": [
@@ -326,9 +318,7 @@
     },
     "/auth/send-reset-verification-code": {
       "post": {
-        "tags": [
-          "Auth"
-        ],
+        "tags": ["Auth"],
         "summary": "User Login: Validate Credentials: Forget Password Send Reset Verification Code In Mail",
         "description": "Used for already registered user who forgot his password. And one email verification code send to register email id to reset the password",
         "parameters": [
@@ -400,9 +390,7 @@
     },
     "/auth/check-verification-code": {
       "post": {
-        "tags": [
-          "Auth"
-        ],
+        "tags": ["Auth"],
         "summary": "User Login: Validate Credentials: Forget Password Send Reset Verification Code Check",
         "description": "Used for already registered user who want reset his password. And email verification code that sent to register email will check for reset the password",
         "parameters": [
@@ -474,9 +462,7 @@
     },
     "/auth/setting-password": {
       "post": {
-        "tags": [
-          "Auth"
-        ],
+        "tags": ["Auth"],
         "summary": "User Login: Validate Credentials: Set New Password",
         "description": "Used for already registered user who want reset his password. And email verification code checked & verify you can set new password",
         "parameters": [
@@ -548,9 +534,7 @@
     },
     "/about-us": {
       "get": {
-        "tags": [
-          "CMS"
-        ],
+        "tags": ["CMS"],
         "summary": "About Us: Validate Credentials",
         "description": "Used for about us page details",
         "parameters": [
@@ -626,9 +610,7 @@
     },
     "/terms-of-service": {
       "get": {
-        "tags": [
-          "CMS"
-        ],
+        "tags": ["CMS"],
         "summary": "Terms of Service: Validate Credentials",
         "description": "Used for terms of service page details",
         "parameters": [
@@ -704,9 +686,7 @@
     },
     "/privacy-policy": {
       "get": {
-        "tags": [
-          "CMS"
-        ],
+        "tags": ["CMS"],
         "summary": "Privacy Policy: Validate Credentials",
         "description": "Used for privacy policy page details",
         "parameters": [
@@ -715,6 +695,548 @@
           },
           {
             "$ref": "#/components/parameters/ApiKey"
+          }
+        ],
+        "requestBody": {
+          "description": "An object defining our schema for this request",
+          "content": {
+            "application/x-www-form-urlencoded": {},
+            "application/json": {}
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/successResponseObject"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/badRequestResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized Access",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/unauthorizedResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/forbiddenResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/serverErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [],
+        "x-codegen-request-body-name": "body"
+      }
+    },
+    "/setting/update": {
+      "post": {
+        "tags": ["General"],
+        "summary": "Site Settings Update: Validate Credentials",
+        "description": "Site Settings Update",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/AcceptLanguage"
+          },
+          {
+            "$ref": "#/components/parameters/ApiKey"
+          },
+          {
+            "$ref": "#/components/parameters/AccessToken"
+          }
+        ],
+        "requestBody": {
+          "$ref": "./resources/admin/general/setting.json"
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/successResponseObject"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/badRequestResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized Access",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/unauthorizedResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/forbiddenResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/serverErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [],
+        "x-codegen-request-body-name": "body"
+      }
+    },
+    "/setting/details": {
+      "get": {
+        "tags": ["General"],
+        "summary": "Site Settings: Validate Credentials",
+        "description": "Site Settings details",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/AcceptLanguage"
+          },
+          {
+            "$ref": "#/components/parameters/ApiKey"
+          }
+        ],
+        "requestBody": {
+          "description": "An object defining our schema for this request",
+          "content": {
+            "application/x-www-form-urlencoded": {},
+            "application/json": {}
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/successResponseObject"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/badRequestResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized Access",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/unauthorizedResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/forbiddenResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/serverErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [],
+        "x-codegen-request-body-name": "body"
+      }
+    },
+    "/menu/add": {
+      "post": {
+        "tags": ["General"],
+        "summary": "Menu Add: Validate Credentials",
+        "description": "Menu Add",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/AcceptLanguage"
+          },
+          {
+            "$ref": "#/components/parameters/ApiKey"
+          },
+          {
+            "$ref": "#/components/parameters/AccessToken"
+          }
+        ],
+        "requestBody": {
+          "$ref": "./resources/admin/general/menu/add.json"
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/successResponseObject"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/badRequestResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized Access",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/unauthorizedResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/forbiddenResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/serverErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [],
+        "x-codegen-request-body-name": "body"
+      }
+    },
+    "/menu/list": {
+      "get": {
+        "tags": ["General"],
+        "summary": "Menu List: Validate Credentials",
+        "description": "Menu List",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/AcceptLanguage"
+          },
+          {
+            "$ref": "#/components/parameters/ApiKey"
+          },
+          {
+            "$ref": "#/components/parameters/AccessToken"
+          }
+        ],
+        "requestBody": {
+          "description": "An object defining our schema for this request",
+          "content": {
+            "application/x-www-form-urlencoded": {},
+            "application/json": {}
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/successResponseObject"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/badRequestResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized Access",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/unauthorizedResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/forbiddenResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/serverErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [],
+        "x-codegen-request-body-name": "body"
+      }
+    },
+    "/menu/edit": {
+      "post": {
+        "tags": ["General"],
+        "summary": "Menu Edit: Validate Credentials",
+        "description": "Menu Edit",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/AcceptLanguage"
+          },
+          {
+            "$ref": "#/components/parameters/ApiKey"
+          },
+          {
+            "$ref": "#/components/parameters/AccessToken"
+          }
+        ],
+        "requestBody": {
+          "$ref": "./resources/admin/general/menu/edit.json"
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/successResponseObject"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/badRequestResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized Access",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/unauthorizedResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/forbiddenResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/serverErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [],
+        "x-codegen-request-body-name": "body"
+      }
+    },
+    "/menu/delete": {
+      "post": {
+        "tags": ["General"],
+        "summary": "Menu Delete: Validate Credentials",
+        "description": "Menu Delete",
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/AcceptLanguage"
+          },
+          {
+            "$ref": "#/components/parameters/ApiKey"
+          },
+          {
+            "$ref": "#/components/parameters/AccessToken"
+          }
+        ],
+        "requestBody": {
+          "$ref": "./resources/admin/general/menu/delete.json"
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/successResponseObject"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/badRequestResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized Access",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/unauthorizedResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/forbiddenResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/serverErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [],
+        "x-codegen-request-body-name": "body"
+      }
+    },
+    "/menu/details/:id": {
+      "get": {
+        "tags": ["General"],
+        "summary": "Menu Details: Validate Credentials",
+        "description": "Menu Details",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "params",
+            "schema": {
+              "type": "integer"
+            }
+          },
+          {
+            "$ref": "#/components/parameters/AcceptLanguage"
+          },
+          {
+            "$ref": "#/components/parameters/ApiKey"
+          },
+          {
+            "$ref": "#/components/parameters/AccessToken"
           }
         ],
         "requestBody": {

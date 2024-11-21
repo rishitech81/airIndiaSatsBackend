@@ -12,9 +12,9 @@ const settingRouter = Router();
 
 settingRouter.get(
   "/details",
-  // validateApiKey,
-  // validateAccessToken,
-  // userAdminAccessControl(["user_management.view"]),
+  validateApiKey,
+  validateAccessToken,
+  userAdminAccessControl(["user_management.view"]),
   adminController.setting.settingDetails,
 );
 

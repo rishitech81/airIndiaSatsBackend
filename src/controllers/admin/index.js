@@ -1,4 +1,6 @@
+import * as authController from "./auth/index.js";
 import * as user from "./user/index.js";
 import * as setting from "./setting/index.js";
+import * as menuController from "./menu/index.js";
 
-export { user, setting };
+export { authController, user, setting, menuController };
