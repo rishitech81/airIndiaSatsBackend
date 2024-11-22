@@ -30,19 +30,10 @@
   "paths": {
     "/auth/login": {
       "post": {
-        "tags": [
-          "Auth"
-        ],
+        "tags": ["Auth"],
         "summary": "User Login: Validate Credentials: Login",
         "description": "Used for user login",
-        "parameters": [
-          {
-            "$ref": "#/components/parameters/AcceptLanguage"
-          },
-          {
-            "$ref": "#/components/parameters/ApiKey"
-          }
-        ],
+        "parameters": [],
         "requestBody": {
           "$ref": "./resources/site/auth/login.json"
         },
@@ -98,706 +89,16 @@
             }
           }
         },
-        "security": [],
-        "x-codegen-request-body-name": "body"
-      }
-    },
-    "/auth/signup": {
-      "post": {
-        "tags": [
-          "Auth"
-        ],
-        "summary": "User Signup: Validate Credentials: Signup",
-        "description": "Used for new user registration",
-        "parameters": [
-          {
-            "$ref": "#/components/parameters/AcceptLanguage"
-          },
-          {
-            "$ref": "#/components/parameters/ApiKey"
-          }
-        ],
-        "requestBody": {
-          "$ref": "./resources/site/auth/signup.json"
-        },
-        "responses": {
-          "200": {
-            "description": "Success",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/successResponseObject"
-                }
-              }
-            }
-          },
-          "400": {
-            "description": "Bad Request",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/badRequestResponse"
-                }
-              }
-            }
-          },
-          "401": {
-            "description": "Unauthorized Access",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/unauthorizedResponse"
-                }
-              }
-            }
-          },
-          "403": {
-            "description": "Forbidden",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/forbiddenResponse"
-                }
-              }
-            }
-          },
-          "500": {
-            "description": "Server Error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/serverErrorResponse"
-                }
-              }
-            }
-          }
-        },
-        "security": [],
-        "x-codegen-request-body-name": "body"
-      }
-    },
-    "/auth/check-email": {
-      "post": {
-        "tags": [
-          "Auth"
-        ],
-        "summary": "User Signup: Validate Credentials: Email",
-        "description": "Used for new user registration user given email check",
-        "parameters": [
-          {
-            "$ref": "#/components/parameters/AcceptLanguage"
-          },
-          {
-            "$ref": "#/components/parameters/ApiKey"
-          }
-        ],
-        "requestBody": {
-          "$ref": "./resources/site/auth/checkEmail.json"
-        },
-        "responses": {
-          "200": {
-            "description": "Success",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/successResponseObject"
-                }
-              }
-            }
-          },
-          "400": {
-            "description": "Bad Request",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/badRequestResponse"
-                }
-              }
-            }
-          },
-          "401": {
-            "description": "Unauthorized Access",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/unauthorizedResponse"
-                }
-              }
-            }
-          },
-          "403": {
-            "description": "Forbidden",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/forbiddenResponse"
-                }
-              }
-            }
-          },
-          "500": {
-            "description": "Server Error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/serverErrorResponse"
-                }
-              }
-            }
-          }
-        },
-        "security": [],
-        "x-codegen-request-body-name": "body"
-      }
-    },
-    "/auth/email-verify": {
-      "post": {
-        "tags": [
-          "Auth"
-        ],
-        "summary": "User Signup: Validate Credentials: Validate Email",
-        "description": "Used for new user registration user given email validate by sending verification code if mail is available",
-        "parameters": [
-          {
-            "$ref": "#/components/parameters/AcceptLanguage"
-          },
-          {
-            "$ref": "#/components/parameters/ApiKey"
-          }
-        ],
-        "requestBody": {
-          "$ref": "./resources/site/auth/emailVerify.json"
-        },
-        "responses": {
-          "200": {
-            "description": "Success",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/successResponseObject"
-                }
-              }
-            }
-          },
-          "400": {
-            "description": "Bad Request",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/badRequestResponse"
-                }
-              }
-            }
-          },
-          "401": {
-            "description": "Unauthorized Access",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/unauthorizedResponse"
-                }
-              }
-            }
-          },
-          "403": {
-            "description": "Forbidden",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/forbiddenResponse"
-                }
-              }
-            }
-          },
-          "500": {
-            "description": "Server Error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/serverErrorResponse"
-                }
-              }
-            }
-          }
-        },
-        "security": [],
-        "x-codegen-request-body-name": "body"
-      }
-    },
-    "/auth/send-reset-verification-code": {
-      "post": {
-        "tags": [
-          "Auth"
-        ],
-        "summary": "User Login: Validate Credentials: Forget Password Send Reset Verification Code In Mail",
-        "description": "Used for already registered user who forgot his password. And one email verification code send to register email id to reset the password",
-        "parameters": [
-          {
-            "$ref": "#/components/parameters/AcceptLanguage"
-          },
-          {
-            "$ref": "#/components/parameters/ApiKey"
-          }
-        ],
-        "requestBody": {
-          "$ref": "./resources/site/auth/sendResetVerificationCode.json"
-        },
-        "responses": {
-          "200": {
-            "description": "Success",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/successResponseObject"
-                }
-              }
-            }
-          },
-          "400": {
-            "description": "Bad Request",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/badRequestResponse"
-                }
-              }
-            }
-          },
-          "401": {
-            "description": "Unauthorized Access",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/unauthorizedResponse"
-                }
-              }
-            }
-          },
-          "403": {
-            "description": "Forbidden",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/forbiddenResponse"
-                }
-              }
-            }
-          },
-          "500": {
-            "description": "Server Error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/serverErrorResponse"
-                }
-              }
-            }
-          }
-        },
-        "security": [],
-        "x-codegen-request-body-name": "body"
-      }
-    },
-    "/auth/check-verification-code": {
-      "post": {
-        "tags": [
-          "Auth"
-        ],
-        "summary": "User Login: Validate Credentials: Forget Password Send Reset Verification Code Check",
-        "description": "Used for already registered user who want reset his password. And email verification code that sent to register email will check for reset the password",
-        "parameters": [
-          {
-            "$ref": "#/components/parameters/AcceptLanguage"
-          },
-          {
-            "$ref": "#/components/parameters/ApiKey"
-          }
-        ],
-        "requestBody": {
-          "$ref": "./resources/site/auth/checkVerificationCode.json"
-        },
-        "responses": {
-          "200": {
-            "description": "Success",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/successResponseObject"
-                }
-              }
-            }
-          },
-          "400": {
-            "description": "Bad Request",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/badRequestResponse"
-                }
-              }
-            }
-          },
-          "401": {
-            "description": "Unauthorized Access",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/unauthorizedResponse"
-                }
-              }
-            }
-          },
-          "403": {
-            "description": "Forbidden",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/forbiddenResponse"
-                }
-              }
-            }
-          },
-          "500": {
-            "description": "Server Error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/serverErrorResponse"
-                }
-              }
-            }
-          }
-        },
-        "security": [],
-        "x-codegen-request-body-name": "body"
-      }
-    },
-    "/auth/setting-password": {
-      "post": {
-        "tags": [
-          "Auth"
-        ],
-        "summary": "User Login: Validate Credentials: Set New Password",
-        "description": "Used for already registered user who want reset his password. And email verification code checked & verify you can set new password",
-        "parameters": [
-          {
-            "$ref": "#/components/parameters/AcceptLanguage"
-          },
-          {
-            "$ref": "#/components/parameters/ApiKey"
-          }
-        ],
-        "requestBody": {
-          "$ref": "./resources/site/auth/settingPassword.json"
-        },
-        "responses": {
-          "200": {
-            "description": "Success",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/successResponseObject"
-                }
-              }
-            }
-          },
-          "400": {
-            "description": "Bad Request",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/badRequestResponse"
-                }
-              }
-            }
-          },
-          "401": {
-            "description": "Unauthorized Access",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/unauthorizedResponse"
-                }
-              }
-            }
-          },
-          "403": {
-            "description": "Forbidden",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/forbiddenResponse"
-                }
-              }
-            }
-          },
-          "500": {
-            "description": "Server Error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/serverErrorResponse"
-                }
-              }
-            }
-          }
-        },
-        "security": [],
-        "x-codegen-request-body-name": "body"
-      }
-    },
-    "/about-us": {
-      "get": {
-        "tags": [
-          "CMS"
-        ],
-        "summary": "About Us: Validate Credentials",
-        "description": "Used for about us page details",
-        "parameters": [
-          {
-            "$ref": "#/components/parameters/AcceptLanguage"
-          },
-          {
-            "$ref": "#/components/parameters/ApiKey"
-          }
-        ],
-        "requestBody": {
-          "description": "An object defining our schema for this request",
-          "content": {
-            "application/x-www-form-urlencoded": {},
-            "application/json": {}
-          }
-        },
-        "responses": {
-          "200": {
-            "description": "Success",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/successResponseObject"
-                }
-              }
-            }
-          },
-          "400": {
-            "description": "Bad Request",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/badRequestResponse"
-                }
-              }
-            }
-          },
-          "401": {
-            "description": "Unauthorized Access",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/unauthorizedResponse"
-                }
-              }
-            }
-          },
-          "403": {
-            "description": "Forbidden",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/forbiddenResponse"
-                }
-              }
-            }
-          },
-          "500": {
-            "description": "Server Error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/serverErrorResponse"
-                }
-              }
-            }
-          }
-        },
-        "security": [],
-        "x-codegen-request-body-name": "body"
-      }
-    },
-    "/terms-of-service": {
-      "get": {
-        "tags": [
-          "CMS"
-        ],
-        "summary": "Terms of Service: Validate Credentials",
-        "description": "Used for terms of service page details",
-        "parameters": [
-          {
-            "$ref": "#/components/parameters/AcceptLanguage"
-          },
-          {
-            "$ref": "#/components/parameters/ApiKey"
-          }
-        ],
-        "requestBody": {
-          "description": "An object defining our schema for this request",
-          "content": {
-            "application/x-www-form-urlencoded": {},
-            "application/json": {}
-          }
-        },
-        "responses": {
-          "200": {
-            "description": "Success",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/successResponseObject"
-                }
-              }
-            }
-          },
-          "400": {
-            "description": "Bad Request",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/badRequestResponse"
-                }
-              }
-            }
-          },
-          "401": {
-            "description": "Unauthorized Access",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/unauthorizedResponse"
-                }
-              }
-            }
-          },
-          "403": {
-            "description": "Forbidden",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/forbiddenResponse"
-                }
-              }
-            }
-          },
-          "500": {
-            "description": "Server Error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/serverErrorResponse"
-                }
-              }
-            }
-          }
-        },
-        "security": [],
-        "x-codegen-request-body-name": "body"
-      }
-    },
-    "/privacy-policy": {
-      "get": {
-        "tags": [
-          "CMS"
-        ],
-        "summary": "Privacy Policy: Validate Credentials",
-        "description": "Used for privacy policy page details",
-        "parameters": [
-          {
-            "$ref": "#/components/parameters/AcceptLanguage"
-          },
-          {
-            "$ref": "#/components/parameters/ApiKey"
-          }
-        ],
-        "requestBody": {
-          "description": "An object defining our schema for this request",
-          "content": {
-            "application/x-www-form-urlencoded": {},
-            "application/json": {}
-          }
-        },
-        "responses": {
-          "200": {
-            "description": "Success",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/successResponseObject"
-                }
-              }
-            }
-          },
-          "400": {
-            "description": "Bad Request",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/badRequestResponse"
-                }
-              }
-            }
-          },
-          "401": {
-            "description": "Unauthorized Access",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/unauthorizedResponse"
-                }
-              }
-            }
-          },
-          "403": {
-            "description": "Forbidden",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/forbiddenResponse"
-                }
-              }
-            }
-          },
-          "500": {
-            "description": "Server Error",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/serverErrorResponse"
-                }
-              }
-            }
-          }
-        },
-        "security": [],
+        "security": [{ "ApiKeyAuth": [] }],
         "x-codegen-request-body-name": "body"
       }
     },
     "/setting/update": {
       "post": {
-        "tags": [
-          "General"
-        ],
+        "tags": ["General"],
         "summary": "Site Settings Update: Validate Credentials",
         "description": "Site Settings Update",
-        "parameters": [
-          {
-            "$ref": "#/components/parameters/AcceptLanguage"
-          },
-          {
-            "$ref": "#/components/parameters/ApiKey"
-          },
-          {
-            "$ref": "#/components/parameters/AccessToken"
-          }
-        ],
+
         "requestBody": {
           "$ref": "./resources/admin/general/setting.json"
         },
@@ -853,25 +154,15 @@
             }
           }
         },
-        "security": [],
+        "security": [{ "ApiKeyAuth": [], "bearerAuth": [] }],
         "x-codegen-request-body-name": "body"
       }
     },
     "/setting/details": {
       "get": {
-        "tags": [
-          "General"
-        ],
+        "tags": ["General"],
         "summary": "Site Settings: Validate Credentials",
         "description": "Site Settings details",
-        "parameters": [
-          {
-            "$ref": "#/components/parameters/AcceptLanguage"
-          },
-          {
-            "$ref": "#/components/parameters/ApiKey"
-          }
-        ],
         "requestBody": {
           "description": "An object defining our schema for this request",
           "content": {
@@ -931,28 +222,16 @@
             }
           }
         },
-        "security": [],
+        "security": [{ "ApiKeyAuth": [], "bearerAuth": [] }],
         "x-codegen-request-body-name": "body"
       }
     },
     "/menu/add": {
       "post": {
-        "tags": [
-          "General"
-        ],
+        "tags": ["General"],
         "summary": "Menu Add: Validate Credentials",
         "description": "Menu Add",
-        "parameters": [
-          {
-            "$ref": "#/components/parameters/AcceptLanguage"
-          },
-          {
-            "$ref": "#/components/parameters/ApiKey"
-          },
-          {
-            "$ref": "#/components/parameters/AccessToken"
-          }
-        ],
+
         "requestBody": {
           "$ref": "./resources/admin/general/menu/add.json"
         },
@@ -1008,28 +287,16 @@
             }
           }
         },
-        "security": [],
+        "security": [{ "ApiKeyAuth": [], "bearerAuth": [] }],
         "x-codegen-request-body-name": "body"
       }
     },
     "/menu/list": {
       "get": {
-        "tags": [
-          "General"
-        ],
+        "tags": ["General"],
         "summary": "Menu List: Validate Credentials",
         "description": "Menu List",
-        "parameters": [
-          {
-            "$ref": "#/components/parameters/AcceptLanguage"
-          },
-          {
-            "$ref": "#/components/parameters/ApiKey"
-          },
-          {
-            "$ref": "#/components/parameters/AccessToken"
-          }
-        ],
+
         "requestBody": {
           "description": "An object defining our schema for this request",
           "content": {
@@ -1089,28 +356,16 @@
             }
           }
         },
-        "security": [],
+        "security": [{ "ApiKeyAuth": [], "bearerAuth": [] }],
         "x-codegen-request-body-name": "body"
       }
     },
     "/menu/edit": {
       "post": {
-        "tags": [
-          "General"
-        ],
+        "tags": ["General"],
         "summary": "Menu Edit: Validate Credentials",
         "description": "Menu Edit",
-        "parameters": [
-          {
-            "$ref": "#/components/parameters/AcceptLanguage"
-          },
-          {
-            "$ref": "#/components/parameters/ApiKey"
-          },
-          {
-            "$ref": "#/components/parameters/AccessToken"
-          }
-        ],
+
         "requestBody": {
           "$ref": "./resources/admin/general/menu/edit.json"
         },
@@ -1166,28 +421,15 @@
             }
           }
         },
-        "security": [],
+        "security": [{ "ApiKeyAuth": [], "bearerAuth": [] }],
         "x-codegen-request-body-name": "body"
       }
     },
     "/menu/delete": {
       "post": {
-        "tags": [
-          "General"
-        ],
+        "tags": ["General"],
         "summary": "Menu Delete: Validate Credentials",
         "description": "Menu Delete",
-        "parameters": [
-          {
-            "$ref": "#/components/parameters/AcceptLanguage"
-          },
-          {
-            "$ref": "#/components/parameters/ApiKey"
-          },
-          {
-            "$ref": "#/components/parameters/AccessToken"
-          }
-        ],
         "requestBody": {
           "$ref": "./resources/admin/general/menu/delete.json"
         },
@@ -1243,29 +485,18 @@
             }
           }
         },
-        "security": [],
+        "security": [{ "ApiKeyAuth": [], "bearerAuth": [] }],
         "x-codegen-request-body-name": "body"
       }
     },
     "/menu/details/{id}": {
       "get": {
-        "tags": [
-          "General"
-        ],
+        "tags": ["General"],
         "summary": "Menu Details: Validate Credentials",
         "description": "Menu Details",
         "parameters": [
           {
             "$ref": "./resources/admin/general/menu/menuDetails.json#id"
-          },
-          {
-            "$ref": "#/components/parameters/AcceptLanguage"
-          },
-          {
-            "$ref": "#/components/parameters/ApiKey"
-          },
-          {
-            "$ref": "#/components/parameters/AccessToken"
           }
         ],
         "requestBody": {
@@ -1327,7 +558,7 @@
             }
           }
         },
-        "security": [],
+        "security": [{ "ApiKeyAuth": [], "bearerAuth": [] }],
         "x-codegen-request-body-name": "body"
       }
     }
@@ -1447,9 +678,10 @@
         "in": "header",
         "name": "x-api-key"
       },
-      "userAccessToken": {
+      "bearerAuth": {
         "type": "http",
         "scheme": "bearer",
+        "in": "header",
         "bearerFormat": "JWT"
       }
     }

@@ -9,17 +9,16 @@ import { envs, StatusError } from "../config/index.js";
  */
 export const validateAccessToken = async (req, res, next) => {
   try {
-    const token = req.headers.token;
-    if (!token) throw StatusError.forbidden("");
-
+    const token = req.headers.authorization?.split(" ")[1];
+    if (!token) throw StatusError.forbidden("Access token is missing.");
     const decodedData = userService.verifyToken(token, envs.jwt.accessToken.secret);
-    if (!decodedData) throw StatusError.unauthorized("");
+    if (!decodedData) throw StatusError.unauthorized("Invalid access token.");
 
     const userDetails = await userService.getByEmail(decodedData.email);
-    if (!userDetails) throw StatusError.unauthorized("");
+    if (!userDetails) throw StatusError.unauthorized("User  not found.");
 
     const userRole = await userRoleService.getUserRole(userDetails.id);
-    if (!userRole) throw StatusError.unauthorized("");
+    if (!userRole) throw StatusError.unauthorized("User  role not found.");
 
     req["userDetails"] = {
       userId: userDetails.id,

@@ -10,5 +10,8 @@
 	"invalid role": "invalid role",
 	"serverError": "serverError",
 	"menuAlreadyExists": "menuAlreadyExists",
-	"Invalid id": "Invalid id"
+	"Invalid id": "Invalid id",
+	"email does not exists": "email does not exists",
+	"Access token is missing.": "Access token is missing.",
+	"Expected double-quoted property name in JSON at position 58": "Expected double-quoted property name in JSON at position 58"
 }

@@ -1,12 +1,7 @@
 import model from "../../../models/index.js";
-import { customDateTimeHelper, generalHelper } from "../../../helpers/index.js";
-import { StatusError, envs } from "../../../config/index.js";
+import { customDateTimeHelper } from "../../../helpers/index.js";
+import { StatusError } from "../../../config/index.js";
 import { Op } from "sequelize";
-import { v4 as uuidv4 } from "uuid";
-import bcrypt from "bcrypt";
-import { MAIL_TEMPLATE } from "../../../utils/constants.js";
-import { emailService } from "../../../services/index.js";
-
 /**
  * addMenu
  * @param req

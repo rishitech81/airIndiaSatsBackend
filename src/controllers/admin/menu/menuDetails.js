@@ -1,5 +1,5 @@
 import model from "../../../models/index.js";
-import { Sequelize, Op, col } from "sequelize";
+import { Op } from "sequelize";
 import { StatusError } from "../../../config/index.js";
 
 /**
@@ -9,7 +9,7 @@ import { StatusError } from "../../../config/index.js";
  */
 export const menuDetails = async (req, res, next) => {
   try {
-    const reqBody = req.params;    
+    const reqBody = req.params;
     const menuId = reqBody.id ? reqBody.id : "";
     if (!menuId) throw StatusError.badRequest(res.__("Invalid id"));
 

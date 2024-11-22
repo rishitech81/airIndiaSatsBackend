@@ -8,7 +8,7 @@ export default (sequelize, DataTypes) => {
      * This method is not a part of Sequelize lifecycle.
      * The `models/index` file will call this method automatically.
      */
-    static associate({menu}) {
+    static associate({ menu }) {
       // define association here
       this.hasMany(menu, {
         foreignKey: "parent_id",
@@ -32,7 +32,7 @@ export default (sequelize, DataTypes) => {
       slug: DataTypes.STRING,
       parent_id: {
         type: DataTypes.INTEGER,
-        defaultValue: 0,
+        defaultValue: null,
       },
       type: {
         type: DataTypes.ENUM("header", "footer"),

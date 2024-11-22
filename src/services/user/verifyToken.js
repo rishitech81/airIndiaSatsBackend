@@ -11,6 +11,6 @@ export const verifyToken = (token, tokenSecret) => {
     const decodeData = jwt.verify(token, tokenSecret);
     return decodeData;
   } catch (error) {
-    throw StatusError.forbidden("");
+    throw StatusError.forbidden(error);
   }
 };
