@@ -8,6 +8,7 @@ import * as role from "./role.js";
 import * as cmsPage from "./cmsPage.js";
 import * as contactUs from "./contactUs.js";
 import * as menu from "./menu.js";
+import * as service from "./service.js";
 
 const db = {
   emailTemplate: emailTemplate.default(sequelize, Sequelize.DataTypes),
@@ -18,6 +19,7 @@ const db = {
   cmsPage: cmsPage.default(sequelize, Sequelize.DataTypes),
   contactUs: contactUs.default(sequelize, Sequelize.DataTypes),
   menu: menu.default(sequelize, Sequelize.DataTypes),
+  service: service.default(sequelize, Sequelize.DataTypes),
 };
 
 Object.keys(db).forEach((modelName) => {

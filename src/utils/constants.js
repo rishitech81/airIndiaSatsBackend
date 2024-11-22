@@ -6,7 +6,8 @@ const TABLES = {
   CMS_PAGE_TABLE: "custom_pages",
   CONTACT_US_TABLE: "contact_us",
   EMAIL_TEMPLATE_TABLE: "mail_templates",
-  MENU_TABLE: "menu_items"
+  MENU_TABLE: "menu_items",
+  SERVICE_TABLE: "services"
 };
 
 const consoleColors = {
