@@ -1247,7 +1247,7 @@
         "x-codegen-request-body-name": "body"
       }
     },
-    "/menu/details/:id": {
+    "/menu/details/{id}": {
       "get": {
         "tags": [
           "General"
