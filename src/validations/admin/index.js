@@ -3,5 +3,13 @@ import * as authValidation from "./auth/index.js";
 import * as settingValidation from "../admin/setting/index.js";
 import * as menuValidation from "../admin/menu/index.js";
 import * as serviceValidation from "../admin/service/index.js";
+import * as certificateValidation from "../admin/certificate/index.js";
 
-export { userValidation, authValidation, settingValidation, menuValidation, serviceValidation };
+export {
+  userValidation,
+  authValidation,
+  settingValidation,
+  menuValidation,
+  serviceValidation,
+  certificateValidation,
+};

@@ -7,7 +7,8 @@ const TABLES = {
   CONTACT_US_TABLE: "contact_us",
   EMAIL_TEMPLATE_TABLE: "mail_templates",
   MENU_TABLE: "menu_items",
-  SERVICE_TABLE: "services"
+  SERVICE_TABLE: "services",
+  CERTIFICATE_TABLE: "certificates"
 };
 
 const consoleColors = {
