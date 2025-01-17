@@ -40,7 +40,7 @@ export const login = async (req, res, next) => {
     //update last login
     const updateDate = await customDateTimeHelper.getCurrentDateTime();
     const updateUserData = {
-      last_login: updateDate,
+      last_login_at: updateDate,
       updated_at: updateDate,
       updated_by: userDetails.id,
     };

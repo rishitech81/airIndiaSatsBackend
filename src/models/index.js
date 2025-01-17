@@ -10,6 +10,8 @@ import * as contactUs from "./contactUs.js";
 import * as menu from "./menu.js";
 import * as service from "./service.js";
 import * as certificate from "./certificate.js";
+import * as permission from "./permission.js";
+import * as rolePermission from "./rolePermission.js";
 
 const db = {
   emailTemplate: emailTemplate.default(sequelize, Sequelize.DataTypes),
@@ -22,6 +24,8 @@ const db = {
   menu: menu.default(sequelize, Sequelize.DataTypes),
   service: service.default(sequelize, Sequelize.DataTypes),
   certificate: certificate.default(sequelize, Sequelize.DataTypes),
+  permission: permission.default(sequelize, Sequelize.DataTypes),
+  rolePermission: rolePermission.default(sequelize, Sequelize.DataTypes),
 };
 
 Object.keys(db).forEach((modelName) => {

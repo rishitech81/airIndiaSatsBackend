@@ -33,7 +33,6 @@ export const editUser = async (req, res, next) => {
       attributes: ["id", "email", "created_by"],
       where: {
         id: userId,
-        status: { [Op.ne]: "deleted" },
       },
     });
 

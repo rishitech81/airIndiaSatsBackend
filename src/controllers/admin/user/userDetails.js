@@ -12,14 +12,13 @@ export const userDetails = async (req, res, next) => {
     const reqBody = req.params;
     const userId = reqBody.id ? reqBody.id : "";
     if (!userId) throw StatusError.badRequest(res.__("Invalid id"));
-
     const checkUserId = await model.user.count({
-      where: { status: { [Op.ne]: "deleted" }, id: userId },
+      where: { id: userId },
     });
     if (checkUserId == 0) throw StatusError.badRequest(res.__("Invalid id"));
 
     let resultData = {};
-    const condition = { status: { [Op.ne]: "deleted" }, id: userId };
+    const condition = { id: userId };
     const attributes = [
       "id",
       [Sequelize.literal(`CONCAT(first_name, ' ', last_name)`), "name"],
@@ -27,7 +26,7 @@ export const userDetails = async (req, res, next) => {
       "email",
       [col("userRole.role.role_name"), "role"],
       [col("userRole.role.id"), "role_id"],
-      [col("userRole.role.role_name"), "role_name"],
+      [col("userRole.role.role_display_name"), "role_name"],
       ["avatar", "user_image"],
       "created_at",
     ];

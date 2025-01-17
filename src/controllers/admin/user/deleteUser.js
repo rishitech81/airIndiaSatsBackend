@@ -15,7 +15,7 @@ export const deleteUser = async (req, res, next) => {
     if (!userId) throw StatusError.badRequest(res.__("Invalid id"));
 
     const checkUserId = await model.user.count({
-      where: { status: { [Op.ne]: "deleted" }, id: userId },
+      where: { id: userId },
     });
     if (checkUserId == 0) throw StatusError.badRequest(res.__("Invalid id"));
     const loginUserId = req.userDetails.userId;
@@ -32,7 +32,7 @@ export const deleteUser = async (req, res, next) => {
     });
     if (userInformation > 0) {
       await model.userRole.update(userDetails, {
-        where: { user_id: userId, status: { [Op.ne]: "deleted" } },
+        where: { user_id: userId },
       });
       res.ok({
         message: res.__("success"),

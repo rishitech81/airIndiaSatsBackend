@@ -24,6 +24,7 @@ export default (sequelize, DataTypes) => {
         autoIncrement: true,
       },
       role_name: DataTypes.STRING,
+      role_display_name: DataTypes.STRING,
       legacy_permissions: DataTypes.TEXT,
       defaults: DataTypes.TINYINT,
       guests: DataTypes.TINYINT,
@@ -32,15 +33,24 @@ export default (sequelize, DataTypes) => {
       created_at: DataTypes.DATE,
       updated_by: DataTypes.INTEGER,
       updated_at: DataTypes.DATE,
+      // Custom deletedAt column
+      customDeletedAt: {
+        type: DataTypes.DATE,
+        allowNull: true,
+        field: 'deleted_at', // This is the actual column name in the database
+      }
     },
     {
       sequelize,
       modelName: "role",
       tableName: TABLES.ROLE_TABLE,
+      paranoid: true,
+      // If you want to give a custom name to the deletedAt column
+      deletedAt: 'customDeletedAt',
       // don't add the timestamp attributes (updatedAt, createdAt)
-      timestamps: false,
+      //timestamps: false,
       createdAt: false,
-      updatedAt: false,
+      updatedAt: false
     },
   );
   return role;

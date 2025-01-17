@@ -17,6 +17,7 @@ export const pagination = async (
   const distinctCol = searchParams.distinctCol ? searchParams.distinctCol : false;
   const queryLog = searchParams.queryLog ? searchParams.queryLog : false;
   const subQuery = !searchParams.subQuery ? searchParams.subQuery : true;
+  const paranoid = !searchParams.paranoid ? searchParams.paranoid : true;
   const raw = searchParams.raw ? searchParams.raw : false;
   const defaultOrder =
     typeof searchParams.defaultOrder == "undefined" ? true : searchParams.defaultOrder;
@@ -94,6 +95,7 @@ export const pagination = async (
     order: Object.keys(orderQuery).length > 0 ? orderQuery.order : orderQuery,
     raw: raw ? true : false,
     subQuery: subQuery,
+    paranoid: paranoid,
     logging: queryLog ? console.log : false,
   });
 };

@@ -8,7 +8,9 @@ const TABLES = {
   EMAIL_TEMPLATE_TABLE: "mail_templates",
   MENU_TABLE: "menu_items",
   SERVICE_TABLE: "services",
-  CERTIFICATE_TABLE: "certificates"
+  CERTIFICATE_TABLE: "certificates",
+  PERMISSION_TABLE: "permissions",
+  ROLE_PERMISSION_TABLE: "role_permissions"
 };
 
 const consoleColors = {

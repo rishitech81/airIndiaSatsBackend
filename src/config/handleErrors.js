@@ -13,7 +13,6 @@ export const handleError = (err, req, res, next) => {
     } else {
       let message;
       let status;
-
       if (err.statusCode) {
         message = err.message || res.__("serverError");
         status = err.statusCode;
@@ -21,9 +20,7 @@ export const handleError = (err, req, res, next) => {
         message = res.__("serverError");
         status = 500;
       }
-
       res.locals.error = res.__(message);
-
       res.status(status).send({ error: res.__(message) });
     }
   }
