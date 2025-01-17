@@ -335,8 +335,140 @@
         "x-codegen-request-body-name": "body"
       }
     },
+    "/user/add": {
+      "post": {
+        "tags": ["Admin:User"],
+        "summary": "Admin User Add: Validate Credentials: User Add",
+        "description": "Used for add the user details at admin panel",
+        "parameters": [
+        ],
+        "requestBody": {
+          "$ref":"./resources/admin/user/addUser.json"
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/successResponseObject"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/badRequestResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized Access",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/unauthorizedResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/forbiddenResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/serverErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [{ "ApiKeyAuth": [],"bearerAuth": [] }],
+        "x-codegen-request-body-name": "body"
+      }
+    },
+    "/user/edit": {
+      "post": {
+        "tags": ["Admin:User"],
+        "summary": "Admin User Edit: Validate Credentials: User Edit",
+        "description": "Used for edit the user details at admin panel",
+        "parameters": [
+        ],
+        "requestBody": {
+          "$ref":"./resources/admin/user/editUser.json"
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/successResponseObject"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/badRequestResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized Access",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/unauthorizedResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/forbiddenResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/serverErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [{ "ApiKeyAuth": [],"bearerAuth": [] }],
+        "x-codegen-request-body-name": "body"
+      }
+    },
     "/user/delete": {
-      "get": {
+      "post": {
         "tags": ["Admin:User"],
         "summary": "Admin User Delete: Validate Credentials: User Delete",
         "description": "Used for delete the user details at admin panel",

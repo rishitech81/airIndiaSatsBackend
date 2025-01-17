@@ -55,4 +55,13 @@ userRouter.post(
   adminController.user.editUser,
 );
 
+userRouter.post(
+  "/add",
+  validateApiKey,
+  validateAccessToken,
+  userAdminAccessControl(["user_management.addd"]),
+  adminValidation.userValidation.addUser,
+  adminController.user.addUser,
+);
+
 export { userRouter };

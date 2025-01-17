@@ -20,5 +20,6 @@
 	"Administrator": "Administrator",
 	"Editor": "Editor",
 	"Viewer": "Viewer",
-	"superadmin": "superadmin"
+	"superadmin": "superadmin",
+	"you can not delete the current loggedin user": "you can not delete the current loggedin user"
 }
