@@ -1,0 +1,17 @@
+{
+	"1": 1,
+	"success": "Success",
+	"created": "Created",
+	"noDataFound": "No data found",
+	"unAuthorizedAccess": "Unauthorized access",
+	"ok": "ok",
+	"forbidden": "Forbidden access",
+	"Password does not match": "Password does not match",
+	"invalid role": "invalid role",
+	"serverError": "serverError",
+	"menuAlreadyExists": "menuAlreadyExists",
+	"Invalid id": "Invalid id",
+	"email does not exists": "email does not exists",
+	"Access token is missing.": "Access token is missing.",
+	"Expected double-quoted property name in JSON at position 58": "Expected double-quoted property name in JSON at position 58"
+}
