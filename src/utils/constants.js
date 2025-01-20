@@ -64,10 +64,21 @@ const MAIL_TEMPLATE = {
   FAX: "02-123-4567",
   TAHNKS_FROM: "AirIndia Help",
 };
-
+const UPLOADS_PATH = {
+  ROOT_PATH:"public",
+  UPLOAD_PATH:"public/uploads",
+  AWARD:"public/uploads/awards",
+  AWARD_IMAGE:"public/uploads/awards/images",
+  SERVICE:"public/uploads/service",
+  SERVICE_IAMGE:"public/uploads/service/images",
+  HOME:"public/uploads/home",
+  HOME_IAMGE:"public/uploads/home/images",
+  HOME_VIDEO:"public/uploads/home/video"
+};
 export {
   PAGINATION_LIMIT,
   TABLES,
   consoleColors,
-  MAIL_TEMPLATE
+  MAIL_TEMPLATE,
+  UPLOADS_PATH
 };
