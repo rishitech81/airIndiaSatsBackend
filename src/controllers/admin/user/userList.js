@@ -33,12 +33,12 @@ export const userList = async (req, res, next) => {
     };
 
     let dateFilter = "user.created_at";
-    let condition = { status: { [Op.ne]: "deleted" }, id: { [Op.ne]: loginUserId } };
+    let condition = { id: { [Op.ne]: loginUserId } };
     if (searchDateType == "created_date") {
       dateFilter = "user.created_at";
     }
     if (searchDateType == "last_login_date") {
-      dateFilter = "user.last_login";
+      dateFilter = "user.last_login_at";
     }
     let applyMoreand = false;
     // Add extra conditions for Startdate
@@ -72,10 +72,12 @@ export const userList = async (req, res, next) => {
     const attributes = [
       "id",
       ["avatar", "user_image"],
+      "first_name",
+      "last_name",
       "email",
       [col("userRole.role.role_name"), "role"],
       "created_at",
-      "last_login",
+      "last_login_at",
     ];
 
     if (sortOrder && sortBy == "type") {
@@ -144,6 +146,7 @@ export const userList = async (req, res, next) => {
       results: resultData.rows,
     });
   } catch (error) {
+    //console.log(error);
     next(error);
   }
 };

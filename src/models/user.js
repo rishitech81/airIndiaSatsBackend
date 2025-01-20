@@ -24,51 +24,87 @@ export default (sequelize, DataTypes) => {
   user.init(
     {
       id: {
-        type: DataTypes.INTEGER,
+        type: DataTypes.BIGINT,
         primaryKey: true,
-        autoIncrement: true,
+        autoIncrement: true
       },
-      uuid: DataTypes.STRING,
-      username: DataTypes.STRING,
-      email: DataTypes.STRING,
-      password: DataTypes.STRING,
-      api_token: DataTypes.STRING,
-      legacy_permissions: DataTypes.STRING,
-      activated: DataTypes.INTEGER,
-      activation_code: DataTypes.STRING,
-      activated_at: DataTypes.DATE,
-      last_login: DataTypes.DATE,
-      persist_code: DataTypes.STRING,
-      reset_password_code: DataTypes.STRING,
-      reset_password_code_exp: DataTypes.DATE,
-      first_name: DataTypes.STRING,
+      uuid: {
+        type: DataTypes.STRING,
+        allowNull:false
+      },
+      username: {
+        type: DataTypes.STRING,
+      },
+      email: {
+        type: DataTypes.STRING,
+        allowNull:false
+      },
+      password: {
+        type: DataTypes.STRING,
+        allowNull:false
+      },
+      first_name: {
+        type: DataTypes.STRING,
+        allowNull:false
+      },
       last_name: DataTypes.STRING,
       gender: DataTypes.STRING,
+      api_token: DataTypes.STRING,
+      last_login_at: DataTypes.DATE,
+      reset_password_code: DataTypes.STRING,
+      reset_password_code_exp: DataTypes.DATE,
       avatar: DataTypes.STRING,
-      background: DataTypes.STRING,
-      confirmed: DataTypes.INTEGER,
-      confirmation_code: DataTypes.STRING,
       language: DataTypes.STRING,
-      country: DataTypes.STRING,
-      timezone: DataTypes.STRING,
-      stripe_id: DataTypes.STRING,
-      available_space: DataTypes.INTEGER,
-      withdrawal_reason: DataTypes.TEXT,
-      status: DataTypes.ENUM("active", "deleted", "inactive", "withdrawal"),
+      withdrawal_reason: DataTypes.TEXT, 
       remember_token: DataTypes.STRING,
-      created_by: DataTypes.INTEGER,
+      status: DataTypes.ENUM("active","inactive", "withdrawal"),
+      created_by: {
+        type: DataTypes.BIGINT
+      },
       created_at: DataTypes.DATE,
-      updated_by: DataTypes.INTEGER,
+      updated_by: {
+        type: DataTypes.BIGINT
+      },
       updated_at: DataTypes.DATE,
+      // Custom deletedAt column
+      customDeletedAt: {
+        type: DataTypes.DATE,
+        allowNull: true,
+        field: 'deleted_at', // This is the actual column name in the database
+      }
     },
     {
       sequelize,
       modelName: "user",
       tableName: TABLES.USER_TABLE,
+      indexes: [
+        // Create a unique index on email
+        {
+          name:"user_email",
+          unique:true,
+          fields: ['email'],
+        },
+        {
+          name:"user_uuid",
+          unique:true,
+          fields: ['uuid'],
+        },
+        {
+          name:"user_username",
+          unique:true,
+          fields: ['username'],
+        },
+        {
+          fields: ['id'],
+        },
+      ],
+      paranoid: true,
+      // If you want to give a custom name to the deletedAt column
+      deletedAt: 'customDeletedAt',
       // don't add the timestamp attributes (updatedAt, createdAt)
-      timestamps: false,
+      //timestamps: false,
       createdAt: false,
-      updatedAt: false,
+      updatedAt: false
     },
   );
   return user;

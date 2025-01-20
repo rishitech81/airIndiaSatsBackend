@@ -8,12 +8,13 @@ import model from "../../../models/index.js";
 export const userType = async (req, res, next) => {
   try {
     let roles = await model.role.findAll({
-      attributes: ["id", "role_name"],
+      attributes: ["id", "role_name","role_display_name"],
       where: { status: "active", guests: 0 },
     });
     if (roles && roles.length > 0) {
       roles = roles.map((role) => {
-        role.dataValues.display_name = res.__(role.role_name);
+        role.dataValues.display_name = res.__(role.role_display_name);
+        delete role.dataValues.role_display_name;
         return role;
       });
     }

@@ -13,5 +13,15 @@
 	"Invalid id": "Invalid id",
 	"email does not exists": "email does not exists",
 	"Access token is missing.": "Access token is missing.",
-	"Expected double-quoted property name in JSON at position 58": "Expected double-quoted property name in JSON at position 58"
+	"Expected double-quoted property name in JSON at position 58": "Expected double-quoted property name in JSON at position 58",
+	"administrator": "administrator",
+	"editor": "editor",
+	"viewer": "viewer",
+	"Administrator": "Administrator",
+	"Editor": "Editor",
+	"Viewer": "Viewer",
+	"superadmin": "superadmin",
+	"you can not delete the current loggedin user": "you can not delete the current loggedin user",
+	"Page not found": "Page not found",
+	"Data successfully submitted": "Data successfully submitted"
 }

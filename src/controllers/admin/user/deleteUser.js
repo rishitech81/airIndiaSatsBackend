@@ -15,24 +15,21 @@ export const deleteUser = async (req, res, next) => {
     if (!userId) throw StatusError.badRequest(res.__("Invalid id"));
 
     const checkUserId = await model.user.count({
-      where: { status: { [Op.ne]: "deleted" }, id: userId },
+      where: { id: userId },
     });
     if (checkUserId == 0) throw StatusError.badRequest(res.__("Invalid id"));
     const loginUserId = req.userDetails.userId;
     if (userId === loginUserId) {
       throw StatusError.badRequest(res.__("you can not delete the current loggedin user"));
     }
-    const userDetails = {
-      status: "deleted",
-      updated_at: await customDateTimeHelper.getCurrentDateTime(),
-      updated_by: loginUserId,
-    };
-    const [userInformation] = await model.user.update(userDetails, {
+
+    const userInformation = await model.user.destroy({
       where: { id: userId },
     });
+    
     if (userInformation > 0) {
-      await model.userRole.update(userDetails, {
-        where: { user_id: userId, status: { [Op.ne]: "deleted" } },
+      await model.userRole.destroy({
+        where: { user_id: userId },
       });
       res.ok({
         message: res.__("success"),

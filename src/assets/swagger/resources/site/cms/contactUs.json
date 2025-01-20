@@ -8,39 +8,37 @@
           "properties": {
             "email": {
               "type": "string",
-              "format":"email"
+              "format":"email",
+              "example":""
             },
             "name": {
               "type": "string",
-              "example":"valid input are key of above api result list"
-            },
-            "type": {
-              "type": "string"
+              "example":""
             },
             "message": {
-              "type": "string"
+              "type": "string",
+              "example":""
             }
           }
         }
       },
       "application/json": {
         "schema": {
-          "required": ["email", "name","type","message"],
+          "required": ["email", "name","message"],
           "type": "object",
           "properties": {
             "email": {
               "type": "string",
-              "format":"email"
+              "format":"email",
+              "example":""
             },
             "name": {
               "type": "string",
-              "example":"valid input are key of above api result list"
-            },
-            "type": {
-              "type": "string"
+              "example":""
             },
             "message": {
-              "type": "string"
+              "type": "string",
+              "example":""
             }
           }
         }

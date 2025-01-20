@@ -8,8 +8,20 @@ export default (sequelize, DataTypes) => {
      * This method is not a part of Sequelize lifecycle.
      * The `models/index` file will call this method automatically.
      */
-    static associate() {
+    static associate({user}) {
       // define association here
+      this.hasOne(user, {
+        as: "createdByUser",
+        foreignKey: "id",
+        sourceKey:"created_by",
+        constraints: true,
+      });
+      this.hasOne(user, {
+        as: "updatedByUser",
+        foreignKey: "id",
+        sourceKey:"updated_by",
+        constraints: true,
+      });
     }
   }
   emailTemplate.init(
@@ -27,9 +39,13 @@ export default (sequelize, DataTypes) => {
       action: DataTypes.STRING,
       site_language: DataTypes.STRING,
       status: DataTypes.STRING,
-      created_by: DataTypes.INTEGER,
+      created_by: {
+        type: DataTypes.BIGINT
+      },
       created_at: DataTypes.DATE,
-      updated_by: DataTypes.INTEGER,
+      updated_by: {
+        type: DataTypes.BIGINT
+      },
       updated_at: DataTypes.DATE,
     },
     {

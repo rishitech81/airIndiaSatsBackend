@@ -32,17 +32,30 @@ export default (sequelize, DataTypes) => {
       user_id: DataTypes.INTEGER,
       role_id: DataTypes.INTEGER,
       status: DataTypes.STRING,
-      created_by: DataTypes.INTEGER,
+      created_by: {
+        type: DataTypes.BIGINT
+      },
       created_at: DataTypes.DATE,
-      updated_by: DataTypes.INTEGER,
+      updated_by: {
+        type: DataTypes.BIGINT
+      },
       updated_at: DataTypes.DATE,
+      // Custom deletedAt column
+      customDeletedAt: {
+        type: DataTypes.DATE,
+        allowNull: true,
+        field: 'deleted_at', // This is the actual column name in the database
+      }
     },
     {
       sequelize,
       modelName: "userRole",
       tableName: TABLES.USER_ROLE_TABLE,
       // don't add the timestamp attributes (updatedAt, createdAt)
-      timestamps: false,
+      paranoid: true,
+      // If you want to give a custom name to the deletedAt column
+      deletedAt: 'customDeletedAt',
+      //timestamps: false,
       createdAt: false,
       updatedAt: false,
     },

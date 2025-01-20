@@ -17,13 +17,9 @@ export const contact = async (req, res, next) => {
       name: reqBody.name,
       email: reqBody.email,
       message: reqBody.message,
-      site_language: req.accept_language,
+      site_language: 'en',
       created_at: await customDateTimeHelper.getCurrentDateTime(),
     };
-    if (req.userDetails && req.userDetails.userId) {
-      data.created_by = req.userDetails.userId;
-      data.user_id = req.userDetails.userId;
-    }
     // contact details insertion
     const result = await contactUs.create(data);
     if (result.id) {

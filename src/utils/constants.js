@@ -8,7 +8,18 @@ const TABLES = {
   EMAIL_TEMPLATE_TABLE: "mail_templates",
   MENU_TABLE: "menu_items",
   SERVICE_TABLE: "services",
-  CERTIFICATE_TABLE: "certificates"
+  CERTIFICATE_TABLE: "certificates",
+  PERMISSION_TABLE: "permissions",
+  ROLE_PERMISSION_TABLE: "role_permissions",
+  FAQ_CATEGORY_TABLE: "faq_categories",
+  FAQ_TABLE: "faqs",
+  AWARD_TABLE: "awards",
+  AWARD_IMAGE_TABLE: "award_images",
+  CLIENT_TABLE: "clients",
+  JOB_TABLE: "jobs",
+  JOB_APPLICANT_TABLE: "job_applicants",
+  TENDER_TABLE: "tenders",
+  TENDER_CATEGORY_TABLE: "tender_categories"
 };
 
 const consoleColors = {

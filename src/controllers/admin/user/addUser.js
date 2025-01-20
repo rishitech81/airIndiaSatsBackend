@@ -39,7 +39,6 @@ export const addUser = async (req, res, next) => {
       attributes: ["id"],
       where: {
         email: email,
-        status: { [Op.ne]: "deleted" },
       },
     });
 
