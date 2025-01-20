@@ -16,6 +16,8 @@ import { checkUrlSource } from "./checkUrlSource.js";
 import { formatVideoDuration } from "./formatVideoDuration.js";
 import { getRoleNameByKey } from "./getRoleNameByKey.js";
 import { sortDaysOfWeek } from "./sortDaysOfWeek.js";
+import { jobApplicantStatusList } from "./jobApplicantStatusList.js";
+import { jobStatusList } from "./jobStatusList.js";
 
 
 export {
@@ -36,5 +38,7 @@ export {
   checkUrlSource,
   formatVideoDuration,
   getRoleNameByKey,
-  sortDaysOfWeek
+  sortDaysOfWeek,
+  jobApplicantStatusList,
+  jobStatusList
 };

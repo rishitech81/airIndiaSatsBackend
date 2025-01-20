@@ -29,9 +29,13 @@ export default (sequelize, DataTypes) => {
       defaults: DataTypes.TINYINT,
       guests: DataTypes.TINYINT,
       status: DataTypes.STRING,
-      created_by: DataTypes.INTEGER,
+      created_by: {
+        type: DataTypes.BIGINT
+      },
       created_at: DataTypes.DATE,
-      updated_by: DataTypes.INTEGER,
+      updated_by: {
+        type: DataTypes.BIGINT
+      },
       updated_at: DataTypes.DATE,
       // Custom deletedAt column
       customDeletedAt: {

@@ -12,6 +12,31 @@ import * as service from "./service.js";
 import * as certificate from "./certificate.js";
 import * as permission from "./permission.js";
 import * as rolePermission from "./rolePermission.js";
+import * as faqCategory from "./faqCategory.js";
+import * as faq from "./faq.js";
+import * as award from "./award.js";
+import * as awardImage from "./awardImage.js";
+
+// const allModel = {
+//   emailTemplate: await import("./emailTemplate.js"), user: await import("./user.js"),
+//   siteSetting: await import("./siteSetting.js"), userRole: await import("./userRole.js"),
+//   role: await import("./role.js"), cmsPage: await import("./cmsPage.js"),
+//   contactUs: await import("./contactUs.js"), menu: await import("./menu.js"),
+//   service: await import("./service.js"), certificate: await import("./certificate.js"),
+//   permission: await import("./permission.js"), rolePermission: await import("./rolePermission.js"),
+//   faqCategory: await import("./faqCategory.js"), faq: await import("./faq.js"),
+//   award: await import("./award.js"), awardImage: await import("./awardImage.js"),
+//   job: await import("./job.js"), jobApplicant: await import("./jobApplicant.js"),
+//   tender: await import("./tender.js"), tenderCategory: await import("./tenderCategory.js"),
+//   client: await import("./client.js")
+
+// };
+// const db = {};
+// if(allModel && Object.keys(allModel) && Object.keys(allModel).length>0){
+//   for(const eachModel of Object.keys(allModel)){
+//     db[eachModel] = allModel[eachModel].default(sequelize, Sequelize.DataTypes);
+//   }
+// }
 
 const db = {
   emailTemplate: emailTemplate.default(sequelize, Sequelize.DataTypes),
@@ -26,7 +51,12 @@ const db = {
   certificate: certificate.default(sequelize, Sequelize.DataTypes),
   permission: permission.default(sequelize, Sequelize.DataTypes),
   rolePermission: rolePermission.default(sequelize, Sequelize.DataTypes),
+  faqCategory: faqCategory.default(sequelize, Sequelize.DataTypes),
+  faq: faq.default(sequelize, Sequelize.DataTypes),
+  award: award.default(sequelize, Sequelize.DataTypes),
+  awardImage: awardImage.default(sequelize, Sequelize.DataTypes),
 };
+
 
 Object.keys(db).forEach((modelName) => {
   if (db[modelName].associate) {

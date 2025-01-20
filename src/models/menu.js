@@ -42,9 +42,13 @@ export default (sequelize, DataTypes) => {
         type: DataTypes.ENUM("active", "inactive", "deleted"),
         defaultValue: "active",
       },
-      created_by: DataTypes.INTEGER,
+      created_by: {
+        type: DataTypes.BIGINT
+      },
       created_at: DataTypes.DATE,
-      updated_by: DataTypes.INTEGER,
+      updated_by: {
+        type: DataTypes.BIGINT
+      },
       updated_at: DataTypes.DATE,
       deleted_by: DataTypes.INTEGER,
       deleted_at: DataTypes.DATE,

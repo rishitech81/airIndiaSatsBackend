@@ -19,42 +19,39 @@ export default (sequelize, DataTypes) => {
         primaryKey: true,
         autoIncrement: true,
       },
-      site_name: DataTypes.STRING,
-      site_email: DataTypes.STRING,
-      site_mobile: DataTypes.STRING,
-      site_logo: DataTypes.STRING,
-      site_address: DataTypes.STRING,
-      mission: DataTypes.TEXT("long"),
-      vission: DataTypes.TEXT("long"),
-      gse_fleet_count: {
-        type: DataTypes.INTEGER,
-        defaultValue: 0,
-      },
-      tons_of_cargo_count: {
-        type: DataTypes.INTEGER,
-        defaultValue: 0,
-      },
-      employees_count: {
-        type: DataTypes.INTEGER,
-        defaultValue: 0,
+      setting_name: DataTypes.STRING,
+      key_name: DataTypes.STRING,
+      setting_value: {
+        type: DataTypes.TEXT('long'),
       },
       status: {
-        type: DataTypes.ENUM("active", "inactive", "deleted"),
+        type: DataTypes.ENUM("active", "inactive"),
         defaultValue: "active",
       },
-      created_by: DataTypes.INTEGER,
+      created_by: {
+        type: DataTypes.BIGINT
+      },
       created_at: DataTypes.DATE,
-      updated_by: DataTypes.INTEGER,
+      updated_by: {
+        type: DataTypes.BIGINT
+      },
       updated_at: DataTypes.DATE,
-      deleted_by: DataTypes.INTEGER,
-      deleted_at: DataTypes.DATE,
+      // Custom deletedAt column
+      customDeletedAt: {
+        type: DataTypes.DATE,
+        allowNull: true,
+        field: 'deleted_at', // This is the actual column name in the database
+      }
     },
     {
       sequelize,
       modelName: "siteSettig",
       tableName: TABLES.SITE_SETTING,
+      paranoid: true,
+      // If you want to give a custom name to the deletedAt column
+      deletedAt: 'customDeletedAt',
       // don't add the timestamp attributes (updatedAt, createdAt)
-      timestamps: false,
+      //timestamps: false,
       createdAt: false,
       updatedAt: false,
     },

@@ -50,9 +50,13 @@ export default (sequelize, DataTypes) => {
         allowNull:false,
         defaultValue:"active"
       },
-      created_by: DataTypes.INTEGER,
+      created_by: {
+        type: DataTypes.BIGINT
+      },
       created_at: DataTypes.DATE,
-      updated_by: DataTypes.INTEGER,
+      updated_by: {
+        type: DataTypes.BIGINT
+      },
       updated_at: DataTypes.DATE,
        // Custom deletedAt column
        customDeletedAt: {
@@ -72,7 +76,6 @@ export default (sequelize, DataTypes) => {
       //timestamps: false,
       createdAt: false,
       updatedAt: false,
-      deletedAt: false,
     },
   );
   return permission;

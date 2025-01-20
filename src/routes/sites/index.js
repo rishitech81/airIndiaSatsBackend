@@ -19,11 +19,13 @@ v1SiteRouter.get("/image/logo", (req, res) => {
   res.sendFile(path.resolve("src/assets/images/logo", "logo.png"));
 });
 
-v1SiteRouter.get("/public/images/:image", (req, res) => {
-  const imageName = req.params.image ? req.params.image : "";
-  if (imageName) {
-    if (fs.existsSync(path.resolve("src/assets/images", `${imageName}`)))
-      res.sendFile(path.resolve("src/assets/images", `${imageName}`));
+v1SiteRouter.get("/public/:module/:type/:file", (req, res) => {
+  const fileName = req.params.image ? req.params.file : "";
+  const moduleName = req.params.module ? req.params.module : "";
+  const typeName = req.params.type ? req.params.type : "";
+  if (fileName &&  moduleName && typeName) {
+    if (fs.existsSync(path.resolve("public/uploads/"`${moduleName}/${typeName}`, `${fileName}`)))
+      res.sendFile(path.resolve("public/uploads/"`${moduleName}/${typeName}`, `${fileName}`));
     else res.sendFile(path.resolve("src/assets/images", "noi.jpg"));
   } else res.sendFile(path.resolve("src/assets/images", "noi.jpg"));
 });

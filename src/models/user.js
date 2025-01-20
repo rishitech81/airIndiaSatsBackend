@@ -24,15 +24,29 @@ export default (sequelize, DataTypes) => {
   user.init(
     {
       id: {
-        type: DataTypes.INTEGER,
+        type: DataTypes.BIGINT,
         primaryKey: true,
-        autoIncrement: true,
+        autoIncrement: true
       },
-      uuid: DataTypes.STRING,
-      username: DataTypes.STRING,
-      email: DataTypes.STRING,
-      password: DataTypes.STRING,
-      first_name: DataTypes.STRING,
+      uuid: {
+        type: DataTypes.STRING,
+        allowNull:false
+      },
+      username: {
+        type: DataTypes.STRING,
+      },
+      email: {
+        type: DataTypes.STRING,
+        allowNull:false
+      },
+      password: {
+        type: DataTypes.STRING,
+        allowNull:false
+      },
+      first_name: {
+        type: DataTypes.STRING,
+        allowNull:false
+      },
       last_name: DataTypes.STRING,
       gender: DataTypes.STRING,
       api_token: DataTypes.STRING,
@@ -44,9 +58,13 @@ export default (sequelize, DataTypes) => {
       withdrawal_reason: DataTypes.TEXT, 
       remember_token: DataTypes.STRING,
       status: DataTypes.ENUM("active","inactive", "withdrawal"),
-      created_by: DataTypes.INTEGER,
+      created_by: {
+        type: DataTypes.BIGINT
+      },
       created_at: DataTypes.DATE,
-      updated_by: DataTypes.INTEGER,
+      updated_by: {
+        type: DataTypes.BIGINT
+      },
       updated_at: DataTypes.DATE,
       // Custom deletedAt column
       customDeletedAt: {
@@ -59,6 +77,27 @@ export default (sequelize, DataTypes) => {
       sequelize,
       modelName: "user",
       tableName: TABLES.USER_TABLE,
+      indexes: [
+        // Create a unique index on email
+        {
+          name:"user_email",
+          unique:true,
+          fields: ['email'],
+        },
+        {
+          name:"user_uuid",
+          unique:true,
+          fields: ['uuid'],
+        },
+        {
+          name:"user_username",
+          unique:true,
+          fields: ['username'],
+        },
+        {
+          fields: ['id'],
+        },
+      ],
       paranoid: true,
       // If you want to give a custom name to the deletedAt column
       deletedAt: 'customDeletedAt',

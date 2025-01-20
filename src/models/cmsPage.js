@@ -25,21 +25,31 @@ export default (sequelize, DataTypes) => {
       meta: DataTypes.STRING,
       type: DataTypes.STRING,
       site_language: DataTypes.STRING,
-      user_id: DataTypes.INTEGER,
-      title_id: DataTypes.INTEGER,
-      published_at: DataTypes.DATE,
-      status: DataTypes.ENUM("active", "inactive", "deleted"),
-      created_by: DataTypes.INTEGER,
+      status: DataTypes.ENUM("active", "inactive"),
+      created_by: {
+        type: DataTypes.BIGINT
+      },
       created_at: DataTypes.DATE,
-      updated_by: DataTypes.INTEGER,
+      updated_by: {
+        type: DataTypes.BIGINT
+      },
       updated_at: DataTypes.DATE,
+      // Custom deletedAt column
+      customDeletedAt: {
+        type: DataTypes.DATE,
+        allowNull: true,
+        field: 'deleted_at', // This is the actual column name in the database
+      }
     },
     {
       sequelize,
       modelName: "cmsPage",
       tableName: TABLES.CMS_PAGE_TABLE,
+      paranoid: true,
+      // If you want to give a custom name to the deletedAt column
+      deletedAt: 'customDeletedAt',
       // don't add the timestamp attributes (updatedAt, createdAt)
-      timestamps: false,
+      //timestamps: false,
       createdAt: false,
       updatedAt: false,
     },

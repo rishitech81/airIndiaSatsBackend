@@ -32,9 +32,13 @@ export default (sequelize, DataTypes) => {
       user_id: DataTypes.INTEGER,
       role_id: DataTypes.INTEGER,
       status: DataTypes.STRING,
-      created_by: DataTypes.INTEGER,
+      created_by: {
+        type: DataTypes.BIGINT
+      },
       created_at: DataTypes.DATE,
-      updated_by: DataTypes.INTEGER,
+      updated_by: {
+        type: DataTypes.BIGINT
+      },
       updated_at: DataTypes.DATE,
       // Custom deletedAt column
       customDeletedAt: {

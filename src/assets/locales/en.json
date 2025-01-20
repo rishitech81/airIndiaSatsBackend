@@ -21,5 +21,7 @@
 	"Editor": "Editor",
 	"Viewer": "Viewer",
 	"superadmin": "superadmin",
-	"you can not delete the current loggedin user": "you can not delete the current loggedin user"
+	"you can not delete the current loggedin user": "you can not delete the current loggedin user",
+	"Page not found": "Page not found",
+	"Data successfully submitted": "Data successfully submitted"
 }

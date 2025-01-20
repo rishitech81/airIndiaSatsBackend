@@ -17,40 +17,45 @@ export default (sequelize, DataTypes) => {
         primaryKey: true,
         autoIncrement: true,
       },
+      uuid: DataTypes.STRING,
       name: DataTypes.STRING,
-      description: DataTypes.STRING,
-      caption: DataTypes.STRING,
-      icon: DataTypes.STRING,
-
-      cta_button_text: {
-        type: DataTypes.STRING,
-        defaultValue: "Learn More",
+      description: {
+        type: DataTypes.TEXT,
       },
-      cta_button_url: {
-        type: DataTypes.STRING,
-        defaultValue: "",
-      },
-      order_no: {
+      caption_text: DataTypes.STRING,
+      file_path: DataTypes.STRING,
+      list_order: {
         type: DataTypes.INTEGER,
         defaultValue: 0,
       },
       status: {
-        type: DataTypes.ENUM("active", "inactive", "deleted"),
+        type: DataTypes.ENUM("active", "inactive"),
         defaultValue: "active",
       },
-      created_by: DataTypes.INTEGER,
+      created_by:{
+        type: DataTypes.BIGINT
+      },
       created_at: DataTypes.DATE,
-      updated_by: DataTypes.INTEGER,
+      updated_by: {
+        type: DataTypes.BIGINT
+      },
       updated_at: DataTypes.DATE,
-      deleted_by: DataTypes.INTEGER,
-      deleted_at: DataTypes.DATE,
+      // Custom deletedAt column
+      customDeletedAt: {
+        type: DataTypes.DATE,
+        allowNull: true,
+        field: 'deleted_at', // This is the actual column name in the database
+      }
     },
     {
       sequelize,
       modelName: "service",
       tableName: TABLES.SERVICE_TABLE,
+      paranoid: true,
+      // If you want to give a custom name to the deletedAt column
+      deletedAt: 'customDeletedAt',
       // don't add the timestamp attributes (updatedAt, createdAt)
-      timestamps: false,
+      //timestamps: false,
       createdAt: false,
       updatedAt: false,
     },

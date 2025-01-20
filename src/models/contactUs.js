@@ -15,24 +15,47 @@ export default (sequelize, DataTypes) => {
   contactUs.init(
     {
       id: {
-        type: DataTypes.INTEGER,
+        type: DataTypes.BIGINT,
         primaryKey: true,
         autoIncrement: true,
       },
-      name: DataTypes.STRING,
-      email: DataTypes.STRING,
-      message: DataTypes.STRING,
-      user_id: DataTypes.INTEGER,
-      site_language: DataTypes.STRING,
-      created_by: DataTypes.INTEGER,
+      name: {
+        type: DataTypes.STRING,
+        allowNull:false
+      },
+      email: {
+        type: DataTypes.STRING,
+        allowNull:false
+      },
+      message: {
+        type: DataTypes.TEXT('long'),
+      },
+      site_language: {
+        type: DataTypes.STRING,
+        default:"en"
+      },
+      created_by: {
+        type: DataTypes.BIGINT
+      },
       created_at: DataTypes.DATE,
-      updated_by: DataTypes.INTEGER,
+      updated_by: {
+        type: DataTypes.BIGINT
+      },
       updated_at: DataTypes.DATE,
+      // Custom deletedAt column
+      customDeletedAt: {
+        type: DataTypes.DATE,
+        allowNull: true,
+        field: 'deleted_at', // This is the actual column name in the database
+      }
     },
     {
       sequelize,
       modelName: "contactUs",
       tableName: TABLES.CONTACT_US_TABLE,
+      paranoid: true,
+      // If you want to give a custom name to the deletedAt column
+      deletedAt: 'customDeletedAt',
       // don't add the timestamp attributes (updatedAt, createdAt)
       timestamps: false,
       createdAt: false,
