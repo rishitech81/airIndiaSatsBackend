@@ -19,7 +19,9 @@ const TABLES = {
   JOB_TABLE: "jobs",
   JOB_APPLICANT_TABLE: "job_applicants",
   TENDER_TABLE: "tenders",
-  TENDER_CATEGORY_TABLE: "tender_categories"
+  TENDER_CATEGORY_TABLE: "tender_categories",
+  BLOG_TABLE: "blogs",
+  BLOG_IMAGE_TABLE: "blog_images"
 };
 
 const consoleColors = {
