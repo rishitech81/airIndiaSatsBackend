@@ -32,7 +32,7 @@ export const homeBlog = async (req, res, next) => {
                 "REPLACE",
                 col("blogImages.file_path"),
                 `public/uploads/`,
-                `${envs.siteUrl}api/v1/public/`,
+                `${envs.apiBaseUrl}api/v1/public/`,
               ),
               "file_path",
             ]],
