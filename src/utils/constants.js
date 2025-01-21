@@ -24,7 +24,8 @@ const TABLES = {
   BLOG_IMAGE_TABLE: "blog_images",
   NEWS_TABLE: "news",
   NEWS_IMAGE_TABLE: "news_images",
-  GALLERY_TABLE: "galleries"
+  GALLERY_TABLE: "galleries",
+  USERS_ACTIVITY_TABLE:"users_activity"
 };
 
 const consoleColors = {

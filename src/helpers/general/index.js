@@ -19,6 +19,7 @@ import { sortDaysOfWeek } from "./sortDaysOfWeek.js";
 import { jobApplicantStatusList } from "./jobApplicantStatusList.js";
 import { jobStatusList } from "./jobStatusList.js";
 import { isJson } from "./isJson.js";
+import { announcementTypeList } from "./announcementTypeList.js";
 
 
 export {
@@ -42,5 +43,6 @@ export {
   sortDaysOfWeek,
   jobApplicantStatusList,
   jobStatusList,
-  isJson
+  isJson,
+  announcementTypeList
 };
