@@ -85,6 +85,7 @@ export const newsEvent = async (req, res, next) => {
       throw StatusError.notFound(res.__("data not found"));
     }
   } catch (error) {
+    console.log(error);
     next(error);
   }
 };
