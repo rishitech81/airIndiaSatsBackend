@@ -40,6 +40,7 @@ export const envs = {
   },
   DEFAULT_LANGUAGE: process.env.DEFAULT_LANGUAGE || "en",
   maxFileUploadSize: process.env.maxFileUploadSize || 20,
+  apiBaseUrl: process.env.apiBaseUrl || "",
   siteUrl: process.env.siteUrl || "",
   adminSiteUrl: process.env.adminSiteUrl || "",
   PROJECT_NAME: process.env.PROJECT_NAME || "",
