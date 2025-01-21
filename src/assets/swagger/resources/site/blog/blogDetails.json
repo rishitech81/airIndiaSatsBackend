@@ -1,0 +1,13 @@
+{
+    "blog_id": {
+        "name": "blog_id",
+        "in":"query",
+        "required":true,
+        "description": "id which details you want",
+        "schema": {
+            "type": "string",
+            "example":"",
+            "default":""
+        }
+    }
+}

@@ -28,7 +28,8 @@ const allModel = {
   award: await import("./award.js"), awardImage: await import("./awardImage.js"),
   job: await import("./job.js"), jobApplicant: await import("./jobApplicant.js"),
   tender: await import("./tender.js"), tenderCategory: await import("./tenderCategory.js"),
-  client: await import("./client.js"), blog: await import("./blog.js"), blogImage: await import("./blogImage.js")
+  client: await import("./client.js"), blog: await import("./blog.js"), blogImage: await import("./blogImage.js"),
+  news: await import("./news.js"), newsImage: await import("./newsImage.js")
 
 };
 const db = {};

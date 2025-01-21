@@ -20,7 +20,7 @@ export default (sequelize, DataTypes) => {
   client.init(
     {
       id: {
-        type: DataTypes.INTEGER,
+        type: DataTypes.BIGINT,
         primaryKey: true,
         autoIncrement: true,
       },

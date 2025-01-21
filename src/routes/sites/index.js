@@ -5,6 +5,7 @@ import { authRouter } from "./auth.js";
 import { siteRouter } from "./site.js";
 import { userRouter } from "./user.js";
 import { homeRouter } from "./homepage.js";
+import { blogRouter } from "./blog.js";
 
 const v1SiteRouter = Router();
 
@@ -13,6 +14,7 @@ v1SiteRouter.use("/", siteRouter);
 v1SiteRouter.use("/auth", authRouter);
 v1SiteRouter.use("/user", userRouter);
 v1SiteRouter.use("/home", homeRouter);
+v1SiteRouter.use("/blog", blogRouter);
 
 //start used for testing purpose
 v1SiteRouter.get("/image/logo", (req, res) => {
