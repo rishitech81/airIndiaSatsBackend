@@ -23,7 +23,8 @@ const TABLES = {
   BLOG_TABLE: "blogs",
   BLOG_IMAGE_TABLE: "blog_images",
   NEWS_TABLE: "news",
-  NEWS_IMAGE_TABLE: "news_images"
+  NEWS_IMAGE_TABLE: "news_images",
+  GALLERY_TABLE: "galleries"
 };
 
 const consoleColors = {
@@ -82,6 +83,8 @@ const UPLOADS_PATH = {
   NEWS_IAMGE:"public/uploads/news/images",
   CLIENT:"public/uploads/client",
   CLIENT_IAMGE:"public/uploads/client/images",
+  CAREER:"public/uploads/career",
+  CAREER_IAMGE:"public/uploads/career/images",
 };
 export {
   PAGINATION_LIMIT,

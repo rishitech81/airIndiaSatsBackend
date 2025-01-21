@@ -34,6 +34,11 @@ export default (sequelize, DataTypes) => {
         type: DataTypes.STRING,
         default:"en"
       },
+      has_read: {
+        type: DataTypes.ENUM("y", "n"),
+        default:"n",
+        allowNull:true
+      },
       created_by: {
         type: DataTypes.BIGINT
       },
