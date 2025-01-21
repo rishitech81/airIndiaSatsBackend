@@ -12,4 +12,25 @@ authRouter.post(
   adminController.authController.login,
 );
 
+authRouter.post(
+  "/send-verification-code",
+  validateApiKey,
+  adminValidation.authValidation.sendVerificationCodeToEmail,
+  adminController.authController.sendVerificationCodeToEmail,
+);
+
+authRouter.post(
+  "/verify-reset-code",
+  validateApiKey,
+  adminValidation.authValidation.checkVerificationCode,
+  adminController.authController.checkVerificationCode,
+);
+
+authRouter.post(
+  "/reset-password",
+  validateApiKey,
+  adminValidation.authValidation.settingPassword,
+  adminController.authController.settingPassword,
+);
+
 export { authRouter };
