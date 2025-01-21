@@ -40,11 +40,20 @@ export default (sequelize, DataTypes) => {
         type: DataTypes.BIGINT,
       },
       updated_at: DataTypes.DATE,
+      // Custom deletedAt column
+      customDeletedAt: {
+        type: DataTypes.DATE,
+        allowNull: true,
+        field: 'deleted_at', // This is the actual column name in the database
+      }
     },
     {
       sequelize,
       modelName: "usersActivity",
       tableName: TABLES.USERS_ACTIVITY_TABLE,
+      paranoid: true,
+      // If you want to give a custom name to the deletedAt column
+      deletedAt: 'customDeletedAt',
       // don't add the timestamp attributes (updatedAt, createdAt)
       //timestamps: false,
       createdAt: false,
