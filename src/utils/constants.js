@@ -77,7 +77,9 @@ const UPLOADS_PATH = {
   SERVICE_IAMGE:"public/uploads/service/images",
   HOME:"public/uploads/home",
   HOME_IAMGE:"public/uploads/home/images",
-  HOME_VIDEO:"public/uploads/home/video"
+  HOME_VIDEO:"public/uploads/home/video",
+  NEWS:"public/uploads/news",
+  NEWS_IAMGE:"public/uploads/news/images",
 };
 export {
   PAGINATION_LIMIT,

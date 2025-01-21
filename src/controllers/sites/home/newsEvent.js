@@ -25,48 +25,52 @@ export const newsEvent = async (req, res, next) => {
       const clientSetIds = getSettingObj.client_tele;
       results.title = getSettingObj.title;
       results.description = getSettingObj.description;
-      getNews = await model.news.findAll({
-        where: {
-          status: "active",
-          id: { [Op.in]: newsSetIds } 
-        },
-        attributes: ["uuid",["title","news_title"],"slug_name",["short_description","news_short_description"],["published_at","news_date"]],
-        include: [
-          {
-            attributes: [[
-              fn(
-                "REPLACE",
-                col("newsImages.file_path"),
-                `public/uploads/`,
-                `${envs.siteUrl}api/v1/public/`,
-              ),
-              "file_path",
-            ]],
-            model: model.newsImages,
-            where: { status: "active" },
-            required: false,
+      if(newsSetIds && newsSetIds.length>0){
+        getNews = await model.news.findAll({
+          where: {
+            status: "active",
+            id: { [Op.in]: newsSetIds } 
           },
-        ],
-        order: [["id", "desc"]],
-        limit:3
-      });
-      getClient = await model.client.findAll({
-        where: {
-          status: "active",
-          id: { [Op.in]: clientSetIds } 
-        },
-        attributes: ["uuid","client_name","company_name","designation", "slug_name","description","client_feedback",[
-          fn(
-            "REPLACE",
-            col("file_path"),
-            `public/uploads/`,
-            `${envs.siteUrl}api/v1/public/`,
-          ),
-          "file_path",
-        ]],
-        order: [["id", "desc"]],
-        limit:3
-      });
+          attributes: ["uuid", ["title","news_title"],"slug_name",["short_description","news_short_description"],"website_link",["published_at","news_date"]],
+          include: [
+            {
+              attributes: [[
+                fn(
+                  "REPLACE",
+                  col("newsImages.file_path"),
+                  `public/uploads/`,
+                  `${envs.siteUrl}api/v1/public/`,
+                ),
+                "file_path",
+              ]],
+              model: model.newsImage,
+              where: { status: "active" },
+              required: false,
+            },
+          ],
+          order: [["id", "desc"]],
+          limit:3
+        });
+      }
+      if(clientSetIds && clientSetIds.length>0){
+        getClient = await model.client.findAll({
+          where: {
+            status: "active",
+            id: { [Op.in]: clientSetIds } 
+          },
+          attributes: ["uuid","client_name","company_name","designation", "slug_name","description","client_feedback",[
+            fn(
+              "REPLACE",
+              col("file_path"),
+              `public/uploads/`,
+              `${envs.siteUrl}api/v1/public/`,
+            ),
+            "file_path",
+          ]],
+          order: [["id", "desc"]],
+          limit:3
+        });
+      }
     }
     if(getNews && getNews.length>0) {
       getNews = getNews.map((record) => {
