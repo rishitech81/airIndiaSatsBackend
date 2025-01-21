@@ -9,12 +9,12 @@ export default (sequelize, DataTypes) => {
      * This method is not a part of Sequelize lifecycle.
      * The `models/index` file will call this method automatically.
      */
-    static associate({  }) {
-      // define association here
-      // this.hasMany(blogImage, {
-      //   foreignKey: "blog_id",
-      //   constraints: true,
-      // });
+    static associate({newsImage}) {
+      //define association here
+      this.hasMany(newsImage, {
+        foreignKey: "news_id",
+        constraints: true,
+      });
     }
   }
   news.init(
