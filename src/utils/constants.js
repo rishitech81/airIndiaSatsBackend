@@ -80,6 +80,8 @@ const UPLOADS_PATH = {
   HOME_VIDEO:"public/uploads/home/video",
   NEWS:"public/uploads/news",
   NEWS_IAMGE:"public/uploads/news/images",
+  CLIENT:"public/uploads/client",
+  CLIENT_IAMGE:"public/uploads/client/images",
 };
 export {
   PAGINATION_LIMIT,
