@@ -21,7 +21,9 @@ const TABLES = {
   TENDER_TABLE: "tenders",
   TENDER_CATEGORY_TABLE: "tender_categories",
   BLOG_TABLE: "blogs",
-  BLOG_IMAGE_TABLE: "blog_images"
+  BLOG_IMAGE_TABLE: "blog_images",
+  NEWS_TABLE: "news",
+  NEWS_IMAGE_TABLE: "news_images"
 };
 
 const consoleColors = {
