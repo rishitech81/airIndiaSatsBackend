@@ -85,6 +85,9 @@ const UPLOADS_PATH = {
   CLIENT_IAMGE:"public/uploads/client/images",
   CAREER:"public/uploads/career",
   CAREER_IAMGE:"public/uploads/career/images",
+  GALLERY:"public/uploads/gallery",
+  GALLERY_IAMGE:"public/uploads/gallery/images",
+  GALLERY_VIDEO:"public/uploads/gallery/video",
 };
 export {
   PAGINATION_LIMIT,
