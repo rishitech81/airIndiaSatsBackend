@@ -5,6 +5,7 @@ import { authRouter } from "./auth.js";
 import { siteRouter } from "./site.js";
 import { userRouter } from "./user.js";
 import { homeRouter } from "./homepage.js";
+import { blogRouter } from "./blog.js";
 
 const v1SiteRouter = Router();
 
@@ -13,6 +14,7 @@ v1SiteRouter.use("/", siteRouter);
 v1SiteRouter.use("/auth", authRouter);
 v1SiteRouter.use("/user", userRouter);
 v1SiteRouter.use("/home", homeRouter);
+v1SiteRouter.use("/blog", blogRouter);
 
 //start used for testing purpose
 v1SiteRouter.get("/image/logo", (req, res) => {
@@ -20,12 +22,12 @@ v1SiteRouter.get("/image/logo", (req, res) => {
 });
 
 v1SiteRouter.get("/public/:module/:type/:file", (req, res) => {
-  const fileName = req.params.image ? req.params.file : "";
+  const fileName = req.params.file ? req.params.file : "";
   const moduleName = req.params.module ? req.params.module : "";
   const typeName = req.params.type ? req.params.type : "";
   if (fileName &&  moduleName && typeName) {
-    if (fs.existsSync(path.resolve("public/uploads/"`${moduleName}/${typeName}`, `${fileName}`)))
-      res.sendFile(path.resolve("public/uploads/"`${moduleName}/${typeName}`, `${fileName}`));
+    if (fs.existsSync(path.resolve(`public/uploads/${moduleName}/${typeName}`, `${fileName}`)))
+      res.sendFile(path.resolve(`public/uploads/${moduleName}/${typeName}`, `${fileName}`));
     else res.sendFile(path.resolve("src/assets/images", "noi.jpg"));
   } else res.sendFile(path.resolve("src/assets/images", "noi.jpg"));
 });

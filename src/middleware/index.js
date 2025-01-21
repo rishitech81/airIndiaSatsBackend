@@ -1,15 +1,17 @@
 import { validateAccessToken } from "./accessToken.js";
 import { validateApiKey } from "./apiKey.js";
 import { accessTokenIfAny } from "./accessTokenIfAny.js";
-import { userImageUpload } from "./userImageUpload.js";
+//import { userImageUpload } from "./userImageUpload.js";
 import { userAdminAccessControl } from "./userAdminAccessControl.js";
 import { imageUpload } from "./imageUpload.js";
+import { awardFileUpload } from "./awardFileUpload.js";
+import { serviceFileUpload } from "./serviceFileUpload.js";
 
 export {
   validateAccessToken,
   validateApiKey,
   accessTokenIfAny,
-  userImageUpload,
+  //userImageUpload,
   userAdminAccessControl,
   imageUpload
 };
