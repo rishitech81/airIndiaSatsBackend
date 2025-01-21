@@ -1,0 +1,46 @@
+import model from "../../../models/index.js";
+import { StatusError } from "../../../config/index.js";
+import { Op } from "sequelize";
+import { generalHelper } from "../../../helpers/index.js";
+/**
+ *get site general details
+ * @param req
+ * @param res
+ * @param next
+ */
+export const siteInfo = async (req, res, next) => {
+  try {
+    const keyName = 'site.';
+    let getInfo = await model.siteSetting.findAll({
+      where: {
+        key_name: { [Op.like]: `%${keyName}%` },
+        status: "active"
+      },
+      attributes: ["key_name","setting_value"],
+    });
+    let data = {};
+    if (getInfo && getInfo.length > 0) {
+        for(const row of getInfo){
+            let setVal;
+            if(row.setting_value){
+                if(await generalHelper.isJson(row.setting_value)){
+                    setVal = JSON.parse(row.setting_value);
+                } else {
+                    setVal = row.setting_value;
+                }
+            } else {
+                setVal = "";
+            }
+            data[row.key_name.replace(keyName,'')] = setVal;
+        }
+      }
+    if (data) {
+      res.ok(data);
+    } else {
+      throw StatusError.notFound(res.__("data not found"));
+    }
+  } catch (error) {
+    console.log(error);
+    next(error);
+  }
+};

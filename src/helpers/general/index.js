@@ -18,6 +18,7 @@ import { getRoleNameByKey } from "./getRoleNameByKey.js";
 import { sortDaysOfWeek } from "./sortDaysOfWeek.js";
 import { jobApplicantStatusList } from "./jobApplicantStatusList.js";
 import { jobStatusList } from "./jobStatusList.js";
+import { isJson } from "./isJson.js";
 
 
 export {
@@ -40,5 +41,6 @@ export {
   getRoleNameByKey,
   sortDaysOfWeek,
   jobApplicantStatusList,
-  jobStatusList
+  jobStatusList,
+  isJson
 };
