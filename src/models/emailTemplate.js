@@ -34,8 +34,10 @@ export default (sequelize, DataTypes) => {
       display_name: DataTypes.STRING,
       file_name: DataTypes.STRING,
       subject: DataTypes.STRING,
-      content: DataTypes.STRING,
-      markdown: DataTypes.INTEGER,
+      content: 
+      { 
+        type: DataTypes.TEXT('long'),
+      },
       action: DataTypes.STRING,
       site_language: DataTypes.STRING,
       status: DataTypes.STRING,

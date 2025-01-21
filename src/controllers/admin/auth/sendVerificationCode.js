@@ -18,14 +18,13 @@ export const sendVerificationCodeToEmail = async (req, res, next) => {
     else {
       const verificationCode = await generalHelper.generateRandomAlphanumeric(8);
       const userFirstName = userDetails.first_name;
-
       //inserting verification code
       const result = await model.user.update(
         {
           reset_password_code: verificationCode,
           reset_password_code_exp: await customDateTimeHelper.getDateFromCurrentDate(
             "add",
-            180,
+            600,
             "second",
             null,
             "YYYY-MM-DD HH:mm:ss",

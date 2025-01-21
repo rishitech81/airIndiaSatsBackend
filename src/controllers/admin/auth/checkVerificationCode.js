@@ -18,7 +18,7 @@ export const checkVerificationCode = async (req, res, next) => {
     if (!userDetails) throw StatusError.badRequest({ email: res.__("email does not exists") });
     if (new Date(curTime) > new Date(userDetails.reset_password_code_exp)) {
       throw StatusError.badRequest({
-        verification_code: res.__("please use the verification code within 180 seconds"),
+        verification_code: res.__("please use the verification code within 10 mins"),
       });
     }
     if (verificationCode == userDetails.reset_password_code) {

@@ -10,5 +10,6 @@ homeRouter.get("/service", validateApiKey, siteController.homeController.homeSer
 homeRouter.get("/awards", validateApiKey, siteController.homeController.homeAwards);
 homeRouter.get("/blog", validateApiKey, siteController.homeController.homeBlog);
 homeRouter.get("/news-event", validateApiKey, siteController.homeController.newsEvent);
+homeRouter.get("/our-story", validateApiKey, siteController.homeController.newsGallery);
 
 export { homeRouter };
