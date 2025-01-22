@@ -1,4 +1,4 @@
-import urlSlug from "url-slug";
+import * as urlSlug from 'url-slug';
 
 export const generateSlugName = async (slugName, regenarate = false) => {
   if (regenarate === true) {
@@ -7,6 +7,6 @@ export const generateSlugName = async (slugName, regenarate = false) => {
     const matc = matches && matches[0] ? Number(matches[0]) : 0;
     return slugName + (matc + 1);
   } else {
-    return slugName ? urlSlug(slugName) : "";
+    return slugName ? urlSlug.convert(slugName) : "";
   }
 };

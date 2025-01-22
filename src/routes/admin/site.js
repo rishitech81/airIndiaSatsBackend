@@ -14,8 +14,8 @@ siteRouter.get(
   "/announcement-type",
   validateApiKey,
   validateAccessToken,
-  userAdminAccessControl(["user_management.list"]),
-  adminController.dashboardController.announcementTypeList,
+  //userAdminAccessControl(["user_management.list"]),
+  adminController.newsController.announcementTypeList,
 );
 
 export { siteRouter };

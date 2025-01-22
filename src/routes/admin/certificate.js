@@ -3,7 +3,7 @@ import { adminController } from "../../controllers/index.js";
 import {
   validateAccessToken,
   validateApiKey,
-  imageUpload,
+  //imageUpload,
   userAdminAccessControl,
 } from "../../middleware/index.js";
 import { adminValidation } from "../../validations/index.js";
@@ -15,7 +15,7 @@ certificateRouter.post(
   "/add",
   validateApiKey,
   validateAccessToken,
-  customFileHelper.customFileUpload(imageUpload.single("poster_image")),
+  //customFileHelper.customFileUpload(imageUpload.single("poster_image")),
   userAdminAccessControl(["certificate_mangement.add"]),
   adminValidation.certificateValidation.addCertificate,
   adminController.certificateController.addCertificate,

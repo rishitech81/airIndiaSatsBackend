@@ -5,5 +5,6 @@ import * as menuController from "./menu/index.js";
 import * as serviceController from "./service/index.js";
 import * as certificateController from "./certificate/index.js";
 import * as dashboardController from "./dashboard/index.js";
+import * as newsController from "./news/index.js";
 
-export { authController, user, setting, menuController, serviceController, certificateController, dashboardController };
+export { authController, user, setting, menuController, serviceController, certificateController, dashboardController, newsController };
