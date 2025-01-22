@@ -8,17 +8,22 @@ const siteRouter = Router();
 siteRouter.post(
   "/contact-us",
   validateApiKey,
-  accessTokenIfAny,
   siteValidation.cmsValidation.contact,
   siteController.cmsController.contact,
 );
 
-siteRouter.get("/:page", validateApiKey, siteController.cmsController.cms);
+siteRouter.get(
+  "/site-info",
+  validateApiKey,
+  siteController.homeController.siteInfo,
+);
 
 siteRouter.get(
   "/download/file",
   siteValidation.downloadValidation.fileDownload,
   siteController.downloadController.fileDownload,
 );
+
+siteRouter.get("/:page", validateApiKey, siteController.cmsController.cms);
 
 export { siteRouter };

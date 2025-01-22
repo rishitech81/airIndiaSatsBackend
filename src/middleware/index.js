@@ -3,9 +3,10 @@ import { validateApiKey } from "./apiKey.js";
 import { accessTokenIfAny } from "./accessTokenIfAny.js";
 //import { userImageUpload } from "./userImageUpload.js";
 import { userAdminAccessControl } from "./userAdminAccessControl.js";
-import { imageUpload } from "./imageUpload.js";
+//import { imageUpload } from "./imageUpload.js";
 import { awardFileUpload } from "./awardFileUpload.js";
 import { serviceFileUpload } from "./serviceFileUpload.js";
+import { newsFileUpload } from "./newsFileUpload.js";
 
 export {
   validateAccessToken,
@@ -13,5 +14,6 @@ export {
   accessTokenIfAny,
   //userImageUpload,
   userAdminAccessControl,
-  imageUpload
+  //imageUpload,
+  newsFileUpload
 };
