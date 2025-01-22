@@ -1,5 +1,6 @@
 import model from "../../../models/index.js";
 import { StatusError } from "../../../config/index.js";
+import { Op, fn, col } from "sequelize";
 
 /**
  *get services for home page details
@@ -13,7 +14,21 @@ export const homeServices = async (req, res, next) => {
       where: {
         status: "active"
       },
-      attributes: ["uuid",["name","service_name"],["caption_text","short_description"],"description","file_path"],
+      attributes: [
+        "uuid",
+        ["name","service_name"],
+        ["caption_text","short_description"],
+        "description",
+        [
+          fn(
+            "REPLACE",
+            col("file_path"),
+            `public/uploads/`,
+            `${envs.apiBaseUrl}api/v1/public/`,
+          ),
+          "file_path",
+        ]
+      ],
     });
     
     if (service && service.length>0) {
