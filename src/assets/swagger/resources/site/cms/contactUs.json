@@ -3,7 +3,7 @@
     "content": {
       "application/x-www-form-urlencoded": {
         "schema": {
-          "required": ["email", "name","type","message"],
+          "required": ["email","name","message"],
           "type": "object",
           "properties": {
             "email": {
