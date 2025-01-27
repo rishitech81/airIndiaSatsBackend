@@ -17,6 +17,7 @@ export default (sequelize, DataTypes) => {
       });
       this.hasMany(usersActivity, {
         foreignKey: "item_id",
+        sourceKey:"id",
         constraints: true,
       });
     }
