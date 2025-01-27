@@ -105,9 +105,12 @@ export const editNews = async (req, res, next) => {
         };
         const newImg = await model.newsImage.create(uploadImage);
         if (newImg && newImg.id > 0 && oldImage && oldImage.id>0) {
-          await model.newsImage.destroy({
-            where: { news_id: newsId ,id:oldImage.id},
+          const desRes = await model.newsImage.destroy({
+            where: { news_id: newsId, id:oldImage.id},
           });
+          if(desRes && oldImage.file_path){
+            customFileHelper.customFileUnlink(fs,oldImage.file_path);
+          }
         }
       }
       res.ok({
