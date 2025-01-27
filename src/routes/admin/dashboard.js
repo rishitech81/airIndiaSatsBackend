@@ -14,7 +14,7 @@ dashboardRouter.get(
   "/latest-enquiries",
   validateApiKey,
   validateAccessToken,
-  userAdminAccessControl(["user_management.list"]),
+  //userAdminAccessControl(["user_management.list"]),
   adminController.dashboardController.latestEnquiry,
 );
 
@@ -22,7 +22,7 @@ dashboardRouter.get(
   "/latest-announcement",
   validateApiKey,
   validateAccessToken,
-  userAdminAccessControl(["user_management.list"]),
+  //userAdminAccessControl(["user_management.list"]),
   adminController.dashboardController.latestAnnouncement,
 );
 
