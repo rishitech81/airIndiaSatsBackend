@@ -1,7 +1,8 @@
 import model from "../../../models/index.js";
 import { PAGINATION_LIMIT } from "../../../utils/constants.js";
 import { paginationService } from "../../../services/index.js";
-import { Sequelize, Op, col } from "sequelize";
+import { Sequelize, Op, col, fn } from "sequelize";
+import { envs } from "../../../config/envs.js";
 
 /**
  * newsList
@@ -100,6 +101,12 @@ export const newsList = async (req, res, next) => {
         //where: { status: "active" },
         required: false,
       },
+      {
+        model: model.usersActivity,
+        attributes: ["id"],
+        where: { status: "active", type:"news", event_type:"view" },
+        required: false,
+      }
     ];
     if (searchType) {
       if (applyMoreand) {
@@ -135,7 +142,9 @@ export const newsList = async (req, res, next) => {
     if (resultData.rows && resultData.rows.length > 0) {
       resultData.rows = resultData.rows.map((record) => {
         record.dataValues.news_images = record.dataValues.newsImages;
+        record.dataValues.view_count = !record.dataValues.usersActivities.length?0:record.dataValues.usersActivities.length;
         delete record.dataValues.newsImages;
+        delete record.dataValues.usersActivities;
         return record;
       });
     }
@@ -147,7 +156,7 @@ export const newsList = async (req, res, next) => {
       results: resultData.rows,
     });
   } catch (error) {
-    //console.log(error);
+    console.log(error);
     next(error);
   }
 };
