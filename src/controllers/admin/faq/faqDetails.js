@@ -39,7 +39,6 @@ export const faqDetails = async (req, res, next) => {
     const includeQuery = [
       {
         model: model.faqCategory,
-        attributes: [["id","image_id"],"file_name","file_path"],
         //where: { status: "active" },
         required: true,
       },
@@ -51,10 +50,10 @@ export const faqDetails = async (req, res, next) => {
       where: condition,
     });
 
-    if (resultData && resultData.dataValues && resultData.dataValues.faqCategories) {
-      resultData.dataValues.category_name = resultData.dataValues.faqCategories.name;
+    if (resultData && resultData.dataValues && resultData.dataValues.faqCategory) {
+      resultData.dataValues.category_name = resultData.dataValues.faqCategory.name;
     }
-    delete resultData.dataValues.faqCategories;
+    delete resultData.dataValues.faqCategory;
     
     res.ok(resultData ? resultData : {});
   } catch (error) {

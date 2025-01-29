@@ -125,7 +125,7 @@ export const faqList = async (req, res, next) => {
     );
     if (resultData.rows && resultData.rows.length > 0) {
       resultData.rows = resultData.rows.map((record) => {
-        delete record.dataValues.faqCategories;
+        delete record.dataValues.faqCategory;
         return record;
       });
     }
