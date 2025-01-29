@@ -6,10 +6,6 @@
             "required": ["category_id","question","answer","status"],
             "type": "object",
             "properties":{
-                "id": {
-                    "type": "integer",
-                    "example":1
-                },
                 "category_id": {
                   "type": "integer",
                   "example":""

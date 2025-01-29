@@ -18,4 +18,12 @@ siteRouter.get(
   adminController.newsController.announcementTypeList,
 );
 
+siteRouter.get(
+  "/faq-category",
+  validateApiKey,
+  validateAccessToken,
+  //userAdminAccessControl(["user_management.list"]),
+  adminController.faqController.faqCategoryList,
+);
+
 export { siteRouter };

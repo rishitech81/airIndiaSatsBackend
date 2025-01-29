@@ -8,6 +8,7 @@ import * as newsValidation from "../admin/news/index.js";
 import * as cmsValidation from "../admin/cms/index.js";
 import * as myProfileValidation from "../admin/myProfile/index.js";
 import * as faqValidation from "../admin/faq/index.js";
+import * as faqCategoryValidation from "../admin/faqCategory/index.js";
 
 export {
   userValidation,
@@ -19,5 +20,6 @@ export {
   newsValidation,
   cmsValidation,
   myProfileValidation,
-  faqValidation
+  faqValidation,
+  faqCategoryValidation
 };

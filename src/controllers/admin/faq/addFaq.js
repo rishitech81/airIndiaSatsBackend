@@ -17,7 +17,7 @@ export const addFaq = async (req, res, next) => {
     const faqCategory = await model.faqCategory.findOne({ where: { id: reqBody.category_id, status:"active" } });
     if (!faqCategory) throw StatusError.badRequest(res.__("Faq category is not valid"));
 
-    const totalFaqs = await model.faq.max("list_order");
+    const totalFaqs = await model.faq.max("list_order",{where:{faq_category_id:reqBody.category_id}});
     let listOrder = (totalFaqs??0)+1;
     // add details
     const inputDetails = {

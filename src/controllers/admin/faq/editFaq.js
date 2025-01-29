@@ -15,7 +15,7 @@ export const editFaq = async (req, res, next) => {
     
     if (!loginUserId) throw StatusError.badRequest(res.__("Invalid user id"));
  
-    if (!newsId) throw StatusError.badRequest(res.__("Invalid id"));
+    if (!faqId) throw StatusError.badRequest(res.__("Invalid id"));
     
     // check for faq id existance in table
     const isExists = await model.faq.findOne({

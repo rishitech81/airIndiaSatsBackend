@@ -55,4 +55,50 @@ faqRouter.post(
   adminController.faqController.addFaq,
 );
 
+faqRouter.get(
+  "/category/list",
+  validateApiKey,
+  validateAccessToken,
+  //userAdminAccessControl(["user_management.list"]),
+  adminValidation.faqCategoryValidation.faqCategoryList,
+  adminController.faqCategoryController.faqCategoryList,
+);
+
+faqRouter.get(
+  "/category/details/:id",
+  validateApiKey,
+  validateAccessToken,
+  //userAdminAccessControl(["user_management.view"]),
+  adminValidation.faqCategoryValidation.faqCategoryDetails,
+  adminController.faqCategoryController.faqCategoryDetails,
+);
+
+faqRouter.post(
+  "/category/delete",
+  validateApiKey,
+  validateAccessToken,
+  ///userAdminAccessControl(["user_management.delete"]),
+  adminValidation.faqCategoryValidation.deleteFaqCategory,
+  adminController.faqCategoryController.deleteFaqCategory,
+);
+
+
+faqRouter.post(
+  "/category/edit",
+  validateApiKey,
+  validateAccessToken,
+  //userAdminAccessControl(["user_management.update"]),
+  adminValidation.faqCategoryValidation.editFaqCategory,
+  adminController.faqCategoryController.editFaqCategory,
+);
+
+faqRouter.post(
+  "/category/add",
+  validateApiKey,
+  validateAccessToken,
+  //userAdminAccessControl(["user_management.addd"]),
+  adminValidation.faqCategoryValidation.addFaqCategory,
+  adminController.faqCategoryController.addFaqCategory,
+);
+
 export { faqRouter };
