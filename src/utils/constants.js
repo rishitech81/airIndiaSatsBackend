@@ -89,6 +89,8 @@ const UPLOADS_PATH = {
   GALLERY:"public/uploads/gallery",
   GALLERY_IAMGE:"public/uploads/gallery/images",
   GALLERY_VIDEO:"public/uploads/gallery/video",
+  USER_IMAGE:"public/uploads/user",
+  USER_PROFILE_IMAGE:"public/uploads/user/profile_image"
 };
 export {
   PAGINATION_LIMIT,
