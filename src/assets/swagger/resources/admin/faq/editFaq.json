@@ -1,0 +1,58 @@
+{
+    "description": "An object defining our schema for this request",
+    "content": {
+        "application/x-www-form-urlencoded": {
+            "schema": {
+                "required": ["id","category_id","question","answer","status"],
+                "type": "object",
+                "properties":{
+                    "id": {
+                        "type": "integer",
+                        "example":1
+                    },
+                    "category_id": {
+                        "type": "integer",
+                        "example":""
+                    },
+                    "question": {
+                        "type": "string"
+                    },
+                    "answer": {
+                        "type": "string"
+                    },
+                    "status": {
+                        "type": "string",
+                        "example":"active/inactive"
+                    }
+                }
+            }
+        },
+        "application/json": {
+            "schema": {
+                "required": ["id","category_id","question","answer","status"],
+                "type": "object",
+                "properties":{
+                    "id": {
+                        "type": "integer",
+                        "example":1
+                    },
+                    "category_id": {
+                        "type": "integer",
+                        "example":""
+                    },
+                    "question": {
+                        "type": "string"
+                    },
+                    "answer": {
+                        "type": "string"
+                    },
+                    "status": {
+                        "type": "string",
+                        "example":"active/inactive"
+                    }
+                }
+            }
+        }
+    },
+    "required": true
+}
