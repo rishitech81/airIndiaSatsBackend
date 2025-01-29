@@ -7,6 +7,7 @@ import * as certificateValidation from "../admin/certificate/index.js";
 import * as newsValidation from "../admin/news/index.js";
 import * as cmsValidation from "../admin/cms/index.js";
 import * as myProfileValidation from "../admin/myProfile/index.js";
+import * as faqValidation from "../admin/faq/index.js";
 
 export {
   userValidation,
@@ -17,5 +18,6 @@ export {
   certificateValidation,
   newsValidation,
   cmsValidation,
-  myProfileValidation
+  myProfileValidation,
+  faqValidation
 };

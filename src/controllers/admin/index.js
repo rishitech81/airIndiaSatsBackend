@@ -8,5 +8,9 @@ import * as dashboardController from "./dashboard/index.js";
 import * as newsController from "./news/index.js";
 import * as cmsController from "./cms/index.js";
 import * as myProfileController from "./myProfile/index.js";
+import * as faqController from "./faq/index.js";
 
-export { authController, user, setting, menuController, serviceController, certificateController, dashboardController, newsController, cmsController, myProfileController };
+export { 
+    authController, user, setting, menuController, serviceController, certificateController, 
+    dashboardController, newsController, cmsController, myProfileController, faqController 
+};

@@ -40,13 +40,9 @@
       },
       "application/x-www-form-urlencoded": {
         "schema": {
-            "required": ["id","title","type","published_at","status"],
+            "required": ["title","type","published_at","status"],
             "type": "object",
             "properties":{
-                "id": {
-                    "type": "integer",
-                    "example":1
-                },
                 "title": {
                     "type": "string",
                     "example":""

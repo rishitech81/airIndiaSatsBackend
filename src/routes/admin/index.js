@@ -8,6 +8,7 @@ import { certificateRouter } from "./certificate.js";
 import { dashboardRouter } from "./dashboard.js";
 import { siteRouter } from "./site.js";
 import { newsRouter } from "./news.js";
+import { faqRouter } from "./faq.js";
 
 const v1AdminRouter = Router();
 // All routes go here
@@ -19,6 +20,7 @@ v1AdminRouter.use("/menu", menuRouter);
 v1AdminRouter.use("/service", serviceRouter);
 v1AdminRouter.use("/certificate", certificateRouter);
 v1AdminRouter.use("/dashboard", dashboardRouter);
-v1AdminRouter.use("/news", newsRouter);
+v1AdminRouter.use("/news", newsRouter);  
+v1AdminRouter.use("/faq", faqRouter);  
 
 export { v1AdminRouter };

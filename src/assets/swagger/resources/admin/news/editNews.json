@@ -3,7 +3,7 @@
     "content": {
         "multipart/form-data": {
             "schema": {
-                "required": ["id","role_id","name"],
+                "required": ["id","title","type","published_at","status"],
                 "type": "object",
                 "properties":{
                     "id": {

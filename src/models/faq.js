@@ -11,10 +11,11 @@ export default (sequelize, DataTypes) => {
      */
     static associate({ faqCategory }) {
       // define association here
-      // this.hasMany(emailTemplate, {
-      //   foreignKey: "created_by",
-      //   constraints: true,
-      // });
+      this.hasOne(faqCategory, {
+        foreignKey: "id",
+        sourceKey: "faq_category_id",
+        constraints: true,
+      });
 
       // this.hasOne(permission, {
       //   foreignKey: "permission_id",

@@ -973,28 +973,28 @@
             "$ref":"./resources/admin/news/newsList.json#page"
           },
           {
-            "$ref":"./resources/admin/user/userList.json#limit"
+            "$ref":"./resources/admin/news/newsList.json#limit"
           },
           {
-            "$ref":"./resources/admin/user/userList.json#type"
+            "$ref":"./resources/admin/news/newsList.json#type"
           },
           {
-            "$ref":"./resources/admin/user/userList.json#name"
+            "$ref":"./resources/admin/news/newsList.json#name"
           },
           {
-            "$ref":"./resources/admin/user/userList.json#search_date_type"
+            "$ref":"./resources/admin/news/newsList.json#search_date_type"
           },
           {
-            "$ref":"./resources/admin/user/userList.json#start_date"
+            "$ref":"./resources/admin/news/newsList.json#start_date"
           },
           {
-            "$ref":"./resources/admin/user/userList.json#end_date"
+            "$ref":"./resources/admin/news/newsList.json#end_date"
           },
           {
-            "$ref":"./resources/admin/user/userList.json#sort_order"
+            "$ref":"./resources/admin/news/newsList.json#sort_order"
           },
           {
-            "$ref":"./resources/admin/user/userList.json#sort_by"
+            "$ref":"./resources/admin/news/newsList.json#sort_by"
           }
         ],
         "requestBody": {
@@ -2732,6 +2732,378 @@
         ],
         "requestBody": {
           "$ref":"./resources/admin/myProfile/changePassword.json"
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/successResponseObject"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/badRequestResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized Access",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/unauthorizedResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/forbiddenResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/serverErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [{ "ApiKeyAuth": [],"bearerAuth": [] }],
+        "x-codegen-request-body-name": "body"
+      }
+    },
+    "/faq/list": {
+      "get": {
+        "tags": ["Admin:Setting"],
+        "summary": "Admin Setting Faq List: Validate Credentials: Faq List",
+        "description": "Used for get the faq list at admin panel",
+        "parameters": [
+          {
+            "$ref":"./resources/admin/faq/faqList.json#page"
+          },
+          {
+            "$ref":"./resources/admin/faq/faqList.json#limit"
+          },
+          {
+            "$ref":"./resources/admin/faq/faqList.json#category_id"
+          },
+          {
+            "$ref":"./resources/admin/faq/faqList.json#name"
+          },
+          {
+            "$ref":"./resources/admin/faq/faqList.json#search_date_type"
+          },
+          {
+            "$ref":"./resources/admin/faq/faqList.json#start_date"
+          },
+          {
+            "$ref":"./resources/admin/faq/faqList.json#end_date"
+          },
+          {
+            "$ref":"./resources/admin/user/userList.json#sort_order"
+          },
+          {
+            "$ref":"./resources/admin/faq/faqList.json#sort_by"
+          }
+        ],
+        "requestBody": {
+          "description": "An object defining our schema for this request",
+          "content": {
+            "application/x-www-form-urlencoded": {
+            },
+            "application/json": {
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/successResponseObject"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/badRequestResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized Access",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/unauthorizedResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/forbiddenResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/serverErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [{ "ApiKeyAuth": [],"bearerAuth": [] }],
+        "x-codegen-request-body-name": "body"
+      }
+    },
+    "/faq/details/{id}": {
+      "get": {
+        "tags": ["Admin:Setting"],
+        "summary": "Admin Setting Faq Details: Validate Credentials: Faq Detail",
+        "description": "Used for get the faq details at admin panel",
+        "parameters": [
+          {
+            "$ref":"./resources/admin/faq/faqDetails.json#id"
+          }
+        ],
+        "requestBody": {
+          "description": "An object defining our schema for this request",
+          "content": {
+            "application/x-www-form-urlencoded": {
+            },
+            "application/json": {
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/successResponseObject"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/badRequestResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized Access",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/unauthorizedResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/forbiddenResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/serverErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [{ "ApiKeyAuth": [],"bearerAuth": [] }],
+        "x-codegen-request-body-name": "body"
+      }
+    },
+    "/faq/add": {
+      "post": {
+        "tags": ["Admin:Setting"],
+        "summary": "Admin Setting Faq Add: Validate Credentials: Faq Add",
+        "description": "Used for add the faq details at admin panel",
+        "parameters": [
+        ],
+        "requestBody": {
+          "$ref":"./resources/admin/faq/addFaq.json"
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/successResponseObject"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/badRequestResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized Access",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/unauthorizedResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/forbiddenResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/serverErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [{ "ApiKeyAuth": [],"bearerAuth": [] }],
+        "x-codegen-request-body-name": "body"
+      }
+    },
+    "/faq/edit": {
+      "post": {
+        "tags": ["Admin:Setting"],
+        "summary": "Admin Setting Faq Edit: Validate Credentials: Faq Edit",
+        "description": "Used for edit the faq details at admin panel",
+        "parameters": [
+        ],
+        "requestBody": {
+          "$ref":"./resources/admin/faq/editFaq.json"
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/successResponseObject"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/badRequestResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized Access",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/unauthorizedResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/forbiddenResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/serverErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [{ "ApiKeyAuth": [],"bearerAuth": [] }],
+        "x-codegen-request-body-name": "body"
+      }
+    },
+    "/faq/delete": {
+      "post": {
+        "tags": ["Admin:Setting"],
+        "summary": "Admin Settings Faq Delete: Validate Credentials: Faq Delete",
+        "description": "Used for delete the faq details at admin panel",
+        "parameters": [
+        ],
+        "requestBody": {
+          "$ref":"./resources/admin/faq/deleteFaq.json"
         },
         "responses": {
           "200": {
