@@ -4,6 +4,7 @@ import {
   validateAccessToken,
   validateApiKey,
   userAdminAccessControl,
+  userImageUpload
 } from "../../middleware/index.js";
 import { adminValidation } from "../../validations/index.js";
 import { customFileHelper } from "../../helpers/index.js";
@@ -62,6 +63,42 @@ userRouter.post(
   userAdminAccessControl(["user_management.addd"]),
   adminValidation.userValidation.addUser,
   adminController.user.addUser,
+);
+
+userRouter.get(
+  "/my-profile/details",
+  validateApiKey,
+  validateAccessToken,
+  //userAdminAccessControl(["user_management.view"]),
+  adminController.myProfileController.profileDetails,
+);
+
+userRouter.post(
+  "/delete/profile-image",
+  validateApiKey,
+  validateAccessToken,
+  //userAdminAccessControl(["user_management.delete"]),
+  adminValidation.myProfileValidation.deleteProfileImage,
+  adminController.myProfileController.deleteProfileImage,
+);
+
+userRouter.post(
+  "/edit/my-profile",
+  validateApiKey,
+  validateAccessToken,
+  //userAdminAccessControl(["user_management.update"]),
+  customFileHelper.customFileUpload(userImageUpload.single("file")),
+  adminValidation.myProfileValidation.editProfile,
+  adminController.myProfileController.editProfile,
+);
+
+userRouter.post(
+  "/change-password",
+  validateApiKey,
+  validateAccessToken,
+  //userAdminAccessControl(["user_management.update"]),
+  adminValidation.myProfileValidation.changePassword,
+  adminController.myProfileController.changePassword,
 );
 
 export { userRouter };

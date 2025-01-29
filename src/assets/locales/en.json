@@ -25,5 +25,8 @@
 	"Page not found": "Page not found",
 	"Data successfully submitted": "Data successfully submitted",
 	"data not found": "data not found",
-	"SomeThingWentWrong": "SomeThingWentWrong"
+	"SomeThingWentWrong": "SomeThingWentWrong",
+	"request entity too large": "request entity too large",
+	"profile image removed successfully": "profile image removed successfully",
+	"password updated successfully": "password updated successfully"
 }

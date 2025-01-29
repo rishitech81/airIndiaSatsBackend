@@ -83,13 +83,13 @@ export const addNews = async (req, res, next) => {
         message: res.__("success"),
       });
     } else {
-      if(fileDetails.path)
-      customFileHelper.customFileUnlink(fs,fileDetails.path);
+      if(req.file.path)
+      customFileHelper.customFileUnlink(fs,req.file.path);
       throw StatusError.badRequest(res.__("SomeThingWentWrong"));
     }
   } catch (error) {
     if(req.file)
-    customFileHelper.customFileUnlink(fs,file.path);
+    customFileHelper.customFileUnlink(fs,req.file.path);
     console.log(error);
     next(error);
   }
