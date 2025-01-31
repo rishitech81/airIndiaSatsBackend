@@ -7,7 +7,7 @@ import model from "../../../models/index.js";
  */
 export const faqCategoryList = async (req, res, next) => {
   try {
-    let list = await model.faqCategory.findAll({
+    const list = await model.faqCategory.findAll({
       attributes: ["id","uuid",["name","category_name"]],
       where: { status: "active"},
     });

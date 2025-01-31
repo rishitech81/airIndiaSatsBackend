@@ -30,7 +30,7 @@ const allModel = {
   tender: await import("./tender.js"), tenderCategory: await import("./tenderCategory.js"),
   client: await import("./client.js"), blog: await import("./blog.js"), blogImage: await import("./blogImage.js"),
   news: await import("./news.js"), newsImage: await import("./newsImage.js"), gallery: await import("./gallery.js"),
-  usersActivity: await import("./usersActivity.js")
+  usersActivity: await import("./usersActivity.js"), contactPurpose: await import("./contactPurpose.js"), country: await import("./country.js")
 
 };
 const db = {};

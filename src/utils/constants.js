@@ -25,7 +25,9 @@ const TABLES = {
   NEWS_TABLE: "news",
   NEWS_IMAGE_TABLE: "news_images",
   GALLERY_TABLE: "galleries",
-  USERS_ACTIVITY_TABLE:"users_activity"
+  USERS_ACTIVITY_TABLE:"users_activity",
+  CONTACT_PURPOSE_TABLE:"contact_purposes",
+  COUNTRY_TABLE:"countries"
 };
 
 const consoleColors = {
