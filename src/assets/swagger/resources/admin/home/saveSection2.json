@@ -1,0 +1,62 @@
+{
+    "description": "An object defining our schema for this request",
+    "content": {
+        "multipart/form-data": {
+            "schema": {
+                "required": [],
+                "type": "object",
+                "properties":{
+                    "id": {
+                        "type": "integer",
+                        "example":1
+                    },
+                    "homeSec2_main_heading": {
+                        "type": "string",
+                        "example":""
+                    },
+                    "homeSec2_sub_heading": {
+                        "type": "string",
+                        "example":""
+                    },
+                    "homeSec2_description": {
+                        "type": "string",
+                        "example":""
+                    },
+                    "file": {
+                        "type": "string",
+                        "format":"binary"
+                    }
+                }
+            }
+        },
+        "application/x-www-form-urlencoded": {
+            "schema": {
+                "required": [],
+                "type": "object",
+                "properties":{
+                    "id": {
+                        "type": "integer",
+                        "example":1
+                    },
+                    "homeSec2_main_heading": {
+                        "type": "string",
+                        "example":""
+                    },
+                    "homeSec2_sub_heading": {
+                        "type": "string",
+                        "example":""
+                    },
+                    "homeSec2_description": {
+                        "type": "string",
+                        "example":""
+                    },
+                    "file": {
+                        "type": "string",
+                        "format":"binary"
+                    }
+                }
+            }
+        }   
+    },
+    "required": true
+}

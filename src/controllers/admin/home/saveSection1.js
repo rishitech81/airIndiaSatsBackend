@@ -5,7 +5,7 @@ import { Op } from "sequelize";
 import fs from "fs";
 
 /**
- * editNews
+ * saveSection1
  * @param req
  * @param res
  */
@@ -43,13 +43,16 @@ export const saveSection1 = async (req, res, next) => {
         throw StatusError.badRequest(res.__("Invalid id"));
         
       }
-      
+      let oldImag = "";
+      if(isExists){
+        const oldData = isExists.setting_value?JSON.parse(isExists.setting_value):"";
+        if(oldData[0].file_path){
+          oldImag = oldData[0].file_path??"";
+        }
+      }
       // add details
       let reqDetails = {
-        setting_value: JSON.stringify([{heading_text_1: reqBody.hero_sec_main_heading??"",
-          heading_text_2: reqBody.hero_sec_sub_heading??"",
-          file_path: fileLocation??null,
-          file_type: "image"}]),
+        setting_value: JSON.stringify([{heading_text_1: reqBody.hero_sec_main_heading??"", heading_text_2: reqBody.hero_sec_sub_heading??"", file_path: fileLocation?fileLocation:oldImag, file_type: "image"}]),
       };
       if (!isExists && !setId) {
         reqDetails.key_name ='home.page.landing_info';
@@ -63,6 +66,8 @@ export const saveSection1 = async (req, res, next) => {
         where: condition,
       });
     if(resInfo>0){
+      if(req.file.path && oldImag)
+        customFileHelper.customFileUnlink(fs,oldImag);
       res.ok({
         message: res.__("success"),
       });

@@ -20,6 +20,24 @@ homeRouter.get(
   adminController.homeController.sectionDetails1,
 );
 
+homeRouter.get(
+  "/section/info/sec_2",
+  validateApiKey,
+  validateAccessToken,
+  //userAdminAccessControl(["user_management.list"]),
+  //adminValidation.homeValidation.sectionDetails1,
+  adminController.homeController.sectionDetails2,
+);
+
+homeRouter.get(
+  "/section/info/sec_3",
+  validateApiKey,
+  validateAccessToken,
+  //userAdminAccessControl(["user_management.list"]),
+  //adminValidation.homeValidation.sectionDetails1,
+  adminController.homeController.sectionDetails3,
+);
+
 // newsRouter.get(
 //   "/type",
 //   validateApiKey,
@@ -55,6 +73,26 @@ homeRouter.post(
   customFileHelper.customFileUpload(homeFileUpload.single("file")),
   adminValidation.homeValidation.saveSection1,
   adminController.homeController.saveSection1,
+);
+
+homeRouter.post(
+  "/section/save/sec_2",
+  validateApiKey,
+  validateAccessToken,
+  //userAdminAccessControl(["user_management.update"]),
+  customFileHelper.customFileUpload(homeFileUpload.single("file")),
+  adminValidation.homeValidation.saveSection2,
+  adminController.homeController.saveSection2,
+);
+
+homeRouter.post(
+  "/section/save/sec_3",
+  validateApiKey,
+  validateAccessToken,
+  //userAdminAccessControl(["user_management.update"]),
+  customFileHelper.customFileUpload(homeFileUpload.single("file")),
+  adminValidation.homeValidation.saveSection3,
+  adminController.homeController.saveSection3,
 );
 
 // newsRouter.post(
