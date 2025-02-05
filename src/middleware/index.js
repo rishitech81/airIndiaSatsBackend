@@ -7,6 +7,7 @@ import { userAdminAccessControl } from "./userAdminAccessControl.js";
 import { awardFileUpload } from "./awardFileUpload.js";
 import { serviceFileUpload } from "./serviceFileUpload.js";
 import { newsFileUpload } from "./newsFileUpload.js";
+import { homeFileUpload } from "./homeFileUpload.js";
 
 export {
   validateAccessToken,
@@ -15,5 +16,6 @@ export {
   userImageUpload,
   userAdminAccessControl,
   //imageUpload,
-  newsFileUpload
+  newsFileUpload,
+  homeFileUpload
 };

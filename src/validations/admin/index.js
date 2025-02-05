@@ -9,6 +9,7 @@ import * as cmsValidation from "../admin/cms/index.js";
 import * as myProfileValidation from "../admin/myProfile/index.js";
 import * as faqValidation from "../admin/faq/index.js";
 import * as faqCategoryValidation from "../admin/faqCategory/index.js";
+import * as homeValidation from "../admin/home/index.js";
 
 export {
   userValidation,
@@ -21,5 +22,6 @@ export {
   cmsValidation,
   myProfileValidation,
   faqValidation,
-  faqCategoryValidation
+  faqCategoryValidation,
+  homeValidation
 };

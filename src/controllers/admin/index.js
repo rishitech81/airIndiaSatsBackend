@@ -10,9 +10,10 @@ import * as cmsController from "./cms/index.js";
 import * as myProfileController from "./myProfile/index.js";
 import * as faqController from "./faq/index.js";
 import * as faqCategoryController from "./faqCategory/index.js";
+import * as homeController from "./home/index.js";
 
 export { 
     authController, user, setting, menuController, serviceController, certificateController, 
     dashboardController, newsController, cmsController, myProfileController, faqController,
-    faqCategoryController 
+    faqCategoryController, homeController 
 };

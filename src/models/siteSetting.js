@@ -2,7 +2,7 @@ import { Model } from "sequelize";
 import { TABLES } from "../utils/constants.js";
 
 export default (sequelize, DataTypes) => {
-  class siteSettig extends Model {
+  class siteSetting extends Model {
     /**
      * Helper method for defining associations.
      * This method is not a part of Sequelize lifecycle.
@@ -12,7 +12,7 @@ export default (sequelize, DataTypes) => {
       // define association here
     }
   }
-  siteSettig.init(
+  siteSetting.init(
     {
       id: {
         type: DataTypes.INTEGER,
@@ -45,7 +45,7 @@ export default (sequelize, DataTypes) => {
     },
     {
       sequelize,
-      modelName: "siteSettig",
+      modelName: "siteSetting",
       tableName: TABLES.SITE_SETTING,
       paranoid: true,
       // If you want to give a custom name to the deletedAt column
@@ -56,5 +56,5 @@ export default (sequelize, DataTypes) => {
       updatedAt: false,
     },
   );
-  return siteSettig;
+  return siteSetting;
 };
