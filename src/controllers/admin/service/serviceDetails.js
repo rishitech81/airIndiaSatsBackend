@@ -1,6 +1,6 @@
 import model from "../../../models/index.js";
-import { Op } from "sequelize";
-import { StatusError } from "../../../config/index.js";
+import { Op, col, fn } from "sequelize";
+import { StatusError, envs } from "../../../config/index.js";
 
 /**
  * serviceDetails
@@ -10,25 +10,33 @@ import { StatusError } from "../../../config/index.js";
 export const serviceDetails = async (req, res, next) => {
   try {
     const reqBody = req.params;
-    const menuId = reqBody.id ? reqBody.id : "";
-    if (!menuId) throw StatusError.badRequest(res.__("Invalid id"));
+    const id = reqBody.id ? reqBody.id : "";
+    if (!id) throw StatusError.badRequest(res.__("Invalid id"));
 
     const checkServiceId = await model.service.count({
-      where: { status: { [Op.ne]: "deleted" }, id: menuId },
+      where: { id: id },
     });
     if (checkServiceId == 0) throw StatusError.badRequest(res.__("Invalid id"));
 
     let resultData = {};
-    const condition = { status: { [Op.ne]: "deleted" }, id: menuId };
+    const condition = { id: id };
     const attributes = [
       "id",
+      "uuid",
       "name",
       "description",
-      "caption",
-      "icon",
-      "cta_button_text",
-      "cta_button_url",
-      "order_no",
+      "caption_text",
+      [
+        fn(
+          "REPLACE",
+          col("file_path"),
+          `public/uploads/`,
+          `${envs.apiBaseUrl}api/v1/public/`,
+        ),
+        "file_path",
+      ],
+      "status",
+      "list_order",
       "created_at",
     ];
 

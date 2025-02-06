@@ -1,7 +1,5 @@
 import model from "../../../models/index.js";
-import { Op } from "sequelize";
 import { StatusError } from "../../../config/index.js";
-import { customDateTimeHelper } from "../../../helpers/index.js";
 
 /**
  * deleteService
@@ -15,19 +13,14 @@ export const deleteService = async (req, res, next) => {
     if (!serviceId) throw StatusError.badRequest(res.__("Invalid id"));
 
     const checkServiceId = await model.service.count({
-      where: { status: { [Op.ne]: "deleted" }, id: serviceId },
+      where: { id: serviceId },
     });
     if (checkServiceId == 0) throw StatusError.badRequest(res.__("Invalid id"));
 
-    const serviceDetails = {
-      status: "deleted",
-      deleted_at: await customDateTimeHelper.getCurrentDateTime(),
-      deleted_by: req.userDetails.userId,
-    };
-    const [serviceInformation] = await model.service.update(serviceDetails, {
+    const [desRes] = await model.service.destroy({
       where: { id: serviceId },
     });
-    if (serviceInformation > 0) {
+    if (desRes > 0) {
       res.ok({
         message: res.__("success"),
       });

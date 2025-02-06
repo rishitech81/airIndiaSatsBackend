@@ -36,6 +36,9 @@
       "name": "Admin:Award"
     },
     {
+      "name": "Admin:Service"
+    },
+    {
       "name": "Admin:Setting"
     },
     {
@@ -4742,6 +4745,375 @@
         ],
         "requestBody": {
           "$ref":"./resources/admin/home/saveAwardCertification.json"
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/successResponseObject"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/badRequestResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized Access",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/unauthorizedResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/forbiddenResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/serverErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [{ "ApiKeyAuth": [],"bearerAuth": [] }],
+        "x-codegen-request-body-name": "body"
+      }
+    },
+    "/service/list": {
+      "get": {
+        "tags": ["Admin:Service"],
+        "summary": "Admin Service List: Validate Credentials: Service List",
+        "description": "Used for get the service list at admin panel",
+        "parameters": [
+          {
+            "$ref":"./resources/admin/service/serviceList.json#page"
+          },
+          {
+            "$ref":"./resources/admin/service/serviceList.json#limit"
+          },
+          {
+            "$ref":"./resources/admin/service/serviceList.json#name"
+          },
+          {
+            "$ref":"./resources/admin/service/serviceList.json#search_date_type"
+          },
+          {
+            "$ref":"./resources/admin/service/serviceList.json#start_date"
+          },
+          {
+            "$ref":"./resources/admin/service/serviceList.json#end_date"
+          },
+          {
+            "$ref":"./resources/admin/service/serviceList.json#sort_order"
+          },
+          {
+            "$ref":"./resources/admin/service/serviceList.json#sort_by"
+          }
+        ],
+        "requestBody": {
+          "description": "An object defining our schema for this request",
+          "content": {
+            "application/x-www-form-urlencoded": {
+            },
+            "application/json": {
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/successResponseObject"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/badRequestResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized Access",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/unauthorizedResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/forbiddenResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/serverErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [{ "ApiKeyAuth": [],"bearerAuth": [] }],
+        "x-codegen-request-body-name": "body"
+      }
+    },
+    "/service/details/{id}": {
+      "get": {
+        "tags": ["Admin:Service"],
+        "summary": "Admin Service Details: Validate Credentials: Service Detail",
+        "description": "Used for get the service details at admin panel",
+        "parameters": [
+          {
+            "$ref":"./resources/admin/service/serviceDetails.json#id"
+          }
+        ],
+        "requestBody": {
+          "description": "An object defining our schema for this request",
+          "content": {
+            "application/x-www-form-urlencoded": {
+            },
+            "application/json": {
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/successResponseObject"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/badRequestResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized Access",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/unauthorizedResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/forbiddenResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/serverErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [{ "ApiKeyAuth": [],"bearerAuth": [] }],
+        "x-codegen-request-body-name": "body"
+      }
+    },
+    "/service/add": {
+      "post": {
+        "tags": ["Admin:Service"],
+        "summary": "Admin Service Add: Validate Credentials: Service Add",
+        "description": "Used for add the service details at admin panel",
+        "parameters": [
+        ],
+        "requestBody": {
+          "$ref":"./resources/admin/service/addService.json"
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/successResponseObject"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/badRequestResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized Access",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/unauthorizedResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/forbiddenResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/serverErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [{ "ApiKeyAuth": [],"bearerAuth": [] }],
+        "x-codegen-request-body-name": "body"
+      }
+    },
+    "/service/edit": {
+      "post": {
+        "tags": ["Admin:Service"],
+        "summary": "Admin Service Edit: Validate Credentials: Service Edit",
+        "description": "Used for edit the service details at admin panel",
+        "parameters": [
+        ],
+        "requestBody": {
+          "$ref":"./resources/admin/service/editService.json"
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/successResponseObject"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/badRequestResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized Access",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/unauthorizedResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/forbiddenResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/serverErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [{ "ApiKeyAuth": [],"bearerAuth": [] }],
+        "x-codegen-request-body-name": "body"
+      }
+    },
+    "/service/delete": {
+      "post": {
+        "tags": ["Admin:Service"],
+        "summary": "Admin Service Delete: Validate Credentials: Service Delete",
+        "description": "Used for delete the service details at admin panel",
+        "parameters": [
+        ],
+        "requestBody": {
+          "$ref":"./resources/admin/service/deleteService.json"
         },
         "responses": {
           "200": {

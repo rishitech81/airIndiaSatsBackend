@@ -24,19 +24,19 @@ export const home = async (req, res, next) => {
           let pVa = row.setting_value?JSON.parse(row.setting_value):"";
           if(row.key_name=='home.page.landing_info'){
             if(pVa && pVa.length>0){
-              pVa[0].file_path = pVa[0].file_path.replace(`public/uploads/`,`${envs.siteUrl}api/v1/public/`);
+              pVa[0].file_path = pVa[0].file_path.replace(`public/uploads/`,`${envs.apiBaseUrl}api/v1/public/`);
             }
             //data[row.key_name.replace(keyName,'')] = pVa;
           } 
           if(row.key_name=='home.page.sat_offer'){
             if(pVa && pVa.length>0){
-              pVa.file_path = pVa.file_path.replace(`public/uploads/`,`${envs.siteUrl}api/v1/public/`);
+              pVa.file_path = pVa.file_path.replace(`public/uploads/`,`${envs.apiBaseUrl}api/v1/public/`);
             }
             //data[row.key_name.replace(keyName,'')] = pVa;
           } 
           if(row.key_name=='home.page.transport_solutions'){
             if(pVa && pVa.length>0){
-              pVa.file_path = pVa.file_path.replace(`public/uploads/`,`${envs.siteUrl}api/v1/public/`);
+              pVa.file_path = pVa.file_path.replace(`public/uploads/`,`${envs.apiBaseUrl}api/v1/public/`);
             }
             //data[row.key_name.replace(keyName,'')] = pVa;
           } 

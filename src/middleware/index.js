@@ -18,5 +18,6 @@ export {
   //imageUpload,
   newsFileUpload,
   homeFileUpload,
-  awardFileUpload
+  awardFileUpload,
+  serviceFileUpload
 };

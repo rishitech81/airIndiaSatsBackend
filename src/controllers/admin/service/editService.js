@@ -1,7 +1,8 @@
 import model from "../../../models/index.js";
-import { customDateTimeHelper } from "../../../helpers/index.js";
+import { customDateTimeHelper, customFileHelper } from "../../../helpers/index.js";
 import { StatusError } from "../../../config/index.js";
 import { Op } from "sequelize";
+import fs from "fs";
 
 /**
  * editService
@@ -10,47 +11,57 @@ import { Op } from "sequelize";
  */
 export const editService = async (req, res, next) => {
   try {
+    const reqBody = req.body;
     const loginUserId = req.userDetails.userId;
-    const { id, name, description, caption, icon, cta_button_text, cta_button_url, order_no } =
-      req.body;
-
-    if (!id) throw StatusError.badRequest(res.__("Invalid id"));
-
+    const id = reqBody.id ? reqBody.id : "";
+    let fileLocation = "";
+    let fileName = "";
+    if (req.file) {
+      const fileDetails = req.file;
+      fileName = fileDetails.filename ? fileDetails.filename : "";
+      fileLocation = fileDetails.destination ? fileDetails.destination+'/'+fileName : "";
+    }
     // check for service id existance in table
     const isExistsService = await model.service.findOne({
-      attributes: ["id", "name", "created_by"],
+      attributes: ["id", "name", "created_by","file_path"],
       where: {
         id: id,
-        status: { [Op.ne]: "deleted" },
       },
     });
-
-    if (!isExistsService) throw StatusError.badRequest(res.__("Invalid id"));
-
+    if (!isExistsService){ 
+      if(req.file.path)
+        customFileHelper.customFileUnlink(fs,req.file.path);
+      throw StatusError.badRequest(res.__("Invalid id"));
+    }
     let serviceDetails = {
-      name: name,
-      description: description,
-      caption: caption,
-      // icon:icon,
-      cta_button_text: cta_button_text,
-      cta_button_url: cta_button_url,
-      order_no: order_no,
+      name: reqBody.name??null,
+      description: reqBody.description??null,
+      caption_text: reqBody.caption_text??null,
+      file_path: fileLocation,
+      status: reqBody.status,
       updated_at: await customDateTimeHelper.getCurrentDateTime(),
       updated_by: loginUserId,
     };
 
-    const [serviceInformation] = await model.service.update(serviceDetails, {
+    const [upResp] = await model.service.update(serviceDetails, {
       where: { id: id },
     });
 
-    if (serviceInformation > 0) {
+    if (upResp > 0) {
+      if(req.file.path && isExistsService.file_path){
+        customFileHelper.customFileUnlink(fs, isExistsService.file_path);
+      }
       res.ok({
         message: res.__("success"),
       });
     } else {
+      if(req.file)
+        customFileHelper.customFileUnlink(fs, req.file.path);
       throw StatusError.badRequest(res.__("SomeThingWentWrong"));
     }
   } catch (error) {
+    if(req.file)
+      customFileHelper.customFileUnlink(fs, req.file.path);
     next(error);
   }
 };

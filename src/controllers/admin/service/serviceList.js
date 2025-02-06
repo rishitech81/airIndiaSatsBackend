@@ -27,17 +27,15 @@ export const serviceList = async (req, res, next) => {
       limit: limit,
     };
 
-    let condition = { status: { [Op.ne]: "deleted" } };
+    let condition = {};
 
     const attributes = [
       "id",
+      "uuid",
       "name",
       "description",
-      "caption",
-      "icon",
-      "cta_button_text",
-      "cta_button_url",
-      "order_no",
+      "caption_text",
+      "status",
       "created_at",
     ];
 
@@ -63,12 +61,12 @@ export const serviceList = async (req, res, next) => {
       condition,
       attributes,
     );
-    if (resultData.rows && resultData.rows.length > 0) {
-      resultData.rows = resultData.rows.map((service) => {
-        service.dataValues.service = res.__(service.dataValues.service);
-        return service;
-      });
-    }
+    // if (resultData.rows && resultData.rows.length > 0) {
+    //   resultData.rows = resultData.rows.map((service) => {
+    //     service.dataValues.service = res.__(service.dataValues.service);
+    //     return service;
+    //   });
+    // }
     res.ok({
       page: page,
       limit: limit,
@@ -78,7 +76,6 @@ export const serviceList = async (req, res, next) => {
     });
   } catch (error) {
     console.log(error);
-    
     next(error);
   }
 };
