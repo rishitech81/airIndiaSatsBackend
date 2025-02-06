@@ -20,16 +20,27 @@ export const home = async (req, res, next) => {
     });
     let data = {};
     if (getInfo && getInfo.length > 0) {
-        for(const row of getInfo){
-          if(keyName=='home.page.landing_info'){
-            let pVa = row.setting_value?JSON.parse(row.setting_value):"";
-            if(pVa){
+        for(const row of getInfo){ 
+          let pVa = row.setting_value?JSON.parse(row.setting_value):"";
+          if(row.key_name=='home.page.landing_info'){
+            if(pVa && pVa.length>0){
               pVa[0].file_path = pVa[0].file_path.replace(`public/uploads/`,`${envs.siteUrl}api/v1/public/`);
             }
-            data[row.key_name.replace(keyName,'')] = pVa;
-          } else {
-            data[row.key_name.replace(keyName,'')] = row.setting_value?JSON.parse(row.setting_value):"";
-          }
+            //data[row.key_name.replace(keyName,'')] = pVa;
+          } 
+          if(row.key_name=='home.page.sat_offer'){
+            if(pVa && pVa.length>0){
+              pVa.file_path = pVa.file_path.replace(`public/uploads/`,`${envs.siteUrl}api/v1/public/`);
+            }
+            //data[row.key_name.replace(keyName,'')] = pVa;
+          } 
+          if(row.key_name=='home.page.transport_solutions'){
+            if(pVa && pVa.length>0){
+              pVa.file_path = pVa.file_path.replace(`public/uploads/`,`${envs.siteUrl}api/v1/public/`);
+            }
+            //data[row.key_name.replace(keyName,'')] = pVa;
+          } 
+          data[row.key_name.replace(keyName,'')] = pVa;
         }
       }
     if (data) {
