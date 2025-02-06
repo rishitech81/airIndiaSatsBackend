@@ -49,7 +49,7 @@ export const addNews = async (req, res, next) => {
       uuid: uuidv4(),
       title: reqBody.title,
       type: reqBody.type,
-      short_description: reqBody.type??null,
+      short_description: reqBody.short_description??null,
       description: reqBody.description??null,
       slug_name: slugName,
       list_order: listOrder,

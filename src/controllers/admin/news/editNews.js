@@ -30,7 +30,7 @@ export const editNews = async (req, res, next) => {
     
     // check for news id existance in table
     const isExistsNews = await model.news.findOne({
-      attributes: ["id", "slug_name", "created_by"],
+      attributes: ["id","title","slug_name", "created_by"],
       where: {
         id: newsId,
       },
@@ -71,7 +71,7 @@ export const editNews = async (req, res, next) => {
     let newsDetails = {
       title: reqBody.title,
       type: reqBody.type,
-      short_description: reqBody.type??null,
+      short_description: reqBody.short_description??null,
       description: reqBody.description??null,
       slug_name: slugName,
       website_link: reqBody.website_link,
@@ -92,7 +92,7 @@ export const editNews = async (req, res, next) => {
         });
         const liOrder = await model.newsImage.max("list_order", {
           where: {
-            news_id: newsInformation.id,
+            news_id: newsId,
           },
         });
         const uploadImage = {

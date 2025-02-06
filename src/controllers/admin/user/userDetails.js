@@ -1,6 +1,6 @@
 import model from "../../../models/index.js";
-import { Sequelize, Op, col } from "sequelize";
-import { StatusError } from "../../../config/index.js";
+import { Sequelize, Op, col, fn } from "sequelize";
+import { StatusError, envs } from "../../../config/index.js";
 
 /**
  * userDetails
@@ -27,7 +27,15 @@ export const userDetails = async (req, res, next) => {
       [col("userRole.role.role_name"), "role"],
       [col("userRole.role.id"), "role_id"],
       [col("userRole.role.role_display_name"), "role_name"],
-      ["avatar", "user_image"],
+      [
+        fn(
+          "REPLACE",
+          col("avatar"),
+          `public/uploads/`,
+          `${envs.apiBaseUrl}api/v1/public/`,
+        ),
+        "user_image",
+      ],
       "created_at",
     ];
 

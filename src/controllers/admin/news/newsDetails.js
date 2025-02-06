@@ -1,6 +1,6 @@
 import model from "../../../models/index.js";
-import { Sequelize, Op, col } from "sequelize";
-import { StatusError } from "../../../config/index.js";
+import { Sequelize, Op, col, fn } from "sequelize";
+import { StatusError, envs } from "../../../config/index.js";
 
 /**
  * newsDetails
@@ -34,7 +34,15 @@ export const newsDetails = async (req, res, next) => {
     const includeQuery = [
       {
         model: model.newsImage,
-        attributes: [["id","image_id"],"file_name","file_path"],
+        attributes: [["id","image_id"],"file_name",[
+                  fn(
+                    "REPLACE",
+                    col("newsImages.file_path"),
+                    `public/uploads/`,
+                    `${envs.apiBaseUrl}api/v1/public/`,
+                  ),
+                  "file_path",
+                ]],
         //where: { status: "active" },
         required: false,
       },

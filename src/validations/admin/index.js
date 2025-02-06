@@ -10,6 +10,7 @@ import * as myProfileValidation from "../admin/myProfile/index.js";
 import * as faqValidation from "../admin/faq/index.js";
 import * as faqCategoryValidation from "../admin/faqCategory/index.js";
 import * as homeValidation from "../admin/home/index.js";
+import * as awardValidation from "../admin/award/index.js";
 
 export {
   userValidation,
@@ -23,5 +24,6 @@ export {
   myProfileValidation,
   faqValidation,
   faqCategoryValidation,
-  homeValidation
+  homeValidation,
+  awardValidation
 };

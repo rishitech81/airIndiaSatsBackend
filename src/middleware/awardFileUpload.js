@@ -15,9 +15,9 @@ const storage = multer.diskStorage({
       file.mimetype === "image/jpeg" ||
       file.mimetype === "image/png"
     ) {
-      directory = UPLOADS_PATH.SERVICE_IAMGE;
+      directory = UPLOADS_PATH.AWARD_IMAGE;
     } else {
-      directory = UPLOADS_PATH.SERVICE;
+      directory = UPLOADS_PATH.AWARD;
     }
     if (!fs.existsSync(directory)) {
       fs.mkdirSync(directory, { recursive: true });
