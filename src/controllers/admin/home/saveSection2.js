@@ -61,7 +61,7 @@ export const saveSection2 = async (req, res, next) => {
         reqDetails.created_by = loginUserId;
       } else {
         reqDetails.updated_at= await customDateTimeHelper.getCurrentDateTime();
-        reqDetails.updated_by=- loginUserId;
+        reqDetails.updated_by= loginUserId;
       }
       const [resInfo] = await model.siteSetting.update(reqDetails, {
         where: condition,

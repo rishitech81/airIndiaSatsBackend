@@ -46,6 +46,15 @@ awardRouter.post(
   adminController.awardController.deleteAward,
 );
 
+awardRouter.post(
+  "/delete/image",
+  validateApiKey,
+  validateAccessToken,
+  ///userAdminAccessControl(["user_management.delete"]),
+  adminValidation.awardValidation.deleteAwardImage,
+  adminController.awardController.deleteAwardImage,
+);
+
 
 awardRouter.post(
   "/edit",

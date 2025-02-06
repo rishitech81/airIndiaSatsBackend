@@ -30,7 +30,7 @@ export const editAward = async (req, res, next) => {
     
     // check for award id existance in table
     const isExistsRecord = await model.award.findOne({
-      attributes: ["id",'title',"slug_name", "created_by"],
+      attributes: ["id",'award_title',"slug_name", "created_by"],
       where: {
         id: awardId,
       },
@@ -46,7 +46,7 @@ export const editAward = async (req, res, next) => {
     let slugName = "";
     let rslug = reqBody.title;
     let regenarate = false;
-    if(isExistsRecord.title!=rslug){
+    if(isExistsRecord.award_title!=rslug){
       while (whl) {
         const generatedSlug = await generalHelper.generateSlugName(rslug, regenarate);
         // check for slug name existance in award table
@@ -119,6 +119,7 @@ export const editAward = async (req, res, next) => {
       throw StatusError.badRequest(res.__("SomeThingWentWrong"));
     }
   } catch (error) {
+    console.log(error);
     if(req.file)
       customFileHelper.customFileUnlink(fs,req.file.path);
     next(error);

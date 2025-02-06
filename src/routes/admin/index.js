@@ -10,6 +10,7 @@ import { siteRouter } from "./site.js";
 import { newsRouter } from "./news.js";
 import { faqRouter } from "./faq.js";
 import { homeRouter } from "./home.js";
+import { awardRouter } from "./award.js";
 
 const v1AdminRouter = Router();
 // All routes go here
@@ -24,5 +25,6 @@ v1AdminRouter.use("/dashboard", dashboardRouter);
 v1AdminRouter.use("/news", newsRouter);  
 v1AdminRouter.use("/faq", faqRouter);  
 v1AdminRouter.use("/home", homeRouter);  
+v1AdminRouter.use("/award", awardRouter);  
 
 export { v1AdminRouter };

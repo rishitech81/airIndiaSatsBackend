@@ -21,16 +21,6 @@
             "default":""
         }
     },
-    "type": {
-        "name": "type",
-        "in":"query",
-        "required":false,
-        "description": "type which type list you want, type value must taken from type list api",
-        "schema": {
-            "type": "string",
-            "example":"announcement/news/notice/event"
-        }
-    },
     "name": {
         "name": "name",
         "in":"query",
@@ -44,7 +34,7 @@
         "name": "search_date_type",
         "in":"query",
         "required":false,
-        "description": "search_date_type which date you want to search. valid values are created_date/published_date. if you put date then it is mandatary",
+        "description": "search_date_type which date you want to search. valid values are created_date. if you put date then it is mandatary",
         "schema": {
             "type": "string"
         }
@@ -87,7 +77,7 @@
         "description": "sort_by which sort_by list you want",
         "schema": {
             "type": "string",
-            "example":"type/created_at",
+            "example":"created_at",
             "default":""
         }
     }

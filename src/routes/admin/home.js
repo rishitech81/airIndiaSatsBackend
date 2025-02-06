@@ -38,6 +38,15 @@ homeRouter.get(
   adminController.homeController.sectionDetails3,
 );
 
+homeRouter.get(
+  "/award-certificate/info",
+  validateApiKey,
+  validateAccessToken,
+  //userAdminAccessControl(["user_management.list"]),
+  //adminValidation.homeValidation.sectionDetails1,
+  adminController.homeController.awardCertification,
+);
+
 // newsRouter.get(
 //   "/type",
 //   validateApiKey,
@@ -93,6 +102,15 @@ homeRouter.post(
   customFileHelper.customFileUpload(homeFileUpload.single("file")),
   adminValidation.homeValidation.saveSection3,
   adminController.homeController.saveSection3,
+);
+
+homeRouter.post(
+  "/award-certificate/save",
+  validateApiKey,
+  validateAccessToken,
+  //userAdminAccessControl(["user_management.update"]),
+  adminValidation.homeValidation.saveAwardCertification,
+  adminController.homeController.saveAwardCertification,
 );
 
 // newsRouter.post(

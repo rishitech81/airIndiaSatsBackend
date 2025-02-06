@@ -26,4 +26,12 @@ siteRouter.get(
   adminController.faqController.faqCategoryList,
 );
 
+siteRouter.get(
+  "/award-list",
+  validateApiKey,
+  validateAccessToken,
+  //userAdminAccessControl(["user_management.list"]),
+  adminController.homeController.awardList,
+);
+
 export { siteRouter };

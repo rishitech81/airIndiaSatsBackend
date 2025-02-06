@@ -1,0 +1,13 @@
+{
+    "search_name": {
+        "name": "search_name",
+        "in":"query",
+        "required":false,
+        "description": "search name which details you want",
+        "schema": {
+            "type": "string",
+            "example":"",
+            "default":""
+        }
+    }
+}

@@ -1,0 +1,60 @@
+{
+    "description": "An object defining our schema for this request",
+    "content": {
+      "multipart/form-data": {
+        "schema": {
+          "required": ["title","description","status"],
+          "type": "object",
+          "properties":{
+            "title": {
+              "type": "string",
+              "example":""
+            },
+            "description": {
+              "type": "string",
+              "example":""
+            },
+            "website_link": {
+              "type": "string"
+            },
+            "status": {
+              "type": "string",
+              "example":"active/inactive"
+            },
+            "file": {
+              "type": "string",
+              "format":"binary"
+            }
+          }
+        }
+      },
+      "application/x-www-form-urlencoded": {
+        "schema": {
+            "required": ["title","description","status"],
+            "type": "object",
+            "properties":{
+                "title": {
+                  "type": "string",
+                  "example":""
+                },
+                "description": {
+                  "type": "string",
+                  "example":""
+                },
+                "website_link": {
+                  "type": "string"
+                },
+                "status": {
+                  "type": "string",
+                  "example":"active/inactive"
+                },
+                "file": {
+                  "type": "string",
+                  "format":"binary"
+                }
+            }
+        }
+      }  
+    },
+    "required": true
+}

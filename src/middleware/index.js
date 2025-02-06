@@ -17,5 +17,6 @@ export {
   userAdminAccessControl,
   //imageUpload,
   newsFileUpload,
-  homeFileUpload
+  homeFileUpload,
+  awardFileUpload
 };

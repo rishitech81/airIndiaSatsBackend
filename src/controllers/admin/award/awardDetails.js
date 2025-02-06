@@ -46,13 +46,15 @@ export const awardDetails = async (req, res, next) => {
     ];
 
     resultData = await model.award.findOne({
-      //attributes: attributes,
+      attributes: attributes,
       include: includeQuery,
       where: condition,
     });
 
     if (resultData && resultData.dataValues && resultData.dataValues.awardImages) {
       resultData.dataValues.award_images = resultData.dataValues.awardImages;
+      if (resultData.dataValues.awardImages)
+        delete resultData.dataValues.awardImages;
     }
 
     res.ok(resultData ? resultData : {});
