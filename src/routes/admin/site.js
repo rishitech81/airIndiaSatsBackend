@@ -34,4 +34,12 @@ siteRouter.get(
   adminController.homeController.awardList,
 );
 
+siteRouter.get(
+  "/blog-list",
+  validateApiKey,
+  validateAccessToken,
+  //userAdminAccessControl(["user_management.list"]),
+  adminController.homeController.blogList,
+);
+
 export { siteRouter };

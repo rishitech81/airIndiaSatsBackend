@@ -19,7 +19,7 @@ export const blogDetails = async (req, res, next) => {
       where: {
         key_name: "home.blog",
       },
-      attributes: ["setting_value"],
+      attributes: ["id","setting_value"],
     });
     let getBlog = [];
     if(getSetBlog && JSON.parse(getSetBlog.setting_value).length>0){
@@ -48,16 +48,17 @@ export const blogDetails = async (req, res, next) => {
         order: [["id", "desc"]],
         limit:3
       });
+    } else {
+
     }
     if(getBlog && getBlog.length>0) {
-      
       getBlog = getBlog.map((record) => {
         record.dataValues.blog_images = record.dataValues.blogImages.length>0?record.dataValues.blogImages:[];
         delete record.dataValues.blogImages;
         return record;
       });
      
-      res.ok({results:getBlog});
+      res.ok({setting_id:!getSetBlog.id?"":getSetBlog.id,results:getBlog});
     } else {
       throw StatusError.notFound(res.__("data not found"));
     }

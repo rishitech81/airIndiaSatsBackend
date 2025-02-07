@@ -47,14 +47,14 @@ homeRouter.get(
   adminController.homeController.awardCertification,
 );
 
-// homeRouter.get(
-//   "/success-story/info",
-//   validateApiKey,
-//   validateAccessToken,
-//   //userAdminAccessControl(["user_management.list"]),
-//   //adminValidation.homeValidation.sectionDetails1,
-//   adminController.homeController.blogDetails,
-// );
+homeRouter.get(
+  "/success-story/info",
+  validateApiKey,
+  validateAccessToken,
+  //userAdminAccessControl(["user_management.list"]),
+  //adminValidation.homeValidation.sectionDetails1,
+  adminController.homeController.blogDetails,
+);
 
 // newsRouter.get(
 //   "/type",
@@ -122,14 +122,14 @@ homeRouter.post(
   adminController.homeController.saveAwardCertification,
 );
 
-// homeRouter.post(
-//   "/success-story/save",
-//   validateApiKey,
-//   validateAccessToken,
-//   //userAdminAccessControl(["user_management.update"]),
-//   adminValidation.homeValidation.saveBlog,
-//   adminController.homeController.saveBlog,
-// );
+homeRouter.post(
+  "/success-story/save",
+  validateApiKey,
+  validateAccessToken,
+  //userAdminAccessControl(["user_management.update"]),
+  adminValidation.homeValidation.saveBlog,
+  adminController.homeController.saveBlog,
+);
 
 // newsRouter.post(
 //   "/add",

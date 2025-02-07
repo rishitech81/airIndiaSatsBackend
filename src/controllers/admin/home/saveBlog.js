@@ -2,7 +2,6 @@ import model from "../../../models/index.js";
 import { customDateTimeHelper, generalHelper, customFileHelper} from "../../../helpers/index.js";
 import { StatusError, envs } from "../../../config/index.js";
 import { Op } from "sequelize";
-import fs from "fs";
 
 /**
  * saveBlog
@@ -15,9 +14,6 @@ export const saveBlog = async (req, res, next) => {
       const loginUserId = req.userDetails.userId;
       const setId = reqBody.id ? reqBody.id : "";      
       let condition =  {
-        key_name: 'home.blog'
-      };
-      let conditionA =  {
         key_name: 'home.blog'
       };
       if(setId) {
@@ -43,10 +39,10 @@ export const saveBlog = async (req, res, next) => {
       
       // add details
       let reqDetails = {
-        setting_value: JSON.stringify(tificate: reqBody.certificate??""}),
+        setting_value: reqBody.blogs && reqBody.blogs.length>0?JSON.stringify(reqBody.blogs):null,
       };
       if (!isExists && !setId) {
-        reqDetails.key_name ='home.page.awards_certificates';
+        reqDetails.key_name ='home.blog';
         reqDetails.created_at = await customDateTimeHelper.getCurrentDateTime();
         reqDetails.created_by = loginUserId;
       } else {
@@ -57,21 +53,6 @@ export const saveBlog = async (req, res, next) => {
         where: condition,
       });
     if(resInfo>0){
-      // check for settings id existance in table
-      const isExistsA = await model.siteSetting.findOne({
-        where: conditionA,
-      });
-      if(isExistsA){
-        let reqDetailsA = {
-          setting_value: reqBody.awards?JSON.stringify(reqBody.awards):null,
-        };
-        reqDetailsA.updated_at= await customDateTimeHelper.getCurrentDateTime();
-        reqDetailsA.updated_by= loginUserId;
-        
-        const [resInfoA] = await model.siteSetting.update(reqDetailsA, {
-          where: conditionA,
-        });
-      }
       res.ok({
         message: res.__("success"),
       });

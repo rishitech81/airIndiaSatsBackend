@@ -4,5 +4,6 @@ import { saveSection2 } from "./saveSection2.js";
 import { saveSection3 } from "./saveSection3.js";
 import { saveAwardCertification } from "./saveAwardCertification.js";
 import { awardList } from "./awardList.js";
+import { saveBlog } from "./saveBlog.js";
 
-export {saveSection1, sectionDetails1, saveSection2, saveSection3, saveAwardCertification, awardList };
+export {saveSection1, sectionDetails1, saveSection2, saveSection3, saveAwardCertification, awardList, saveBlog };
