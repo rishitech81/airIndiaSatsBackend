@@ -41,6 +41,10 @@ export default (sequelize, DataTypes) => {
         type: DataTypes.INTEGER,
         defaultValue: 0,
       },
+      website_link: {
+        type: DataTypes.TEXT
+      },
+      published_at: DataTypes.DATE,
       status: {
         type:DataTypes.ENUM("active","inactive"),
         allowNull:false,

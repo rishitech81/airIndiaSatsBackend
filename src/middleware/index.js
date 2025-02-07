@@ -8,6 +8,7 @@ import { awardFileUpload } from "./awardFileUpload.js";
 import { serviceFileUpload } from "./serviceFileUpload.js";
 import { newsFileUpload } from "./newsFileUpload.js";
 import { homeFileUpload } from "./homeFileUpload.js";
+import { blogFileUpload } from "./blogFileUpload.js";
 
 export {
   validateAccessToken,
@@ -19,5 +20,6 @@ export {
   newsFileUpload,
   homeFileUpload,
   awardFileUpload,
-  serviceFileUpload
+  serviceFileUpload,
+  blogFileUpload
 };

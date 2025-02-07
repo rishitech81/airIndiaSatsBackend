@@ -12,9 +12,10 @@ import * as faqController from "./faq/index.js";
 import * as faqCategoryController from "./faqCategory/index.js";
 import * as homeController from "./home/index.js";
 import * as awardController from "./award/index.js";
+import * as blogController from "./blog/index.js";
 
 export { 
     authController, user, setting, menuController, serviceController, certificateController, 
     dashboardController, newsController, cmsController, myProfileController, faqController,
-    faqCategoryController, homeController, awardController
+    faqCategoryController, homeController, awardController, blogController
 };

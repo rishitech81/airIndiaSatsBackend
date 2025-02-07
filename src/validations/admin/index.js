@@ -11,6 +11,7 @@ import * as faqValidation from "../admin/faq/index.js";
 import * as faqCategoryValidation from "../admin/faqCategory/index.js";
 import * as homeValidation from "../admin/home/index.js";
 import * as awardValidation from "../admin/award/index.js";
+import * as blogValidation from "../admin/blog/index.js";
 
 export {
   userValidation,
@@ -25,5 +26,6 @@ export {
   faqValidation,
   faqCategoryValidation,
   homeValidation,
-  awardValidation
+  awardValidation,
+  blogValidation
 };
