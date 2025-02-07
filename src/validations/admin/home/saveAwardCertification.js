@@ -1,6 +1,4 @@
 import { celebrate, Joi } from "celebrate";
-import { validationHelper } from "../../../helpers/index.js";
-import award from "../../../models/award.js";
 
 export const saveAwardCertification = celebrate({
   body: Joi.object({

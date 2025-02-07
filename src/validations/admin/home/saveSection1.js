@@ -1,5 +1,4 @@
 import { celebrate, Joi } from "celebrate";
-import { validationHelper } from "../../../helpers/index.js";
 
 export const saveSection1 = celebrate({
   body: Joi.object({
