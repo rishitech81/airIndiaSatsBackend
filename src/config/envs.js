@@ -57,5 +57,5 @@ export const envs = {
     USER: process.env.SWAGGER_API_USER || "",
     PASSWORD: process.env.SWAGGER_API_PASSWORD || "",
   },
-  IS_HTTPS: !process.env.IS_HTTPS?false:process.env.IS_HTTPS
+  IS_HTTPS:!process.env.IS_HTTPS?false:process.env.IS_HTTPS
 };
