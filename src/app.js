@@ -1,6 +1,7 @@
 import express from "express";
 import bearerToken from "express-bearer-token";
 import path, { resolve, dirname } from "path";
+import fs from "fs";
 import { v1Router, v1AdminRouter } from "./routes/index.js";
 import i18n from "i18n";
 import swaggerUi from "swagger-ui-express";
@@ -18,6 +19,7 @@ import { createServer } from "http";
 import { schedulers } from "./controllers/cronJobs/index.js";
 import basicAuth from "express-basic-auth";
 import { envs } from "./config/index.js";
+import { createServer as createServers } from "https";
 
 const app = express();
 
@@ -123,6 +125,15 @@ schedulers();
 /**
  * Establish Socket.io Connection
  */
-const httpServer = createServer(app);
+let httpServer;
+if(!envs.IS_HTTPS){
+  httpServer = createServer(app);
+} else {
+  const sslOptions = {
+    key: fs.readFileSync('server.key'),
+    cert: fs.readFileSync('server.cert')
+  };
+  httpServer = createServers(sslOptions, app);
+}
 
 export default httpServer;

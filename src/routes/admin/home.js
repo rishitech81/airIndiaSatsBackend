@@ -47,6 +47,15 @@ homeRouter.get(
   adminController.homeController.awardCertification,
 );
 
+// homeRouter.get(
+//   "/success-story/info",
+//   validateApiKey,
+//   validateAccessToken,
+//   //userAdminAccessControl(["user_management.list"]),
+//   //adminValidation.homeValidation.sectionDetails1,
+//   adminController.homeController.blogDetails,
+// );
+
 // newsRouter.get(
 //   "/type",
 //   validateApiKey,
@@ -112,6 +121,15 @@ homeRouter.post(
   adminValidation.homeValidation.saveAwardCertification,
   adminController.homeController.saveAwardCertification,
 );
+
+// homeRouter.post(
+//   "/success-story/save",
+//   validateApiKey,
+//   validateAccessToken,
+//   //userAdminAccessControl(["user_management.update"]),
+//   adminValidation.homeValidation.saveBlog,
+//   adminController.homeController.saveBlog,
+// );
 
 // newsRouter.post(
 //   "/add",
