@@ -131,7 +131,7 @@ if(!envs.IS_HTTPS){
 } else {
   const sslOptions = {
     key: fs.readFileSync('server.key'),
-    cert: fs.readFileSync('server.cert')
+    cert: fs.readFileSync('server.crt')
   };
   httpServer = createServers(sslOptions, app);
 }
