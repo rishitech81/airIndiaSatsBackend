@@ -94,6 +94,15 @@ homeRouter.post(
 );
 
 homeRouter.post(
+  "/section/delete/hero",
+  validateApiKey,
+  validateAccessToken,
+  //userAdminAccessControl(["user_management.update"]),
+  adminValidation.homeValidation.deleteHeroSection,
+  adminController.homeController.deleteHeroSection,
+);
+
+homeRouter.post(
   "/section/save/about-anctpl",
   validateApiKey,
   validateAccessToken,

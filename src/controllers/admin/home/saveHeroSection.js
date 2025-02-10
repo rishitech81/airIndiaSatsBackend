@@ -55,7 +55,7 @@ export const saveHeroSection = async (req, res, next) => {
       let oldDataRes = [];
       if(isExists){
         const oldData = isExists.setting_value?JSON.parse(isExists.setting_value):[];
-        if(oldData && oldData[oldData.length-1].id){
+        if(oldData && oldData.length>0 && oldData[oldData.length-1].id){
           inx = inx+1;
         }
         oldDataRes = oldData;
