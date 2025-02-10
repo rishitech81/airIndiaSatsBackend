@@ -14,19 +14,26 @@ export const saveHeroSection = async (req, res, next) => {
       const reqBody = req.body;
       const loginUserId = req.userDetails.userId;
       const setId = reqBody.id ? reqBody.id : "";
+      const setnId = reqBody.setting_id ? reqBody.setting_id : "";
       let fileLocation = "";
       let fileName = "";
+      let fileType = "image";
       if (req.file) {
         const fileDetails = req.file;
         fileName = fileDetails.filename ? fileDetails.filename : "";
+        if (fileDetails.mimetype && fileDetails.mimetype.startsWith("image/")) {
+          fileType = "image";
+        } else if(fileDetails.mimetype && fileDetails.mimetype.startsWith("video/")){
+          fileType = "video";
+        }
         fileLocation = fileDetails.destination ? fileDetails.destination+'/'+fileName : "";
       }
-      
+
       let condition =  {
         key_name: 'home.page.landing_info'
       };
-      if(setId) {
-        condition.id = setId;
+      if(setnId) {
+        condition.id = setnId;
         // if(req.file.path)
         //   customFileHelper.customFileUnlink(fs,req.file.path);
         // throw StatusError.badRequest(res.__("Invalid id"));
@@ -37,24 +44,43 @@ export const saveHeroSection = async (req, res, next) => {
         where: condition,
       });
 
-      if (!isExists && setId) {
+      if (!isExists && setnId) {
         if(req.file.path)
           customFileHelper.customFileUnlink(fs,req.file.path);
         throw StatusError.badRequest(res.__("Invalid id"));
         
       }
-      let oldImag = "";
+      let oldImag ="";
+      let inx = 1;
+      let oldDataRes = [];
       if(isExists){
-        const oldData = isExists.setting_value?JSON.parse(isExists.setting_value):"";
-        if(oldData[0].file_path){
-          oldImag = oldData[0].file_path??"";
+        const oldData = isExists.setting_value?JSON.parse(isExists.setting_value):[];
+        if(oldData && oldData.length[oldData.length-1].id){
+          inx = inx+1;
         }
+        oldDataRes = oldData;
+        // oldData.map((rec)=>{
+
+        // });
+        // if(oldData[0].file_path){
+        //   oldImag = oldData[0].file_path??"";
+        // }
+      }
+      if(!setnId && !setId){
+        oldDataRes.push({id:inx, heading_text_1: reqBody.hero_sec_main_heading??"", heading_text_2: reqBody.hero_sec_sub_heading??"", file_path: fileLocation?fileLocation:"", file_type: fileType});
+      } else {
+        oldDataRes = oldDataRes.map((rec)=>{
+          if(rec.id == setId && rec.file_path && fileLocation){
+            oldImag = rec.file_path;
+          }
+          return rec.id == setId? {id:inx, heading_text_1: reqBody.hero_sec_main_heading??"", heading_text_2: reqBody.hero_sec_sub_heading??"", file_path: fileLocation?fileLocation:rec.file_path, file_type: fileLocation?fileType:rec.file_type}:rec;
+        });
       }
       // add details
       let reqDetails = {
-        setting_value: JSON.stringify([{heading_text_1: reqBody.hero_sec_main_heading??"", heading_text_2: reqBody.hero_sec_sub_heading??"", file_path: fileLocation?fileLocation:oldImag, file_type: "image"}]),
+        setting_value: JSON.stringify(oldDataRes),
       };
-      if (!isExists && !setId) {
+      if (!isExists && !setnId) {
         reqDetails.key_name ='home.page.landing_info';
         reqDetails.created_at = await customDateTimeHelper.getCurrentDateTime();
         reqDetails.created_by = loginUserId;

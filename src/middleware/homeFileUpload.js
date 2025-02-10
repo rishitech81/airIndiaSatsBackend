@@ -17,6 +17,10 @@ const storage = multer.diskStorage({
       file.mimetype === "image/gif"
     ) {
       directory = UPLOADS_PATH.HOME_IAMGE;
+    } else if (
+      file.mimetype === "video/mp4"
+    ) {
+      directory = UPLOADS_PATH.HOME_VIDEO;
     } else {
       directory = UPLOADS_PATH.HOME;
     }
@@ -37,7 +41,8 @@ const fileFilter = (req, file, cb) => {
     file.mimetype === "image/jpg" ||
     file.mimetype === "image/jpeg" ||
     file.mimetype === "image/png" ||
-    file.mimetype === "image/gif"
+    file.mimetype === "image/gif" ||
+    file.mimetype === "video/mp4"
   ) {
     cb(null, true);
   } else {

@@ -24,7 +24,12 @@ export const home = async (req, res, next) => {
           let pVa = row.setting_value?JSON.parse(row.setting_value):"";
           if(row.key_name=='home.page.landing_info'){
             if(pVa && pVa.length>0){
-              pVa[0].file_path = pVa[0].file_path.replace(`public/uploads/`,`${envs.apiBaseUrl}api/v1/public/`);
+              pVa = pVa.map((record)=>{
+                //console.log(record);
+                record.file_path = record.file_path.replace(`public/uploads/`,`${envs.apiBaseUrl}api/v1/public/`);
+                return record;
+              });
+              //pVa[0].file_path = pVa[0].file_path.replace(`public/uploads/`,`${envs.apiBaseUrl}api/v1/public/`);
             }
             //data[row.key_name.replace(keyName,'')] = pVa;
           } 
