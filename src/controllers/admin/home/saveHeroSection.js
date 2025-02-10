@@ -55,7 +55,7 @@ export const saveHeroSection = async (req, res, next) => {
       let oldDataRes = [];
       if(isExists){
         const oldData = isExists.setting_value?JSON.parse(isExists.setting_value):[];
-        if(oldData && oldData.length[oldData.length-1].id){
+        if(oldData && oldData[oldData.length-1].id){
           inx = inx+1;
         }
         oldDataRes = oldData;
@@ -73,7 +73,7 @@ export const saveHeroSection = async (req, res, next) => {
           if(rec.id == setId && rec.file_path && fileLocation){
             oldImag = rec.file_path;
           }
-          return rec.id == setId? {id:inx, heading_text_1: reqBody.hero_sec_main_heading??"", heading_text_2: reqBody.hero_sec_sub_heading??"", file_path: fileLocation?fileLocation:rec.file_path, file_type: fileLocation?fileType:rec.file_type}:rec;
+          return rec.id == setId? {id:rec.id, heading_text_1: reqBody.hero_sec_main_heading??"", heading_text_2: reqBody.hero_sec_sub_heading??"", file_path: fileLocation?fileLocation:rec.file_path, file_type: fileLocation?fileType:rec.file_type}:rec;
         });
       }
       // add details
