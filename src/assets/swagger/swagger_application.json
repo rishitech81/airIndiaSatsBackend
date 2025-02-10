@@ -2127,8 +2127,8 @@
     "/home/blog": {
       "get": {
         "tags": ["Site:Home"],
-        "summary": "Site Home Page Blog Details: Validate Credentials:Home Page Blog Detail",
-        "description": "Used for get the home page blog details at the front end",
+        "summary": "Site Home Page Success Story Details: Validate Credentials:Home Page Success Story Detail",
+        "description": "Used for get the home page success story details at the front end",
         "parameters": [
         ],
         "requestBody": {
@@ -5249,11 +5249,11 @@
         "x-codegen-request-body-name": "body"
       }
     },
-    "/home/success-story/info": {
+    "/home/section/info/success-story": {
       "get": {
         "tags": ["Admin:Home"],
-        "summary": "Admin Home Blog Details: Validate Credentials: Home Blog Detail",
-        "description": "Used for get the home blog details at admin panel",
+        "summary": "Admin Home Success Story Details: Validate Credentials: Home Success Story Detail",
+        "description": "Used for get the home success story details at admin panel",
         "parameters": [
         ],
         "requestBody": {
@@ -5321,11 +5321,11 @@
         "x-codegen-request-body-name": "body"
       }
     },
-    "/home/success-story/save": {
+    "/home/section/save/success-story": {
       "post": {
         "tags": ["Admin:Home"],
-        "summary": "Admin Home Blog Edit: Validate Credentials: Home Blog Edit",
-        "description": "Used for edit the home blog details at admin panel",
+        "summary": "Admin Home Success Story Edit: Validate Credentials: Home Success Story Edit",
+        "description": "Used for edit the home success story details at admin panel",
         "parameters": [
         ],
         "requestBody": {
