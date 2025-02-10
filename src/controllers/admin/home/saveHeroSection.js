@@ -45,7 +45,7 @@ export const saveHeroSection = async (req, res, next) => {
       });
 
       if (!isExists && setnId) {
-        if(req.file.path)
+        if(req.file && req.file.path)
           customFileHelper.customFileUnlink(fs,req.file.path);
         throw StatusError.badRequest(res.__("Invalid id"));
         
@@ -92,19 +92,19 @@ export const saveHeroSection = async (req, res, next) => {
         where: condition,
       });
     if(resInfo>0){
-      if(req.file.path && oldImag)
+      if(req.file && req.file.path && oldImag)
         customFileHelper.customFileUnlink(fs,oldImag);
       res.ok({
         message: res.__("success"),
       });
     } else {
-      if(req.file.path)
+      if(req.file && req.file.path)
         customFileHelper.customFileUnlink(fs,req.file.path);
       throw StatusError.badRequest(res.__("SomeThingWentWrong"));
     }
   } catch (error) {
     console.log(error);
-    if(req.file)
+    if(req.file && req.file.path)
       customFileHelper.customFileUnlink(fs,req.file.path);
     next(error);
   }
