@@ -12,7 +12,7 @@ export const blogList = async (req, res, next) => {
     if(reqBody.search_name){
       condition.blog_title = { [Op.like]: `%${reqBody.search_name}%` };
     }
-    const list = await model.award.findAll({
+    const list = await model.blog.findAll({
       attributes: ["id","uuid","blog_title","blog_short_description"],
       where: condition,
       order: [["id", "desc"]],
