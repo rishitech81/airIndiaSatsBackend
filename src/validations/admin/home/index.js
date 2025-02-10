@@ -1,9 +1,9 @@
-import { saveSection1 } from "./saveSection1.js";
-import { sectionDetails1 } from "./sectionDetails1.js";
-import { saveSection2 } from "./saveSection2.js";
-import { saveSection3 } from "./saveSection3.js";
+import { saveHeroSection } from "./saveHeroSection.js";
+import { heroSectionDetails } from "./heroSectionDetails.js";
+import { saveAboutAnctpl } from "./saveAboutAnctpl.js";
+import { saveMoreAboutAnctpl } from "./saveMoreAboutAnctpl.js";
 import { saveAwardCertification } from "./saveAwardCertification.js";
 import { awardList } from "./awardList.js";
 import { saveBlog } from "./saveBlog.js";
 
-export {saveSection1, sectionDetails1, saveSection2, saveSection3, saveAwardCertification, awardList, saveBlog };
+export {saveHeroSection, heroSectionDetails, saveAboutAnctpl, saveMoreAboutAnctpl, saveAwardCertification, awardList, saveBlog };

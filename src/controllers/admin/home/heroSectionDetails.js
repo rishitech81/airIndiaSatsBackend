@@ -3,11 +3,11 @@ import { Sequelize, Op, col } from "sequelize";
 import { StatusError, envs } from "../../../config/index.js";
 
 /**
- * sectionDetails1
+ * heroSectionDetails
  * @param req
  * @param res
  */
-export const sectionDetails1 = async (req, res, next) => {
+export const heroSectionDetails = async (req, res, next) => {
   try {
     //const reqBody = req.params;
     //const setId = reqBody.id ? reqBody.id : "";

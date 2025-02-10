@@ -1,6 +1,6 @@
 import { celebrate, Joi } from "celebrate";
 
-export const saveSection2 = celebrate({
+export const saveAboutAnctpl = celebrate({
   body: Joi.object({
     id: Joi.number().optional(),
     homeSec2_main_heading: Joi.string().optional(),

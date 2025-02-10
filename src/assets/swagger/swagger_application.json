@@ -3893,11 +3893,11 @@
         "x-codegen-request-body-name": "body"
       }
     },
-    "/home/section/info/sec_1": {
+    "/home/section/info/hero": {
       "get": {
         "tags": ["Admin:Home"],
-        "summary": "Admin Home Section 1 Details: Validate Credentials: Home Section1 Detail",
-        "description": "Used for get the home section 1 details at admin panel",
+        "summary": "Admin Home Hero Section Details: Validate Credentials: Home Hero Section Detail",
+        "description": "Used for get the home hero section details at admin panel",
         "parameters": [
         ],
         "requestBody": {
@@ -3965,15 +3965,15 @@
         "x-codegen-request-body-name": "body"
       }
     },
-    "/home/section/save/sec_1": {
+    "/home/section/save/hero": {
       "post": {
         "tags": ["Admin:Home"],
-        "summary": "Admin Home Section 1 Edit: Validate Credentials: Home Section 1 Edit",
-        "description": "Used for edit the home section 1 details at admin panel",
+        "summary": "Admin Home Hero Section Edit: Validate Credentials: Home Hero Section Edit",
+        "description": "Used for edit the home hero section details at admin panel",
         "parameters": [
         ],
         "requestBody": {
-          "$ref":"./resources/admin/home/saveSection1.json"
+          "$ref":"./resources/admin/home/saveHeroSection.json"
         },
         "responses": {
           "200": {
@@ -4031,11 +4031,11 @@
         "x-codegen-request-body-name": "body"
       }
     },
-    "/home/section/info/sec_2": {
+    "/home/section/info/about-anctpl": {
       "get": {
         "tags": ["Admin:Home"],
-        "summary": "Admin Home Section 2 Details: Validate Credentials: Home Section 2 Detail",
-        "description": "Used for get the home section 2 details at admin panel",
+        "summary": "Admin Home About ANCTPL Section Details: Validate Credentials: Home About ANCTPL Section Detail",
+        "description": "Used for get the home about ANCTPL section details at admin panel",
         "parameters": [
         ],
         "requestBody": {
@@ -4103,15 +4103,15 @@
         "x-codegen-request-body-name": "body"
       }
     },
-    "/home/section/save/sec_2": {
+    "/home/section/save/about-anctpl": {
       "post": {
         "tags": ["Admin:Home"],
-        "summary": "Admin Home Section 2 Edit: Validate Credentials: Home Section 2 Edit",
-        "description": "Used for edit the home section 2 details at admin panel",
+        "summary": "Admin Home About ANCTPL Section Edit: Validate Credentials: Home About ANCTPL Section Edit",
+        "description": "Used for edit the home about ANCTPL section details at admin panel",
         "parameters": [
         ],
         "requestBody": {
-          "$ref":"./resources/admin/home/saveSection2.json"
+          "$ref":"./resources/admin/home/saveAboutAnctpl.json"
         },
         "responses": {
           "200": {
@@ -4169,11 +4169,11 @@
         "x-codegen-request-body-name": "body"
       }
     },
-    "/home/section/info/sec_3": {
+    "/home/section/info/more-about-anctpl": {
       "get": {
         "tags": ["Admin:Home"],
-        "summary": "Admin Home Section 3 Details: Validate Credentials: Home Section 3 Detail",
-        "description": "Used for get the home section 3 details at admin panel",
+        "summary": "Admin Home More About ANCTPL Section Details: Validate Credentials: Home More About ANCTPL Section Detail",
+        "description": "Used for get the home more about ANCTPL section details at admin panel",
         "parameters": [
         ],
         "requestBody": {
@@ -4241,15 +4241,15 @@
         "x-codegen-request-body-name": "body"
       }
     },
-    "/home/section/save/sec_3": {
+    "/home/section/save/more-about-anctpl": {
       "post": {
         "tags": ["Admin:Home"],
-        "summary": "Admin Home Section 3 Edit: Validate Credentials: Home Section 3 Edit",
-        "description": "Used for edit the home section 3 details at admin panel",
+        "summary": "Admin Home More About ANCTPL Section Edit: Validate Credentials: Home More About ANCTPL Section Edit",
+        "description": "Used for edit the home more about ANCTPL section details at admin panel",
         "parameters": [
         ],
         "requestBody": {
-          "$ref":"./resources/admin/home/saveSection3.json"
+          "$ref":"./resources/admin/home/saveMoreAboutAnctpl.json"
         },
         "responses": {
           "200": {

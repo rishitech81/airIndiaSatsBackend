@@ -12,30 +12,30 @@ import { customFileHelper } from "../../helpers/index.js";
 const homeRouter = Router();
 
 homeRouter.get(
-  "/section/info/sec_1",
+  "/section/info/hero",
   validateApiKey,
   validateAccessToken,
   //userAdminAccessControl(["user_management.list"]),
   //adminValidation.homeValidation.sectionDetails1,
-  adminController.homeController.sectionDetails1,
+  adminController.homeController.heroSectionDetails,
 );
 
 homeRouter.get(
-  "/section/info/sec_2",
+  "/section/info/about-anctpl",
   validateApiKey,
   validateAccessToken,
   //userAdminAccessControl(["user_management.list"]),
   //adminValidation.homeValidation.sectionDetails1,
-  adminController.homeController.sectionDetails2,
+  adminController.homeController.aboutAnctplDetails,
 );
 
 homeRouter.get(
-  "/section/info/sec_3",
+  "/section/info/more-about-anctpl",
   validateApiKey,
   validateAccessToken,
   //userAdminAccessControl(["user_management.list"]),
   //adminValidation.homeValidation.sectionDetails1,
-  adminController.homeController.sectionDetails3,
+  adminController.homeController.moreAboutAnctplDetails,
 );
 
 homeRouter.get(
@@ -84,33 +84,33 @@ homeRouter.get(
 
 
 homeRouter.post(
-  "/section/save/sec_1",
+  "/section/save/hero",
   validateApiKey,
   validateAccessToken,
   //userAdminAccessControl(["user_management.update"]),
   customFileHelper.customFileUpload(homeFileUpload.single("file")),
-  adminValidation.homeValidation.saveSection1,
-  adminController.homeController.saveSection1,
+  adminValidation.homeValidation.saveHeroSection,
+  adminController.homeController.saveHeroSection,
 );
 
 homeRouter.post(
-  "/section/save/sec_2",
+  "/section/save/about-anctpl",
   validateApiKey,
   validateAccessToken,
   //userAdminAccessControl(["user_management.update"]),
   customFileHelper.customFileUpload(homeFileUpload.single("file")),
-  adminValidation.homeValidation.saveSection2,
-  adminController.homeController.saveSection2,
+  adminValidation.homeValidation.saveAboutAnctpl,
+  adminController.homeController.saveAboutAnctpl,
 );
 
 homeRouter.post(
-  "/section/save/sec_3",
+  "/section/save/more-about-anctpl",
   validateApiKey,
   validateAccessToken,
   //userAdminAccessControl(["user_management.update"]),
   customFileHelper.customFileUpload(homeFileUpload.single("file")),
-  adminValidation.homeValidation.saveSection3,
-  adminController.homeController.saveSection3,
+  adminValidation.homeValidation.saveMoreAboutAnctpl,
+  adminController.homeController.saveMoreAboutAnctpl,
 );
 
 homeRouter.post(

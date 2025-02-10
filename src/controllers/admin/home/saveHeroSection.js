@@ -5,11 +5,11 @@ import { Op } from "sequelize";
 import fs from "fs";
 
 /**
- * saveSection1
+ * saveHeroSection
  * @param req
  * @param res
  */
-export const saveSection1 = async (req, res, next) => {
+export const saveHeroSection = async (req, res, next) => {
   try {
       const reqBody = req.body;
       const loginUserId = req.userDetails.userId;
