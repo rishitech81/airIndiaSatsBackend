@@ -39,7 +39,7 @@ homeRouter.get(
 );
 
 homeRouter.get(
-  "/award-certificate/info",
+  "/section/info/award-certificate",
   validateApiKey,
   validateAccessToken,
   //userAdminAccessControl(["user_management.list"]),
@@ -48,7 +48,7 @@ homeRouter.get(
 );
 
 homeRouter.get(
-  "/success-story/info",
+  "/section/info/success-story",
   validateApiKey,
   validateAccessToken,
   //userAdminAccessControl(["user_management.list"]),
@@ -114,7 +114,7 @@ homeRouter.post(
 );
 
 homeRouter.post(
-  "/award-certificate/save",
+  "/section/save/award-certificate",
   validateApiKey,
   validateAccessToken,
   //userAdminAccessControl(["user_management.update"]),
@@ -123,7 +123,7 @@ homeRouter.post(
 );
 
 homeRouter.post(
-  "/success-story/save",
+  "/section/save/success-story",
   validateApiKey,
   validateAccessToken,
   //userAdminAccessControl(["user_management.update"]),

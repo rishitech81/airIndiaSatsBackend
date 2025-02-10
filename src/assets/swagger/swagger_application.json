@@ -4742,7 +4742,7 @@
         "x-codegen-request-body-name": "body"
       }
     },
-    "/home/award-certificate/info": {
+    "/home/section/info/award-certificate": {
       "get": {
         "tags": ["Admin:Home"],
         "summary": "Admin Home Media Section Details: Validate Credentials: Home Media Section Detail",
@@ -4814,7 +4814,7 @@
         "x-codegen-request-body-name": "body"
       }
     },
-    "/home/award-certificate/save": {
+    "/home/section/save/award-certificate": {
       "post": {
         "tags": ["Admin:Home"],
         "summary": "Admin Home Media Section Edit: Validate Credentials: Home Media Section Edit",
