@@ -4,7 +4,8 @@ import {
   validateAccessToken,
   validateApiKey,
   userAdminAccessControl,
-  homeFileUpload
+  homeFileUpload,
+  careerFileUpload,
 } from "../../middleware/index.js";
 import { adminValidation } from "../../validations/index.js";
 import { customFileHelper } from "../../helpers/index.js";
@@ -56,32 +57,14 @@ homeRouter.get(
   adminController.homeController.blogDetails,
 );
 
-// newsRouter.get(
-//   "/type",
-//   validateApiKey,
-//   validateAccessToken,
-//   //userAdminAccessControl(["user_management.view"]),
-//   adminController.newsController.announcementTypeList,
-// );
-
-// newsRouter.get(
-//   "/details/:id",
-//   validateApiKey,
-//   validateAccessToken,
-//   //userAdminAccessControl(["user_management.view"]),
-//   adminValidation.newsValidation.newsDetails,
-//   adminController.newsController.newsDetails,
-// );
-
-// newsRouter.post(
-//   "/delete",
-//   validateApiKey,
-//   validateAccessToken,
-//   ///userAdminAccessControl(["user_management.delete"]),
-//   adminValidation.newsValidation.deleteNews,
-//   adminController.newsController.deleteNews,
-// );
-
+homeRouter.get(
+  "/section/info/career",
+  validateApiKey,
+  validateAccessToken,
+  //userAdminAccessControl(["user_management.list"]),
+  //adminValidation.homeValidation.sectionDetails1,
+  adminController.homeController.careerDetails,
+);
 
 homeRouter.post(
   "/section/save/hero",
@@ -140,14 +123,20 @@ homeRouter.post(
   adminController.homeController.saveBlog,
 );
 
-// newsRouter.post(
-//   "/add",
-//   validateApiKey,
-//   validateAccessToken,
-//   //userAdminAccessControl(["user_management.addd"]),
-//   customFileHelper.customFileUpload(newsFileUpload.single("file")),
-//   adminValidation.newsValidation.addNews,
-//   adminController.newsController.addNews,
-// );
+homeRouter.post(
+  "/section/save/career",
+  validateApiKey,
+  validateAccessToken,
+  //userAdminAccessControl(["user_management.update"]),upload.fields([{ name: 'file1', maxCount: 1 }, { name: 'file2', maxCount: 1 }])
+  // customFileHelper.customFileUpload(careerFileUpload.single("file")),
+  customFileHelper.customFileUpload(
+    careerFileUpload.fields([
+      { name: "file", maxCount: 1 },
+      { name: "file_certificates", maxCount: 1 },
+    ]),
+  ),
+  adminValidation.homeValidation.saveCareer,
+  adminController.homeController.saveCareer,
+);
 
 export { homeRouter };

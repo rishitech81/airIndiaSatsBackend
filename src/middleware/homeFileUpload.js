@@ -1,7 +1,7 @@
 import multer from "multer";
 import fs from "fs";
 import { UPLOADS_PATH } from "../utils/constants.js";
- 
+
 const storage = multer.diskStorage({
   destination: function (req, file, cb) {
     // let directory = req.body.draft_request_id
@@ -17,9 +17,7 @@ const storage = multer.diskStorage({
       file.mimetype === "image/gif"
     ) {
       directory = UPLOADS_PATH.HOME_IAMGE;
-    } else if (
-      file.mimetype === "video/mp4"
-    ) {
+    } else if (file.mimetype === "video/mp4") {
       directory = UPLOADS_PATH.HOME_VIDEO;
     } else {
       directory = UPLOADS_PATH.HOME;
@@ -27,7 +25,7 @@ const storage = multer.diskStorage({
     if (!fs.existsSync(directory)) {
       fs.mkdirSync(directory, { recursive: true });
     }
- 
+
     cb(null, directory);
   },
   filename: function (req, file, cb) {
@@ -35,7 +33,7 @@ const storage = multer.diskStorage({
     return cb(null, uniqueSuffixName + "-" + file.originalname);
   },
 });
- 
+
 const fileFilter = (req, file, cb) => {
   if (
     file.mimetype === "image/jpg" ||
@@ -54,7 +52,5 @@ const homeFileUpload = multer({
   limits: { fileSize: 1024 * 1024 * 25 },
   fileFilter: fileFilter,
 });
- 
+
 export { homeFileUpload };
- 
- 

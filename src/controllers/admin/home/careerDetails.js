@@ -13,27 +13,39 @@ export const careerDetails = async (req, res, next) => {
     //const setId = reqBody.id ? reqBody.id : "";
     //if (!setId) throw StatusError.badRequest(res.__("Invalid id"));
     const checkId = await model.siteSetting.count({
-      where:{key_name:'home.page.landing_info'},
+      where: { key_name: "home.page.career" },
     });
     if (checkId == 0) throw StatusError.badRequest(res.__("Invalid id"));
 
     let resultData = {};
-    const condition = { key_name: 'home.page.landing_info' };
+    const condition = { key_name: "home.page.career" };
     const result = await model.siteSetting.findOne({
       where: condition,
     });
 
     if (result && result.setting_value) {
       const pData = JSON.parse(result.setting_value);
-      resultData.setting_id = result.id??"";
-      resultData.hero_sec_main_heading = pData[0].heading_text_1??"";
-      resultData.hero_sec_sub_heading = pData[0].heading_text_2??"";
-      resultData.hero_sec_image_video = pData[0].file_path?pData[0].file_path.replace(`public/uploads/`,`${envs.siteUrl}api/v1/public/`):'';
+      resultData.setting_id = result.id ?? "";
+      resultData.title = pData.title ?? "";
+      resultData.description = pData.description ?? "";
+      resultData.file_path = pData.file_path
+        ? pData.file_path.replace(`public/uploads/`, `${envs.apiBaseUrl}api/v1/public/`)
+        : "";
+      resultData.certifcates =
+        pData.certifcates.length > 0
+          ? pData.certifcates.map((rec) => {
+              rec.file_path = rec.file_path
+                ? rec.file_path.replace(`public/uploads/`, `${envs.apiBaseUrl}api/v1/public/`)
+                : "";
+              return rec;
+            })
+          : [];
     } else {
       resultData.setting_id = "";
-      resultData.hero_sec_main_heading = "";
-      resultData.hero_sec_sub_heading = "";
-      resultData.hero_sec_image_video = "";
+      resultData.title = "";
+      resultData.description = "";
+      resultData.file_path = "";
+      resultData.certifcates = [];
     }
 
     res.ok(resultData ? resultData : {});

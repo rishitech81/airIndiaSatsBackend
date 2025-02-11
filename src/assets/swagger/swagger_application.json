@@ -56,7 +56,6 @@
     {
       "name": "Site:CMS"
     }
-    
   ],
   "paths": {
     "/auth/login": {
@@ -328,10 +327,8 @@
         "requestBody": {
           "description": "An object defining our schema for this request",
           "content": {
-            "application/x-www-form-urlencoded": {
-            },
-            "application/json": {
-            }
+            "application/x-www-form-urlencoded": {},
+            "application/json": {}
           }
         },
         "responses": {
@@ -386,7 +383,7 @@
             }
           }
         },
-        "security": [{ "ApiKeyAuth": [],"bearerAuth": [] }],
+        "security": [{ "ApiKeyAuth": [], "bearerAuth": [] }],
         "x-codegen-request-body-name": "body"
       }
     },
@@ -399,10 +396,8 @@
         "requestBody": {
           "description": "An object defining our schema for this request",
           "content": {
-            "application/x-www-form-urlencoded": {
-            },
-            "application/json": {
-            }
+            "application/x-www-form-urlencoded": {},
+            "application/json": {}
           }
         },
         "responses": {
@@ -457,7 +452,7 @@
             }
           }
         },
-        "security": [{ "ApiKeyAuth": [],"bearerAuth": [] }],
+        "security": [{ "ApiKeyAuth": [], "bearerAuth": [] }],
         "x-codegen-request-body-name": "body"
       }
     },
@@ -470,10 +465,8 @@
         "requestBody": {
           "description": "An object defining our schema for this request",
           "content": {
-            "application/x-www-form-urlencoded": {
-            },
-            "application/json": {
-            }
+            "application/x-www-form-urlencoded": {},
+            "application/json": {}
           }
         },
         "responses": {
@@ -528,7 +521,7 @@
             }
           }
         },
-        "security": [{ "ApiKeyAuth": [],"bearerAuth": [] }],
+        "security": [{ "ApiKeyAuth": [], "bearerAuth": [] }],
         "x-codegen-request-body-name": "body"
       }
     },
@@ -541,10 +534,8 @@
         "requestBody": {
           "description": "An object defining our schema for this request",
           "content": {
-            "application/x-www-form-urlencoded": {
-            },
-            "application/json": {
-            }
+            "application/x-www-form-urlencoded": {},
+            "application/json": {}
           }
         },
         "responses": {
@@ -599,7 +590,7 @@
             }
           }
         },
-        "security": [{ "ApiKeyAuth": [],"bearerAuth": [] }],
+        "security": [{ "ApiKeyAuth": [], "bearerAuth": [] }],
         "x-codegen-request-body-name": "body"
       }
     },
@@ -610,16 +601,14 @@
         "description": "Used for get the award list at admin panel",
         "parameters": [
           {
-            "$ref":"./resources/admin/home/awardList.json#search_name"
+            "$ref": "./resources/admin/home/awardList.json#search_name"
           }
         ],
         "requestBody": {
           "description": "An object defining our schema for this request",
           "content": {
-            "application/x-www-form-urlencoded": {
-            },
-            "application/json": {
-            }
+            "application/x-www-form-urlencoded": {},
+            "application/json": {}
           }
         },
         "responses": {
@@ -674,7 +663,7 @@
             }
           }
         },
-        "security": [{ "ApiKeyAuth": [],"bearerAuth": [] }],
+        "security": [{ "ApiKeyAuth": [], "bearerAuth": [] }],
         "x-codegen-request-body-name": "body"
       }
     },
@@ -685,16 +674,14 @@
         "description": "Used for get the blog list at admin panel",
         "parameters": [
           {
-            "$ref":"./resources/admin/home/blogList.json#search_name"
+            "$ref": "./resources/admin/home/blogList.json#search_name"
           }
         ],
         "requestBody": {
           "description": "An object defining our schema for this request",
           "content": {
-            "application/x-www-form-urlencoded": {
-            },
-            "application/json": {
-            }
+            "application/x-www-form-urlencoded": {},
+            "application/json": {}
           }
         },
         "responses": {
@@ -749,7 +736,7 @@
             }
           }
         },
-        "security": [{ "ApiKeyAuth": [],"bearerAuth": [] }],
+        "security": [{ "ApiKeyAuth": [], "bearerAuth": [] }],
         "x-codegen-request-body-name": "body"
       }
     },
@@ -762,10 +749,8 @@
         "requestBody": {
           "description": "An object defining our schema for this request",
           "content": {
-            "application/x-www-form-urlencoded": {
-            },
-            "application/json": {
-            }
+            "application/x-www-form-urlencoded": {},
+            "application/json": {}
           }
         },
         "responses": {
@@ -820,7 +805,7 @@
             }
           }
         },
-        "security": [{ "ApiKeyAuth": [],"bearerAuth": [] }],
+        "security": [{ "ApiKeyAuth": [], "bearerAuth": [] }],
         "x-codegen-request-body-name": "body"
       }
     },
@@ -831,40 +816,38 @@
         "description": "Used for get the user list at admin panel",
         "parameters": [
           {
-            "$ref":"./resources/admin/user/userList.json#page"
+            "$ref": "./resources/admin/user/userList.json#page"
           },
           {
-            "$ref":"./resources/admin/user/userList.json#limit"
+            "$ref": "./resources/admin/user/userList.json#limit"
           },
           {
-            "$ref":"./resources/admin/user/userList.json#type"
+            "$ref": "./resources/admin/user/userList.json#type"
           },
           {
-            "$ref":"./resources/admin/user/userList.json#name"
+            "$ref": "./resources/admin/user/userList.json#name"
           },
           {
-            "$ref":"./resources/admin/user/userList.json#search_date_type"
+            "$ref": "./resources/admin/user/userList.json#search_date_type"
           },
           {
-            "$ref":"./resources/admin/user/userList.json#start_date"
+            "$ref": "./resources/admin/user/userList.json#start_date"
           },
           {
-            "$ref":"./resources/admin/user/userList.json#end_date"
+            "$ref": "./resources/admin/user/userList.json#end_date"
           },
           {
-            "$ref":"./resources/admin/user/userList.json#sort_order"
+            "$ref": "./resources/admin/user/userList.json#sort_order"
           },
           {
-            "$ref":"./resources/admin/user/userList.json#sort_by"
+            "$ref": "./resources/admin/user/userList.json#sort_by"
           }
         ],
         "requestBody": {
           "description": "An object defining our schema for this request",
           "content": {
-            "application/x-www-form-urlencoded": {
-            },
-            "application/json": {
-            }
+            "application/x-www-form-urlencoded": {},
+            "application/json": {}
           }
         },
         "responses": {
@@ -919,7 +902,7 @@
             }
           }
         },
-        "security": [{ "ApiKeyAuth": [],"bearerAuth": [] }],
+        "security": [{ "ApiKeyAuth": [], "bearerAuth": [] }],
         "x-codegen-request-body-name": "body"
       }
     },
@@ -930,16 +913,14 @@
         "description": "Used for get the user details at admin panel",
         "parameters": [
           {
-            "$ref":"./resources/admin/user/userDetails.json#id"
+            "$ref": "./resources/admin/user/userDetails.json#id"
           }
         ],
         "requestBody": {
           "description": "An object defining our schema for this request",
           "content": {
-            "application/x-www-form-urlencoded": {
-            },
-            "application/json": {
-            }
+            "application/x-www-form-urlencoded": {},
+            "application/json": {}
           }
         },
         "responses": {
@@ -994,7 +975,7 @@
             }
           }
         },
-        "security": [{ "ApiKeyAuth": [],"bearerAuth": [] }],
+        "security": [{ "ApiKeyAuth": [], "bearerAuth": [] }],
         "x-codegen-request-body-name": "body"
       }
     },
@@ -1003,10 +984,9 @@
         "tags": ["Admin:User"],
         "summary": "Admin User Add: Validate Credentials: User Add",
         "description": "Used for add the user details at admin panel",
-        "parameters": [
-        ],
+        "parameters": [],
         "requestBody": {
-          "$ref":"./resources/admin/user/addUser.json"
+          "$ref": "./resources/admin/user/addUser.json"
         },
         "responses": {
           "200": {
@@ -1060,7 +1040,7 @@
             }
           }
         },
-        "security": [{ "ApiKeyAuth": [],"bearerAuth": [] }],
+        "security": [{ "ApiKeyAuth": [], "bearerAuth": [] }],
         "x-codegen-request-body-name": "body"
       }
     },
@@ -1069,10 +1049,9 @@
         "tags": ["Admin:User"],
         "summary": "Admin User Edit: Validate Credentials: User Edit",
         "description": "Used for edit the user details at admin panel",
-        "parameters": [
-        ],
+        "parameters": [],
         "requestBody": {
-          "$ref":"./resources/admin/user/editUser.json"
+          "$ref": "./resources/admin/user/editUser.json"
         },
         "responses": {
           "200": {
@@ -1126,7 +1105,7 @@
             }
           }
         },
-        "security": [{ "ApiKeyAuth": [],"bearerAuth": [] }],
+        "security": [{ "ApiKeyAuth": [], "bearerAuth": [] }],
         "x-codegen-request-body-name": "body"
       }
     },
@@ -1135,10 +1114,9 @@
         "tags": ["Admin:User"],
         "summary": "Admin User Delete: Validate Credentials: User Delete",
         "description": "Used for delete the user details at admin panel",
-        "parameters": [
-        ],
+        "parameters": [],
         "requestBody": {
-          "$ref":"./resources/admin/user/deleteUser.json"
+          "$ref": "./resources/admin/user/deleteUser.json"
         },
         "responses": {
           "200": {
@@ -1192,7 +1170,7 @@
             }
           }
         },
-        "security": [{ "ApiKeyAuth": [],"bearerAuth": [] }],
+        "security": [{ "ApiKeyAuth": [], "bearerAuth": [] }],
         "x-codegen-request-body-name": "body"
       }
     },
@@ -1203,40 +1181,38 @@
         "description": "Used for get the news list at admin panel",
         "parameters": [
           {
-            "$ref":"./resources/admin/news/newsList.json#page"
+            "$ref": "./resources/admin/news/newsList.json#page"
           },
           {
-            "$ref":"./resources/admin/news/newsList.json#limit"
+            "$ref": "./resources/admin/news/newsList.json#limit"
           },
           {
-            "$ref":"./resources/admin/news/newsList.json#type"
+            "$ref": "./resources/admin/news/newsList.json#type"
           },
           {
-            "$ref":"./resources/admin/news/newsList.json#name"
+            "$ref": "./resources/admin/news/newsList.json#name"
           },
           {
-            "$ref":"./resources/admin/news/newsList.json#search_date_type"
+            "$ref": "./resources/admin/news/newsList.json#search_date_type"
           },
           {
-            "$ref":"./resources/admin/news/newsList.json#start_date"
+            "$ref": "./resources/admin/news/newsList.json#start_date"
           },
           {
-            "$ref":"./resources/admin/news/newsList.json#end_date"
+            "$ref": "./resources/admin/news/newsList.json#end_date"
           },
           {
-            "$ref":"./resources/admin/news/newsList.json#sort_order"
+            "$ref": "./resources/admin/news/newsList.json#sort_order"
           },
           {
-            "$ref":"./resources/admin/news/newsList.json#sort_by"
+            "$ref": "./resources/admin/news/newsList.json#sort_by"
           }
         ],
         "requestBody": {
           "description": "An object defining our schema for this request",
           "content": {
-            "application/x-www-form-urlencoded": {
-            },
-            "application/json": {
-            }
+            "application/x-www-form-urlencoded": {},
+            "application/json": {}
           }
         },
         "responses": {
@@ -1291,7 +1267,7 @@
             }
           }
         },
-        "security": [{ "ApiKeyAuth": [],"bearerAuth": [] }],
+        "security": [{ "ApiKeyAuth": [], "bearerAuth": [] }],
         "x-codegen-request-body-name": "body"
       }
     },
@@ -1302,16 +1278,14 @@
         "description": "Used for get the news details at admin panel",
         "parameters": [
           {
-            "$ref":"./resources/admin/news/newsDetails.json#id"
+            "$ref": "./resources/admin/news/newsDetails.json#id"
           }
         ],
         "requestBody": {
           "description": "An object defining our schema for this request",
           "content": {
-            "application/x-www-form-urlencoded": {
-            },
-            "application/json": {
-            }
+            "application/x-www-form-urlencoded": {},
+            "application/json": {}
           }
         },
         "responses": {
@@ -1366,7 +1340,7 @@
             }
           }
         },
-        "security": [{ "ApiKeyAuth": [],"bearerAuth": [] }],
+        "security": [{ "ApiKeyAuth": [], "bearerAuth": [] }],
         "x-codegen-request-body-name": "body"
       }
     },
@@ -1375,10 +1349,9 @@
         "tags": ["Admin:News"],
         "summary": "Admin News Add: Validate Credentials: News Add",
         "description": "Used for add the news details at admin panel",
-        "parameters": [
-        ],
+        "parameters": [],
         "requestBody": {
-          "$ref":"./resources/admin/news/addNews.json"
+          "$ref": "./resources/admin/news/addNews.json"
         },
         "responses": {
           "200": {
@@ -1432,7 +1405,7 @@
             }
           }
         },
-        "security": [{ "ApiKeyAuth": [],"bearerAuth": [] }],
+        "security": [{ "ApiKeyAuth": [], "bearerAuth": [] }],
         "x-codegen-request-body-name": "body"
       }
     },
@@ -1441,10 +1414,9 @@
         "tags": ["Admin:News"],
         "summary": "Admin News Edit: Validate Credentials: News Edit",
         "description": "Used for edit the news details at admin panel",
-        "parameters": [
-        ],
+        "parameters": [],
         "requestBody": {
-          "$ref":"./resources/admin/news/editNews.json"
+          "$ref": "./resources/admin/news/editNews.json"
         },
         "responses": {
           "200": {
@@ -1498,7 +1470,7 @@
             }
           }
         },
-        "security": [{ "ApiKeyAuth": [],"bearerAuth": [] }],
+        "security": [{ "ApiKeyAuth": [], "bearerAuth": [] }],
         "x-codegen-request-body-name": "body"
       }
     },
@@ -1507,10 +1479,9 @@
         "tags": ["Admin:News"],
         "summary": "Admin News Delete: Validate Credentials: News Delete",
         "description": "Used for delete the news details at admin panel",
-        "parameters": [
-        ],
+        "parameters": [],
         "requestBody": {
-          "$ref":"./resources/admin/news/deleteNews.json"
+          "$ref": "./resources/admin/news/deleteNews.json"
         },
         "responses": {
           "200": {
@@ -1564,7 +1535,7 @@
             }
           }
         },
-        "security": [{ "ApiKeyAuth": [],"bearerAuth": [] }],
+        "security": [{ "ApiKeyAuth": [], "bearerAuth": [] }],
         "x-codegen-request-body-name": "body"
       }
     },
@@ -1573,15 +1544,12 @@
         "tags": ["Site:CMS"],
         "summary": "Site CMS Page Details: Validate Credentials:Privacy Policy Detail",
         "description": "Used for get the privacy policy details at the front end",
-        "parameters": [
-        ],
+        "parameters": [],
         "requestBody": {
           "description": "An object defining our schema for this request",
           "content": {
-            "application/x-www-form-urlencoded": {
-            },
-            "application/json": {
-            }
+            "application/x-www-form-urlencoded": {},
+            "application/json": {}
           }
         },
         "responses": {
@@ -1636,7 +1604,7 @@
             }
           }
         },
-        "security": [{ "ApiKeyAuth": [],"bearerAuth": [] }],
+        "security": [{ "ApiKeyAuth": [], "bearerAuth": [] }],
         "x-codegen-request-body-name": "body"
       }
     },
@@ -1645,15 +1613,12 @@
         "tags": ["Site:CMS"],
         "summary": "Site CMS Page Details: Validate Credentials:Terms & Conditions Detail",
         "description": "Used for get the terms & conditions details at the front end",
-        "parameters": [
-        ],
+        "parameters": [],
         "requestBody": {
           "description": "An object defining our schema for this request",
           "content": {
-            "application/x-www-form-urlencoded": {
-            },
-            "application/json": {
-            }
+            "application/x-www-form-urlencoded": {},
+            "application/json": {}
           }
         },
         "responses": {
@@ -1708,7 +1673,7 @@
             }
           }
         },
-        "security": [{ "ApiKeyAuth": [],"bearerAuth": [] }],
+        "security": [{ "ApiKeyAuth": [], "bearerAuth": [] }],
         "x-codegen-request-body-name": "body"
       }
     },
@@ -1717,10 +1682,8 @@
         "tags": ["Site:CMS"],
         "summary": "Site:CMS Contact Us Purpose List: Validate Credentials",
         "description": "Used for contact us purpose list page details",
-        "parameters": [
-        ],
-        "requestBody": {
-        },
+        "parameters": [],
+        "requestBody": {},
         "responses": {
           "200": {
             "description": "Success",
@@ -1782,10 +1745,8 @@
         "tags": ["Site:General"],
         "summary": "Site:General: Country List: Validate Credentials",
         "description": "Used for country list page details",
-        "parameters": [
-        ],
-        "requestBody": {
-        },
+        "parameters": [],
+        "requestBody": {},
         "responses": {
           "200": {
             "description": "Success",
@@ -1847,10 +1808,9 @@
         "tags": ["Site:CMS"],
         "summary": "Site:CMS: Validate Credentials",
         "description": "Used for contact us page details",
-        "parameters": [
-        ],
+        "parameters": [],
         "requestBody": {
-          "$ref":"./resources/site/cms/contactUs.json"
+          "$ref": "./resources/site/cms/contactUs.json"
         },
         "responses": {
           "200": {
@@ -1913,15 +1873,12 @@
         "tags": ["Site:Home"],
         "summary": "Site Home Page Details: Validate Credentials:Home Page Detail",
         "description": "Used for get the home page details at the front end",
-        "parameters": [
-        ],
+        "parameters": [],
         "requestBody": {
           "description": "An object defining our schema for this request",
           "content": {
-            "application/x-www-form-urlencoded": {
-            },
-            "application/json": {
-            }
+            "application/x-www-form-urlencoded": {},
+            "application/json": {}
           }
         },
         "responses": {
@@ -1976,7 +1933,7 @@
             }
           }
         },
-        "security": [{ "ApiKeyAuth": [],"bearerAuth": [] }],
+        "security": [{ "ApiKeyAuth": [], "bearerAuth": [] }],
         "x-codegen-request-body-name": "body"
       }
     },
@@ -1985,15 +1942,12 @@
         "tags": ["Site:Home"],
         "summary": "Site Home Page Service Details: Validate Credentials:Home Page Service Detail",
         "description": "Used for get the home page service details at the front end",
-        "parameters": [
-        ],
+        "parameters": [],
         "requestBody": {
           "description": "An object defining our schema for this request",
           "content": {
-            "application/x-www-form-urlencoded": {
-            },
-            "application/json": {
-            }
+            "application/x-www-form-urlencoded": {},
+            "application/json": {}
           }
         },
         "responses": {
@@ -2048,7 +2002,7 @@
             }
           }
         },
-        "security": [{ "ApiKeyAuth": [],"bearerAuth": [] }],
+        "security": [{ "ApiKeyAuth": [], "bearerAuth": [] }],
         "x-codegen-request-body-name": "body"
       }
     },
@@ -2057,15 +2011,12 @@
         "tags": ["Site:Home"],
         "summary": "Site Home Page Award Details: Validate Credentials:Home Page Award Detail",
         "description": "Used for get the home page awards details at the front end",
-        "parameters": [
-        ],
+        "parameters": [],
         "requestBody": {
           "description": "An object defining our schema for this request",
           "content": {
-            "application/x-www-form-urlencoded": {
-            },
-            "application/json": {
-            }
+            "application/x-www-form-urlencoded": {},
+            "application/json": {}
           }
         },
         "responses": {
@@ -2120,7 +2071,7 @@
             }
           }
         },
-        "security": [{ "ApiKeyAuth": [],"bearerAuth": [] }],
+        "security": [{ "ApiKeyAuth": [], "bearerAuth": [] }],
         "x-codegen-request-body-name": "body"
       }
     },
@@ -2129,15 +2080,12 @@
         "tags": ["Site:Home"],
         "summary": "Site Home Page Success Story Details: Validate Credentials:Home Page Success Story Detail",
         "description": "Used for get the home page success story details at the front end",
-        "parameters": [
-        ],
+        "parameters": [],
         "requestBody": {
           "description": "An object defining our schema for this request",
           "content": {
-            "application/x-www-form-urlencoded": {
-            },
-            "application/json": {
-            }
+            "application/x-www-form-urlencoded": {},
+            "application/json": {}
           }
         },
         "responses": {
@@ -2192,7 +2140,7 @@
             }
           }
         },
-        "security": [{ "ApiKeyAuth": [],"bearerAuth": [] }],
+        "security": [{ "ApiKeyAuth": [], "bearerAuth": [] }],
         "x-codegen-request-body-name": "body"
       }
     },
@@ -2201,15 +2149,12 @@
         "tags": ["Site:Home"],
         "summary": "Site Home Page News & Event, Client Tele Details: Validate Credentials:Home Page News & Event, Client Tele Detail",
         "description": "Used for get the home page News & Event, Client Tele details at the front end",
-        "parameters": [
-        ],
+        "parameters": [],
         "requestBody": {
           "description": "An object defining our schema for this request",
           "content": {
-            "application/x-www-form-urlencoded": {
-            },
-            "application/json": {
-            }
+            "application/x-www-form-urlencoded": {},
+            "application/json": {}
           }
         },
         "responses": {
@@ -2264,7 +2209,7 @@
             }
           }
         },
-        "security": [{ "ApiKeyAuth": [],"bearerAuth": [] }],
+        "security": [{ "ApiKeyAuth": [], "bearerAuth": [] }],
         "x-codegen-request-body-name": "body"
       }
     },
@@ -2273,15 +2218,12 @@
         "tags": ["Site:Home"],
         "summary": "Site Home Page Our Story Details: Validate Credentials:Home Page Our Story Detail",
         "description": "Used for get the home page our story details at the front end",
-        "parameters": [
-        ],
+        "parameters": [],
         "requestBody": {
           "description": "An object defining our schema for this request",
           "content": {
-            "application/x-www-form-urlencoded": {
-            },
-            "application/json": {
-            }
+            "application/x-www-form-urlencoded": {},
+            "application/json": {}
           }
         },
         "responses": {
@@ -2336,7 +2278,7 @@
             }
           }
         },
-        "security": [{ "ApiKeyAuth": [],"bearerAuth": [] }],
+        "security": [{ "ApiKeyAuth": [], "bearerAuth": [] }],
         "x-codegen-request-body-name": "body"
       }
     },
@@ -2345,15 +2287,12 @@
         "tags": ["Site:General"],
         "summary": "Site General Details: Validate Credentials:Site General Detail",
         "description": "Used for get general site details at the front end",
-        "parameters": [
-        ],
+        "parameters": [],
         "requestBody": {
           "description": "An object defining our schema for this request",
           "content": {
-            "application/x-www-form-urlencoded": {
-            },
-            "application/json": {
-            }
+            "application/x-www-form-urlencoded": {},
+            "application/json": {}
           }
         },
         "responses": {
@@ -2408,7 +2347,7 @@
             }
           }
         },
-        "security": [{ "ApiKeyAuth": [],"bearerAuth": [] }],
+        "security": [{ "ApiKeyAuth": [], "bearerAuth": [] }],
         "x-codegen-request-body-name": "body"
       }
     },
@@ -2419,16 +2358,14 @@
         "description": "Used for get the blog details at front end",
         "parameters": [
           {
-            "$ref":"./resources/site/blog/blogDetails.json#blog_id"
+            "$ref": "./resources/site/blog/blogDetails.json#blog_id"
           }
         ],
         "requestBody": {
           "description": "An object defining our schema for this request",
           "content": {
-            "application/x-www-form-urlencoded": {
-            },
-            "application/json": {
-            }
+            "application/x-www-form-urlencoded": {},
+            "application/json": {}
           }
         },
         "responses": {
@@ -2483,7 +2420,7 @@
             }
           }
         },
-        "security": [{ "ApiKeyAuth": [],"bearerAuth": [] }],
+        "security": [{ "ApiKeyAuth": [], "bearerAuth": [] }],
         "x-codegen-request-body-name": "body"
       }
     },
@@ -2492,10 +2429,9 @@
         "tags": ["Admin:Setting"],
         "summary": "Admin CMS Page List: Validate Credentials: CMS Page List",
         "description": "Used for get the cms page list at admin panel",
-        "parameters": [
-        ],
+        "parameters": [],
         "requestBody": {
-          "$ref":"./resources/admin/cms/cmsAdd.json"
+          "$ref": "./resources/admin/cms/cmsAdd.json"
         },
         "responses": {
           "200": {
@@ -2549,7 +2485,7 @@
             }
           }
         },
-        "security": [{ "ApiKeyAuth": [],"bearerAuth": [] }],
+        "security": [{ "ApiKeyAuth": [], "bearerAuth": [] }],
         "x-codegen-request-body-name": "body"
       }
     },
@@ -2558,10 +2494,9 @@
         "tags": ["Admin:Setting"],
         "summary": "Admin CMS Page Details: Validate Credentials: CMS Page Detail",
         "description": "Used for get the cms page details at admin panel",
-        "parameters": [
-        ],
+        "parameters": [],
         "requestBody": {
-          "$ref":"./resources/admin/cms/cmsDetails.json"
+          "$ref": "./resources/admin/cms/cmsDetails.json"
         },
         "responses": {
           "200": {
@@ -2615,7 +2550,7 @@
             }
           }
         },
-        "security": [{ "ApiKeyAuth": [],"bearerAuth": [] }],
+        "security": [{ "ApiKeyAuth": [], "bearerAuth": [] }],
         "x-codegen-request-body-name": "body"
       }
     },
@@ -2624,10 +2559,9 @@
         "tags": ["Admin:Setting"],
         "summary": "Admin CMS Page Add: Validate Credentials: CMS Page Add",
         "description": "Used for add the cms page details at admin panel",
-        "parameters": [
-        ],
+        "parameters": [],
         "requestBody": {
-          "$ref":"./resources/admin/cms/cmsAdd.json"
+          "$ref": "./resources/admin/cms/cmsAdd.json"
         },
         "responses": {
           "200": {
@@ -2681,7 +2615,7 @@
             }
           }
         },
-        "security": [{ "ApiKeyAuth": [],"bearerAuth": [] }],
+        "security": [{ "ApiKeyAuth": [], "bearerAuth": [] }],
         "x-codegen-request-body-name": "body"
       }
     },
@@ -2690,10 +2624,9 @@
         "tags": ["Admin:Setting"],
         "summary": "Admin CMS Page Edit: Validate Credentials: CMS Page Edit",
         "description": "Used for edit the cms page details at admin panel",
-        "parameters": [
-        ],
+        "parameters": [],
         "requestBody": {
-          "$ref":"./resources/admin/cms/cmsEdit.json"
+          "$ref": "./resources/admin/cms/cmsEdit.json"
         },
         "responses": {
           "200": {
@@ -2747,7 +2680,7 @@
             }
           }
         },
-        "security": [{ "ApiKeyAuth": [],"bearerAuth": [] }],
+        "security": [{ "ApiKeyAuth": [], "bearerAuth": [] }],
         "x-codegen-request-body-name": "body"
       }
     },
@@ -2756,10 +2689,9 @@
         "tags": ["Admin:Setting"],
         "summary": "Admin Setting CMS Page Status Change: Validate Credentials: CMS Page Status Change",
         "description": "Used for status change the cms default page details at admin panel",
-        "parameters": [
-        ],
+        "parameters": [],
         "requestBody": {
-          "$ref":"./resources/admin/cms/cmsStatusChange.json"
+          "$ref": "./resources/admin/cms/cmsStatusChange.json"
         },
         "responses": {
           "200": {
@@ -2813,7 +2745,7 @@
             }
           }
         },
-        "security": [{ "ApiKeyAuth": [],"bearerAuth": [] }],
+        "security": [{ "ApiKeyAuth": [], "bearerAuth": [] }],
         "x-codegen-request-body-name": "body"
       }
     },
@@ -2822,10 +2754,9 @@
         "tags": ["Admin:Setting"],
         "summary": "Admin Setting CMS Page Delete: Validate Credentials: CMS Page Delete",
         "description": "Used for delete the cms default page details at admin panel",
-        "parameters": [
-        ],
+        "parameters": [],
         "requestBody": {
-          "$ref":"./resources/admin/cms/cmsDelete.json"
+          "$ref": "./resources/admin/cms/cmsDelete.json"
         },
         "responses": {
           "200": {
@@ -2879,7 +2810,7 @@
             }
           }
         },
-        "security": [{ "ApiKeyAuth": [],"bearerAuth": [] }],
+        "security": [{ "ApiKeyAuth": [], "bearerAuth": [] }],
         "x-codegen-request-body-name": "body"
       }
     },
@@ -2892,10 +2823,8 @@
         "requestBody": {
           "description": "An object defining our schema for this request",
           "content": {
-            "application/x-www-form-urlencoded": {
-            },
-            "application/json": {
-            }
+            "application/x-www-form-urlencoded": {},
+            "application/json": {}
           }
         },
         "responses": {
@@ -2950,7 +2879,7 @@
             }
           }
         },
-        "security": [{ "ApiKeyAuth": [],"bearerAuth": [] }],
+        "security": [{ "ApiKeyAuth": [], "bearerAuth": [] }],
         "x-codegen-request-body-name": "body"
       }
     },
@@ -2959,10 +2888,9 @@
         "tags": ["Admin:User"],
         "summary": "Admin User My Profile Edit: Validate Credentials: User My Profile Edit",
         "description": "Used for edit the user my profile details at admin panel",
-        "parameters": [
-        ],
+        "parameters": [],
         "requestBody": {
-          "$ref":"./resources/admin/myProfile/editProfile.json"
+          "$ref": "./resources/admin/myProfile/editProfile.json"
         },
         "responses": {
           "200": {
@@ -3016,7 +2944,7 @@
             }
           }
         },
-        "security": [{ "ApiKeyAuth": [],"bearerAuth": [] }],
+        "security": [{ "ApiKeyAuth": [], "bearerAuth": [] }],
         "x-codegen-request-body-name": "body"
       }
     },
@@ -3025,10 +2953,9 @@
         "tags": ["Admin:User"],
         "summary": "Admin User Profile Image Delete: Validate Credentials: User Profile Image Delete",
         "description": "Used for delete the user profile image at admin panel",
-        "parameters": [
-        ],
+        "parameters": [],
         "requestBody": {
-          "$ref":"./resources/admin/myProfile/deleteProfileImage.json"
+          "$ref": "./resources/admin/myProfile/deleteProfileImage.json"
         },
         "responses": {
           "200": {
@@ -3082,7 +3009,7 @@
             }
           }
         },
-        "security": [{ "ApiKeyAuth": [],"bearerAuth": [] }],
+        "security": [{ "ApiKeyAuth": [], "bearerAuth": [] }],
         "x-codegen-request-body-name": "body"
       }
     },
@@ -3091,10 +3018,9 @@
         "tags": ["Admin:User"],
         "summary": "Admin User Change Password: Validate Credentials: User Change Password",
         "description": "Used for delete the user profile image at admin panel",
-        "parameters": [
-        ],
+        "parameters": [],
         "requestBody": {
-          "$ref":"./resources/admin/myProfile/changePassword.json"
+          "$ref": "./resources/admin/myProfile/changePassword.json"
         },
         "responses": {
           "200": {
@@ -3148,7 +3074,7 @@
             }
           }
         },
-        "security": [{ "ApiKeyAuth": [],"bearerAuth": [] }],
+        "security": [{ "ApiKeyAuth": [], "bearerAuth": [] }],
         "x-codegen-request-body-name": "body"
       }
     },
@@ -3159,37 +3085,35 @@
         "description": "Used for get the faq category list at admin panel",
         "parameters": [
           {
-            "$ref":"./resources/admin/faqCategory/faqCategoryList.json#page"
+            "$ref": "./resources/admin/faqCategory/faqCategoryList.json#page"
           },
           {
-            "$ref":"./resources/admin/faqCategory/faqCategoryList.json#limit"
+            "$ref": "./resources/admin/faqCategory/faqCategoryList.json#limit"
           },
           {
-            "$ref":"./resources/admin/faqCategory/faqCategoryList.json#name"
+            "$ref": "./resources/admin/faqCategory/faqCategoryList.json#name"
           },
           {
-            "$ref":"./resources/admin/faqCategory/faqCategoryList.json#search_date_type"
+            "$ref": "./resources/admin/faqCategory/faqCategoryList.json#search_date_type"
           },
           {
-            "$ref":"./resources/admin/faqCategory/faqCategoryList.json#start_date"
+            "$ref": "./resources/admin/faqCategory/faqCategoryList.json#start_date"
           },
           {
-            "$ref":"./resources/admin/faqCategory/faqCategoryList.json#end_date"
+            "$ref": "./resources/admin/faqCategory/faqCategoryList.json#end_date"
           },
           {
-            "$ref":"./resources/admin/faqCategory/faqCategoryList.json#sort_order"
+            "$ref": "./resources/admin/faqCategory/faqCategoryList.json#sort_order"
           },
           {
-            "$ref":"./resources/admin/faqCategory/faqCategoryList.json#sort_by"
+            "$ref": "./resources/admin/faqCategory/faqCategoryList.json#sort_by"
           }
         ],
         "requestBody": {
           "description": "An object defining our schema for this request",
           "content": {
-            "application/x-www-form-urlencoded": {
-            },
-            "application/json": {
-            }
+            "application/x-www-form-urlencoded": {},
+            "application/json": {}
           }
         },
         "responses": {
@@ -3244,7 +3168,7 @@
             }
           }
         },
-        "security": [{ "ApiKeyAuth": [],"bearerAuth": [] }],
+        "security": [{ "ApiKeyAuth": [], "bearerAuth": [] }],
         "x-codegen-request-body-name": "body"
       }
     },
@@ -3255,16 +3179,14 @@
         "description": "Used for get the faq category details at admin panel",
         "parameters": [
           {
-            "$ref":"./resources/admin/faqCategory/faqCategoryDetails.json#id"
+            "$ref": "./resources/admin/faqCategory/faqCategoryDetails.json#id"
           }
         ],
         "requestBody": {
           "description": "An object defining our schema for this request",
           "content": {
-            "application/x-www-form-urlencoded": {
-            },
-            "application/json": {
-            }
+            "application/x-www-form-urlencoded": {},
+            "application/json": {}
           }
         },
         "responses": {
@@ -3319,7 +3241,7 @@
             }
           }
         },
-        "security": [{ "ApiKeyAuth": [],"bearerAuth": [] }],
+        "security": [{ "ApiKeyAuth": [], "bearerAuth": [] }],
         "x-codegen-request-body-name": "body"
       }
     },
@@ -3328,10 +3250,9 @@
         "tags": ["Admin:Setting"],
         "summary": "Admin Setting Faq Category Add: Validate Credentials: Faq Category Add",
         "description": "Used for add the faq category details at admin panel",
-        "parameters": [
-        ],
+        "parameters": [],
         "requestBody": {
-          "$ref":"./resources/admin/faqCategory/addFaqCategory.json"
+          "$ref": "./resources/admin/faqCategory/addFaqCategory.json"
         },
         "responses": {
           "200": {
@@ -3385,7 +3306,7 @@
             }
           }
         },
-        "security": [{ "ApiKeyAuth": [],"bearerAuth": [] }],
+        "security": [{ "ApiKeyAuth": [], "bearerAuth": [] }],
         "x-codegen-request-body-name": "body"
       }
     },
@@ -3394,10 +3315,9 @@
         "tags": ["Admin:Setting"],
         "summary": "Admin Setting Faq Category Edit: Validate Credentials: Faq Category Edit",
         "description": "Used for edit the faq category details at admin panel",
-        "parameters": [
-        ],
+        "parameters": [],
         "requestBody": {
-          "$ref":"./resources/admin/faqCategory/editFaqCategory.json"
+          "$ref": "./resources/admin/faqCategory/editFaqCategory.json"
         },
         "responses": {
           "200": {
@@ -3451,7 +3371,7 @@
             }
           }
         },
-        "security": [{ "ApiKeyAuth": [],"bearerAuth": [] }],
+        "security": [{ "ApiKeyAuth": [], "bearerAuth": [] }],
         "x-codegen-request-body-name": "body"
       }
     },
@@ -3460,10 +3380,9 @@
         "tags": ["Admin:Setting"],
         "summary": "Admin Settings Faq Category Delete: Validate Credentials: Faq Category Delete",
         "description": "Used for delete the faq category details at admin panel",
-        "parameters": [
-        ],
+        "parameters": [],
         "requestBody": {
-          "$ref":"./resources/admin/faqCategory/deleteFaqCategory.json"
+          "$ref": "./resources/admin/faqCategory/deleteFaqCategory.json"
         },
         "responses": {
           "200": {
@@ -3517,7 +3436,7 @@
             }
           }
         },
-        "security": [{ "ApiKeyAuth": [],"bearerAuth": [] }],
+        "security": [{ "ApiKeyAuth": [], "bearerAuth": [] }],
         "x-codegen-request-body-name": "body"
       }
     },
@@ -3528,40 +3447,38 @@
         "description": "Used for get the faq list at admin panel",
         "parameters": [
           {
-            "$ref":"./resources/admin/faq/faqList.json#page"
+            "$ref": "./resources/admin/faq/faqList.json#page"
           },
           {
-            "$ref":"./resources/admin/faq/faqList.json#limit"
+            "$ref": "./resources/admin/faq/faqList.json#limit"
           },
           {
-            "$ref":"./resources/admin/faq/faqList.json#category_id"
+            "$ref": "./resources/admin/faq/faqList.json#category_id"
           },
           {
-            "$ref":"./resources/admin/faq/faqList.json#name"
+            "$ref": "./resources/admin/faq/faqList.json#name"
           },
           {
-            "$ref":"./resources/admin/faq/faqList.json#search_date_type"
+            "$ref": "./resources/admin/faq/faqList.json#search_date_type"
           },
           {
-            "$ref":"./resources/admin/faq/faqList.json#start_date"
+            "$ref": "./resources/admin/faq/faqList.json#start_date"
           },
           {
-            "$ref":"./resources/admin/faq/faqList.json#end_date"
+            "$ref": "./resources/admin/faq/faqList.json#end_date"
           },
           {
-            "$ref":"./resources/admin/faq/faqList.json#sort_order"
+            "$ref": "./resources/admin/faq/faqList.json#sort_order"
           },
           {
-            "$ref":"./resources/admin/faq/faqList.json#sort_by"
+            "$ref": "./resources/admin/faq/faqList.json#sort_by"
           }
         ],
         "requestBody": {
           "description": "An object defining our schema for this request",
           "content": {
-            "application/x-www-form-urlencoded": {
-            },
-            "application/json": {
-            }
+            "application/x-www-form-urlencoded": {},
+            "application/json": {}
           }
         },
         "responses": {
@@ -3616,7 +3533,7 @@
             }
           }
         },
-        "security": [{ "ApiKeyAuth": [],"bearerAuth": [] }],
+        "security": [{ "ApiKeyAuth": [], "bearerAuth": [] }],
         "x-codegen-request-body-name": "body"
       }
     },
@@ -3627,16 +3544,14 @@
         "description": "Used for get the faq details at admin panel",
         "parameters": [
           {
-            "$ref":"./resources/admin/faq/faqDetails.json#id"
+            "$ref": "./resources/admin/faq/faqDetails.json#id"
           }
         ],
         "requestBody": {
           "description": "An object defining our schema for this request",
           "content": {
-            "application/x-www-form-urlencoded": {
-            },
-            "application/json": {
-            }
+            "application/x-www-form-urlencoded": {},
+            "application/json": {}
           }
         },
         "responses": {
@@ -3691,7 +3606,7 @@
             }
           }
         },
-        "security": [{ "ApiKeyAuth": [],"bearerAuth": [] }],
+        "security": [{ "ApiKeyAuth": [], "bearerAuth": [] }],
         "x-codegen-request-body-name": "body"
       }
     },
@@ -3700,10 +3615,9 @@
         "tags": ["Admin:Setting"],
         "summary": "Admin Setting Faq Add: Validate Credentials: Faq Add",
         "description": "Used for add the faq details at admin panel",
-        "parameters": [
-        ],
+        "parameters": [],
         "requestBody": {
-          "$ref":"./resources/admin/faq/addFaq.json"
+          "$ref": "./resources/admin/faq/addFaq.json"
         },
         "responses": {
           "200": {
@@ -3757,7 +3671,7 @@
             }
           }
         },
-        "security": [{ "ApiKeyAuth": [],"bearerAuth": [] }],
+        "security": [{ "ApiKeyAuth": [], "bearerAuth": [] }],
         "x-codegen-request-body-name": "body"
       }
     },
@@ -3766,10 +3680,9 @@
         "tags": ["Admin:Setting"],
         "summary": "Admin Setting Faq Edit: Validate Credentials: Faq Edit",
         "description": "Used for edit the faq details at admin panel",
-        "parameters": [
-        ],
+        "parameters": [],
         "requestBody": {
-          "$ref":"./resources/admin/faq/editFaq.json"
+          "$ref": "./resources/admin/faq/editFaq.json"
         },
         "responses": {
           "200": {
@@ -3823,7 +3736,7 @@
             }
           }
         },
-        "security": [{ "ApiKeyAuth": [],"bearerAuth": [] }],
+        "security": [{ "ApiKeyAuth": [], "bearerAuth": [] }],
         "x-codegen-request-body-name": "body"
       }
     },
@@ -3832,10 +3745,9 @@
         "tags": ["Admin:Setting"],
         "summary": "Admin Settings Faq Delete: Validate Credentials: Faq Delete",
         "description": "Used for delete the faq details at admin panel",
-        "parameters": [
-        ],
+        "parameters": [],
         "requestBody": {
-          "$ref":"./resources/admin/faq/deleteFaq.json"
+          "$ref": "./resources/admin/faq/deleteFaq.json"
         },
         "responses": {
           "200": {
@@ -3889,7 +3801,7 @@
             }
           }
         },
-        "security": [{ "ApiKeyAuth": [],"bearerAuth": [] }],
+        "security": [{ "ApiKeyAuth": [], "bearerAuth": [] }],
         "x-codegen-request-body-name": "body"
       }
     },
@@ -3898,15 +3810,12 @@
         "tags": ["Admin:Home"],
         "summary": "Admin Home Hero Section Details: Validate Credentials: Home Hero Section Detail",
         "description": "Used for get the home hero section details at admin panel",
-        "parameters": [
-        ],
+        "parameters": [],
         "requestBody": {
           "description": "An object defining our schema for this request",
           "content": {
-            "application/x-www-form-urlencoded": {
-            },
-            "application/json": {
-            }
+            "application/x-www-form-urlencoded": {},
+            "application/json": {}
           }
         },
         "responses": {
@@ -3961,7 +3870,7 @@
             }
           }
         },
-        "security": [{ "ApiKeyAuth": [],"bearerAuth": [] }],
+        "security": [{ "ApiKeyAuth": [], "bearerAuth": [] }],
         "x-codegen-request-body-name": "body"
       }
     },
@@ -3970,10 +3879,9 @@
         "tags": ["Admin:Home"],
         "summary": "Admin Home Hero Section Edit: Validate Credentials: Home Hero Section Edit",
         "description": "Used for edit the home hero section details at admin panel",
-        "parameters": [
-        ],
+        "parameters": [],
         "requestBody": {
-          "$ref":"./resources/admin/home/saveHeroSection.json"
+          "$ref": "./resources/admin/home/saveHeroSection.json"
         },
         "responses": {
           "200": {
@@ -4027,7 +3935,7 @@
             }
           }
         },
-        "security": [{ "ApiKeyAuth": [],"bearerAuth": [] }],
+        "security": [{ "ApiKeyAuth": [], "bearerAuth": [] }],
         "x-codegen-request-body-name": "body"
       }
     },
@@ -4036,10 +3944,9 @@
         "tags": ["Admin:Home"],
         "summary": "Admin Home Hero Section Delete: Validate Credentials: Home Hero Section Delete",
         "description": "Used for delete the home hero section details at admin panel",
-        "parameters": [
-        ],
+        "parameters": [],
         "requestBody": {
-          "$ref":"./resources/admin/home/deleteHeroSection.json"
+          "$ref": "./resources/admin/home/deleteHeroSection.json"
         },
         "responses": {
           "200": {
@@ -4093,7 +4000,7 @@
             }
           }
         },
-        "security": [{ "ApiKeyAuth": [],"bearerAuth": [] }],
+        "security": [{ "ApiKeyAuth": [], "bearerAuth": [] }],
         "x-codegen-request-body-name": "body"
       }
     },
@@ -4102,15 +4009,12 @@
         "tags": ["Admin:Home"],
         "summary": "Admin Home About ANCTPL Section Details: Validate Credentials: Home About ANCTPL Section Detail",
         "description": "Used for get the home about ANCTPL section details at admin panel",
-        "parameters": [
-        ],
+        "parameters": [],
         "requestBody": {
           "description": "An object defining our schema for this request",
           "content": {
-            "application/x-www-form-urlencoded": {
-            },
-            "application/json": {
-            }
+            "application/x-www-form-urlencoded": {},
+            "application/json": {}
           }
         },
         "responses": {
@@ -4165,7 +4069,7 @@
             }
           }
         },
-        "security": [{ "ApiKeyAuth": [],"bearerAuth": [] }],
+        "security": [{ "ApiKeyAuth": [], "bearerAuth": [] }],
         "x-codegen-request-body-name": "body"
       }
     },
@@ -4174,10 +4078,9 @@
         "tags": ["Admin:Home"],
         "summary": "Admin Home About ANCTPL Section Edit: Validate Credentials: Home About ANCTPL Section Edit",
         "description": "Used for edit the home about ANCTPL section details at admin panel",
-        "parameters": [
-        ],
+        "parameters": [],
         "requestBody": {
-          "$ref":"./resources/admin/home/saveAboutAnctpl.json"
+          "$ref": "./resources/admin/home/saveAboutAnctpl.json"
         },
         "responses": {
           "200": {
@@ -4231,7 +4134,7 @@
             }
           }
         },
-        "security": [{ "ApiKeyAuth": [],"bearerAuth": [] }],
+        "security": [{ "ApiKeyAuth": [], "bearerAuth": [] }],
         "x-codegen-request-body-name": "body"
       }
     },
@@ -4240,15 +4143,12 @@
         "tags": ["Admin:Home"],
         "summary": "Admin Home More About ANCTPL Section Details: Validate Credentials: Home More About ANCTPL Section Detail",
         "description": "Used for get the home more about ANCTPL section details at admin panel",
-        "parameters": [
-        ],
+        "parameters": [],
         "requestBody": {
           "description": "An object defining our schema for this request",
           "content": {
-            "application/x-www-form-urlencoded": {
-            },
-            "application/json": {
-            }
+            "application/x-www-form-urlencoded": {},
+            "application/json": {}
           }
         },
         "responses": {
@@ -4303,7 +4203,7 @@
             }
           }
         },
-        "security": [{ "ApiKeyAuth": [],"bearerAuth": [] }],
+        "security": [{ "ApiKeyAuth": [], "bearerAuth": [] }],
         "x-codegen-request-body-name": "body"
       }
     },
@@ -4312,10 +4212,9 @@
         "tags": ["Admin:Home"],
         "summary": "Admin Home More About ANCTPL Section Edit: Validate Credentials: Home More About ANCTPL Section Edit",
         "description": "Used for edit the home more about ANCTPL section details at admin panel",
-        "parameters": [
-        ],
+        "parameters": [],
         "requestBody": {
-          "$ref":"./resources/admin/home/saveMoreAboutAnctpl.json"
+          "$ref": "./resources/admin/home/saveMoreAboutAnctpl.json"
         },
         "responses": {
           "200": {
@@ -4369,7 +4268,7 @@
             }
           }
         },
-        "security": [{ "ApiKeyAuth": [],"bearerAuth": [] }],
+        "security": [{ "ApiKeyAuth": [], "bearerAuth": [] }],
         "x-codegen-request-body-name": "body"
       }
     },
@@ -4380,37 +4279,35 @@
         "description": "Used for get the award list at admin panel",
         "parameters": [
           {
-            "$ref":"./resources/admin/award/awardList.json#page"
+            "$ref": "./resources/admin/award/awardList.json#page"
           },
           {
-            "$ref":"./resources/admin/award/awardList.json#limit"
+            "$ref": "./resources/admin/award/awardList.json#limit"
           },
           {
-            "$ref":"./resources/admin/award/awardList.json#name"
+            "$ref": "./resources/admin/award/awardList.json#name"
           },
           {
-            "$ref":"./resources/admin/award/awardList.json#search_date_type"
+            "$ref": "./resources/admin/award/awardList.json#search_date_type"
           },
           {
-            "$ref":"./resources/admin/award/awardList.json#start_date"
+            "$ref": "./resources/admin/award/awardList.json#start_date"
           },
           {
-            "$ref":"./resources/admin/award/awardList.json#end_date"
+            "$ref": "./resources/admin/award/awardList.json#end_date"
           },
           {
-            "$ref":"./resources/admin/award/awardList.json#sort_order"
+            "$ref": "./resources/admin/award/awardList.json#sort_order"
           },
           {
-            "$ref":"./resources/admin/award/awardList.json#sort_by"
+            "$ref": "./resources/admin/award/awardList.json#sort_by"
           }
         ],
         "requestBody": {
           "description": "An object defining our schema for this request",
           "content": {
-            "application/x-www-form-urlencoded": {
-            },
-            "application/json": {
-            }
+            "application/x-www-form-urlencoded": {},
+            "application/json": {}
           }
         },
         "responses": {
@@ -4465,7 +4362,7 @@
             }
           }
         },
-        "security": [{ "ApiKeyAuth": [],"bearerAuth": [] }],
+        "security": [{ "ApiKeyAuth": [], "bearerAuth": [] }],
         "x-codegen-request-body-name": "body"
       }
     },
@@ -4476,16 +4373,14 @@
         "description": "Used for get the award details at admin panel",
         "parameters": [
           {
-            "$ref":"./resources/admin/award/awardDetails.json#id"
+            "$ref": "./resources/admin/award/awardDetails.json#id"
           }
         ],
         "requestBody": {
           "description": "An object defining our schema for this request",
           "content": {
-            "application/x-www-form-urlencoded": {
-            },
-            "application/json": {
-            }
+            "application/x-www-form-urlencoded": {},
+            "application/json": {}
           }
         },
         "responses": {
@@ -4540,7 +4435,7 @@
             }
           }
         },
-        "security": [{ "ApiKeyAuth": [],"bearerAuth": [] }],
+        "security": [{ "ApiKeyAuth": [], "bearerAuth": [] }],
         "x-codegen-request-body-name": "body"
       }
     },
@@ -4549,10 +4444,9 @@
         "tags": ["Admin:Award"],
         "summary": "Admin Award Add: Validate Credentials: Award Add",
         "description": "Used for add the award details at admin panel",
-        "parameters": [
-        ],
+        "parameters": [],
         "requestBody": {
-          "$ref":"./resources/admin/award/addAward.json"
+          "$ref": "./resources/admin/award/addAward.json"
         },
         "responses": {
           "200": {
@@ -4606,7 +4500,7 @@
             }
           }
         },
-        "security": [{ "ApiKeyAuth": [],"bearerAuth": [] }],
+        "security": [{ "ApiKeyAuth": [], "bearerAuth": [] }],
         "x-codegen-request-body-name": "body"
       }
     },
@@ -4615,10 +4509,9 @@
         "tags": ["Admin:Award"],
         "summary": "Admin Award Edit: Validate Credentials: Award Edit",
         "description": "Used for edit the award details at admin panel",
-        "parameters": [
-        ],
+        "parameters": [],
         "requestBody": {
-          "$ref":"./resources/admin/award/editAward.json"
+          "$ref": "./resources/admin/award/editAward.json"
         },
         "responses": {
           "200": {
@@ -4672,7 +4565,7 @@
             }
           }
         },
-        "security": [{ "ApiKeyAuth": [],"bearerAuth": [] }],
+        "security": [{ "ApiKeyAuth": [], "bearerAuth": [] }],
         "x-codegen-request-body-name": "body"
       }
     },
@@ -4681,10 +4574,9 @@
         "tags": ["Admin:Award"],
         "summary": "Admin Award Delete: Validate Credentials: Award Delete",
         "description": "Used for delete the award details at admin panel",
-        "parameters": [
-        ],
+        "parameters": [],
         "requestBody": {
-          "$ref":"./resources/admin/award/deleteAward.json"
+          "$ref": "./resources/admin/award/deleteAward.json"
         },
         "responses": {
           "200": {
@@ -4738,7 +4630,7 @@
             }
           }
         },
-        "security": [{ "ApiKeyAuth": [],"bearerAuth": [] }],
+        "security": [{ "ApiKeyAuth": [], "bearerAuth": [] }],
         "x-codegen-request-body-name": "body"
       }
     },
@@ -4747,10 +4639,9 @@
         "tags": ["Admin:Award"],
         "summary": "Admin Award Delete Image: Validate Credentials: Award Delete Image",
         "description": "Used for delete the award image details at admin panel",
-        "parameters": [
-        ],
+        "parameters": [],
         "requestBody": {
-          "$ref":"./resources/admin/award/deleteAwardImage.json"
+          "$ref": "./resources/admin/award/deleteAwardImage.json"
         },
         "responses": {
           "200": {
@@ -4804,7 +4695,7 @@
             }
           }
         },
-        "security": [{ "ApiKeyAuth": [],"bearerAuth": [] }],
+        "security": [{ "ApiKeyAuth": [], "bearerAuth": [] }],
         "x-codegen-request-body-name": "body"
       }
     },
@@ -4813,15 +4704,12 @@
         "tags": ["Admin:Home"],
         "summary": "Admin Home Media Section Details: Validate Credentials: Home Media Section Detail",
         "description": "Used for get the home media section details at admin panel",
-        "parameters": [
-        ],
+        "parameters": [],
         "requestBody": {
           "description": "An object defining our schema for this request",
           "content": {
-            "application/x-www-form-urlencoded": {
-            },
-            "application/json": {
-            }
+            "application/x-www-form-urlencoded": {},
+            "application/json": {}
           }
         },
         "responses": {
@@ -4876,7 +4764,7 @@
             }
           }
         },
-        "security": [{ "ApiKeyAuth": [],"bearerAuth": [] }],
+        "security": [{ "ApiKeyAuth": [], "bearerAuth": [] }],
         "x-codegen-request-body-name": "body"
       }
     },
@@ -4885,10 +4773,9 @@
         "tags": ["Admin:Home"],
         "summary": "Admin Home Media Section Edit: Validate Credentials: Home Media Section Edit",
         "description": "Used for edit the home media section details at admin panel",
-        "parameters": [
-        ],
+        "parameters": [],
         "requestBody": {
-          "$ref":"./resources/admin/home/saveAwardCertification.json"
+          "$ref": "./resources/admin/home/saveAwardCertification.json"
         },
         "responses": {
           "200": {
@@ -4942,7 +4829,7 @@
             }
           }
         },
-        "security": [{ "ApiKeyAuth": [],"bearerAuth": [] }],
+        "security": [{ "ApiKeyAuth": [], "bearerAuth": [] }],
         "x-codegen-request-body-name": "body"
       }
     },
@@ -4953,37 +4840,35 @@
         "description": "Used for get the service list at admin panel",
         "parameters": [
           {
-            "$ref":"./resources/admin/service/serviceList.json#page"
+            "$ref": "./resources/admin/service/serviceList.json#page"
           },
           {
-            "$ref":"./resources/admin/service/serviceList.json#limit"
+            "$ref": "./resources/admin/service/serviceList.json#limit"
           },
           {
-            "$ref":"./resources/admin/service/serviceList.json#name"
+            "$ref": "./resources/admin/service/serviceList.json#name"
           },
           {
-            "$ref":"./resources/admin/service/serviceList.json#search_date_type"
+            "$ref": "./resources/admin/service/serviceList.json#search_date_type"
           },
           {
-            "$ref":"./resources/admin/service/serviceList.json#start_date"
+            "$ref": "./resources/admin/service/serviceList.json#start_date"
           },
           {
-            "$ref":"./resources/admin/service/serviceList.json#end_date"
+            "$ref": "./resources/admin/service/serviceList.json#end_date"
           },
           {
-            "$ref":"./resources/admin/service/serviceList.json#sort_order"
+            "$ref": "./resources/admin/service/serviceList.json#sort_order"
           },
           {
-            "$ref":"./resources/admin/service/serviceList.json#sort_by"
+            "$ref": "./resources/admin/service/serviceList.json#sort_by"
           }
         ],
         "requestBody": {
           "description": "An object defining our schema for this request",
           "content": {
-            "application/x-www-form-urlencoded": {
-            },
-            "application/json": {
-            }
+            "application/x-www-form-urlencoded": {},
+            "application/json": {}
           }
         },
         "responses": {
@@ -5038,7 +4923,7 @@
             }
           }
         },
-        "security": [{ "ApiKeyAuth": [],"bearerAuth": [] }],
+        "security": [{ "ApiKeyAuth": [], "bearerAuth": [] }],
         "x-codegen-request-body-name": "body"
       }
     },
@@ -5049,16 +4934,14 @@
         "description": "Used for get the service details at admin panel",
         "parameters": [
           {
-            "$ref":"./resources/admin/service/serviceDetails.json#id"
+            "$ref": "./resources/admin/service/serviceDetails.json#id"
           }
         ],
         "requestBody": {
           "description": "An object defining our schema for this request",
           "content": {
-            "application/x-www-form-urlencoded": {
-            },
-            "application/json": {
-            }
+            "application/x-www-form-urlencoded": {},
+            "application/json": {}
           }
         },
         "responses": {
@@ -5113,7 +4996,7 @@
             }
           }
         },
-        "security": [{ "ApiKeyAuth": [],"bearerAuth": [] }],
+        "security": [{ "ApiKeyAuth": [], "bearerAuth": [] }],
         "x-codegen-request-body-name": "body"
       }
     },
@@ -5122,10 +5005,9 @@
         "tags": ["Admin:Service"],
         "summary": "Admin Service Add: Validate Credentials: Service Add",
         "description": "Used for add the service details at admin panel",
-        "parameters": [
-        ],
+        "parameters": [],
         "requestBody": {
-          "$ref":"./resources/admin/service/addService.json"
+          "$ref": "./resources/admin/service/addService.json"
         },
         "responses": {
           "200": {
@@ -5179,7 +5061,7 @@
             }
           }
         },
-        "security": [{ "ApiKeyAuth": [],"bearerAuth": [] }],
+        "security": [{ "ApiKeyAuth": [], "bearerAuth": [] }],
         "x-codegen-request-body-name": "body"
       }
     },
@@ -5188,10 +5070,9 @@
         "tags": ["Admin:Service"],
         "summary": "Admin Service Edit: Validate Credentials: Service Edit",
         "description": "Used for edit the service details at admin panel",
-        "parameters": [
-        ],
+        "parameters": [],
         "requestBody": {
-          "$ref":"./resources/admin/service/editService.json"
+          "$ref": "./resources/admin/service/editService.json"
         },
         "responses": {
           "200": {
@@ -5245,7 +5126,7 @@
             }
           }
         },
-        "security": [{ "ApiKeyAuth": [],"bearerAuth": [] }],
+        "security": [{ "ApiKeyAuth": [], "bearerAuth": [] }],
         "x-codegen-request-body-name": "body"
       }
     },
@@ -5254,10 +5135,9 @@
         "tags": ["Admin:Service"],
         "summary": "Admin Service Delete: Validate Credentials: Service Delete",
         "description": "Used for delete the service details at admin panel",
-        "parameters": [
-        ],
+        "parameters": [],
         "requestBody": {
-          "$ref":"./resources/admin/service/deleteService.json"
+          "$ref": "./resources/admin/service/deleteService.json"
         },
         "responses": {
           "200": {
@@ -5311,7 +5191,7 @@
             }
           }
         },
-        "security": [{ "ApiKeyAuth": [],"bearerAuth": [] }],
+        "security": [{ "ApiKeyAuth": [], "bearerAuth": [] }],
         "x-codegen-request-body-name": "body"
       }
     },
@@ -5320,15 +5200,12 @@
         "tags": ["Admin:Home"],
         "summary": "Admin Home Success Story Details: Validate Credentials: Home Success Story Detail",
         "description": "Used for get the home success story details at admin panel",
-        "parameters": [
-        ],
+        "parameters": [],
         "requestBody": {
           "description": "An object defining our schema for this request",
           "content": {
-            "application/x-www-form-urlencoded": {
-            },
-            "application/json": {
-            }
+            "application/x-www-form-urlencoded": {},
+            "application/json": {}
           }
         },
         "responses": {
@@ -5383,7 +5260,7 @@
             }
           }
         },
-        "security": [{ "ApiKeyAuth": [],"bearerAuth": [] }],
+        "security": [{ "ApiKeyAuth": [], "bearerAuth": [] }],
         "x-codegen-request-body-name": "body"
       }
     },
@@ -5392,10 +5269,9 @@
         "tags": ["Admin:Home"],
         "summary": "Admin Home Success Story Edit: Validate Credentials: Home Success Story Edit",
         "description": "Used for edit the home success story details at admin panel",
-        "parameters": [
-        ],
+        "parameters": [],
         "requestBody": {
-          "$ref":"./resources/admin/home/saveBlog.json"
+          "$ref": "./resources/admin/home/saveBlog.json"
         },
         "responses": {
           "200": {
@@ -5449,7 +5325,7 @@
             }
           }
         },
-        "security": [{ "ApiKeyAuth": [],"bearerAuth": [] }],
+        "security": [{ "ApiKeyAuth": [], "bearerAuth": [] }],
         "x-codegen-request-body-name": "body"
       }
     },
@@ -5460,37 +5336,35 @@
         "description": "Used for get the blog list at admin panel",
         "parameters": [
           {
-            "$ref":"./resources/admin/blog/blogList.json#page"
+            "$ref": "./resources/admin/blog/blogList.json#page"
           },
           {
-            "$ref":"./resources/admin/blog/blogList.json#limit"
+            "$ref": "./resources/admin/blog/blogList.json#limit"
           },
           {
-            "$ref":"./resources/admin/blog/blogList.json#name"
+            "$ref": "./resources/admin/blog/blogList.json#name"
           },
           {
-            "$ref":"./resources/admin/blog/blogList.json#search_date_type"
+            "$ref": "./resources/admin/blog/blogList.json#search_date_type"
           },
           {
-            "$ref":"./resources/admin/blog/blogList.json#start_date"
+            "$ref": "./resources/admin/blog/blogList.json#start_date"
           },
           {
-            "$ref":"./resources/admin/blog/blogList.json#end_date"
+            "$ref": "./resources/admin/blog/blogList.json#end_date"
           },
           {
-            "$ref":"./resources/admin/blog/blogList.json#sort_order"
+            "$ref": "./resources/admin/blog/blogList.json#sort_order"
           },
           {
-            "$ref":"./resources/admin/blog/blogList.json#sort_by"
+            "$ref": "./resources/admin/blog/blogList.json#sort_by"
           }
         ],
         "requestBody": {
           "description": "An object defining our schema for this request",
           "content": {
-            "application/x-www-form-urlencoded": {
-            },
-            "application/json": {
-            }
+            "application/x-www-form-urlencoded": {},
+            "application/json": {}
           }
         },
         "responses": {
@@ -5545,7 +5419,7 @@
             }
           }
         },
-        "security": [{ "ApiKeyAuth": [],"bearerAuth": [] }],
+        "security": [{ "ApiKeyAuth": [], "bearerAuth": [] }],
         "x-codegen-request-body-name": "body"
       }
     },
@@ -5556,16 +5430,14 @@
         "description": "Used for get the blog details at admin panel",
         "parameters": [
           {
-            "$ref":"./resources/admin/blog/blogDetails.json#id"
+            "$ref": "./resources/admin/blog/blogDetails.json#id"
           }
         ],
         "requestBody": {
           "description": "An object defining our schema for this request",
           "content": {
-            "application/x-www-form-urlencoded": {
-            },
-            "application/json": {
-            }
+            "application/x-www-form-urlencoded": {},
+            "application/json": {}
           }
         },
         "responses": {
@@ -5620,7 +5492,7 @@
             }
           }
         },
-        "security": [{ "ApiKeyAuth": [],"bearerAuth": [] }],
+        "security": [{ "ApiKeyAuth": [], "bearerAuth": [] }],
         "x-codegen-request-body-name": "body"
       }
     },
@@ -5629,10 +5501,9 @@
         "tags": ["Admin:Blog"],
         "summary": "Admin BLog Add: Validate Credentials: Blog Add",
         "description": "Used for add the blog details at admin panel",
-        "parameters": [
-        ],
+        "parameters": [],
         "requestBody": {
-          "$ref":"./resources/admin/blog/addBlog.json"
+          "$ref": "./resources/admin/blog/addBlog.json"
         },
         "responses": {
           "200": {
@@ -5686,7 +5557,7 @@
             }
           }
         },
-        "security": [{ "ApiKeyAuth": [],"bearerAuth": [] }],
+        "security": [{ "ApiKeyAuth": [], "bearerAuth": [] }],
         "x-codegen-request-body-name": "body"
       }
     },
@@ -5695,10 +5566,9 @@
         "tags": ["Admin:Blog"],
         "summary": "Admin Blog Edit: Validate Credentials: Blog Edit",
         "description": "Used for edit the blog details at admin panel",
-        "parameters": [
-        ],
+        "parameters": [],
         "requestBody": {
-          "$ref":"./resources/admin/blog/editBlog.json"
+          "$ref": "./resources/admin/blog/editBlog.json"
         },
         "responses": {
           "200": {
@@ -5752,7 +5622,7 @@
             }
           }
         },
-        "security": [{ "ApiKeyAuth": [],"bearerAuth": [] }],
+        "security": [{ "ApiKeyAuth": [], "bearerAuth": [] }],
         "x-codegen-request-body-name": "body"
       }
     },
@@ -5761,10 +5631,9 @@
         "tags": ["Admin:Blog"],
         "summary": "Admin BLog Delete: Validate Credentials: Blog Delete",
         "description": "Used for delete the blog details at admin panel",
-        "parameters": [
-        ],
+        "parameters": [],
         "requestBody": {
-          "$ref":"./resources/admin/blog/deleteBlog.json"
+          "$ref": "./resources/admin/blog/deleteBlog.json"
         },
         "responses": {
           "200": {
@@ -5818,7 +5687,141 @@
             }
           }
         },
-        "security": [{ "ApiKeyAuth": [],"bearerAuth": [] }],
+        "security": [{ "ApiKeyAuth": [], "bearerAuth": [] }],
+        "x-codegen-request-body-name": "body"
+      }
+    },
+    "/home/section/info/career": {
+      "get": {
+        "tags": ["Admin:Home"],
+        "summary": "Admin Home Career Details: Validate Credentials: Home Career Detail",
+        "description": "Used for get the home career details at admin panel",
+        "parameters": [],
+        "requestBody": {
+          "description": "An object defining our schema for this request",
+          "content": {
+            "application/x-www-form-urlencoded": {},
+            "application/json": {}
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/successResponseObject"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/badRequestResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized Access",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/unauthorizedResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/forbiddenResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/serverErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [{ "ApiKeyAuth": [], "bearerAuth": [] }],
+        "x-codegen-request-body-name": "body"
+      }
+    },
+    "/home/section/save/career": {
+      "post": {
+        "tags": ["Admin:Home"],
+        "summary": "Admin Home Career Edit: Validate Credentials: Home Career Edit",
+        "description": "Used for edit the home career details at admin panel",
+        "parameters": [],
+        "requestBody": {
+          "$ref": "./resources/admin/home/saveCareer.json"
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/successResponseObject"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/badRequestResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized Access",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/unauthorizedResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/forbiddenResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/serverErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [{ "ApiKeyAuth": [], "bearerAuth": [] }],
         "x-codegen-request-body-name": "body"
       }
     }

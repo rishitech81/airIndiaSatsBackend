@@ -14,9 +14,20 @@ import { saveCareer } from "./saveCareer.js";
 import { careerDetails } from "./careerDetails.js";
 import { deleteHeroSection } from "./deleteHeroSection.js";
 
-
-export { 
-    heroSectionDetails, saveHeroSection, aboutAnctplDetails, saveAboutAnctpl, 
-    moreAboutAnctplDetails, saveMoreAboutAnctpl, awardList, awardCertification,saveAwardCertification, 
-    blogDetails, saveBlog, blogList, saveCareer, careerDetails, deleteHeroSection
+export {
+  heroSectionDetails,
+  saveHeroSection,
+  aboutAnctplDetails,
+  saveAboutAnctpl,
+  moreAboutAnctplDetails,
+  saveMoreAboutAnctpl,
+  awardList,
+  awardCertification,
+  saveAwardCertification,
+  blogDetails,
+  saveBlog,
+  blogList,
+  saveCareer,
+  careerDetails,
+  deleteHeroSection,
 };

@@ -6,8 +6,16 @@ import { saveAwardCertification } from "./saveAwardCertification.js";
 import { awardList } from "./awardList.js";
 import { saveBlog } from "./saveBlog.js";
 import { deleteHeroSection } from "./deleteHeroSection.js";
+import { saveCareer } from "./saveCareer.js";
 
-export { 
-    saveHeroSection, heroSectionDetails, saveAboutAnctpl, saveMoreAboutAnctpl, 
-    saveAwardCertification, awardList, saveBlog, deleteHeroSection 
+export {
+  saveHeroSection,
+  heroSectionDetails,
+  saveAboutAnctpl,
+  saveMoreAboutAnctpl,
+  saveAwardCertification,
+  awardList,
+  saveBlog,
+  deleteHeroSection,
+  saveCareer,
 };
