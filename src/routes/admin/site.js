@@ -42,4 +42,20 @@ siteRouter.get(
   adminController.homeController.blogList,
 );
 
+siteRouter.get(
+  "/news-list",
+  validateApiKey,
+  validateAccessToken,
+  //userAdminAccessControl(["user_management.list"]),
+  adminController.homeController.newsList,
+);
+
+siteRouter.get(
+  "/client-list",
+  validateApiKey,
+  validateAccessToken,
+  //userAdminAccessControl(["user_management.list"]),
+  adminController.homeController.clientList,
+);
+
 export { siteRouter };

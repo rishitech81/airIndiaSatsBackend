@@ -66,6 +66,15 @@ homeRouter.get(
   adminController.homeController.careerDetails,
 );
 
+homeRouter.get(
+  "/section/info/news-event",
+  validateApiKey,
+  validateAccessToken,
+  //userAdminAccessControl(["user_management.list"]),
+  //adminValidation.homeValidation.sectionDetails1,
+  adminController.homeController.newsEvent,
+);
+
 homeRouter.post(
   "/section/save/hero",
   validateApiKey,
@@ -139,4 +148,12 @@ homeRouter.post(
   adminController.homeController.saveCareer,
 );
 
+homeRouter.post(
+  "/section/save/news-event",
+  validateApiKey,
+  validateAccessToken,
+  //userAdminAccessControl(["user_management.update"]),
+  adminValidation.homeValidation.saveNewsEvent,
+  adminController.homeController.saveNewsEvent,
+);
 export { homeRouter };

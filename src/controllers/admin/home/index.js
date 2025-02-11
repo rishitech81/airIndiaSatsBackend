@@ -13,6 +13,10 @@ import { blogList } from "./blogList.js";
 import { saveCareer } from "./saveCareer.js";
 import { careerDetails } from "./careerDetails.js";
 import { deleteHeroSection } from "./deleteHeroSection.js";
+import { saveNewsEvent } from "./saveNewsEvent.js";
+import { newsEvent } from "./newsEvent.js";
+import { newsList } from "./newsList.js";
+import { clientList } from "./clientList.js";
 
 export {
   heroSectionDetails,
@@ -30,4 +34,8 @@ export {
   saveCareer,
   careerDetails,
   deleteHeroSection,
+  saveNewsEvent,
+  newsEvent,
+  newsList,
+  clientList,
 };

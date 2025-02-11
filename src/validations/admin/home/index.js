@@ -7,6 +7,9 @@ import { awardList } from "./awardList.js";
 import { saveBlog } from "./saveBlog.js";
 import { deleteHeroSection } from "./deleteHeroSection.js";
 import { saveCareer } from "./saveCareer.js";
+import { saveNewsEvent } from "./saveNewsEvent.js";
+import { newsList } from "./newsList.js";
+import { clientList } from "./clientList.js";
 
 export {
   saveHeroSection,
@@ -18,4 +21,7 @@ export {
   saveBlog,
   deleteHeroSection,
   saveCareer,
+  saveNewsEvent,
+  newsList,
+  clientList,
 };
