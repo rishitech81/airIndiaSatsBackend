@@ -10,29 +10,35 @@ import { Op, fn, col } from "sequelize";
  */
 export const homeServices = async (req, res, next) => {
   try {
-    let service = await model.service.findAll({
+    const getSetService = await model.siteSetting.findOne({
       where: {
-        status: "active"
+        key_name: "home.popular_services",
+        status: "active",
       },
-      attributes: [
-        "uuid",
-        ["name","service_name"],
-        ["caption_text","short_description"],
-        "description",
-        [
-          fn(
-            "REPLACE",
-            col("file_path"),
-            `public/uploads/`,
-            `${envs.apiBaseUrl}api/v1/public/`,
-          ),
-          "file_path",
-        ]
-      ],
+      attributes: ["setting_value"],
     });
-    
-    if (service && service.length>0) {
-      res.ok({results:service});
+    let service = [];
+    if (getSetService && JSON.parse(getSetService.setting_value).length > 0) {
+      service = await model.service.findAll({
+        where: {
+          status: "active",
+          id: { [Op.in]: JSON.parse(getSetService.setting_value) },
+        },
+        attributes: [
+          "uuid",
+          ["name", "service_name"],
+          ["caption_text", "short_description"],
+          "description",
+          [
+            fn("REPLACE", col("file_path"), `public/uploads/`, `${envs.apiBaseUrl}api/v1/public/`),
+            "file_path",
+          ],
+        ],
+      });
+    }
+
+    if (service && service.length > 0) {
+      res.ok({ results: service });
     } else {
       throw StatusError.notFound(res.__("data not found"));
     }
