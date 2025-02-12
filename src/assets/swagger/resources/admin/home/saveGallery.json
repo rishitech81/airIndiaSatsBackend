@@ -1,0 +1,30 @@
+{
+  "description": "An object defining our schema for this request",
+  "content": {
+    "application/json": {
+      "schema": {
+        "required": [],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "example": 1
+          },
+          "title": {
+            "type": "string",
+            "example": ""
+          },
+          "description": {
+            "type": "string",
+            "example": ""
+          },
+          "gallery": {
+            "type": "array",
+            "example": "[1,2,3]"
+          }
+        }
+      }
+    }
+  },
+  "required": true
+}

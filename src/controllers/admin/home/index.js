@@ -25,6 +25,9 @@ import { deleteMoreAboutAirIndiaFile } from "./deleteMoreAboutAirIndiaFile.js";
 import { savePopularService } from "./savePopularService.js";
 import { serviceList } from "./serviceList.js";
 import { popularServiceDetails } from "./popularServiceDetails.js";
+import { saveGallery } from "./saveGallery.js";
+import { galleryDetails } from "./galleryDetails.js";
+import { galleryList } from "./galleryList.js";
 
 export {
   heroSectionDetails,
@@ -54,4 +57,7 @@ export {
   savePopularService,
   serviceList,
   popularServiceDetails,
+  saveGallery,
+  galleryDetails,
+  galleryList,
 };

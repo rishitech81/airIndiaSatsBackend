@@ -71,4 +71,13 @@ siteRouter.get(
   adminController.homeController.serviceList,
 );
 
+siteRouter.get(
+  "/gallery-list",
+  validateApiKey,
+  validateAccessToken,
+  //userAdminAccessControl(["user_management.list"]),
+  adminValidation.homeValidation.galleryList,
+  adminController.homeController.galleryList,
+);
+
 export { siteRouter };

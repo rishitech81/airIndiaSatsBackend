@@ -16,6 +16,8 @@ import { deleteMoreAboutAirIndiaSatsImage } from "./deleteMoreAboutAirIndiaSatsI
 import { serviceList } from "./serviceList.js";
 import { blogList } from "./blogList.js";
 import { savePopularService } from "./savePopularService.js";
+import { galleryList } from "./galleryList.js";
+import { saveGallery } from "./saveGallery.js";
 
 export {
   saveHeroSection,
@@ -36,4 +38,6 @@ export {
   serviceList,
   blogList,
   savePopularService,
+  galleryList,
+  saveGallery,
 };

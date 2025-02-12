@@ -102,6 +102,15 @@ homeRouter.get(
   adminController.homeController.popularServiceDetails,
 );
 
+homeRouter.get(
+  "/section/info/our-progress",
+  validateApiKey,
+  validateAccessToken,
+  //userAdminAccessControl(["user_management.list"]),
+  //adminValidation.homeValidation.sectionDetails1,
+  adminController.homeController.galleryDetails,
+);
+
 homeRouter.post(
   "/section/save/hero",
   validateApiKey,
@@ -219,6 +228,15 @@ homeRouter.post(
   //userAdminAccessControl(["user_management.update"]),
   adminValidation.homeValidation.savePopularService,
   adminController.homeController.savePopularService,
+);
+
+homeRouter.post(
+  "/section/save/our-progress",
+  validateApiKey,
+  validateAccessToken,
+  //userAdminAccessControl(["user_management.update"]),
+  adminValidation.homeValidation.saveGallery,
+  adminController.homeController.saveGallery,
 );
 
 export { homeRouter };
