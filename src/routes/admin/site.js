@@ -31,6 +31,7 @@ siteRouter.get(
   validateApiKey,
   validateAccessToken,
   //userAdminAccessControl(["user_management.list"]),
+  adminValidation.homeValidation.awardList,
   adminController.homeController.awardList,
 );
 
@@ -39,6 +40,7 @@ siteRouter.get(
   validateApiKey,
   validateAccessToken,
   //userAdminAccessControl(["user_management.list"]),
+  adminValidation.homeValidation.blogList,
   adminController.homeController.blogList,
 );
 
@@ -47,6 +49,7 @@ siteRouter.get(
   validateApiKey,
   validateAccessToken,
   //userAdminAccessControl(["user_management.list"]),
+  adminValidation.homeValidation.newsList,
   adminController.homeController.newsList,
 );
 
@@ -55,7 +58,17 @@ siteRouter.get(
   validateApiKey,
   validateAccessToken,
   //userAdminAccessControl(["user_management.list"]),
+  adminValidation.homeValidation.clientList,
   adminController.homeController.clientList,
+);
+
+siteRouter.get(
+  "/service-list",
+  validateApiKey,
+  validateAccessToken,
+  //userAdminAccessControl(["user_management.list"]),
+  adminValidation.homeValidation.serviceList,
+  adminController.homeController.serviceList,
 );
 
 export { siteRouter };

@@ -93,6 +93,15 @@ homeRouter.get(
   adminController.homeController.moreAboutAirIndiaSats,
 );
 
+homeRouter.get(
+  "/section/info/popular-service",
+  validateApiKey,
+  validateAccessToken,
+  //userAdminAccessControl(["user_management.list"]),
+  //adminValidation.homeValidation.sectionDetails1,
+  adminController.homeController.popularServiceDetails,
+);
+
 homeRouter.post(
   "/section/save/hero",
   validateApiKey,
@@ -201,6 +210,15 @@ homeRouter.post(
   //userAdminAccessControl(["user_management.update"]),
   adminValidation.homeValidation.deleteMoreAboutAirIndiaSatsImage,
   adminController.homeController.deleteMoreAboutAirIndiaFile,
+);
+
+homeRouter.post(
+  "/section/save/popular-service",
+  validateApiKey,
+  validateAccessToken,
+  //userAdminAccessControl(["user_management.update"]),
+  adminValidation.homeValidation.savePopularService,
+  adminController.homeController.savePopularService,
 );
 
 export { homeRouter };

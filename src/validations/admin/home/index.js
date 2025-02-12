@@ -13,6 +13,9 @@ import { clientList } from "./clientList.js";
 import { saveAboutAirIndiaSats } from "./saveAboutAirIndiaSats.js";
 import { saveMoreAboutAirIndiaSats } from "./saveMoreAboutAirIndiaSats.js";
 import { deleteMoreAboutAirIndiaSatsImage } from "./deleteMoreAboutAirIndiaSatsImage.js";
+import { serviceList } from "./serviceList.js";
+import { blogList } from "./blogList.js";
+import { savePopularService } from "./savePopularService.js";
 
 export {
   saveHeroSection,
@@ -30,4 +33,7 @@ export {
   saveAboutAirIndiaSats,
   saveMoreAboutAirIndiaSats,
   deleteMoreAboutAirIndiaSatsImage,
+  serviceList,
+  blogList,
+  savePopularService,
 };

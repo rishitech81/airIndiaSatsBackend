@@ -13,60 +13,62 @@ export const awardCertification = async (req, res, next) => {
     //const setId = reqBody.id ? reqBody.id : "";
     //if (!setId) throw StatusError.badRequest(res.__("Invalid id"));
     const checkId = await model.siteSetting.count({
-      where:{key_name:'home.page.awards_certificates'},
+      where: { key_name: "home.page.awards_certificates" },
     });
     if (checkId == 0) throw StatusError.badRequest(res.__("Invalid id"));
 
     let resultData = {};
-    const condition = { key_name: 'home.page.awards_certificates' };
+    const condition = { key_name: "home.page.awards_certificates" };
     const result = await model.siteSetting.findOne({
       where: condition,
     });
 
     if (result && result.setting_value) {
       const pData = JSON.parse(result.setting_value);
-      resultData.setting_id = result.id??"";
-      resultData = {...resultData, ...pData};
+      resultData.setting_id = result.id ?? "";
+      resultData = { ...resultData, ...pData };
     } else {
       resultData.setting_id = "";
     }
-    const conditionA = { key_name: 'home.award' };
+    const conditionA = { key_name: "home.award" };
     const resultA = await model.siteSetting.findOne({
       where: conditionA,
     });
     if (resultA && resultA.setting_value) {
       const pData = JSON.parse(resultA.setting_value);
       let getAwards = [];
-      if(pData && pData.length>0){
+      if (pData && pData.length > 0) {
         getAwards = await model.award.findAll({
           where: {
             status: "active",
-            id: { [Op.in]: pData } 
+            id: { [Op.in]: pData },
           },
-          attributes: ["id","uuid","award_title","slug_name","award_description"],
+          attributes: ["id", "uuid", "award_title", "slug_name", "award_description"],
           include: [
             {
-              attributes: [[
-                fn(
-                  "REPLACE",
-                  col("awardImages.file_path"),
-                  `public/uploads/`,
-                  `${envs.apiBaseUrl}api/v1/public/`,
-                ),
-                "file_path",
-              ]],
+              attributes: [
+                [
+                  fn(
+                    "REPLACE",
+                    col("awardImages.file_path"),
+                    `public/uploads/`,
+                    `${envs.apiBaseUrl}api/v1/public/`,
+                  ),
+                  "file_path",
+                ],
+              ],
               model: model.awardImage,
               where: { status: "active" },
               required: false,
             },
           ],
-          order: [["id", "desc"]],
-          limit:3
+          //order: [["id", "desc"]],
         });
       }
-      if(getAwards && getAwards.length>0) {
+      if (getAwards && getAwards.length > 0) {
         getAwards = getAwards.map((record) => {
-          record.dataValues.award_images = record.dataValues.awardImages.length>0?record.dataValues.awardImages:[];
+          record.dataValues.award_images =
+            record.dataValues.awardImages.length > 0 ? record.dataValues.awardImages : [];
           delete record.dataValues.awardImages;
           return record;
         });

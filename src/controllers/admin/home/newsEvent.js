@@ -51,7 +51,6 @@ export const newsEvent = async (req, res, next) => {
               required: false,
             },
           ],
-          limit: 3,
         });
       }
       if (getNews && getNews.length > 0) {
@@ -86,7 +85,7 @@ export const newsEvent = async (req, res, next) => {
               "file_path",
             ],
           ],
-          limit: 4,
+          //limit: 4,
         });
       }
       resultData.client_tele = getClientTele;
