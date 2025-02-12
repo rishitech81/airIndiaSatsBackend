@@ -19,6 +19,9 @@ import { newsList } from "./newsList.js";
 import { clientList } from "./clientList.js";
 import { aboutAirIndiaSats } from "./aboutAirIndiaSats.js";
 import { saveAboutAirIndiaSats } from "./saveAboutAirIndiaSats.js";
+import { moreAboutAirIndiaSats } from "./moreAboutAirIndiaSats.js";
+import { saveMoreAboutAirIndiaSats } from "./saveMoreAboutAirIndiaSats.js";
+import { deleteMoreAboutAirIndiaFile } from "./deleteMoreAboutAirIndiaFile.js";
 
 export {
   heroSectionDetails,
@@ -42,4 +45,7 @@ export {
   clientList,
   aboutAirIndiaSats,
   saveAboutAirIndiaSats,
+  moreAboutAirIndiaSats,
+  saveMoreAboutAirIndiaSats,
+  deleteMoreAboutAirIndiaFile,
 };

@@ -84,6 +84,15 @@ homeRouter.get(
   adminController.homeController.aboutAirIndiaSats,
 );
 
+homeRouter.get(
+  "/section/info/more-about-airindia-sats",
+  validateApiKey,
+  validateAccessToken,
+  //userAdminAccessControl(["user_management.list"]),
+  //adminValidation.homeValidation.sectionDetails1,
+  adminController.homeController.moreAboutAirIndiaSats,
+);
+
 homeRouter.post(
   "/section/save/hero",
   validateApiKey,
@@ -174,4 +183,24 @@ homeRouter.post(
   adminValidation.homeValidation.saveAboutAirIndiaSats,
   adminController.homeController.saveAboutAirIndiaSats,
 );
+
+homeRouter.post(
+  "/section/save/more-about-airindia-sats",
+  validateApiKey,
+  validateAccessToken,
+  //userAdminAccessControl(["user_management.update"]),
+  customFileHelper.customFileUpload(homeFileUpload.array("files")),
+  adminValidation.homeValidation.saveMoreAboutAirIndiaSats,
+  adminController.homeController.saveMoreAboutAirIndiaSats,
+);
+
+homeRouter.post(
+  "/section/delete/more-about-airindia-sats/image",
+  validateApiKey,
+  validateAccessToken,
+  //userAdminAccessControl(["user_management.update"]),
+  adminValidation.homeValidation.deleteMoreAboutAirIndiaSatsImage,
+  adminController.homeController.deleteMoreAboutAirIndiaFile,
+);
+
 export { homeRouter };
