@@ -75,6 +75,15 @@ homeRouter.get(
   adminController.homeController.newsEvent,
 );
 
+homeRouter.get(
+  "/section/info/about-airindia-sats",
+  validateApiKey,
+  validateAccessToken,
+  //userAdminAccessControl(["user_management.list"]),
+  //adminValidation.homeValidation.sectionDetails1,
+  adminController.homeController.aboutAirIndiaSats,
+);
+
 homeRouter.post(
   "/section/save/hero",
   validateApiKey,
@@ -155,5 +164,14 @@ homeRouter.post(
   //userAdminAccessControl(["user_management.update"]),
   adminValidation.homeValidation.saveNewsEvent,
   adminController.homeController.saveNewsEvent,
+);
+
+homeRouter.post(
+  "/section/save/about-airindia-sats",
+  validateApiKey,
+  validateAccessToken,
+  //userAdminAccessControl(["user_management.update"]),
+  adminValidation.homeValidation.saveAboutAirIndiaSats,
+  adminController.homeController.saveAboutAirIndiaSats,
 );
 export { homeRouter };

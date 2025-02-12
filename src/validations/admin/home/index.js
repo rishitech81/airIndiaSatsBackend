@@ -10,6 +10,7 @@ import { saveCareer } from "./saveCareer.js";
 import { saveNewsEvent } from "./saveNewsEvent.js";
 import { newsList } from "./newsList.js";
 import { clientList } from "./clientList.js";
+import { saveAboutAirIndiaSats } from "./saveAboutAirIndiaSats.js";
 
 export {
   saveHeroSection,
@@ -24,4 +25,5 @@ export {
   saveNewsEvent,
   newsList,
   clientList,
+  saveAboutAirIndiaSats,
 };
