@@ -26,10 +26,7 @@ export const home = async (req, res, next) => {
           if (pVa && pVa.length > 0) {
             pVa = pVa.map((record) => {
               //console.log(record);
-              record.file_path = record.file_path.replace(
-                `public/uploads/`,
-                `${envs.apiBaseUrl}api/v1/public/`,
-              );
+              record.file_path = record.file_path.replace(`public/uploads/`, `public/`);
               return record;
             });
             //pVa[0].file_path = pVa[0].file_path.replace(`public/uploads/`,`${envs.apiBaseUrl}api/v1/public/`);
@@ -38,36 +35,24 @@ export const home = async (req, res, next) => {
         }
         if (row.key_name == "home.page.sat_offer") {
           if (pVa && pVa.length > 0) {
-            pVa.file_path = pVa.file_path.replace(
-              `public/uploads/`,
-              `${envs.apiBaseUrl}api/v1/public/`,
-            );
+            pVa.file_path = pVa.file_path.replace(`public/uploads/`, `public/`);
           }
           //data[row.key_name.replace(keyName,'')] = pVa;
         }
         if (row.key_name == "home.page.transport_solutions") {
           if (pVa && pVa.length > 0) {
-            pVa.file_path = pVa.file_path.replace(
-              `public/uploads/`,
-              `${envs.apiBaseUrl}api/v1/public/`,
-            );
+            pVa.file_path = pVa.file_path.replace(`public/uploads/`, `public/`);
           }
           //data[row.key_name.replace(keyName,'')] = pVa;
         }
         if (row.key_name == "home.page.career") {
           if (pVa && pVa.file_path) {
-            pVa.file_path = pVa.file_path.replace(
-              `public/uploads/`,
-              `${envs.apiBaseUrl}api/v1/public/`,
-            );
+            pVa.file_path = pVa.file_path.replace(`public/uploads/`, `public/`);
           }
           if (pVa && pVa.certifcates.length > 0) {
             pVa.certifcates = pVa.certifcates.map((record) => {
               //console.log(record);
-              record.file_path = record.file_path.replace(
-                `public/uploads/`,
-                `${envs.apiBaseUrl}api/v1/public/`,
-              );
+              record.file_path = record.file_path.replace(`public/uploads/`, `public/`);
               return record;
             });
           }
@@ -96,9 +81,7 @@ export const home = async (req, res, next) => {
       data.business_info.gallery = pData;
       data.business_info.gallery.images = pData.images.map((record) => {
         return {
-          file_path: record.file_path
-            ? record.file_path.replace(`public/uploads/`, `${envs.apiBaseUrl}api/v1/public/`)
-            : "",
+          file_path: record.file_path ? record.file_path.replace(`public/uploads/`, `public/`) : "",
         };
       });
     }

@@ -10,30 +10,30 @@ import { generalHelper } from "../../../helpers/index.js";
  */
 export const siteInfo = async (req, res, next) => {
   try {
-    const keyName = 'site.';
+    const keyName = "site.";
     let getInfo = await model.siteSetting.findAll({
       where: {
         key_name: { [Op.like]: `%${keyName}%` },
-        status: "active"
+        status: "active",
       },
-      attributes: ["key_name","setting_value"],
+      attributes: ["key_name", "setting_value"],
     });
     let data = {};
     if (getInfo && getInfo.length > 0) {
-        for(const row of getInfo){
-            let setVal;
-            if(row.setting_value){
-                if(await generalHelper.isJson(row.setting_value)){
-                    setVal = JSON.parse(row.setting_value);
-                } else {
-                    setVal = row.setting_value;
-                }
-            } else {
-                setVal = "";
-            }
-            data[row.key_name.replace(keyName,'')] = setVal;
+      for (const row of getInfo) {
+        let setVal;
+        if (row.setting_value) {
+          if (await generalHelper.isJson(row.setting_value)) {
+            setVal = JSON.parse(row.setting_value);
+          } else {
+            setVal = row.setting_value;
+          }
+        } else {
+          setVal = "";
         }
+        data[row.key_name.replace(keyName, "")] = setVal;
       }
+    }
     if (data) {
       res.ok(data);
     } else {

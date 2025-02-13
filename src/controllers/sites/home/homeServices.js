@@ -29,10 +29,7 @@ export const homeServices = async (req, res, next) => {
           ["name", "service_name"],
           ["caption_text", "short_description"],
           "description",
-          [
-            fn("REPLACE", col("file_path"), `public/uploads/`, `${envs.apiBaseUrl}api/v1/public/`),
-            "file_path",
-          ],
+          [fn("REPLACE", col("file_path"), `public/uploads/`, `public/`), "file_path"],
         ],
       });
     }
