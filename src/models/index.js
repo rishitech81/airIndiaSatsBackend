@@ -18,24 +18,42 @@ import { sequelize } from "../config/index.js";
 // import * as awardImage from "./awardImage.js";
 
 const allModel = {
-  emailTemplate: await import("./emailTemplate.js"), user: await import("./user.js"),
-  siteSetting: await import("./siteSetting.js"), userRole: await import("./userRole.js"),
-  role: await import("./role.js"), cmsPage: await import("./cmsPage.js"),
-  contactUs: await import("./contactUs.js"), menu: await import("./menu.js"),
-  service: await import("./service.js"), certificate: await import("./certificate.js"),
-  permission: await import("./permission.js"), rolePermission: await import("./rolePermission.js"),
-  faqCategory: await import("./faqCategory.js"), faq: await import("./faq.js"),
-  award: await import("./award.js"), awardImage: await import("./awardImage.js"),
-  job: await import("./job.js"), jobApplicant: await import("./jobApplicant.js"),
-  tender: await import("./tender.js"), tenderCategory: await import("./tenderCategory.js"),
-  client: await import("./client.js"), blog: await import("./blog.js"), blogImage: await import("./blogImage.js"),
-  news: await import("./news.js"), newsImage: await import("./newsImage.js"), gallery: await import("./gallery.js"),
-  usersActivity: await import("./usersActivity.js"), contactPurpose: await import("./contactPurpose.js"), country: await import("./country.js")
-
+  emailTemplate: await import("./emailTemplate.js"),
+  user: await import("./user.js"),
+  siteSetting: await import("./siteSetting.js"),
+  userRole: await import("./userRole.js"),
+  role: await import("./role.js"),
+  cmsPage: await import("./cmsPage.js"),
+  contactUs: await import("./contactUs.js"),
+  menu: await import("./menu.js"),
+  service: await import("./service.js"),
+  certificate: await import("./certificate.js"),
+  permission: await import("./permission.js"),
+  rolePermission: await import("./rolePermission.js"),
+  faqCategory: await import("./faqCategory.js"),
+  faq: await import("./faq.js"),
+  award: await import("./award.js"),
+  awardImage: await import("./awardImage.js"),
+  job: await import("./job.js"),
+  jobApplicant: await import("./jobApplicant.js"),
+  tender: await import("./tender.js"),
+  tenderCategory: await import("./tenderCategory.js"),
+  client: await import("./client.js"),
+  blog: await import("./blog.js"),
+  blogImage: await import("./blogImage.js"),
+  news: await import("./news.js"),
+  newsImage: await import("./newsImage.js"),
+  gallery: await import("./gallery.js"),
+  usersActivity: await import("./usersActivity.js"),
+  contactPurpose: await import("./contactPurpose.js"),
+  country: await import("./country.js"),
+  sitePage: await import("./sitePage.js"),
+  partner: await import("./partner.js"),
+  team: await import("./team.js"),
 };
 const db = {};
-if(allModel && Object.keys(allModel) && Object.keys(allModel).length>0){
-  for(const eachModel of Object.keys(allModel)){
+if (allModel && Object.keys(allModel) && Object.keys(allModel).length > 0) {
+  for (const eachModel of Object.keys(allModel)) {
     db[eachModel] = allModel[eachModel].default(sequelize, Sequelize.DataTypes);
   }
 }
@@ -58,7 +76,6 @@ if(allModel && Object.keys(allModel) && Object.keys(allModel).length>0){
 //   award: award.default(sequelize, Sequelize.DataTypes),
 //   awardImage: awardImage.default(sequelize, Sequelize.DataTypes),
 // };
-
 
 Object.keys(db).forEach((modelName) => {
   if (db[modelName].associate) {

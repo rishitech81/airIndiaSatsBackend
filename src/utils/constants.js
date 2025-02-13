@@ -25,9 +25,12 @@ const TABLES = {
   NEWS_TABLE: "news",
   NEWS_IMAGE_TABLE: "news_images",
   GALLERY_TABLE: "galleries",
-  USERS_ACTIVITY_TABLE:"users_activity",
-  CONTACT_PURPOSE_TABLE:"contact_purposes",
-  COUNTRY_TABLE:"countries"
+  USERS_ACTIVITY_TABLE: "users_activity",
+  CONTACT_PURPOSE_TABLE: "contact_purposes",
+  COUNTRY_TABLE: "countries",
+  SITE_PAGE_TABLE: "site_pages",
+  PARTNER_TABLE: "partners",
+  TEAM_TABLE: "teams",
 };
 
 const consoleColors = {
@@ -73,31 +76,29 @@ const MAIL_TEMPLATE = {
   TAHNKS_FROM: "AirIndia Help",
 };
 const UPLOADS_PATH = {
-  ROOT_PATH:"public",
-  UPLOAD_PATH:"public/uploads",
-  AWARD:"public/uploads/awards",
-  AWARD_IMAGE:"public/uploads/awards/images",
-  SERVICE:"public/uploads/service",
-  SERVICE_IAMGE:"public/uploads/service/images",
-  HOME:"public/uploads/home",
-  HOME_IAMGE:"public/uploads/home/images",
-  HOME_VIDEO:"public/uploads/home/video",
-  NEWS:"public/uploads/news",
-  NEWS_IAMGE:"public/uploads/news/images",
-  CLIENT:"public/uploads/client",
-  CLIENT_IAMGE:"public/uploads/client/images",
-  CAREER:"public/uploads/career",
-  CAREER_IAMGE:"public/uploads/career/images",
-  GALLERY:"public/uploads/gallery",
-  GALLERY_IAMGE:"public/uploads/gallery/images",
-  GALLERY_VIDEO:"public/uploads/gallery/video",
-  USER_IMAGE:"public/uploads/user",
-  USER_PROFILE_IMAGE:"public/uploads/user/profile_image"
+  ROOT_PATH: "public",
+  UPLOAD_PATH: "public/uploads",
+  AWARD: "public/uploads/awards",
+  AWARD_IMAGE: "public/uploads/awards/images",
+  SERVICE: "public/uploads/service",
+  SERVICE_IAMGE: "public/uploads/service/images",
+  HOME: "public/uploads/home",
+  HOME_IAMGE: "public/uploads/home/images",
+  HOME_VIDEO: "public/uploads/home/video",
+  NEWS: "public/uploads/news",
+  NEWS_IAMGE: "public/uploads/news/images",
+  CLIENT: "public/uploads/client",
+  CLIENT_IAMGE: "public/uploads/client/images",
+  CAREER: "public/uploads/career",
+  CAREER_IAMGE: "public/uploads/career/images",
+  GALLERY: "public/uploads/gallery",
+  GALLERY_IAMGE: "public/uploads/gallery/images",
+  GALLERY_VIDEO: "public/uploads/gallery/video",
+  USER_IMAGE: "public/uploads/user",
+  USER_PROFILE_IMAGE: "public/uploads/user/profile_image",
+  PARTNER: "public/uploads/partner",
+  PARTNER_IMAGE: "public/uploads/partner/images",
+  MEMBER: "public/uploads/member",
+  MEMBER_IMAGE: "public/uploads/member/images",
 };
-export {
-  PAGINATION_LIMIT,
-  TABLES,
-  consoleColors,
-  MAIL_TEMPLATE,
-  UPLOADS_PATH
-};
+export { PAGINATION_LIMIT, TABLES, consoleColors, MAIL_TEMPLATE, UPLOADS_PATH };
