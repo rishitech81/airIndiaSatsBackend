@@ -28,7 +28,7 @@ export const blogDetails = async (req, res, next) => {
           status: "active",
           id: { [Op.in]: JSON.parse(getSetBlog.setting_value) },
         },
-        attributes: ["uuid", "blog_title", "slug_name", "blog_short_description"],
+        attributes: ["id", "uuid", "blog_title", "slug_name", "blog_short_description"],
         include: [
           {
             attributes: [
