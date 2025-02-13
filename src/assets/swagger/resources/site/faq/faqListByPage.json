@@ -1,0 +1,13 @@
+{
+  "page_name": {
+    "name": "page_name",
+    "in": "query",
+    "required": false,
+    "description": "get faq by page name which details you want",
+    "schema": {
+      "type": "string",
+      "example": "",
+      "default": ""
+    }
+  }
+}

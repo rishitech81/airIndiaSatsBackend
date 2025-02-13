@@ -7,7 +7,7 @@ import model from "../../../models/index.js";
  */
 export const newsList = async (req, res, next) => {
   try {
-    const reqBody = req.params;
+    const reqBody = req.query;
     let condition = { status: "active" };
     if (reqBody.search_name) {
       condition.title = { [Op.like]: `%${reqBody.search_name}%` };

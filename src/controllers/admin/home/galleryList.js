@@ -9,7 +9,7 @@ import { StatusError, envs } from "../../../config/index.js";
  */
 export const galleryList = async (req, res, next) => {
   try {
-    const reqBody = req.params;
+    const reqBody = req.query;
     let condition = { status: "active" };
     if (reqBody.search_name) {
       condition.title = { [Op.like]: `%${reqBody.search_name}%` };
