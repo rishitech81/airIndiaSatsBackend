@@ -54,6 +54,25 @@ export const home = async (req, res, next) => {
           }
           //data[row.key_name.replace(keyName,'')] = pVa;
         }
+        if (row.key_name == "home.page.career") {
+          if (pVa && pVa.file_path) {
+            pVa.file_path = pVa.file_path.replace(
+              `public/uploads/`,
+              `${envs.apiBaseUrl}api/v1/public/`,
+            );
+          }
+          if (pVa && pVa.certifcates.length > 0) {
+            pVa.certifcates = pVa.certifcates.map((record) => {
+              //console.log(record);
+              record.file_path = record.file_path.replace(
+                `public/uploads/`,
+                `${envs.apiBaseUrl}api/v1/public/`,
+              );
+              return record;
+            });
+          }
+          //data[row.key_name.replace(keyName,'')] = pVa;
+        }
         data[row.key_name.replace(keyName, "")] = pVa;
       }
     }
