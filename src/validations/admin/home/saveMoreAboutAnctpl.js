@@ -14,6 +14,7 @@ export const saveMoreAboutAnctpl = celebrate({
     sec3_title3: Joi.string().allow(null).allow("").optional(),
     sec3_des3: Joi.string().allow(null).allow("").optional(),
     sec3_link3: Joi.string().allow(null).allow("").optional(),
+    is_fdel: Joi.string().valid("y", "n").allow("", null).optional(),
     file: Joi.string().allow(null).allow("").optional(),
   }),
 });

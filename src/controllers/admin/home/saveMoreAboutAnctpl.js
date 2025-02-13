@@ -14,6 +14,8 @@ export const saveMoreAboutAnctpl = async (req, res, next) => {
     const reqBody = req.body;
     const loginUserId = req.userDetails.userId;
     const setId = reqBody.id ? reqBody.id : "";
+    let isFileDeleted = reqBody.is_fdel ? reqBody.is_fdel : "";
+    isFileDeleted = isFileDeleted == "" ? "n" : isFileDeleted;
     let fileLocation = "";
     let fileName = "";
     if (req.file) {
@@ -50,11 +52,15 @@ export const saveMoreAboutAnctpl = async (req, res, next) => {
       }
     }
     // add details
+    let fpath = fileLocation ? fileLocation : oldImag;
+    if (isFileDeleted == "y") {
+      fpath = "";
+    }
     let reqDetails = {
       setting_value: JSON.stringify({
         heading_text_1: reqBody.sec3_main_heading ?? "",
         heading_text_2: reqBody.sec3_sub_heading ?? "",
-        file_path: fileLocation ? fileLocation : oldImag,
+        file_path: fpath,
         list: [
           {
             name: reqBody.sec3_title1 ?? "",
@@ -89,7 +95,8 @@ export const saveMoreAboutAnctpl = async (req, res, next) => {
       where: condition,
     });
     if (resInfo > 0) {
-      if (req.file && req.file.path && oldImag) customFileHelper.customFileUnlink(fs, oldImag);
+      if (((req.file && req.file.path) || isFileDeleted == "y") && oldImag)
+        customFileHelper.customFileUnlink(fs, oldImag);
       res.ok({
         message: res.__("success"),
       });

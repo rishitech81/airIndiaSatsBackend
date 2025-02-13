@@ -126,10 +126,10 @@ schedulers();
  * Establish Socket.io Connection
  */
 let httpServer = null;
-if(envs.IS_HTTPS=="true"){
+if (envs.IS_HTTPS == "true") {
   const sslOptions = {
-    key: fs.readFileSync('server.key'),
-    cert: fs.readFileSync('server.crt')
+    key: fs.readFileSync("server.key"),
+    cert: fs.readFileSync("server.crt"),
   };
   httpServer = createServers(sslOptions, app);
   console.log("server start with https");
