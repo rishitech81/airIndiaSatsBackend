@@ -18,6 +18,16 @@
             "type": "string",
             "example": ""
           },
+          "is_fdel": {
+            "type": "string",
+            "enum": ["y", "n"],
+            "default": "n"
+          },
+          "is_fdel_cer": {
+            "type": "string",
+            "enum": ["y", "n"],
+            "default": "n"
+          },
           "file": {
             "type": "string",
             "format": "binary"
@@ -45,6 +55,16 @@
           "description": {
             "type": "string",
             "example": ""
+          },
+          "is_fdel": {
+            "type": "string",
+            "enum": ["y", "n"],
+            "default": "n"
+          },
+          "is_fdel_cer": {
+            "type": "string",
+            "enum": ["y", "n"],
+            "default": "n"
           },
           "file": {
             "type": "string",

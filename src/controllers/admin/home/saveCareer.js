@@ -14,6 +14,13 @@ export const saveCareer = async (req, res, next) => {
     const reqBody = req.body;
     const loginUserId = req.userDetails.userId;
     const setId = reqBody.id ? reqBody.id : "";
+
+    let isFileDeleted = reqBody.is_fdel ? reqBody.is_fdel : "";
+    isFileDeleted = isFileDeleted == "" ? "n" : isFileDeleted;
+
+    let isCerFileDeleted = reqBody.is_fdel_cer ? reqBody.is_fdel_cer : "";
+    isCerFileDeleted = isCerFileDeleted == "" ? "n" : isCerFileDeleted;
+
     let fileLocation = "";
     let fileName = "";
     if (req.file) {
@@ -66,12 +73,22 @@ export const saveCareer = async (req, res, next) => {
       }
     }
     // add details
+    let fpath = fileLocation ? fileLocation : oldImag;
+    if (isFileDeleted == "y") {
+      fpath = "";
+    }
+
+    let fpathc = fileLocationC ? fileLocationC : oldImagC;
+    if (isCerFileDeleted == "y") {
+      fpathc = "";
+    }
+
     let reqDetails = {
       setting_value: JSON.stringify({
         title: reqBody.title ?? "",
         description: reqBody.description ?? "",
-        file_path: fileLocation ? fileLocation : oldImag,
-        certifcates: [{ file_path: fileLocationC ? fileLocationC : oldImagC }],
+        file_path: fpath,
+        certifcates: [{ file_path: fpathc }],
       }),
     };
     if (!isExists && !setId) {
@@ -86,8 +103,12 @@ export const saveCareer = async (req, res, next) => {
       where: condition,
     });
     if (resInfo > 0) {
-      if (req.file && req.file.path && oldImag) customFileHelper.customFileUnlink(fs, oldImag);
-      if (req.file_certificates && req.file_certificates.path && oldImagC)
+      if (((req.file && req.file.path) || isFileDeleted == "y") && oldImag)
+        customFileHelper.customFileUnlink(fs, oldImag);
+      if (
+        ((req.file_certificates && req.file_certificates.path) || isCerFileDeleted == "y") &&
+        oldImagC
+      )
         customFileHelper.customFileUnlink(fs, oldImagC);
       res.ok({
         message: res.__("success"),
