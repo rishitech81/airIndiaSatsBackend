@@ -2,7 +2,7 @@ import { celebrate, Joi } from "celebrate";
 
 export const saveMoreAboutAnctpl = celebrate({
   body: Joi.object({
-    id: Joi.number().optional(),
+    id: Joi.number().allow("", null).optional(),
     sec3_main_heading: Joi.string().allow(null).allow("").optional(),
     sec3_sub_heading: Joi.string().allow(null).allow("").optional(),
     sec3_title1: Joi.string().allow(null).allow("").optional(),
