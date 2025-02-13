@@ -25,7 +25,7 @@ export const about = async (req, res, next) => {
         let pVa = row.page_value ? JSON.parse(row.page_value) : "";
 
         if (row.key_name == "about_us.banner") {
-          if (pVa && pVa.length > 0) {
+          if (pVa && pVa.file_path) {
             pVa.file_path = pVa.file_path.replace(
               `public/uploads/`,
               `${envs.apiBaseUrl}api/v1/public/`,
@@ -33,7 +33,7 @@ export const about = async (req, res, next) => {
           }
         }
         if (row.key_name == "about_us.about_text") {
-          if (pVa && pVa.length > 0) {
+          if (pVa && pVa.file_path) {
             pVa.file_path = pVa.file_path.replace(
               `public/uploads/`,
               `${envs.apiBaseUrl}api/v1/public/`,
@@ -41,11 +41,13 @@ export const about = async (req, res, next) => {
           }
         }
         if (row.key_name == "about_us.main_content") {
-          if (pVa && pVa.length > 0) {
+          if (pVa && pVa.file_path) {
             pVa.file_path = pVa.file_path.replace(
               `public/uploads/`,
               `${envs.apiBaseUrl}api/v1/public/`,
             );
+          }
+          if (pVa && pVa.file_path_1) {
             pVa.file_path_1 = pVa.file_path_1.replace(
               `public/uploads/`,
               `${envs.apiBaseUrl}api/v1/public/`,
@@ -53,7 +55,7 @@ export const about = async (req, res, next) => {
           }
         }
         if (row.key_name == "about_us.career_cta") {
-          if (pVa && pVa.length > 0 && pVa.files && pVa.files.length) {
+          if (pVa && pVa.files && pVa.files.length) {
             pVa.files = pVa.files.map((record) => {
               //console.log(record);
               record.file_path = record.file_path.replace(
@@ -130,8 +132,8 @@ export const about = async (req, res, next) => {
       order: [["id", "desc"]],
       limit: 3,
     });
-    data.partner = getPartner ? getPartner : [];
-
+    data.partner = { ...data.partner_text, list: getPartner ? getPartner : [] };
+    delete data.partner_text;
     if (data) {
       res.ok(data);
     } else {

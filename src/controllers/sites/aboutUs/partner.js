@@ -10,6 +10,17 @@ import { Op, fn, col } from "sequelize";
  */
 export const partner = async (req, res, next) => {
   try {
+    const getSetPartner = await model.sitePage.findOne({
+      where: {
+        key_name: "about_us.partner_text",
+        status: "active",
+      },
+      attributes: ["page_value"],
+    });
+    let getPartnerTxt = {};
+    if (getSetPartner && JSON.parse(getSetPartner.page_value)) {
+      getPartnerTxt = JSON.parse(getSetPartner.page_value);
+    }
     let partners = await model.partner.findAll({
       where: {
         status: "active",
@@ -26,7 +37,7 @@ export const partner = async (req, res, next) => {
       ],
     });
     if (partners && partners.length > 0) {
-      res.ok({ results: partners });
+      res.ok({ ...getPartnerTxt, results: partners });
     } else {
       throw StatusError.notFound(res.__("data not found"));
     }
