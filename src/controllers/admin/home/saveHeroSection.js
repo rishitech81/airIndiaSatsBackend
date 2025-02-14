@@ -69,6 +69,7 @@ export const saveHeroSection = async (req, res, next) => {
         id: inx,
         heading_text_1: reqBody.hero_sec_main_heading ?? "",
         heading_text_2: reqBody.hero_sec_sub_heading ?? "",
+        duration: reqBody.duration ?? 0,
         file_path: fileLocation ? fileLocation : "",
         file_type: fileType,
       });
@@ -84,6 +85,7 @@ export const saveHeroSection = async (req, res, next) => {
             id: rec.id,
             heading_text_1: reqBody.hero_sec_main_heading ?? "",
             heading_text_2: reqBody.hero_sec_sub_heading ?? "",
+            duration: reqBody.duration ?? 0,
             file_path: fileLocation ? fileLocation : rec.file_path,
             file_type: fileLocation ? fileType : rec.file_type,
           };
@@ -92,6 +94,7 @@ export const saveHeroSection = async (req, res, next) => {
             id: inx,
             heading_text_1: reqBody.hero_sec_main_heading ?? "",
             heading_text_2: reqBody.hero_sec_sub_heading ?? "",
+            duration: reqBody.duration ?? 0,
             file_path: fileLocation ? fileLocation : rec.file_path,
             file_type: fileLocation ? fileType : rec.file_type,
           };
