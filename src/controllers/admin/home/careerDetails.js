@@ -40,14 +40,11 @@ export const careerDetails = async (req, res, next) => {
               return rec;
             })
           : [];
-      resultData.certifcates =
-        resultData?.certifcates && resultData?.certifcates[0] ? resultData.certifcates[0] : "";
     } else {
       resultData.setting_id = "";
       resultData.title = "";
       resultData.description = "";
       resultData.file_path = "";
-      //resultData.certifcates = [];
       resultData.certifcates = [];
     }
 
