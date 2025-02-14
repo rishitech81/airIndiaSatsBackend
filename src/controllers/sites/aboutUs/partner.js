@@ -30,10 +30,7 @@ export const partner = async (req, res, next) => {
         "uuid",
         "partner_name",
         "slug_name",
-        [
-          fn("REPLACE", col("file_path"), `public/uploads/`, `${envs.apiBaseUrl}api/v1/public/`),
-          "file_path",
-        ],
+        [fn("REPLACE", col("file_path"), `public/uploads/`, `public/`), "file_path"],
       ],
     });
     if (partners && partners.length > 0) {

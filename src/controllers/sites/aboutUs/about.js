@@ -26,42 +26,27 @@ export const about = async (req, res, next) => {
 
         if (row.key_name == "about_us.banner") {
           if (pVa && pVa.file_path) {
-            pVa.file_path = pVa.file_path.replace(
-              `public/uploads/`,
-              `${envs.apiBaseUrl}api/v1/public/`,
-            );
+            pVa.file_path = pVa.file_path.replace(`public/uploads/`, `public/`);
           }
         }
         if (row.key_name == "about_us.about_text") {
           if (pVa && pVa.file_path) {
-            pVa.file_path = pVa.file_path.replace(
-              `public/uploads/`,
-              `${envs.apiBaseUrl}api/v1/public/`,
-            );
+            pVa.file_path = pVa.file_path.replace(`public/uploads/`, `public/`);
           }
         }
         if (row.key_name == "about_us.main_content") {
           if (pVa && pVa.file_path) {
-            pVa.file_path = pVa.file_path.replace(
-              `public/uploads/`,
-              `${envs.apiBaseUrl}api/v1/public/`,
-            );
+            pVa.file_path = pVa.file_path.replace(`public/uploads/`, `public/`);
           }
           if (pVa && pVa.file_path_1) {
-            pVa.file_path_1 = pVa.file_path_1.replace(
-              `public/uploads/`,
-              `${envs.apiBaseUrl}api/v1/public/`,
-            );
+            pVa.file_path_1 = pVa.file_path_1.replace(`public/uploads/`, `public/`);
           }
         }
         if (row.key_name == "about_us.career_cta") {
           if (pVa && pVa.files && pVa.files.length) {
             pVa.files = pVa.files.map((record) => {
               //console.log(record);
-              record.file_path = record.file_path.replace(
-                `public/uploads/`,
-                `${envs.apiBaseUrl}api/v1/public/`,
-              );
+              record.file_path = record.file_path.replace(`public/uploads/`, `public/`);
               return record;
             });
             //pVa[0].file_path = pVa[0].file_path.replace(`public/uploads/`,`${envs.apiBaseUrl}api/v1/public/`);
@@ -87,15 +72,7 @@ export const about = async (req, res, next) => {
       include: [
         {
           attributes: [
-            [
-              fn(
-                "REPLACE",
-                col("newsImages.file_path"),
-                `public/uploads/`,
-                `${envs.apiBaseUrl}api/v1/public/`,
-              ),
-              "file_path",
-            ],
+            [fn("REPLACE", col("newsImages.file_path"), `public/uploads/`, `public/`), "file_path"],
           ],
           model: model.newsImage,
           where: { status: "active" },
@@ -124,10 +101,7 @@ export const about = async (req, res, next) => {
         "uuid",
         "partner_name",
         "slug_name",
-        [
-          fn("REPLACE", col("file_path"), `public/uploads/`, `${envs.apiBaseUrl}api/v1/public/`),
-          "file_path",
-        ],
+        [fn("REPLACE", col("file_path"), `public/uploads/`, `public/`), "file_path"],
       ],
       order: [["id", "desc"]],
       limit: 3,

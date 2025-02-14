@@ -24,10 +24,7 @@ export const team = async (req, res, next) => {
         "facebook_link",
         "linkedin_link",
         "twitter_link",
-        [
-          fn("REPLACE", col("file_path"), `public/uploads/`, `${envs.apiBaseUrl}api/v1/public/`),
-          "file_path",
-        ],
+        [fn("REPLACE", col("file_path"), `public/uploads/`, `public/`), "file_path"],
       ],
     });
     if (teams && teams.length > 0) {

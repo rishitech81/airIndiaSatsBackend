@@ -48,13 +48,7 @@
       "name": "Site:Home"
     },
     {
-      "name": "Site:About"
-    },
-    {
-      "name": "Site:Faq"
-    },
-    {
-      "name": "Site:Blog"
+      "name": "Site:Pages"
     },
     {
       "name": "Site:General"
@@ -2651,7 +2645,7 @@
     },
     "/blog/details": {
       "get": {
-        "tags": ["Site:Blog"],
+        "tags": ["Site:Pages"],
         "summary": "Site Blog Details: Validate Credentials: Blog Detail",
         "description": "Used for get the blog details at front end",
         "parameters": [
@@ -6860,7 +6854,7 @@
     },
     "/about/about-us": {
       "get": {
-        "tags": ["Site:About"],
+        "tags": ["Site:Pages"],
         "summary": "Site About Page Details: Validate Credentials:About Page Detail",
         "description": "Used for get the about page details at the front end",
         "parameters": [],
@@ -6929,7 +6923,7 @@
     },
     "/about/teams": {
       "get": {
-        "tags": ["Site:About"],
+        "tags": ["Site:Pages"],
         "summary": "Site About Page Management Details: Validate Credentials:About Page Management Detail",
         "description": "Used for get the about page management details at the front end",
         "parameters": [],
@@ -6998,7 +6992,7 @@
     },
     "/about/partners": {
       "get": {
-        "tags": ["Site:About"],
+        "tags": ["Site:Pages"],
         "summary": "Site About Page Partner Details: Validate Credentials:About Page Partner Detail",
         "description": "Used for get the about page partner details at the front end",
         "parameters": [],
@@ -7067,7 +7061,7 @@
     },
     "/faq/faq-list": {
       "get": {
-        "tags": ["Site:Faq"],
+        "tags": ["Site:Pages"],
         "summary": "Site Faq Page FAQ List Details: Validate Credentials:Faq Page FAQ List Detail",
         "description": "Used for get the faq page faq list details at the front end",
         "parameters": [],
@@ -7136,7 +7130,7 @@
     },
     "/faq/category-list": {
       "get": {
-        "tags": ["Site:Faq"],
+        "tags": ["Site:Pages"],
         "summary": "Site Faq Page Faq Category List Details: Validate Credentials:Faq Page Faq Category List Detail",
         "description": "Used for get the faq page faq category list details at the front end",
         "parameters": [],
@@ -7205,7 +7199,7 @@
     },
     "/faq/list/page-wise": {
       "get": {
-        "tags": ["Site:Faq"],
+        "tags": ["Site:Pages"],
         "summary": "Site FAQ List Page Wise: Validate Credentials: FAQ List Page Wise",
         "description": "Used for get the faq list page wise at frontend panel",
         "parameters": [
@@ -7213,6 +7207,75 @@
             "$ref": "./resources/site/faq/faqListByPage.json#page_name"
           }
         ],
+        "requestBody": {
+          "description": "An object defining our schema for this request",
+          "content": {
+            "application/x-www-form-urlencoded": {},
+            "application/json": {}
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/successResponseObject"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/badRequestResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized Access",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/unauthorizedResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/forbiddenResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/serverErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [{ "ApiKeyAuth": [], "bearerAuth": [] }],
+        "x-codegen-request-body-name": "body"
+      }
+    },
+    "/contact/details": {
+      "get": {
+        "tags": ["Site:Pages"],
+        "summary": "Site About Page Details: Validate Credentials:About Page Detail",
+        "description": "Used for get the about page details at the front end",
+        "parameters": [],
         "requestBody": {
           "description": "An object defining our schema for this request",
           "content": {

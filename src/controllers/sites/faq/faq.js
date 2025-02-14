@@ -26,10 +26,7 @@ export const faq = async (req, res, next) => {
 
         if (row.key_name == "faq.banner") {
           if (pVa && pVa.file_path) {
-            pVa.file_path = pVa.file_path.replace(
-              `public/uploads/`,
-              `${envs.apiBaseUrl}api/v1/public/`,
-            );
+            pVa.file_path = pVa.file_path.replace(`public/uploads/`, `public/`);
           }
         }
         data[row.key_name.replace(keyName, "")] = pVa;
