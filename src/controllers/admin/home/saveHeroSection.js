@@ -77,15 +77,26 @@ export const saveHeroSection = async (req, res, next) => {
         if (rec.id == setId && rec.file_path && fileLocation) {
           oldImag = rec.file_path;
         }
-        return rec.id == setId
-          ? {
-              id: rec.id,
-              heading_text_1: reqBody.hero_sec_main_heading ?? "",
-              heading_text_2: reqBody.hero_sec_sub_heading ?? "",
-              file_path: fileLocation ? fileLocation : rec.file_path,
-              file_type: fileLocation ? fileType : rec.file_type,
-            }
-          : rec;
+
+        let recNew = rec;
+        if (rec.id == setId) {
+          recNew = {
+            id: rec.id,
+            heading_text_1: reqBody.hero_sec_main_heading ?? "",
+            heading_text_2: reqBody.hero_sec_sub_heading ?? "",
+            file_path: fileLocation ? fileLocation : rec.file_path,
+            file_type: fileLocation ? fileType : rec.file_type,
+          };
+        } else if (rec.id && !setId) {
+          recNew = {
+            id: inx,
+            heading_text_1: reqBody.hero_sec_main_heading ?? "",
+            heading_text_2: reqBody.hero_sec_sub_heading ?? "",
+            file_path: fileLocation ? fileLocation : rec.file_path,
+            file_type: fileLocation ? fileType : rec.file_type,
+          };
+        }
+        return recNew;
       });
     }
     // add details

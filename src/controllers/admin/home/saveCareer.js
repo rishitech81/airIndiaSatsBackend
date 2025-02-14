@@ -23,15 +23,19 @@ export const saveCareer = async (req, res, next) => {
 
     let fileLocation = "";
     let fileName = "";
-    if (req.file) {
-      const fileDetails = req.file;
+    if (req.files && req.files.file && req.files.file.length > 0) {
+      const fileDetails = req.files.file[0];
       fileName = fileDetails.filename ? fileDetails.filename : "";
       fileLocation = fileDetails.destination ? fileDetails.destination + "/" + fileName : "";
     }
+
+    console.log(req.files.file[0]);
+    console.log("sasa");
+    console.log(req.files.file_certificates[0]);
     let fileLocationC = "";
     let fileNameC = "";
-    if (req.file_certificates) {
-      const fileDetailsC = req.file_certificates;
+    if (req.files && req.files.file_certificates && req.files.file_certificates.length > 0) {
+      const fileDetailsC = req.files.file_certificates[0];
       fileNameC = fileDetailsC.filename ? fileDetailsC.filename : "";
       fileLocationC = fileDetailsC.destination ? fileDetailsC.destination + "/" + fileNameC : "";
     }
@@ -52,9 +56,15 @@ export const saveCareer = async (req, res, next) => {
     });
 
     if (!isExists && setId) {
-      if (req.file && req.file.path) customFileHelper.customFileUnlink(fs, req.file.path);
-      if (req.file_certificates && req.file_certificates.path)
-        customFileHelper.customFileUnlink(fs, req.file_certificates.path);
+      if (req.files && req.files.file && req.files.file[0] && req.files.file[0].path)
+        customFileHelper.customFileUnlink(fs, req.files.file[0].path);
+      if (
+        req.files &&
+        req.files.file_certificates &&
+        req.files.file_certificates[0] &&
+        req.files.file_certificates[0].path
+      )
+        customFileHelper.customFileUnlink(fs, req.files.file_certificates[0].path);
       throw StatusError.badRequest(res.__("Invalid id"));
     }
     let oldImag = "";
@@ -103,10 +113,18 @@ export const saveCareer = async (req, res, next) => {
       where: condition,
     });
     if (resInfo > 0) {
-      if (((req.file && req.file.path) || isFileDeleted == "y") && oldImag)
+      if (
+        ((req.files && req.files.file && req.files.file[0] && req.files.file[0].path) ||
+          isFileDeleted == "y") &&
+        oldImag
+      )
         customFileHelper.customFileUnlink(fs, oldImag);
       if (
-        ((req.file_certificates && req.file_certificates.path) || isCerFileDeleted == "y") &&
+        ((req.files &&
+          req.files.file_certificates &&
+          req.files.file_certificates[0] &&
+          req.files.file_certificates[0].path) ||
+          isCerFileDeleted == "y") &&
         oldImagC
       )
         customFileHelper.customFileUnlink(fs, oldImagC);
@@ -114,15 +132,28 @@ export const saveCareer = async (req, res, next) => {
         message: res.__("success"),
       });
     } else {
-      if (req.file && req.file.path) customFileHelper.customFileUnlink(fs, req.file.path);
-      if (req.file_certificates && req.file_certificates.path)
-        customFileHelper.customFileUnlink(fs, req.file_certificates.path);
+      if (req.files && req.files.file && req.files.file[0] && req.files.file[0].path)
+        customFileHelper.customFileUnlink(fs, req.files.file[0].path);
+      if (
+        req.files &&
+        req.files.file_certificates &&
+        req.files.file_certificates[0] &&
+        req.files.file_certificates[0].path
+      )
+        customFileHelper.customFileUnlink(fs, req.files.file_certificates[0].path);
       throw StatusError.badRequest(res.__("SomeThingWentWrong"));
     }
   } catch (error) {
     console.log(error);
-    if (req.file) customFileHelper.customFileUnlink(fs, req.file.path);
-    if (req.file_certificates) customFileHelper.customFileUnlink(fs, req.file_certificates.path);
+    if (req.files && req.files.file && req.files.file[0] && req.files.file[0].path)
+      customFileHelper.customFileUnlink(fs, req.files.file[0].path);
+    if (
+      req.files &&
+      req.files.file_certificates &&
+      req.files.file_certificates[0] &&
+      req.files.file_certificates[0].path
+    )
+      customFileHelper.customFileUnlink(fs, req.files.file_certificates[0].path);
     next(error);
   }
 };
