@@ -104,7 +104,7 @@ export const about = async (req, res, next) => {
         [fn("REPLACE", col("file_path"), `public/uploads/`, `public/`), "file_path"],
       ],
       order: [["id", "desc"]],
-      limit: 3,
+      limit: 4,
     });
     data.partner = { ...data.partner_text, list: getPartner ? getPartner : [] };
     delete data.partner_text;
