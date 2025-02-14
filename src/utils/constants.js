@@ -100,5 +100,9 @@ const UPLOADS_PATH = {
   PARTNER_IMAGE: "public/uploads/partner/images",
   MEMBER: "public/uploads/member",
   MEMBER_IMAGE: "public/uploads/member/images",
+  ABOUT: "public/uploads/about",
+  ABOUT_IMAGE: "public/uploads/about/images",
+  CONTACT: "public/uploads/contact",
+  CONTACT_IMAGE: "public/uploads/contact/images",
 };
 export { PAGINATION_LIMIT, TABLES, consoleColors, MAIL_TEMPLATE, UPLOADS_PATH };
