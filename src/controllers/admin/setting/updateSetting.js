@@ -1,5 +1,5 @@
 import model from "../../../models/index.js";
-import { customDateTimeHelper, generalHelper } from "../../../helpers/index.js";
+import { customDateTimeHelper, generalHelper, customFileHelper } from "../../../helpers/index.js";
 import { StatusError, StatusSuccess } from "../../../config/index.js";
 import { Op } from "sequelize";
 import fs from "fs";
@@ -67,8 +67,9 @@ export const updateSetting = async (req, res, next) => {
           }
           reqDetails.setting_value = pVa;
           if (pVa) {
+            console.log(pVa);
             const [resInfo] = await model.siteSetting.update(reqDetails, {
-              where: { id: row.key_name },
+              where: { key_name: row.key_name },
             });
             if (resInfo > 0 && row.key_name == "site.logo") {
               if (((req.file && req.file.path) || isFileDeleted == "y") && oldImag)

@@ -106,6 +106,6 @@ const UPLOADS_PATH = {
   CONTACT_IMAGE: "public/uploads/contact/images",
   SITE: "public/uploads/site/images",
   SITE_IMAGE: "public/uploads/site/images",
-  SITE_IMAGE: "public/uploads/site/video",
+  SITE_VIDEO: "public/uploads/site/video",
 };
 export { PAGINATION_LIMIT, TABLES, consoleColors, MAIL_TEMPLATE, UPLOADS_PATH };

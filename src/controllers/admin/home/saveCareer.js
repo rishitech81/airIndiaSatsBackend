@@ -28,10 +28,6 @@ export const saveCareer = async (req, res, next) => {
       fileName = fileDetails.filename ? fileDetails.filename : "";
       fileLocation = fileDetails.destination ? fileDetails.destination + "/" + fileName : "";
     }
-
-    console.log(req.files.file[0]);
-    console.log("sasa");
-    console.log(req.files.file_certificates[0]);
     let fileLocationC = "";
     let fileNameC = "";
     if (req.files && req.files.file_certificates && req.files.file_certificates.length > 0) {
