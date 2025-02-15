@@ -4,6 +4,7 @@ import {
   validateAccessToken,
   validateApiKey,
   userAdminAccessControl,
+  siteFileUpload,
 } from "../../middleware/index.js";
 import { adminValidation } from "../../validations/index.js";
 import { customFileHelper } from "../../helpers/index.js";
@@ -11,7 +12,7 @@ import { customFileHelper } from "../../helpers/index.js";
 const settingRouter = Router();
 
 settingRouter.get(
-  "/details",
+  "/site-info/details",
   validateApiKey,
   validateAccessToken,
   userAdminAccessControl(["user_management.view"]),
@@ -19,10 +20,11 @@ settingRouter.get(
 );
 
 settingRouter.post(
-  "/update",
+  "/save/site-info",
   validateApiKey,
   validateAccessToken,
   userAdminAccessControl(["user_management.update"]),
+  customFileHelper.customFileUpload(siteFileUpload.single("logo")),
   adminValidation.settingValidation.updateSetting,
   adminController.setting.updateSetting,
 );

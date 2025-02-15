@@ -9,29 +9,31 @@ import { StatusError } from "../../../config/index.js";
  */
 export const settingDetails = async (req, res, next) => {
   try {
-    let resultData = {};
-    const condition = { status: { [Op.ne]: "deleted" } };
-
-    resultData = await model.siteSetting.findOne({
-      attributes: [
-        "site_name",
-        "site_email",
-        "site_mobile",
-        "site_logo",
-        "site_address",
-        "mission",
-        "vission",
-        "gse_fleet_count",
-        "tons_of_cargo_count",
-        "employees_count",
-      ],
-      where: condition,
+    let resultData = {
+      name: "",
+      email: "",
+      mobile: "",
+      logo: "",
+      address: "",
+      gps_coordinates: "",
+    };
+    const keyName = "site.";
+    let getInfo = await model.siteSetting.findAll({
+      where: {
+        key_name: { [Op.like]: `%${keyName}%` },
+      },
+      attributes: ["key_name", "setting_value"],
     });
-
-    res.ok({
-      message: res.__("success"),
-      data: resultData ? resultData : {},
-    });
+    if (getInfo && getInfo.length > 0) {
+      for (const row of getInfo) {
+        let pVa = row.setting_value ? row.setting_value : "";
+        if (row.key_name == "site.gps_coordinates") {
+          pVa = row.setting_value ? JSON.parse(row.setting_value) : "";
+        }
+        resultData[row.key_name.replace(keyName, "")] = pVa;
+      }
+    }
+    res.ok(resultData ? resultData : {});
   } catch (error) {
     next(error);
   }

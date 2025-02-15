@@ -2,7 +2,7 @@ import model from "../../../models/index.js";
 import { customDateTimeHelper, generalHelper } from "../../../helpers/index.js";
 import { StatusError, StatusSuccess } from "../../../config/index.js";
 import { Op } from "sequelize";
-import { v4 as uuidv4 } from "uuid";
+import fs from "fs";
 
 /**
  * updateSetting
@@ -11,54 +11,82 @@ import { v4 as uuidv4 } from "uuid";
  */
 export const updateSetting = async (req, res, next) => {
   try {
-    const { site_name, site_email, ...otherFields } = req.body;
+    const reqBody = req.body;
+    const loginUserId = req.userDetails.userId;
+    let isFileDeleted = reqBody.is_fdel ? reqBody.is_fdel : "";
+    isFileDeleted = isFileDeleted == "" ? "n" : isFileDeleted;
+    let fileLocation = "";
+    let fileName = "";
+    if (req.logo) {
+      const fileDetails = req.logo;
+      fileName = fileDetails.filename ? fileDetails.filename : "";
+      fileLocation = fileDetails.destination ? fileDetails.destination + "/" + fileName : "";
+    }
 
-    let settingDetails = {
-      site_name,
-      site_email,
-      ...otherFields,
-    };
-
-    // Update existing record
-    const isExistsSiteSetting = await model.siteSetting.findOne();
-
-    // if (req.file) {
-    //   const fileDetails = req.file;
-    //   fileLocation = fileDetails.location ? fileDetails.location : "";
-    // }
-
-    if (isExistsSiteSetting) {
-      settingDetails.updated_at = await customDateTimeHelper.getCurrentDateTime();
-      settingDetails.updated_by = req.userDetails.userId;
-      const settingInformation = await model.siteSetting.update(settingDetails, {
-        where: { id: isExistsSiteSetting.dataValues.id },
-        returning: true,
-      });
-
-      if (settingInformation && settingInformation.length > 0) {
-        res.ok({
-          message: res.__("success"),
-          data: settingInformation[0],
-        });
-      } else {
-        throw StatusError.badRequest(res.__("SomeThingWentWrong"));
-      }
-    } else {
-      // Create new record
-      settingDetails.created_at = await customDateTimeHelper.getCurrentDateTime();
-      settingDetails.created_by = req.userDetails.userId;
-      const newSettingInformation = await model.siteSetting.create(settingDetails);
-
-      if (newSettingInformation && newSettingInformation.id > 0) {
-        res.ok({
-          message: res.__("success"),
-          data: newSettingInformation,
-        });
-      } else {
-        throw StatusError.badRequest(res.__("SomeThingWentWrong"));
+    const keyName = "site.";
+    // check for settings id existance in table
+    const isExistsRe = await model.siteSetting.findAll({
+      where: {
+        key_name: { [Op.like]: `%${keyName}%` },
+      },
+      attributes: ["key_name", "setting_value"],
+    });
+    let errRet = [];
+    if (isExistsRe && isExistsRe.length > 0) {
+      //const oldData = isExists.setting_value ? JSON.parse(isExists.setting_value) : "";
+      for (const row of isExistsRe) {
+        if (row) {
+          let reqDetails = {
+            updated_at: await customDateTimeHelper.getCurrentDateTime(),
+            updated_by: loginUserId,
+          };
+          let oldImag = "";
+          let pVa = "";
+          if (row.key_name == "site.gps_coordinates") {
+            pVa = JSON.stringify({
+              latitude: reqBody.latitude ?? "",
+              longitude: reqBody.longitude ?? "",
+              embed_link: reqBody.embed_link ?? "",
+            });
+          } else if (
+            row.key_name != "site.gps_coordinates" &&
+            row.key_name != "site.logo" &&
+            reqBody[row.key_name.replace("site.", "")]
+          ) {
+            pVa = reqBody[row.key_name.replace("site.", "")];
+          } else if (row.key_name == "site.logo") {
+            if (row.setting_value) {
+              oldImag = row.setting_value;
+            }
+            // add details
+            let fpath = fileLocation ? fileLocation : oldImag;
+            if (isFileDeleted == "y") {
+              fpath = "";
+            }
+            pVa = fpath;
+          }
+          reqDetails.setting_value = pVa;
+          if (pVa) {
+            const [resInfo] = await model.siteSetting.update(reqDetails, {
+              where: { id: row.key_name },
+            });
+            if (resInfo > 0 && row.key_name == "site.logo") {
+              if (((req.logo && req.logo.path) || isFileDeleted == "y") && oldImag)
+                customFileHelper.customFileUnlink(fs, oldImag);
+            }
+            if (resInfo == 0) {
+              errRet.push(row.key_name);
+            }
+          }
+        }
       }
     }
+    res.ok({
+      message: res.__("success"),
+    });
   } catch (error) {
+    console.log(error);
+    if (req.logo && req.logo.path) customFileHelper.customFileUnlink(fs, req.logo.path);
     next(error);
   }
 };

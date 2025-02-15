@@ -28,7 +28,14 @@ export const saveHeroSection = async (req, res, next) => {
       }
       fileLocation = fileDetails.destination ? fileDetails.destination + "/" + fileName : "";
     }
-
+    if (
+      !fileLocation &&
+      !reqBody.hero_sec_main_heading &&
+      !reqBody.hero_sec_sub_heading &&
+      !reqBody.duration
+    ) {
+      throw StatusError.badRequest(res.__("Please provide a value for at least one field"));
+    }
     let condition = {
       key_name: "home.page.landing_info",
     };
