@@ -25,6 +25,8 @@ export const newsEvent = async (req, res, next) => {
     if (result && result.setting_value) {
       const pData = JSON.parse(result.setting_value);
       resultData.setting_id = result.id ?? "";
+      resultData.title = pData.title ?? "";
+      resultData.description = pData.description ?? "";
       let getNews = [];
       if (pData && pData.news && pData.news.length > 0) {
         getNews = await model.news.findAll({
