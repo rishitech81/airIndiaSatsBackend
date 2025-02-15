@@ -1,7 +1,7 @@
 import multer from "multer";
 import fs from "fs";
 import { UPLOADS_PATH } from "../utils/constants.js";
- 
+
 const storage = multer.diskStorage({
   destination: function (req, file, cb) {
     let directory = UPLOADS_PATH;
@@ -10,14 +10,14 @@ const storage = multer.diskStorage({
       file.mimetype === "image/jpeg" ||
       file.mimetype === "image/png"
     ) {
-      directory = UPLOADS_PATH.SERVICE_IAMGE;
+      directory = UPLOADS_PATH.SERVICE_IMAGE;
     } else {
       directory = UPLOADS_PATH.SERVICE;
     }
     if (!fs.existsSync(directory)) {
       fs.mkdirSync(directory, { recursive: true });
     }
- 
+
     cb(null, directory);
   },
   filename: function (req, file, cb) {
@@ -25,7 +25,7 @@ const storage = multer.diskStorage({
     return cb(null, uniqueSuffixName + "-" + file.originalname);
   },
 });
- 
+
 const fileFilter = (req, file, cb) => {
   if (
     file.mimetype === "image/jpg" ||
@@ -42,7 +42,5 @@ const serviceFileUpload = multer({
   limits: { fileSize: 1024 * 1024 * 25 },
   fileFilter: fileFilter,
 });
- 
+
 export { serviceFileUpload };
- 
- 

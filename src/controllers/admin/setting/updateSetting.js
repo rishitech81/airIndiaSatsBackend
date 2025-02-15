@@ -17,8 +17,8 @@ export const updateSetting = async (req, res, next) => {
     isFileDeleted = isFileDeleted == "" ? "n" : isFileDeleted;
     let fileLocation = "";
     let fileName = "";
-    if (req.logo) {
-      const fileDetails = req.logo;
+    if (req.file) {
+      const fileDetails = req.file;
       fileName = fileDetails.filename ? fileDetails.filename : "";
       fileLocation = fileDetails.destination ? fileDetails.destination + "/" + fileName : "";
     }
@@ -71,7 +71,7 @@ export const updateSetting = async (req, res, next) => {
               where: { id: row.key_name },
             });
             if (resInfo > 0 && row.key_name == "site.logo") {
-              if (((req.logo && req.logo.path) || isFileDeleted == "y") && oldImag)
+              if (((req.file && req.file.path) || isFileDeleted == "y") && oldImag)
                 customFileHelper.customFileUnlink(fs, oldImag);
             }
             if (resInfo == 0) {
@@ -80,13 +80,15 @@ export const updateSetting = async (req, res, next) => {
           }
         }
       }
+    } else {
+      if (req.file && req.file.path) customFileHelper.customFileUnlink(fs, req.file.path);
     }
     res.ok({
       message: res.__("success"),
     });
   } catch (error) {
     console.log(error);
-    if (req.logo && req.logo.path) customFileHelper.customFileUnlink(fs, req.logo.path);
+    if (req.file && req.file.path) customFileHelper.customFileUnlink(fs, req.file.path);
     next(error);
   }
 };
