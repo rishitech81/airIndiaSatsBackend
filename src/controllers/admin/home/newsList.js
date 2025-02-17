@@ -17,7 +17,7 @@ export const newsList = async (req, res, next) => {
       attributes: ["id", "uuid", "title", "slug_name", "type"],
       where: condition,
       order: [["id", "desc"]],
-      limit: 20,
+      //limit: 20,
     });
     res.ok({
       results: list,

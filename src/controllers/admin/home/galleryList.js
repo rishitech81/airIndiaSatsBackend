@@ -27,7 +27,7 @@ export const galleryList = async (req, res, next) => {
       ],
       where: condition,
       order: [["id", "desc"]],
-      limit: 20,
+      //limit: 20,
     });
     res.ok({
       results: list,

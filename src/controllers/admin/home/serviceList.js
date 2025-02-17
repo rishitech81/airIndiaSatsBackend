@@ -17,7 +17,7 @@ export const serviceList = async (req, res, next) => {
       attributes: ["id", "uuid", "name", "description", "caption_text"],
       where: condition,
       order: [["id", "desc"]],
-      limit: 20,
+      //limit: 20,
     });
     res.ok({
       results: list,

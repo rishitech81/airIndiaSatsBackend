@@ -17,7 +17,7 @@ export const blogList = async (req, res, next) => {
       attributes: ["id", "uuid", "blog_title", "blog_short_description"],
       where: condition,
       order: [["id", "desc"]],
-      limit: 20,
+      //limit: 20,
     });
     res.ok({
       results: list,

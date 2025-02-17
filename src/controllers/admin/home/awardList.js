@@ -17,7 +17,7 @@ export const awardList = async (req, res, next) => {
       attributes: ["id", "uuid", "award_title", "slug_name"],
       where: condition,
       order: [["id", "desc"]],
-      limit: 20,
+      //limit: 20,
     });
     res.ok({
       results: list,

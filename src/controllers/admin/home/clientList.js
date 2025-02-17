@@ -17,7 +17,7 @@ export const clientList = async (req, res, next) => {
       attributes: ["id", "uuid", "client_name", "slug_name", "company_name", "designation"],
       where: condition,
       order: [["id", "desc"]],
-      limit: 20,
+      //limit: 20,
     });
     res.ok({
       results: list,
