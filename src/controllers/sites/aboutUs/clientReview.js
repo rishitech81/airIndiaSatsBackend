@@ -3,12 +3,12 @@ import { StatusError, envs } from "../../../config/index.js";
 import { Op, fn, col } from "sequelize";
 
 /**
- *get team for about page details
+ *get clientReview for more about page details
  * @param req
  * @param res
  * @param next
  */
-export const team = async (req, res, next) => {
+export const clientReview = async (req, res, next) => {
   try {
     let teams = await model.team.findAll({
       where: {

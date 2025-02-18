@@ -3,12 +3,12 @@ import { StatusError, envs } from "../../../config/index.js";
 import { Op, fn, col } from "sequelize";
 
 /**
- *get about page details
+ *get more about page details
  * @param req
  * @param res
  * @param next
  */
-export const about = async (req, res, next) => {
+export const moreAbout = async (req, res, next) => {
   try {
     const keyName = "more_about_us.";
     let getInfo = await model.sitePage.findAll({
@@ -22,8 +22,8 @@ export const about = async (req, res, next) => {
     let data = {};
     if (getInfo && getInfo.length > 0) {
       for (const row of getInfo) {
+        console.log(row.page_value);
         let pVa = row.page_value ? JSON.parse(row.page_value) : "";
-
         if (row.key_name == "more_about_us.banner") {
           if (pVa && pVa.file_path) {
             pVa.file_path = pVa.file_path.replace(`public/uploads/`, `public/`);
@@ -62,59 +62,8 @@ export const about = async (req, res, next) => {
         data[row.key_name.replace(keyName, "")] = pVa;
       }
     }
-    // news section
-    let getNews = await model.news.findAll({
-      where: {
-        status: "active",
-      },
-      attributes: [
-        "uuid",
-        ["title", "news_title"],
-        "slug_name",
-        ["short_description", "news_short_description"],
-        "website_link",
-        ["published_at", "news_date"],
-      ],
-      include: [
-        {
-          attributes: [
-            [fn("REPLACE", col("newsImages.file_path"), `public/uploads/`, `public/`), "file_path"],
-          ],
-          model: model.newsImage,
-          where: { status: "active" },
-          required: false,
-        },
-      ],
-      order: [["id", "desc"]],
-      limit: 9,
-    });
-    if (getNews && getNews.length > 0) {
-      getNews = getNews.map((record) => {
-        record.dataValues.news_images =
-          record.dataValues.newsImages.length > 0 ? record.dataValues.newsImages : [];
-        delete record.dataValues.newsImages;
-        return record;
-      });
-      data.news = getNews;
-    }
-    //partner
-    let getPartner = await model.partner.findAll({
-      where: {
-        status: "active",
-      },
-      attributes: [
-        "id",
-        "uuid",
-        "partner_name",
-        "slug_name",
-        [fn("REPLACE", col("file_path"), `public/uploads/`, `public/`), "file_path"],
-      ],
-      order: [["id", "desc"]],
-      limit: 4,
-    });
-    data.partner = { ...data.partner_text, list: getPartner ? getPartner : [] };
-    delete data.partner_text;
     if (data) {
+      delete data.our_reviews;
       res.ok(data);
     } else {
       throw StatusError.notFound(res.__("data not found"));
