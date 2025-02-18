@@ -10,25 +10,38 @@ import { Op, fn, col } from "sequelize";
  */
 export const clientReview = async (req, res, next) => {
   try {
-    let teams = await model.team.findAll({
+    const getSetReview = await model.sitePage.findOne({
       where: {
+        key_name: "more_about_us.our_reviews",
         status: "active",
       },
-      attributes: [
-        "id",
-        "uuid",
-        "member_name",
-        "designation",
-        "description",
-        "slug_name",
-        "facebook_link",
-        "linkedin_link",
-        "twitter_link",
-        [fn("REPLACE", col("file_path"), `public/uploads/`, `public/`), "file_path"],
-      ],
+      attributes: ["page_value"],
     });
-    if (teams && teams.length > 0) {
-      res.ok({ results: teams });
+    let clientReview = [];
+    if (getSetReview && JSON.parse(getSetReview.page_value)) {
+      const getReview = JSON.parse(getSetReview.page_value);
+      if (getReview && getReview.length > 0) {
+        clientReview = await model.client.findAll({
+          where: {
+            status: "active",
+            id: { [Op.in]: getReview },
+          },
+          attributes: [
+            "id",
+            "uuid",
+            "client_name",
+            "company_name",
+            "designation",
+            "slug_name",
+            "description",
+            "client_feedback",
+            [fn("REPLACE", col("file_path"), `public/uploads/`, `public/`), "file_path"],
+          ],
+        });
+      }
+    }
+    if (clientReview && clientReview.length > 0) {
+      res.ok({ results: clientReview });
     } else {
       throw StatusError.notFound(res.__("data not found"));
     }
