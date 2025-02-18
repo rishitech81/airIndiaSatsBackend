@@ -6,6 +6,7 @@ import * as blogController from "./blog/index.js";
 import * as aboutController from "./aboutUs/index.js";
 import * as faqController from "./faq/index.js";
 import * as contactController from "./contactUs/index.js";
+import * as serviceController from "./service/index.js";
 
 export {
   authController,
@@ -16,4 +17,5 @@ export {
   aboutController,
   faqController,
   contactController,
+  serviceController,
 };
