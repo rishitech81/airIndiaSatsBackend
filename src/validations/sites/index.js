@@ -4,6 +4,7 @@ import * as downloadValidation from "./download/index.js";
 import * as homeValidation from "./home/index.js";
 import * as blogValidation from "./blog/index.js";
 import * as faqValidation from "./faq/index.js";
+import * as mediaValidation from "./media/index.js";
 
 export {
   authValidation,
@@ -12,4 +13,5 @@ export {
   homeValidation,
   blogValidation,
   faqValidation,
+  mediaValidation,
 };
