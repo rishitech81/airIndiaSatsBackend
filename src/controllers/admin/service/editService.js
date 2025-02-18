@@ -19,24 +19,23 @@ export const editService = async (req, res, next) => {
     if (req.file) {
       const fileDetails = req.file;
       fileName = fileDetails.filename ? fileDetails.filename : "";
-      fileLocation = fileDetails.destination ? fileDetails.destination+'/'+fileName : "";
+      fileLocation = fileDetails.destination ? fileDetails.destination + "/" + fileName : "";
     }
     // check for service id existance in table
     const isExistsService = await model.service.findOne({
-      attributes: ["id", "name", "created_by","file_path"],
+      attributes: ["id", "name", "created_by", "file_path"],
       where: {
         id: id,
       },
     });
-    if (!isExistsService){ 
-      if(req.file.path)
-        customFileHelper.customFileUnlink(fs,req.file.path);
+    if (!isExistsService) {
+      if (req.file && req.file.path) customFileHelper.customFileUnlink(fs, req.file.path);
       throw StatusError.badRequest(res.__("Invalid id"));
     }
     let serviceDetails = {
-      name: reqBody.name??null,
-      description: reqBody.description??null,
-      caption_text: reqBody.caption_text??null,
+      name: reqBody.name ?? null,
+      description: reqBody.description ?? null,
+      caption_text: reqBody.caption_text ?? null,
       file_path: fileLocation,
       status: reqBody.status,
       updated_at: await customDateTimeHelper.getCurrentDateTime(),
@@ -48,20 +47,18 @@ export const editService = async (req, res, next) => {
     });
 
     if (upResp > 0) {
-      if(req.file.path && isExistsService.file_path){
+      if (req.file && req.file.path && isExistsService.file_path) {
         customFileHelper.customFileUnlink(fs, isExistsService.file_path);
       }
       res.ok({
         message: res.__("success"),
       });
     } else {
-      if(req.file)
-        customFileHelper.customFileUnlink(fs, req.file.path);
+      if (req.file && req.file.path) customFileHelper.customFileUnlink(fs, req.file.path);
       throw StatusError.badRequest(res.__("SomeThingWentWrong"));
     }
   } catch (error) {
-    if(req.file)
-      customFileHelper.customFileUnlink(fs, req.file.path);
+    if (req.file && req.file.path) customFileHelper.customFileUnlink(fs, req.file.path);
     next(error);
   }
 };
