@@ -10,13 +10,27 @@ import { Op, fn, col } from "sequelize";
  */
 export const blogDetails = async (req, res, next) => {
   try {
-    const blogUuId = req.query.blog_id;
+    const reqBody = req.params;
+    const uuid = reqBody.id ? reqBody.id : "";
+    if (!uuid) throw StatusError.badRequest(res.__("Invalid id"));
+    const checkRecordId = await model.blog.count({
+      where: { uuid: uuid },
+    });
+    if (checkRecordId == 0) throw StatusError.badRequest(res.__("Invalid id"));
     let getBlog = await model.blog.findOne({
       where: {
         status: "active",
-        uuid: blogUuId,
+        uuid: uuid,
       },
-      attributes: ["uuid", "blog_title", "slug_name", "blog_short_description", "blog_description"],
+      attributes: [
+        "uuid",
+        "blog_title",
+        "slug_name",
+        "blog_short_description",
+        "blog_description",
+        "website_link",
+        "published_at",
+      ],
       include: [
         {
           attributes: [

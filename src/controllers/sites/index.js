@@ -9,6 +9,7 @@ import * as contactController from "./contactUs/index.js";
 import * as serviceController from "./service/index.js";
 import * as mediaController from "./media/index.js";
 import * as clientController from "./client/index.js";
+import * as galleryController from "./gallery/index.js";
 
 export {
   authController,
@@ -22,4 +23,5 @@ export {
   serviceController,
   mediaController,
   clientController,
+  galleryController,
 };
