@@ -12,5 +12,16 @@ mediaRouter.get(
   siteValidation.mediaValidation.awardDetails,
   siteController.mediaController.awardDetails,
 );
+mediaRouter.get(
+  "/media/news-event/list",
+  validateApiKey,
+  siteController.mediaController.newsEventList,
+);
+mediaRouter.get(
+  "/media/news-event/detail/:id",
+  validateApiKey,
+  siteValidation.mediaValidation.newsEventDetails,
+  siteController.mediaController.newsEventDetails,
+);
 
 export { mediaRouter };

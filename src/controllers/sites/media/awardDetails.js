@@ -11,7 +11,6 @@ export const awardDetails = async (req, res, next) => {
   try {
     const reqBody = req.params;
     const awardId = reqBody.id ? reqBody.id : "";
-    console.log(awardId);
     if (!awardId) throw StatusError.badRequest(res.__("Invalid id"));
     const checkRecordId = await model.award.count({
       where: { uuid: awardId },
@@ -28,7 +27,7 @@ export const awardDetails = async (req, res, next) => {
         attributes: [
           [fn("REPLACE", col("awardImages.file_path"), `public/uploads/`, `public/`), "file_path"],
         ],
-        //where: { status: "active" },
+        where: { status: "active" },
         required: false,
       },
     ];

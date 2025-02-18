@@ -28,7 +28,7 @@ export const awardList = async (req, res, next) => {
           required: false,
         },
       ],
-      //order: [["id", "desc"]],
+      order: [["id", "desc"]],
     });
 
     if (awards && awards.length > 0) {
