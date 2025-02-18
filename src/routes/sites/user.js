@@ -5,5 +5,4 @@ import { siteValidation } from "../../validations/index.js";
 
 const userRouter = Router();
 
-
 export { userRouter };
