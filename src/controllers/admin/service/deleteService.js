@@ -17,7 +17,7 @@ export const deleteService = async (req, res, next) => {
     });
     if (checkServiceId == 0) throw StatusError.badRequest(res.__("Invalid id"));
 
-    const [desRes] = await model.service.destroy({
+    const desRes = await model.service.destroy({
       where: { id: serviceId },
     });
     if (desRes > 0) {
@@ -28,6 +28,7 @@ export const deleteService = async (req, res, next) => {
       throw StatusError.badRequest(res.__("SomeThingWentWrong"));
     }
   } catch (error) {
+    console.log(error);
     next(error);
   }
 };
