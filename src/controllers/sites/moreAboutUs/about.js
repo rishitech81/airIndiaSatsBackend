@@ -86,7 +86,7 @@ export const about = async (req, res, next) => {
         },
       ],
       order: [["id", "desc"]],
-      limit: 3,
+      limit: 9,
     });
     if (getNews && getNews.length > 0) {
       getNews = getNews.map((record) => {

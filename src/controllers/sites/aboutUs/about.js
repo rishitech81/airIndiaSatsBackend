@@ -45,13 +45,10 @@ export const about = async (req, res, next) => {
         if (row.key_name == "about_us.career_cta") {
           if (pVa && pVa.files && pVa.files.length) {
             pVa.files = pVa.files.map((record) => {
-              //console.log(record);
               record.file_path = record.file_path.replace(`public/uploads/`, `public/`);
               return record;
             });
-            //pVa[0].file_path = pVa[0].file_path.replace(`public/uploads/`,`${envs.apiBaseUrl}api/v1/public/`);
           }
-          //data[row.key_name.replace(keyName,'')] = pVa;
         }
         data[row.key_name.replace(keyName, "")] = pVa;
       }
@@ -92,22 +89,36 @@ export const about = async (req, res, next) => {
       data.news = getNews;
     }
     //partner
-    let getPartner = await model.partner.findAll({
-      where: {
-        status: "active",
-      },
-      attributes: [
-        "id",
-        "uuid",
-        "partner_name",
-        "slug_name",
-        [fn("REPLACE", col("file_path"), `public/uploads/`, `public/`), "file_path"],
-      ],
-      order: [["id", "desc"]],
-      limit: 4,
-    });
-    data.partner = { ...data.partner_text, list: getPartner ? getPartner : [] };
-    delete data.partner_text;
+    if (data?.partner_text) {
+      const assignPartner =
+        data?.partner_text?.partner_list && data?.partner_text?.partner_list.length > 0
+          ? data?.partner_text?.partner_list
+          : [];
+      if (assignPartner && assignPartner.length > 0) {
+        let getPartner = await model.client.findAll({
+          where: {
+            status: "active",
+            id: { [Op.in]: assignPartner },
+          },
+          attributes: [
+            "id",
+            "uuid",
+            "client_name",
+            "company_name",
+            "slug_name",
+            [fn("REPLACE", col("file_path"), `public/uploads/`, `public/`), "file_path"],
+          ],
+          order: [["id", "desc"]],
+          limit: 4,
+        });
+        delete data?.partner_text?.partner_list;
+        data.partner = { ...data.partner_text, list: getPartner ? getPartner : [] };
+      }
+    } else {
+      data.partner = {};
+    }
+    delete data?.partner_text;
+    delete data?.partner_text?.partner_list;
     if (data) {
       res.ok(data);
     } else {
