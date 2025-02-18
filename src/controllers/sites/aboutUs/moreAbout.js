@@ -37,33 +37,17 @@ export const moreAbout = async (req, res, next) => {
             pVa.file_path_1 = pVa.file_path_1.replace(`public/uploads/`, `public/`);
           }
         }
-        // if (row.key_name == "more_about_us.main_content") {
-        //   if (pVa && pVa.file_path) {
-        //     pVa.file_path = pVa.file_path.replace(`public/uploads/`, `public/`);
-        //   }
-        //   if (pVa && pVa.file_path_1) {
-        //     pVa.file_path_1 = pVa.file_path_1.replace(`public/uploads/`, `public/`);
-        //   }
-        // }
         if (row.key_name == "more_about_us.certificate") {
           if (pVa && pVa.file_path) {
             pVa.file_path = pVa.file_path.replace(`public/uploads/`, `public/`);
           }
-          // if (pVa && pVa.files && pVa.files.length) {
-          //   pVa.files = pVa.files.map((record) => {
-          //     //console.log(record);
-          //     record.file_path = record.file_path.replace(`public/uploads/`, `public/`);
-          //     return record;
-          //   });
-          //   //pVa[0].file_path = pVa[0].file_path.replace(`public/uploads/`,`${envs.apiBaseUrl}api/v1/public/`);
-          // }
-          //data[row.key_name.replace(keyName,'')] = pVa;
         }
         data[row.key_name.replace(keyName, "")] = pVa;
       }
     }
     if (data) {
       delete data.our_reviews;
+      delete data.clients;
       res.ok(data);
     } else {
       throw StatusError.notFound(res.__("data not found"));

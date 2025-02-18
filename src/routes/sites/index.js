@@ -11,11 +11,12 @@ import { faqRouter } from "./faqpage.js";
 import { contactRouter } from "./contactpage.js";
 import { serviceRouter } from "./service.js";
 import { mediaRouter } from "./media.js";
+import { clientRouter } from "./client.js";
 
 const v1SiteRouter = Router();
 
 // All auth routes will go here
-v1SiteRouter.use("/", [siteRouter, serviceRouter, mediaRouter]);
+v1SiteRouter.use("/", [siteRouter, serviceRouter, mediaRouter, clientRouter]);
 v1SiteRouter.use("/auth", authRouter);
 v1SiteRouter.use("/user", userRouter);
 v1SiteRouter.use("/home", homeRouter);

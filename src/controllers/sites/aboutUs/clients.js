@@ -10,19 +10,32 @@ import { Op, fn, col } from "sequelize";
  */
 export const clients = async (req, res, next) => {
   try {
-    let clients = await model.client.findAll({
+    const getSetClient = await model.sitePage.findOne({
       where: {
+        key_name: "more_about_us.clients",
         status: "active",
       },
-      attributes: [
-        "id",
-        "uuid",
-        "client_name",
-        "company_name",
-        "slug_name",
-        [fn("REPLACE", col("file_path"), `public/uploads/`, `public/`), "file_path"],
-      ],
+      attributes: ["page_value"],
     });
+    let clients = [];
+    if (getSetClient && JSON.parse(getSetClient.page_value)) {
+      const getClient = JSON.parse(getSetClient.page_value);
+      if (getClient && getClient.length > 0) {
+        clients = await model.client.findAll({
+          where: {
+            status: "active",
+            id: { [Op.in]: getClient },
+          },
+          attributes: [
+            "uuid",
+            "client_name",
+            "company_name",
+            "slug_name",
+            [fn("REPLACE", col("file_path"), `public/uploads/`, `public/`), "file_path"],
+          ],
+        });
+      }
+    }
 
     if (clients && clients.length > 0) {
       res.ok({ results: clients });
