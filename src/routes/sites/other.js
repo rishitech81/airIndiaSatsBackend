@@ -1,7 +1,8 @@
 import { Router } from "express";
 import { siteController } from "../../controllers/index.js";
-import { validateApiKey } from "../../middleware/index.js";
+import { validateApiKey, careerFileUpload } from "../../middleware/index.js";
 import { siteValidation } from "../../validations/index.js";
+import { customFileHelper } from "../../helpers/index.js";
 
 const otherRouter = Router();
 
@@ -46,5 +47,13 @@ otherRouter.get(
   validateApiKey,
   siteValidation.otherValidation.careerDetails,
   siteController.careerController.careerDetails,
+);
+
+otherRouter.post(
+  "/career/save/application",
+  validateApiKey,
+  customFileHelper.customFileUpload(careerFileUpload.single("file")),
+  siteValidation.otherValidation.saveApplication,
+  siteController.careerController.saveApplication,
 );
 export { otherRouter };

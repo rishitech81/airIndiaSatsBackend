@@ -1,0 +1,90 @@
+import { StatusError } from "../../../config/index.js";
+import { customDateTimeHelper, customFileHelper } from "../../../helpers/index.js";
+import model from "../../../models/index.js";
+import fs from "fs";
+import { Op } from "sequelize";
+
+/**
+ * user request for job saveApplication
+ * @param req
+ * @param res
+ * @param next
+ */
+export const saveApplication = async (req, res, next) => {
+  try {
+    const reqBody = req.body;
+    // checking for country existance
+    const checkJob = await model.job.findOne({
+      where: { uuid: reqBody.job_id, status: "active" },
+    });
+    if (!checkJob) {
+      if (req.file && req.file.path) customFileHelper.customFileUnlink(fs, req.file.path);
+      throw StatusError.badRequest(res.__("job is not valid"));
+    }
+    // checking for contactPurpose existance
+    const checkApplication = await model.jobApplication.findOne({
+      where: {
+        job_id: checkJob.id,
+        status: "active",
+        [Op.or]: [
+          { applicant_email: reqBody.applicant_email }, // Replace with the actual email value you want to check
+          { applicant_mobile: reqBody.applicant_mobile }, // Replace with the actual mobile value you want to check
+        ],
+      },
+    });
+    if (checkApplication) {
+      if (req.file && req.file.path) customFileHelper.customFileUnlink(fs, req.file.path);
+      throw StatusError.badRequest(res.__("You have already applied for this job"));
+    }
+    let fileLocation = "";
+    let fileName = "";
+    if (req.file) {
+      const fileDetails = req.file;
+      fileName = fileDetails.filename ? fileDetails.filename : "";
+      fileLocation = fileDetails.destination ? fileDetails.destination + "/" + fileName : "";
+    }
+    // prepare data for insertion
+    let data = {
+      job_id: checkJob.id,
+      applicant_name: reqBody.applicant_name,
+      applicant_email: reqBody.applicant_email,
+      applicant_mobile: reqBody.applicant_mobile,
+      applicant_address: reqBody.applicant_address,
+      applicant_details: reqBody.applicant_details ?? null,
+      applicant_experience: reqBody.applicant_experience,
+      is_available_face_to_face: reqBody.is_available_face_to_face,
+      is_ready_to_relocate: reqBody.is_ready_to_relocate,
+      highest_qualifiction: reqBody.highest_qualifiction,
+      name_of_institute: reqBody.name_of_institute,
+      date_of_completion: await customDateTimeHelper.changeDateFormat(
+        reqBody.date_of_completion,
+        "YYYY-MM-DD",
+      ),
+      company_name: reqBody.company_name,
+      position_holding: reqBody.position_holding,
+      last_working_day: await customDateTimeHelper.changeDateFormat(
+        reqBody.last_working_day,
+        "YYYY-MM-DD",
+      ),
+      reason_of_leaving: reqBody.reason_of_leaving,
+      applicant_status: "applied",
+      file_name: fileName,
+      file_path: fileLocation,
+      status: "active",
+      created_at: await customDateTimeHelper.getCurrentDateTime(),
+    };
+    // contact details insertion
+    const result = await model.jobApplication.create(data);
+    if (result.id) {
+      res.ok({
+        message: res.__("Successfully submitted"),
+      });
+    } else {
+      if (req.file && req.file.path) customFileHelper.customFileUnlink(fs, req.file.path);
+      throw StatusError.badRequest(res.__("serverError"));
+    }
+  } catch (error) {
+    if (req.file && req.file.path) customFileHelper.customFileUnlink(fs, req.file.path);
+    next(error);
+  }
+};

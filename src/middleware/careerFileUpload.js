@@ -16,6 +16,12 @@ const storage = multer.diskStorage({
       file.mimetype === "image/png"
     ) {
       directory = UPLOADS_PATH.CAREER_IMAGE;
+    } else if (
+      file.mimetype === "application/pdf" || // For PDF files
+      file.mimetype === "application/msword" || // For DOC files
+      file.mimetype === "application/vnd.openxmlformats-officedocument.wordprocessingml.document" //
+    ) {
+      directory = UPLOADS_PATH.CAREER_DOC;
     } else {
       directory = UPLOADS_PATH.CAREER;
     }
@@ -35,7 +41,10 @@ const fileFilter = (req, file, cb) => {
   if (
     file.mimetype === "image/jpg" ||
     file.mimetype === "image/jpeg" ||
-    file.mimetype === "image/png"
+    file.mimetype === "image/png" ||
+    file.mimetype === "application/pdf" || // For PDF files
+    file.mimetype === "application/msword" || // For DOC files
+    file.mimetype === "application/vnd.openxmlformats-officedocument.wordprocessingml.document" //
   ) {
     cb(null, true);
   } else {

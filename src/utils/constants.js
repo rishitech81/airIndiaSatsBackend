@@ -91,6 +91,7 @@ const UPLOADS_PATH = {
   CLIENT_IMAGE: "public/uploads/client/images",
   CAREER: "public/uploads/career",
   CAREER_IMAGE: "public/uploads/career/images",
+  CAREER_DOC: "public/uploads/career/attachment",
   GALLERY: "public/uploads/gallery",
   GALLERY_IMAGE: "public/uploads/gallery/images",
   GALLERY_VIDEO: "public/uploads/gallery/video",
