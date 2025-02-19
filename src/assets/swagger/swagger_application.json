@@ -8464,6 +8464,157 @@
         "security": [{ "ApiKeyAuth": [], "bearerAuth": [] }],
         "x-codegen-request-body-name": "body"
       }
+    },
+    "/tender/category-list": {
+      "get": {
+        "tags": ["Site:Other"],
+        "summary": "Tender Page category List Details: Validate Credentials:Tender Page category List Detail",
+        "description": "Used for get the tender page category list details at the front end",
+        "parameters": [],
+        "requestBody": {
+          "description": "An object defining our schema for this request",
+          "content": {
+            "application/x-www-form-urlencoded": {},
+            "application/json": {}
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/successResponseObject"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/badRequestResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized Access",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/unauthorizedResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/forbiddenResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/serverErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [{ "ApiKeyAuth": [], "bearerAuth": [] }],
+        "x-codegen-request-body-name": "body"
+      }
+    },
+    "/tender/list": {
+      "get": {
+        "tags": ["Site:Other"],
+        "summary": "Tender Page List Details: Validate Credentials:Tender Page List Detail",
+        "description": "Used for get the tender page list details at the front end",
+        "parameters": [
+          {
+            "$ref": "./resources/site/tender/tenderList.json#page"
+          },
+          {
+            "$ref": "./resources/site/tender/tenderList.json#limit"
+          },
+          {
+            "$ref": "./resources/site/tender/tenderList.json#search_text"
+          },
+          {
+            "$ref": "./resources/site/tender/tenderList.json#search_category"
+          }
+        ],
+        "requestBody": {
+          "description": "An object defining our schema for this request",
+          "content": {
+            "application/x-www-form-urlencoded": {},
+            "application/json": {}
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/successResponseObject"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/badRequestResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized Access",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/unauthorizedResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/forbiddenResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/serverErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [{ "ApiKeyAuth": [], "bearerAuth": [] }],
+        "x-codegen-request-body-name": "body"
+      }
     }
   },
   "components": {

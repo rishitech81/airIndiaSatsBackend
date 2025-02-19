@@ -107,5 +107,7 @@ const UPLOADS_PATH = {
   SITE: "public/uploads/site/images",
   SITE_IMAGE: "public/uploads/site/images",
   SITE_VIDEO: "public/uploads/site/video",
+  TENDER: "public/uploads/tender",
+  TENDER_ATTACHMENT: "public/uploads/tender/attachment",
 };
 export { PAGINATION_LIMIT, TABLES, consoleColors, MAIL_TEMPLATE, UPLOADS_PATH };

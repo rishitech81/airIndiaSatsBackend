@@ -19,5 +19,15 @@ otherRouter.get(
   siteValidation.blogValidation.blogDetails,
   siteController.blogController.blogDetails,
 );
-
+otherRouter.get(
+  "/tender/category-list",
+  validateApiKey,
+  siteController.tenderController.tenderCategoryList,
+);
+otherRouter.get(
+  "/tender/list",
+  validateApiKey,
+  siteValidation.otherValidation.tenderList,
+  siteController.tenderController.tenderList,
+);
 export { otherRouter };
