@@ -28,6 +28,12 @@ siteRouter.get(
   siteController.downloadController.fileDownload,
 );
 
+siteRouter.get(
+  "/page/:page",
+  validateApiKey,
+  siteValidation.cmsValidation.customPage,
+  siteController.cmsController.customPage,
+);
 siteRouter.get("/:page", validateApiKey, siteController.cmsController.cms);
 
 export { siteRouter };

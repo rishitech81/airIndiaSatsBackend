@@ -1,5 +1,6 @@
 import model from "../../../models/index.js";
 import { StatusError } from "../../../config/index.js";
+import { Op, fn, col } from "sequelize";
 
 /**
  * get cms page details
@@ -13,14 +14,21 @@ export const cms = async (req, res, next) => {
     let getpage = await model.cmsPage.findOne({
       where: {
         slug: pages,
-        status: "active"
+        status: "active",
+        type: "default",
       },
-      attributes: ["id", "title", "body"],
+      attributes: [
+        "id",
+        "title",
+        "body",
+        [fn("REPLACE", col("file_path"), `public/uploads/`, `public/`), "banner"],
+      ],
     });
     if (getpage) {
       res.ok({
         title: getpage.title ? getpage.title : "",
         content: getpage.body ? getpage.body : "",
+        banner: getpage.banner ? getpage.banner : "",
       });
     } else {
       throw StatusError.notFound(res.__("Page not found"));

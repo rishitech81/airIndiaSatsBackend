@@ -34,6 +34,18 @@ export const siteInfo = async (req, res, next) => {
         data[row.key_name.replace(keyName, "")] = setVal;
       }
     }
+    //find custom page menu
+    const getCustomPage = await model.cmsPage.findAll({
+      where: {
+        type: "custom",
+        status: "active",
+      },
+      attributes: [
+        ["title", "menu_name"],
+        ["slug", "page"],
+      ],
+    });
+    data.custom_menus = getCustomPage;
     if (data) {
       res.ok(data);
     } else {
