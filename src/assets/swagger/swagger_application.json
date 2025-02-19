@@ -8839,6 +8839,71 @@
         "security": [{ "ApiKeyAuth": [], "bearerAuth": [] }],
         "x-codegen-request-body-name": "body"
       }
+    },
+    "/career/save/application": {
+      "post": {
+        "tags": ["Site:Other"],
+        "summary": "Career Page Save User Application: Validate Credentials: Career Page Save Application",
+        "description": "Used for save the user application details at front end",
+        "parameters": [],
+        "requestBody": {
+          "$ref": "./resources/site/career/saveApplication.json"
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/successResponseObject"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/badRequestResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized Access",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/unauthorizedResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/forbiddenResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/serverErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [{ "ApiKeyAuth": [], "bearerAuth": [] }],
+        "x-codegen-request-body-name": "body"
+      }
     }
   },
   "components": {

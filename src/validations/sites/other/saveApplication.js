@@ -18,6 +18,5 @@ export const saveApplication = celebrate({
     position_holding: Joi.string().required(),
     last_working_day: Joi.date().iso().required(),
     reason_of_leaving: Joi.string().required(),
-    file: Joi.string().required(),
   }),
 });

@@ -13,16 +13,20 @@ import { Op } from "sequelize";
 export const saveApplication = async (req, res, next) => {
   try {
     const reqBody = req.body;
+    if (!req.file) {
+      throw StatusError.badRequest(res.__("resume file is required"));
+    }
     // checking for country existance
     const checkJob = await model.job.findOne({
       where: { uuid: reqBody.job_id, status: "active" },
     });
+
     if (!checkJob) {
       if (req.file && req.file.path) customFileHelper.customFileUnlink(fs, req.file.path);
       throw StatusError.badRequest(res.__("job is not valid"));
     }
     // checking for contactPurpose existance
-    const checkApplication = await model.jobApplication.findOne({
+    const checkApplication = await model.jobApplicant.findOne({
       where: {
         job_id: checkJob.id,
         status: "active",
@@ -74,7 +78,7 @@ export const saveApplication = async (req, res, next) => {
       created_at: await customDateTimeHelper.getCurrentDateTime(),
     };
     // contact details insertion
-    const result = await model.jobApplication.create(data);
+    const result = await model.jobApplicant.create(data);
     if (result.id) {
       res.ok({
         message: res.__("Successfully submitted"),
@@ -84,6 +88,7 @@ export const saveApplication = async (req, res, next) => {
       throw StatusError.badRequest(res.__("serverError"));
     }
   } catch (error) {
+    console.log(error);
     if (req.file && req.file.path) customFileHelper.customFileUnlink(fs, req.file.path);
     next(error);
   }
