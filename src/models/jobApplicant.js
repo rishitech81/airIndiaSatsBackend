@@ -2,7 +2,6 @@ import { Model } from "sequelize";
 import { TABLES } from "../utils/constants.js";
 
 export default (sequelize, DataTypes) => {
-
   class jobApplicant extends Model {
     /**
      * Helper method for defining associations.
@@ -18,7 +17,7 @@ export default (sequelize, DataTypes) => {
 
       this.hasOne(job, {
         foreignKey: "id",
-        sourceKey:"job_id",
+        sourceKey: "job_id",
         constraints: true,
       });
     }
@@ -30,9 +29,9 @@ export default (sequelize, DataTypes) => {
         primaryKey: true,
         autoIncrement: true,
       },
-      job_id:{
+      job_id: {
         type: DataTypes.BIGINT,
-        allowNull:false
+        allowNull: false,
       },
       applicant_name: {
         type: DataTypes.STRING,
@@ -43,6 +42,9 @@ export default (sequelize, DataTypes) => {
       applicant_mobile: {
         type: DataTypes.STRING,
       },
+      applicant_address: {
+        type: DataTypes.TEXT,
+      },
       applicant_experience: {
         type: DataTypes.STRING,
       },
@@ -50,9 +52,19 @@ export default (sequelize, DataTypes) => {
         type: DataTypes.TEXT,
       },
       applicant_status: {
-        type:DataTypes.ENUM("applied","under_review","shortlisted","interview_scheduled","interviewed","offer_extended","accepted","rejected","on_hold"),
-        allowNull:false,
-        defaultValue:"applied"
+        type: DataTypes.ENUM(
+          "applied",
+          "under_review",
+          "shortlisted",
+          "interview_scheduled",
+          "interviewed",
+          "offer_extended",
+          "accepted",
+          "rejected",
+          "on_hold",
+        ),
+        allowNull: false,
+        defaultValue: "applied",
       },
       remarks: {
         type: DataTypes.TEXT,
@@ -63,25 +75,54 @@ export default (sequelize, DataTypes) => {
       file_path: {
         type: DataTypes.TEXT,
       },
+      is_available_face_to_face: {
+        type: DataTypes.ENUM("y", "n"),
+        allowNull: true,
+      },
+      is_ready_to_relocate: {
+        type: DataTypes.ENUM("y", "n"),
+        allowNull: true,
+      },
+      highest_qualifiction: {
+        type: DataTypes.STRING,
+      },
+      name_of_institute: {
+        type: DataTypes.STRING,
+      },
+      date_of_completion: {
+        type: DataTypes.DATEONLY,
+      },
+      company_name: {
+        type: DataTypes.STRING,
+      },
+      position_holding: {
+        type: DataTypes.STRING,
+      },
+      last_working_day: {
+        type: DataTypes.DATEONLY,
+      },
+      reason_of_leaving: {
+        type: DataTypes.TEXT,
+      },
       status: {
-        type:DataTypes.ENUM("active","inactive"),
-        allowNull:false,
-        defaultValue:"active"
+        type: DataTypes.ENUM("active", "inactive"),
+        allowNull: false,
+        defaultValue: "active",
       },
       created_by: {
-        type: DataTypes.BIGINT
+        type: DataTypes.BIGINT,
       },
       created_at: DataTypes.DATE,
       updated_by: {
-        type: DataTypes.BIGINT
+        type: DataTypes.BIGINT,
       },
       updated_at: DataTypes.DATE,
       // Custom deletedAt column
       customDeletedAt: {
         type: DataTypes.DATE,
         allowNull: true,
-        field: 'deleted_at', // This is the actual column name in the database
-      }
+        field: "deleted_at", // This is the actual column name in the database
+      },
     },
     {
       sequelize,
@@ -89,7 +130,7 @@ export default (sequelize, DataTypes) => {
       tableName: TABLES.JOB_APPLICANT_TABLE,
       paranoid: true,
       // If you want to give a custom name to the deletedAt column
-      deletedAt: 'customDeletedAt',
+      deletedAt: "customDeletedAt",
       // don't add the timestamp attributes (updatedAt, createdAt)
       //timestamps: false,
       createdAt: false,

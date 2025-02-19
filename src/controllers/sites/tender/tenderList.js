@@ -83,13 +83,7 @@ export const tenderList = async (req, res, next) => {
       condition,
       attributes,
     );
-    // if (resultData.rows && resultData.rows.length > 0) {
-    //   resultData.rows = resultData.rows.map((record) => {
-    //     record.dataValues.award_images = record.dataValues.awardImages;
-    //     delete record.dataValues.awardImages;
-    //     return record;
-    //   });
-    // }
+
     res.ok({
       page: page,
       limit: limit,

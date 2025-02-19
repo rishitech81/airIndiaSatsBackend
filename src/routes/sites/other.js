@@ -30,4 +30,21 @@ otherRouter.get(
   siteValidation.otherValidation.tenderList,
   siteController.tenderController.tenderList,
 );
+otherRouter.get(
+  "/career/experience-list",
+  validateApiKey,
+  siteController.careerController.experienceLevelList,
+);
+otherRouter.get(
+  "/career/list",
+  validateApiKey,
+  siteValidation.otherValidation.careerList,
+  siteController.careerController.careerList,
+);
+otherRouter.get(
+  "/career/detail/:id",
+  validateApiKey,
+  siteValidation.otherValidation.careerDetails,
+  siteController.careerController.careerDetails,
+);
 export { otherRouter };

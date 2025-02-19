@@ -1,0 +1,13 @@
+{
+  "id": {
+    "name": "id",
+    "in": "path",
+    "required": true,
+    "description": "provide uuid of the career which details you want",
+    "schema": {
+      "type": "string",
+      "example": "",
+      "default": ""
+    }
+  }
+}
