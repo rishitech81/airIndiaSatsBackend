@@ -5,6 +5,7 @@ import { siteValidation } from "../../validations/index.js";
 
 const mediaRouter = Router();
 
+mediaRouter.get("/media/award", validateApiKey, siteController.mediaController.awardInfo);
 mediaRouter.get("/media/award/list", validateApiKey, siteController.mediaController.awardList);
 mediaRouter.get(
   "/media/award/detail/:id",
@@ -12,6 +13,7 @@ mediaRouter.get(
   siteValidation.mediaValidation.awardDetails,
   siteController.mediaController.awardDetails,
 );
+mediaRouter.get("/media/news-event", validateApiKey, siteController.mediaController.newsEventInfo);
 mediaRouter.get(
   "/media/news-event/list",
   validateApiKey,

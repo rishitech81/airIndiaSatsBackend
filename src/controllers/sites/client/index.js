@@ -1,3 +1,4 @@
+import { clienteleInfo } from "./clienteleInfo.js";
 import { clientList } from "./clientList.js";
 
-export { clientList };
+export { clienteleInfo, clientList };

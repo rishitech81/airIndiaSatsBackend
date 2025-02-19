@@ -6,12 +6,18 @@ import { customFileHelper } from "../../helpers/index.js";
 
 const otherRouter = Router();
 
+otherRouter.get("/gallery/info", validateApiKey, siteController.galleryController.galleryInfo);
 otherRouter.get("/gallery/list", validateApiKey, siteController.galleryController.galleryList);
 otherRouter.get(
   "/gallery/detail/:id",
   validateApiKey,
   siteValidation.galleryValidation.galleryDetails,
   siteController.galleryController.galleryDetails,
+);
+otherRouter.get(
+  "/success-story/info",
+  validateApiKey,
+  siteController.blogController.successStoryInfo,
 );
 otherRouter.get("/success-story/list", validateApiKey, siteController.blogController.blogList);
 otherRouter.get(
@@ -25,6 +31,7 @@ otherRouter.get(
   validateApiKey,
   siteController.tenderController.tenderCategoryList,
 );
+otherRouter.get("/tender/info", validateApiKey, siteController.tenderController.tenderInfo);
 otherRouter.get(
   "/tender/list",
   validateApiKey,
@@ -36,6 +43,7 @@ otherRouter.get(
   validateApiKey,
   siteController.careerController.experienceLevelList,
 );
+otherRouter.get("/career/info", validateApiKey, siteController.careerController.careerInfo);
 otherRouter.get(
   "/career/list",
   validateApiKey,
