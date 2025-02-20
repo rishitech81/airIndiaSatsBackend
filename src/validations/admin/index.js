@@ -12,6 +12,7 @@ import * as faqCategoryValidation from "../admin/faqCategory/index.js";
 import * as homeValidation from "../admin/home/index.js";
 import * as awardValidation from "../admin/award/index.js";
 import * as blogValidation from "../admin/blog/index.js";
+import * as inquiryValidation from "../admin/inquiry/index.js";
 
 export {
   userValidation,
@@ -27,5 +28,6 @@ export {
   faqCategoryValidation,
   homeValidation,
   awardValidation,
-  blogValidation
+  blogValidation,
+  inquiryValidation,
 };

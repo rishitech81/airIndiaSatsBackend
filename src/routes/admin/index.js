@@ -12,6 +12,7 @@ import { faqRouter } from "./faq.js";
 import { homeRouter } from "./home.js";
 import { awardRouter } from "./award.js";
 import { blogRouter } from "./blog.js";
+import { inquiryRouter } from "./inquiry.js";
 
 const v1AdminRouter = Router();
 // All routes go here
@@ -23,10 +24,11 @@ v1AdminRouter.use("/menu", menuRouter);
 v1AdminRouter.use("/service", serviceRouter);
 v1AdminRouter.use("/certificate", certificateRouter);
 v1AdminRouter.use("/dashboard", dashboardRouter);
-v1AdminRouter.use("/news", newsRouter);  
-v1AdminRouter.use("/faq", faqRouter);  
-v1AdminRouter.use("/home", homeRouter);  
-v1AdminRouter.use("/award", awardRouter);  
-v1AdminRouter.use("/blog", blogRouter);  
+v1AdminRouter.use("/news", newsRouter);
+v1AdminRouter.use("/faq", faqRouter);
+v1AdminRouter.use("/home", homeRouter);
+v1AdminRouter.use("/award", awardRouter);
+v1AdminRouter.use("/blog", blogRouter);
+v1AdminRouter.use("/inquiry", inquiryRouter);
 
 export { v1AdminRouter };

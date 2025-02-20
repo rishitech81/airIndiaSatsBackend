@@ -13,9 +13,23 @@ import * as faqCategoryController from "./faqCategory/index.js";
 import * as homeController from "./home/index.js";
 import * as awardController from "./award/index.js";
 import * as blogController from "./blog/index.js";
+import * as inquiryController from "./inquiry/index.js";
 
-export { 
-    authController, user, setting, menuController, serviceController, certificateController, 
-    dashboardController, newsController, cmsController, myProfileController, faqController,
-    faqCategoryController, homeController, awardController, blogController
+export {
+  authController,
+  user,
+  setting,
+  menuController,
+  serviceController,
+  certificateController,
+  dashboardController,
+  newsController,
+  cmsController,
+  myProfileController,
+  faqController,
+  faqCategoryController,
+  homeController,
+  awardController,
+  blogController,
+  inquiryController,
 };

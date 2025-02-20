@@ -1,7 +1,7 @@
 import model from "../../../models/index.js";
 import { PAGINATION_LIMIT } from "../../../utils/constants.js";
 import { paginationService } from "../../../services/index.js";
-import { Sequelize, Op, col } from "sequelize";
+import { Sequelize, Op, col, fn } from "sequelize";
 
 /**
  * serviceList
