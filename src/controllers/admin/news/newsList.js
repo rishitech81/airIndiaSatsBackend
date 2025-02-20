@@ -70,7 +70,17 @@ export const newsList = async (req, res, next) => {
       applyMoreand = true;
     }
 
-    const attributes = ["id", "title", "type", "published_at", "created_at"];
+    const attributes = [
+      "id",
+      "title",
+      "type",
+      "short_description",
+      "description",
+      "website_link",
+      "published_at",
+      "status",
+      "created_at",
+    ];
 
     if (sortOrder && sortBy == "type") {
       searchParams.sortOrderObj = [[col("type"), sortOrder]];

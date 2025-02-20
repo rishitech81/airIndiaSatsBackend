@@ -1,7 +1,7 @@
 import { celebrate, Joi } from "celebrate";
 
 export const blogList = celebrate({
-  params: Joi.object({
+  query: Joi.object({
     search_name: Joi.string().optional().allow("", null),
   }),
 });

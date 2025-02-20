@@ -11,6 +11,15 @@ import { customFileHelper } from "../../helpers/index.js";
 
 const tenderRouter = Router();
 
+tenderRouter.get(
+  "/category/list",
+  validateApiKey,
+  validateAccessToken,
+  //userAdminAccessControl(["service_mangement.view"]),
+  adminValidation.tenderValidation.tenderCategoryList,
+  adminController.tenderController.tenderCategoryList,
+);
+
 tenderRouter.post(
   "/add",
   validateApiKey,
@@ -27,7 +36,7 @@ tenderRouter.post(
 );
 
 tenderRouter.get(
-  "/list",
+  "/tender-list",
   validateApiKey,
   validateAccessToken,
   //userAdminAccessControl(["service_mangement.view"]),
