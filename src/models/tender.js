@@ -2,7 +2,6 @@ import { Model } from "sequelize";
 import { TABLES } from "../utils/constants.js";
 
 export default (sequelize, DataTypes) => {
-
   class tender extends Model {
     /**
      * Helper method for defining associations.
@@ -33,60 +32,60 @@ export default (sequelize, DataTypes) => {
       uuid: DataTypes.STRING,
       tender_category_id: {
         type: DataTypes.INTEGER,
-        allowNull:false
+        allowNull: false,
       },
       name: {
-        type: DataTypes.TEXT
+        type: DataTypes.TEXT,
       },
       tender_no: {
         type: DataTypes.STRING,
       },
       description: {
-        type: DataTypes.TEXT('long'),
+        type: DataTypes.TEXT("long"),
       },
-      start_at: DataTypes.DATE,
-      end_at: DataTypes.DATE,
+      start_at: DataTypes.DATEONLY,
+      end_at: DataTypes.DATEONLY,
       attachment: {
-        type: DataTypes.TEXT
+        type: DataTypes.TEXT,
       },
       corrigendum_tender: {
-        type:DataTypes.ENUM("yes","no"),
-        allowNull:false,
-        defaultValue:"no"
+        type: DataTypes.ENUM("yes", "no"),
+        allowNull: false,
+        defaultValue: "no",
       },
-      corrigendum_start_at: DataTypes.DATE,
-      corrigendum_end_at: DataTypes.DATE,
+      corrigendum_start_at: DataTypes.DATEONLY,
+      corrigendum_end_at: DataTypes.DATEONLY,
       corrigendum_attachment: {
-        type: DataTypes.TEXT
+        type: DataTypes.TEXT,
       },
       tender_status: {
-        type:DataTypes.ENUM("open","closed"),
-        allowNull:false,
-        defaultValue:"closed"
+        type: DataTypes.ENUM("open", "closed"),
+        allowNull: false,
+        defaultValue: "closed",
       },
       list_order: {
         type: DataTypes.INTEGER,
         defaultValue: 0,
       },
       status: {
-        type:DataTypes.ENUM("active","inactive"),
-        allowNull:false,
-        defaultValue:"active"
+        type: DataTypes.ENUM("active", "inactive"),
+        allowNull: false,
+        defaultValue: "active",
       },
       created_by: {
-        type: DataTypes.BIGINT
+        type: DataTypes.BIGINT,
       },
       created_at: DataTypes.DATE,
       updated_by: {
-        type: DataTypes.BIGINT
+        type: DataTypes.BIGINT,
       },
       updated_at: DataTypes.DATE,
       // Custom deletedAt column
       customDeletedAt: {
         type: DataTypes.DATE,
         allowNull: true,
-        field: 'deleted_at', // This is the actual column name in the database
-      }
+        field: "deleted_at", // This is the actual column name in the database
+      },
     },
     {
       sequelize,
@@ -94,7 +93,7 @@ export default (sequelize, DataTypes) => {
       tableName: TABLES.TENDER_TABLE,
       paranoid: true,
       // If you want to give a custom name to the deletedAt column
-      deletedAt: 'customDeletedAt',
+      deletedAt: "customDeletedAt",
       // don't add the timestamp attributes (updatedAt, createdAt)
       //timestamps: false,
       createdAt: false,
