@@ -12,6 +12,7 @@ import { blogFileUpload } from "./blogFileUpload.js";
 import { careerFileUpload } from "./careerFileUpload.js";
 import { siteFileUpload } from "./siteFileUpload.js";
 import { clientFileUpload } from "./clientFileUpload.js";
+import { tenderFileUpload } from "./tenderFileUpload.js";
 
 export {
   validateAccessToken,
@@ -28,4 +29,5 @@ export {
   careerFileUpload,
   siteFileUpload,
   clientFileUpload,
+  tenderFileUpload,
 };

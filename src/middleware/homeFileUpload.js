@@ -4,11 +4,6 @@ import { UPLOADS_PATH } from "../utils/constants.js";
 
 const storage = multer.diskStorage({
   destination: function (req, file, cb) {
-    // let directory = req.body.draft_request_id
-    //   ? `./public/uploads/temp/${req.body.draft_request_id}/images/original`
-    //   : req.body.title_id
-    //   ? `./public/uploads/title/${req.body.title_id}/images/original`
-    //   : `./public/uploads/temp/${req.body.draft_request_id}/images/original`;
     let directory = UPLOADS_PATH;
     if (
       file.mimetype === "image/jpg" ||

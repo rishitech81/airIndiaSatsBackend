@@ -14,6 +14,7 @@ import { awardRouter } from "./award.js";
 import { blogRouter } from "./blog.js";
 import { inquiryRouter } from "./inquiry.js";
 import { clientRouter } from "./client.js";
+import { tenderRouter } from "./tender.js";
 
 const v1AdminRouter = Router();
 // All routes go here
@@ -32,5 +33,6 @@ v1AdminRouter.use("/award", awardRouter);
 v1AdminRouter.use("/blog", blogRouter);
 v1AdminRouter.use("/inquiry", inquiryRouter);
 v1AdminRouter.use("/clientele", clientRouter);
+v1AdminRouter.use("/tender", tenderRouter);
 
 export { v1AdminRouter };

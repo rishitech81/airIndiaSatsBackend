@@ -15,6 +15,7 @@ import * as awardController from "./award/index.js";
 import * as blogController from "./blog/index.js";
 import * as inquiryController from "./inquiry/index.js";
 import * as clientController from "./client/index.js";
+import * as tenderController from "./tender/index.js";
 
 export {
   authController,
@@ -34,4 +35,5 @@ export {
   blogController,
   inquiryController,
   clientController,
+  tenderController,
 };

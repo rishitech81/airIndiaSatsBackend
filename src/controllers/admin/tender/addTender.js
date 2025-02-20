@@ -1,0 +1,84 @@
+import model from "../../../models/index.js";
+import { customDateTimeHelper, customFileHelper } from "../../../helpers/index.js";
+import { StatusError, envs } from "../../../config/index.js";
+import { v4 as uuidv4 } from "uuid";
+import fs from "fs";
+
+/**
+ * addTender
+ * @param req
+ * @param res
+ */
+export const addTender = async (req, res, next) => {
+  try {
+    const reqBody = req.body;
+    const loginUserId = req.userDetails.userId;
+    if (!loginUserId) {
+      if (req.files && req.files.file && req.files.file[0].path)
+        customFileHelper.customFileUnlink(fs, req.files.file[0].path);
+      if (req.files && req.files.file_co && req.files.file_co[0].path)
+        customFileHelper.customFileUnlink(fs, req.files.file_co[0].path);
+      throw StatusError.badRequest(res.__("Invalid user id"));
+    }
+    const totalRecord = await model.tender.max("list_order");
+    let listOrder = (totalRecord ?? 0) + 1;
+
+    let fileLocation = "";
+    let fileName = "";
+    if (req.files && req.files.file && req.files.file[0]) {
+      const fileDetails = req.files.file[0];
+      fileName = fileDetails.filename ? fileDetails.filename : "";
+      fileLocation = fileDetails.destination ? fileDetails.destination + "/" + fileName : "";
+    }
+
+    let fileLocationCo = "";
+    let fileNameCo = "";
+    if (req.files && req.files.file_co && req.files.file_co[0]) {
+      const fileDetails = req.files.file_co[0];
+      fileNameCo = fileDetails.filename ? fileDetails.filename : "";
+      fileLocationCo = fileDetails.destination ? fileDetails.destination + "/" + fileNameCo : "";
+    }
+
+    // add details
+    const inputDetails = {
+      uuid: uuidv4(),
+      tender_category_id: reqBody.tender_category_id ?? null,
+      name: reqBody.tender_name ?? null,
+      tender_no: reqBody.tender_no ?? null,
+      description: reqBody.description ?? null,
+      start_at: reqBody.start_at ?? null,
+      end_at: reqBody.end_at ?? null,
+      attachment: fileLocation,
+      corrigendum_tender: reqBody.corrigendum_tender ?? "no",
+      corrigendum_start_at: reqBody.corrigendum_start_at ?? null,
+      corrigendum_end_at: reqBody.corrigendum_end_at ?? null,
+      corrigendum_attachment: fileLocationCo,
+      list_order: listOrder,
+      tender_status: reqBody.tender_status,
+      status: reqBody.status,
+      created_at: await customDateTimeHelper.getCurrentDateTime(),
+      created_by: loginUserId,
+    };
+
+    const insRes = await model.tender.create(inputDetails);
+
+    if (insRes && insRes.id > 0) {
+      res.ok({
+        message: res.__("success"),
+      });
+    } else {
+      if (req.files && req.files.file && req.files.file[0].path)
+        customFileHelper.customFileUnlink(fs, req.files.file[0].path);
+      if (req.files && req.files.file_co && req.files.file_co[0].path)
+        customFileHelper.customFileUnlink(fs, req.files.file_co[0].path);
+      throw StatusError.badRequest(res.__("SomeThingWentWrong"));
+    }
+  } catch (error) {
+    console.log(error);
+    if (req.files && req.files.file && req.files.file[0].path)
+      customFileHelper.customFileUnlink(fs, req.files.file[0].path);
+    if (req.files && req.files.file_co && req.files.file_co[0].path)
+      customFileHelper.customFileUnlink(fs, req.files.file_co[0].path);
+    next(error);
+  }
+};

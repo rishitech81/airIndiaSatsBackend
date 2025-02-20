@@ -87,6 +87,8 @@ const UPLOADS_PATH = {
   HOME_VIDEO: "public/uploads/home/video",
   NEWS: "public/uploads/news",
   NEWS_IMAGE: "public/uploads/news/images",
+  BLOG: "public/uploads/blog",
+  BLOG_IMAGE: "public/uploads/blog/images",
   CLIENT: "public/uploads/client",
   CLIENT_IMAGE: "public/uploads/client/images",
   CAREER: "public/uploads/career",

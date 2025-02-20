@@ -14,7 +14,7 @@ export const addClient = async (req, res, next) => {
     const reqBody = req.body;
     const loginUserId = req.userDetails.userId;
     if (!loginUserId) {
-      if (req.file.path) customFileHelper.customFileUnlink(fs, req.file.path);
+      if (req.file && req.file.path) customFileHelper.customFileUnlink(fs, req.file.path);
       throw StatusError.badRequest(res.__("Invalid user id"));
     }
     const totalRecord = await model.client.max("list_order");
@@ -73,12 +73,12 @@ export const addClient = async (req, res, next) => {
         message: res.__("success"),
       });
     } else {
-      if (req.file.path) customFileHelper.customFileUnlink(fs, req.file.path);
+      if (req.file && req.file.path) customFileHelper.customFileUnlink(fs, req.file.path);
       throw StatusError.badRequest(res.__("SomeThingWentWrong"));
     }
   } catch (error) {
     console.log(error);
-    if (req.file) customFileHelper.customFileUnlink(fs, req.file.path);
+    if (req.file && req.file.path) customFileHelper.customFileUnlink(fs, req.file.path);
     next(error);
   }
 };
