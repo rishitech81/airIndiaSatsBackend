@@ -10249,7 +10249,7 @@
         "x-codegen-request-body-name": "body"
       }
     },
-    "/tender-list": {
+    "/tender/tender-list": {
       "get": {
         "tags": ["Admin:Tender"],
         "summary": "Admin Tender List: Validate Credentials: Tender List",
