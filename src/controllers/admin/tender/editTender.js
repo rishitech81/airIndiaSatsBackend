@@ -36,7 +36,7 @@ export const editTender = async (req, res, next) => {
     }
     // check for id existance in table
     const isExists = await model.tender.findOne({
-      attributes: ["id", "client_name", "created_by", "attachment", "corrigendum_attachment"],
+      attributes: ["id", "name", "created_by", "attachment", "corrigendum_attachment"],
       where: {
         id: id,
       },
@@ -111,6 +111,7 @@ export const editTender = async (req, res, next) => {
       throw StatusError.badRequest(res.__("SomeThingWentWrong"));
     }
   } catch (error) {
+    console.log(error);
     if (req.files && req.files.file && req.files.file[0].path)
       customFileHelper.customFileUnlink(fs, req.files.file[0].path);
     if (req.files && req.files.file_co && req.files.file_co[0].path)
