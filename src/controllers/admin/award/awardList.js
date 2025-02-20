@@ -33,7 +33,7 @@ export const awardList = async (req, res, next) => {
     };
 
     let dateFilter = "award.created_at";
-    let condition = { };
+    let condition = {};
     if (searchDateType == "created_date") {
       dateFilter = "award.created_at";
     }
@@ -68,7 +68,10 @@ export const awardList = async (req, res, next) => {
 
     const attributes = [
       "id",
-      "award_title",
+      "uuid",
+      ["award_title", "title"],
+      ["award_description", "description"],
+      "website_link",
       "status",
       "created_at",
     ];
@@ -82,20 +85,22 @@ export const awardList = async (req, res, next) => {
     const includeQuery = [
       {
         model: model.awardImage,
-        attributes: [[
-          fn(
-            "REPLACE",
-            col("awardImages.file_path"),
-            `public/uploads/`,
-            `${envs.apiBaseUrl}api/v1/public/`,
-          ),
-          "file_path",
-        ]],
+        attributes: [
+          [
+            fn(
+              "REPLACE",
+              col("awardImages.file_path"),
+              `public/uploads/`,
+              `${envs.apiBaseUrl}api/v1/public/`,
+            ),
+            "file_path",
+          ],
+        ],
         //where: { status: "active" },
         required: false,
-      }
+      },
     ];
-    
+
     if (searchName) {
       const arrName = searchName.split(" ");
       let orArr = [
