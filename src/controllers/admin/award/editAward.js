@@ -1,7 +1,6 @@
 import model from "../../../models/index.js";
 import { customDateTimeHelper, generalHelper, customFileHelper } from "../../../helpers/index.js";
 import { StatusError, envs } from "../../../config/index.js";
-import { Op } from "sequelize";
 import fs from "fs";
 
 /**
@@ -23,7 +22,7 @@ export const editAward = async (req, res, next) => {
     }
 
     if (!awardId) {
-      if (req.file.path) customFileHelper.customFileUnlink(fs, req.file.path);
+      if (req.file && req.file.path) customFileHelper.customFileUnlink(fs, req.file.path);
       throw StatusError.badRequest(res.__("Invalid id"));
     }
 
@@ -36,7 +35,7 @@ export const editAward = async (req, res, next) => {
     });
 
     if (!isExistsRecord) {
-      if (req.file.path) customFileHelper.customFileUnlink(fs, req.file.path);
+      if (req.file && req.file.path) customFileHelper.customFileUnlink(fs, req.file.path);
       throw StatusError.badRequest(res.__("Invalid id"));
     }
 
@@ -112,12 +111,12 @@ export const editAward = async (req, res, next) => {
         message: res.__("success"),
       });
     } else {
-      if (req.file.path) customFileHelper.customFileUnlink(fs, req.file.path);
+      if (req.file && req.file.path) customFileHelper.customFileUnlink(fs, req.file.path);
       throw StatusError.badRequest(res.__("SomeThingWentWrong"));
     }
   } catch (error) {
     console.log(error);
-    if (req.file) customFileHelper.customFileUnlink(fs, req.file.path);
+    if (req.file && req.file.path) customFileHelper.customFileUnlink(fs, req.file.path);
     next(error);
   }
 };

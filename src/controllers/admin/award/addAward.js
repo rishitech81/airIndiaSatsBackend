@@ -1,7 +1,6 @@
 import model from "../../../models/index.js";
-import { customDateTimeHelper, generalHelper,customFileHelper } from "../../../helpers/index.js";
+import { customDateTimeHelper, generalHelper, customFileHelper } from "../../../helpers/index.js";
 import { StatusError, envs } from "../../../config/index.js";
-import { Op } from "sequelize";
 import { v4 as uuidv4 } from "uuid";
 import fs from "fs";
 
@@ -19,7 +18,7 @@ export const addAward = async (req, res, next) => {
     if (req.file) {
       const fileDetails = req.file;
       fileName = fileDetails.filename ? fileDetails.filename : "";
-      fileLocation = fileDetails.destination ? fileDetails.destination+'/'+fileName : "";
+      fileLocation = fileDetails.destination ? fileDetails.destination + "/" + fileName : "";
     }
 
     const totalRecord = await model.award.max("list_order");
@@ -31,7 +30,7 @@ export const addAward = async (req, res, next) => {
       const generatedSlug = await generalHelper.generateSlugName(rslug, regenarate);
       // check for slug name existance in tag category table
       const isExists = await model.award.findOne({
-        where: {slug_name: generatedSlug },
+        where: { slug_name: generatedSlug },
         attributes: ["id", "slug_name"],
       });
       if (!isExists) {
@@ -43,12 +42,12 @@ export const addAward = async (req, res, next) => {
         rslug = generatedSlug;
       }
     }
-    let listOrder = (totalRecord??0)+1;
+    let listOrder = (totalRecord ?? 0) + 1;
     // add details
     const inputDetails = {
       uuid: uuidv4(),
       award_title: reqBody.title,
-      award_description: reqBody.description??null,
+      award_description: reqBody.description ?? null,
       slug_name: slugName,
       list_order: listOrder,
       website_link: reqBody.website_link,
@@ -70,7 +69,7 @@ export const addAward = async (req, res, next) => {
           award_id: insResponse.id,
           file_name: fileName,
           file_path: fileLocation,
-          list_order: (liOrder??0)+1,
+          list_order: (liOrder ?? 0) + 1,
           created_by: loginUserId,
           created_at: await customDateTimeHelper.getCurrentDateTime(),
         };
@@ -80,14 +79,12 @@ export const addAward = async (req, res, next) => {
         message: res.__("success"),
       });
     } else {
-      if(req.file.path)
-      customFileHelper.customFileUnlink(fs,req.file.path);
+      if (req.file && req.file.path) customFileHelper.customFileUnlink(fs, req.file.path);
       throw StatusError.badRequest(res.__("SomeThingWentWrong"));
     }
   } catch (error) {
-    if(req.file)
-    customFileHelper.customFileUnlink(fs,req.file.path);
     console.log(error);
+    if (req.file && req.file.path) customFileHelper.customFileUnlink(fs, req.file.path);
     next(error);
   }
 };
