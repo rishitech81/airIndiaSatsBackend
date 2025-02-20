@@ -35,6 +35,7 @@ export const serviceList = async (req, res, next) => {
       "name",
       "description",
       "caption_text",
+      [fn("REPLACE", col("file_path"), `public/uploads/`, `public/`), "file_path"],
       "status",
       "created_at",
     ];
