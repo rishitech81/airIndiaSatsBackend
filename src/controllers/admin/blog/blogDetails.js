@@ -28,22 +28,17 @@ export const blogDetails = async (req, res, next) => {
       "website_link",
       "published_at",
       "created_at",
-      "status"
+      "status",
     ];
 
     const includeQuery = [
       {
         model: model.blogImage,
-        attributes: [["id","image_id"],"file_name",
-        [
-          fn(
-            "REPLACE",
-            col("blogImages.file_path"),
-            `public/uploads/`,
-            `${envs.apiBaseUrl}api/v1/public/`,
-          ),
-          "file_path",
-        ]],
+        attributes: [
+          ["id", "image_id"],
+          "file_name",
+          [fn("REPLACE", col("blogImages.file_path"), `public/uploads/`, `public/`), "file_path"],
+        ],
         //where: { status: "active" },
         required: false,
       },

@@ -28,21 +28,17 @@ export const newsDetails = async (req, res, next) => {
       "description",
       "website_link",
       "published_at",
-      "status"
+      "status",
     ];
 
     const includeQuery = [
       {
         model: model.newsImage,
-        attributes: [["id","image_id"],"file_name",[
-                  fn(
-                    "REPLACE",
-                    col("newsImages.file_path"),
-                    `public/uploads/`,
-                    `${envs.apiBaseUrl}api/v1/public/`,
-                  ),
-                  "file_path",
-                ]],
+        attributes: [
+          ["id", "image_id"],
+          "file_name",
+          [fn("REPLACE", col("newsImages.file_path"), `public/uploads/`, `public/`), "file_path"],
+        ],
         //where: { status: "active" },
         required: false,
       },

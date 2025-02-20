@@ -19,27 +19,24 @@ export const awardDetails = async (req, res, next) => {
 
     let resultData = {};
     const condition = { id: awardId };
-    const attributes = [
-      "id",
-      "uuid",
-      "award_title",
-      "award_description",
-      "website_link",
-      "status"
-    ];
+    const attributes = ["id", "uuid", "award_title", "award_description", "website_link", "status"];
 
     const includeQuery = [
       {
         model: model.awardImage,
-        attributes: [["id","image_id"],"file_name",[
-                  fn(
-                    "REPLACE",
-                    col("awardImages.file_path"),
-                    `public/uploads/`,
-                    `${envs.apiBaseUrl}api/v1/public/`,
-                  ),
-                  "file_path",
-                ]],
+        attributes: [
+          ["id", "image_id"],
+          "file_name",
+          [
+            fn(
+              "REPLACE",
+              col("awardImages.file_path"),
+              `public/uploads/`,
+              `${envs.apiBaseUrl}api/v1/public/`,
+            ),
+            "file_path",
+          ],
+        ],
         //where: { status: "active" },
         required: false,
       },
@@ -53,8 +50,7 @@ export const awardDetails = async (req, res, next) => {
 
     if (resultData && resultData.dataValues && resultData.dataValues.awardImages) {
       resultData.dataValues.award_images = resultData.dataValues.awardImages;
-      if (resultData.dataValues.awardImages)
-        delete resultData.dataValues.awardImages;
+      if (resultData.dataValues.awardImages) delete resultData.dataValues.awardImages;
     }
 
     res.ok(resultData ? resultData : {});

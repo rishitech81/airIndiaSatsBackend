@@ -34,7 +34,7 @@ export const newsList = async (req, res, next) => {
     };
 
     let dateFilter = "news.created_at";
-    let condition = { };
+    let condition = {};
     if (searchDateType == "created_date") {
       dateFilter = "news.created_at";
     }
@@ -70,13 +70,7 @@ export const newsList = async (req, res, next) => {
       applyMoreand = true;
     }
 
-    const attributes = [
-      "id",
-      "title",
-      "type",
-      "published_at",
-      "created_at",
-    ];
+    const attributes = ["id", "title", "type", "published_at", "created_at"];
 
     if (sortOrder && sortBy == "type") {
       searchParams.sortOrderObj = [[col("type"), sortOrder]];
@@ -89,30 +83,24 @@ export const newsList = async (req, res, next) => {
     const includeQuery = [
       {
         model: model.newsImage,
-        attributes: [[
-          fn(
-            "REPLACE",
-            col("newsImages.file_path"),
-            `public/uploads/`,
-            `${envs.apiBaseUrl}api/v1/public/`,
-          ),
-          "file_path",
-        ]],
+        attributes: [
+          [fn("REPLACE", col("newsImages.file_path"), `public/uploads/`, `public/`), "file_path"],
+        ],
         //where: { status: "active" },
         required: false,
       },
       {
         model: model.usersActivity,
         attributes: ["id"],
-        where: { status: "active", type:"news", event_type:"view" },
+        where: { status: "active", type: "news", event_type: "view" },
         required: false,
-      }
+      },
     ];
     if (searchType) {
       if (applyMoreand) {
-        condition[Op.and].push({ "type": searchType });
+        condition[Op.and].push({ type: searchType });
       } else {
-        condition[Op.and] = { "type": searchType };
+        condition[Op.and] = { type: searchType };
       }
     }
     if (searchName) {
@@ -142,7 +130,9 @@ export const newsList = async (req, res, next) => {
     if (resultData.rows && resultData.rows.length > 0) {
       resultData.rows = resultData.rows.map((record) => {
         record.dataValues.news_images = record.dataValues.newsImages;
-        record.dataValues.view_count = !record.dataValues.usersActivities.length?0:record.dataValues.usersActivities.length;
+        record.dataValues.view_count = !record.dataValues.usersActivities.length
+          ? 0
+          : record.dataValues.usersActivities.length;
         delete record.dataValues.newsImages;
         delete record.dataValues.usersActivities;
         return record;

@@ -33,7 +33,7 @@ export const blogList = async (req, res, next) => {
     };
 
     let dateFilter = "blog.created_at";
-    let condition = { };
+    let condition = {};
     if (searchDateType == "created_date") {
       dateFilter = "blog.created_at";
     }
@@ -69,13 +69,7 @@ export const blogList = async (req, res, next) => {
       applyMoreand = true;
     }
 
-    const attributes = [
-      "id",
-      "blog_title",
-      "published_at",
-      "created_at",
-      "status"
-    ];
+    const attributes = ["id", "blog_title", "published_at", "created_at", "status"];
 
     if (sortOrder && sortBy == "name") {
       searchParams.sortOrderObj = [[col("blog_title"), sortOrder]];
@@ -90,18 +84,12 @@ export const blogList = async (req, res, next) => {
     const includeQuery = [
       {
         model: model.blogImage,
-        attributes: [[
-          fn(
-            "REPLACE",
-            col("blogImages.file_path"),
-            `public/uploads/`,
-            `${envs.apiBaseUrl}api/v1/public/`,
-          ),
-          "file_path",
-        ]],
+        attributes: [
+          [fn("REPLACE", col("blogImages.file_path"), `public/uploads/`, `public/`), "file_path"],
+        ],
         //where: { status: "active" },
         required: false,
-      }
+      },
     ];
 
     if (searchName) {

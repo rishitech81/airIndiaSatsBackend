@@ -26,15 +26,7 @@ export const serviceDetails = async (req, res, next) => {
       "name",
       "description",
       "caption_text",
-      [
-        fn(
-          "REPLACE",
-          col("file_path"),
-          `public/uploads/`,
-          `${envs.apiBaseUrl}api/v1/public/`,
-        ),
-        "file_path",
-      ],
+      [fn("REPLACE", col("file_path"), `public/uploads/`, `public/`), "file_path"],
       "status",
       "list_order",
       "created_at",

@@ -22,7 +22,7 @@ export const deleteBlog = async (req, res, next) => {
     const desResp = await model.blog.destroy({
       where: { id: blogId },
     });
-    
+
     if (desResp > 0) {
       await model.blogImage.destroy({
         where: { blog_id: blogId },
