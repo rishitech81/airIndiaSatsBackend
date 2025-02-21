@@ -41,6 +41,7 @@ export const editInquiry = async (req, res, next) => {
       throw StatusError.badRequest(res.__("SomeThingWentWrong"));
     }
   } catch (error) {
+    console.log(error);
     next(error);
   }
 };
