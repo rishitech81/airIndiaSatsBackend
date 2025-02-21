@@ -2,5 +2,16 @@ import { aboutUs } from "./aboutUs.js";
 import { partnerList } from "./partnerList.js";
 import { saveAboutBanner } from "./saveAboutBanner.js";
 import { saveNewsEvent } from "./saveNewsEvent.js";
+import { saveAboutText } from "./saveAboutText.js";
+import { savePartner } from "./savePartner.js";
+import { saveBusinessExcellence } from "./saveBusinessExcellence.js";
 
-export { aboutUs, partnerList, saveAboutBanner, saveNewsEvent };
+export {
+  aboutUs,
+  partnerList,
+  saveAboutBanner,
+  saveNewsEvent,
+  saveAboutText,
+  savePartner,
+  saveBusinessExcellence,
+};
