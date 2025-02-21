@@ -5,6 +5,7 @@ import { saveNewsEvent } from "./saveNewsEvent.js";
 import { saveAboutText } from "./saveAboutText.js";
 import { savePartner } from "./savePartner.js";
 import { saveBusinessExcellence } from "./saveBusinessExcellence.js";
+import { saveCareerCta } from "./saveCareerCta.js";
 
 export {
   aboutUs,
@@ -14,4 +15,5 @@ export {
   saveAboutText,
   savePartner,
   saveBusinessExcellence,
+  saveCareerCta,
 };
