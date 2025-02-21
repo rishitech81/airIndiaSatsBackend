@@ -24,6 +24,9 @@
       "name": "Admin:Home"
     },
     {
+      "name": "Admin:About"
+    },
+    {
       "name": "Admin:General"
     },
     {
@@ -845,6 +848,79 @@
         "parameters": [
           {
             "$ref": "./resources/admin/home/clientList.json#search_name"
+          }
+        ],
+        "requestBody": {
+          "description": "An object defining our schema for this request",
+          "content": {
+            "application/x-www-form-urlencoded": {},
+            "application/json": {}
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/successResponseObject"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/badRequestResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized Access",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/unauthorizedResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/forbiddenResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/serverErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [{ "ApiKeyAuth": [], "bearerAuth": [] }],
+        "x-codegen-request-body-name": "body"
+      }
+    },
+    "/partner-list": {
+      "get": {
+        "tags": ["Admin:General"],
+        "summary": "Admin General Partner List: Validate Credentials: Partner List Details",
+        "description": "Used for get the partner list at admin panel",
+        "parameters": [
+          {
+            "$ref": "./resources/admin/about/partnerList.json#search_name"
           }
         ],
         "requestBody": {
@@ -10901,6 +10977,75 @@
         "parameters": [],
         "requestBody": {
           "$ref": "./resources/admin/tender/deleteTender.json"
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/successResponseObject"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/badRequestResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized Access",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/unauthorizedResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/forbiddenResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/serverErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [{ "ApiKeyAuth": [], "bearerAuth": [] }],
+        "x-codegen-request-body-name": "body"
+      }
+    },
+    "/about/page": {
+      "get": {
+        "tags": ["Admin:About"],
+        "summary": "Admin About Us Details: Validate Credentials: About Us Detail",
+        "description": "Used for get the about us details at admin panel",
+        "parameters": [],
+        "requestBody": {
+          "description": "An object defining our schema for this request",
+          "content": {
+            "application/x-www-form-urlencoded": {},
+            "application/json": {}
+          }
         },
         "responses": {
           "200": {

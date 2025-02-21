@@ -16,6 +16,7 @@ import * as inquiryValidation from "../admin/inquiry/index.js";
 import * as clientValidation from "../admin/client/index.js";
 import * as tenderValidation from "../admin/tender/index.js";
 import * as galleryValidation from "../admin/gallery/index.js";
+import * as aboutValidation from "../admin/about/index.js";
 
 export {
   userValidation,
@@ -36,4 +37,5 @@ export {
   clientValidation,
   tenderValidation,
   galleryValidation,
+  aboutValidation,
 };

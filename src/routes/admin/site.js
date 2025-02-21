@@ -63,6 +63,15 @@ siteRouter.get(
 );
 
 siteRouter.get(
+  "/partner-list",
+  validateApiKey,
+  validateAccessToken,
+  //userAdminAccessControl(["user_management.list"]),
+  adminValidation.aboutValidation.partnerList,
+  adminController.aboutController.partnerList,
+);
+
+siteRouter.get(
   "/service-list",
   validateApiKey,
   validateAccessToken,

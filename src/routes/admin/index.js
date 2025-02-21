@@ -16,10 +16,11 @@ import { inquiryRouter } from "./inquiry.js";
 import { clientRouter } from "./client.js";
 import { tenderRouter } from "./tender.js";
 import { galleryRouter } from "./gallery.js";
+import { aboutRouter } from "./about.js";
 
 const v1AdminRouter = Router();
 // All routes go here
-v1AdminRouter.use("/", siteRouter);
+v1AdminRouter.use("/", [siteRouter, aboutRouter]);
 v1AdminRouter.use("/auth", authRouter);
 v1AdminRouter.use("/setting", settingRouter);
 v1AdminRouter.use("/user", userRouter);
