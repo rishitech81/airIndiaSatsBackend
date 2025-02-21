@@ -1,15 +1,14 @@
 import model from "../../../models/index.js";
-import { customDateTimeHelper, generalHelper, customFileHelper } from "../../../helpers/index.js";
-import { StatusError, envs } from "../../../config/index.js";
-import { Op } from "sequelize";
+import { customDateTimeHelper, customFileHelper } from "../../../helpers/index.js";
+import { StatusError } from "../../../config/index.js";
 import fs from "fs";
 
 /**
- * saveAboutAnctpl
+ * saveAboutBanner
  * @param req
  * @param res
  */
-export const saveAboutAnctpl = async (req, res, next) => {
+export const saveAboutBanner = async (req, res, next) => {
   try {
     const reqBody = req.body;
     const loginUserId = req.userDetails.userId;
@@ -25,17 +24,15 @@ export const saveAboutAnctpl = async (req, res, next) => {
     }
 
     let condition = {
-      key_name: "home.page.sat_offer",
+      page_name: "about_us",
+      key_name: "about_us.banner",
     };
     if (setId) {
       condition.id = setId;
-      // if(req.file.path)
-      //   customFileHelper.customFileUnlink(fs,req.file.path);
-      // throw StatusError.badRequest(res.__("Invalid id"));
     }
 
     // check for settings id existance in table
-    const isExists = await model.siteSetting.findOne({
+    const isExists = await model.sitePage.findOne({
       where: condition,
     });
 
@@ -46,7 +43,7 @@ export const saveAboutAnctpl = async (req, res, next) => {
 
     let oldImag = "";
     if (isExists) {
-      const oldData = isExists.setting_value ? JSON.parse(isExists.setting_value) : "";
+      const oldData = isExists.page_value ? JSON.parse(isExists.page_value) : "";
       if (oldData.file_path) {
         oldImag = oldData.file_path ?? "";
       }
@@ -58,32 +55,40 @@ export const saveAboutAnctpl = async (req, res, next) => {
     }
     let reqDetails = {
       setting_value: JSON.stringify({
-        heading_text_1: reqBody.homeSec2_main_heading ?? "",
-        heading_text_2: reqBody.homeSec2_sub_heading ?? "",
+        display_text: reqBody.display_text ?? "About Us",
         file_path: fpath,
-        description: reqBody.homeSec2_description ?? "",
       }),
     };
     if (!isExists && !setId) {
-      reqDetails.key_name = "home.page.sat_offer";
+      reqDetails.key_name = "about_us.banner";
+      reqDetails.page_name = "about_us";
       reqDetails.created_at = await customDateTimeHelper.getCurrentDateTime();
       reqDetails.created_by = loginUserId;
+      const resInfo = await model.sitePage.create(reqDetails);
+      if (resInfo && resInfo.id > 0) {
+        res.ok({
+          message: res.__("success"),
+        });
+      } else {
+        if (req.file && req.file.path) customFileHelper.customFileUnlink(fs, req.file.path);
+        throw StatusError.badRequest(res.__("SomeThingWentWrong"));
+      }
     } else {
       reqDetails.updated_at = await customDateTimeHelper.getCurrentDateTime();
       reqDetails.updated_by = loginUserId;
-    }
-    const [resInfo] = await model.siteSetting.update(reqDetails, {
-      where: condition,
-    });
-    if (resInfo > 0) {
-      if (((req.file && req.file.path) || isFileDeleted == "y") && oldImag)
-        customFileHelper.customFileUnlink(fs, oldImag);
-      res.ok({
-        message: res.__("success"),
+      const [resInfo] = await model.sitePage.update(reqDetails, {
+        where: condition,
       });
-    } else {
-      if (req.file && req.file.path) customFileHelper.customFileUnlink(fs, req.file.path);
-      throw StatusError.badRequest(res.__("SomeThingWentWrong"));
+      if (resInfo > 0) {
+        if (((req.file && req.file.path) || isFileDeleted == "y") && oldImag)
+          customFileHelper.customFileUnlink(fs, oldImag);
+        res.ok({
+          message: res.__("success"),
+        });
+      } else {
+        if (req.file && req.file.path) customFileHelper.customFileUnlink(fs, req.file.path);
+        throw StatusError.badRequest(res.__("SomeThingWentWrong"));
+      }
     }
   } catch (error) {
     console.log(error);

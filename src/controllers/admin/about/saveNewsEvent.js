@@ -14,31 +14,23 @@ export const saveNewsEvent = async (req, res, next) => {
     const loginUserId = req.userDetails.userId;
     const setId = reqBody.id ? reqBody.id : "";
     let condition = {
-      key_name: "home.news_event",
+      page_name: "about_us",
+      key_name: "about_us.news_event",
     };
     if (setId) {
       condition.id = setId;
     }
 
     // check for settings id existance in table
-    const isExists = await model.siteSetting.findOne({
+    const isExists = await model.sitePage.findOne({
       where: condition,
     });
-    if (reqBody.news) {
+    if (reqBody.news_event) {
       const isExistsA = await model.news.count({
-        where: { status: "active", id: { [Op.in]: reqBody.news } },
+        where: { status: "active", id: { [Op.in]: reqBody.news_event } },
       });
-      if (isExistsA != reqBody.news.length) {
-        throw StatusError.badRequest(res.__("Invalid News"));
-      }
-    }
-
-    if (reqBody.client_tele) {
-      const isExistsB = await model.client.count({
-        where: { status: "active", id: { [Op.in]: reqBody.client_tele } },
-      });
-      if (isExistsB != reqBody.client_tele.length) {
-        throw StatusError.badRequest(res.__("Invalid Client tele"));
+      if (isExistsA != reqBody.news_event.length) {
+        throw StatusError.badRequest(res.__("Invalid Blogs"));
       }
     }
 
@@ -48,30 +40,37 @@ export const saveNewsEvent = async (req, res, next) => {
 
     // add details
     let reqDetails = {
-      setting_value: JSON.stringify({
-        title: reqBody.title ?? "",
-        description: reqBody.description ?? "",
-        news: reqBody.news ?? [],
-        client_tele: reqBody.client_tele ?? [],
-      }),
+      page_value:
+        reqBody.news_event && reqBody.news_event.length > 0
+          ? JSON.stringify(reqBody.news_event)
+          : null,
     };
     if (!isExists && !setId) {
-      reqDetails.key_name = "home.page.news_event";
+      reqDetails.page_name = "about_us";
+      reqDetails.key_name = "about_us.news_event";
       reqDetails.created_at = await customDateTimeHelper.getCurrentDateTime();
       reqDetails.created_by = loginUserId;
+      const resInfo = await model.sitePage.create(reqDetails);
+      if (resInfo && resInfo.id > 0) {
+        res.ok({
+          message: res.__("success"),
+        });
+      } else {
+        throw StatusError.badRequest(res.__("SomeThingWentWrong"));
+      }
     } else {
       reqDetails.updated_at = await customDateTimeHelper.getCurrentDateTime();
       reqDetails.updated_by = loginUserId;
-    }
-    const [resInfo] = await model.siteSetting.update(reqDetails, {
-      where: condition,
-    });
-    if (resInfo > 0) {
-      res.ok({
-        message: res.__("success"),
+      const [resInfo] = await model.sitePage.update(reqDetails, {
+        where: condition,
       });
-    } else {
-      throw StatusError.badRequest(res.__("SomeThingWentWrong"));
+      if (resInfo > 0) {
+        res.ok({
+          message: res.__("success"),
+        });
+      } else {
+        throw StatusError.badRequest(res.__("SomeThingWentWrong"));
+      }
     }
   } catch (error) {
     console.log(error);
