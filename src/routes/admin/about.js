@@ -4,8 +4,7 @@ import {
   validateAccessToken,
   validateApiKey,
   userAdminAccessControl,
-  homeFileUpload,
-  careerFileUpload,
+  aboutFileUpload,
 } from "../../middleware/index.js";
 import { adminValidation } from "../../validations/index.js";
 import { customFileHelper } from "../../helpers/index.js";
@@ -19,6 +18,76 @@ aboutRouter.get(
   //userAdminAccessControl(["user_management.list"]),
   //adminValidation.homeValidation.sectionDetails1,
   adminController.aboutController.aboutUs,
+);
+
+aboutRouter.post(
+  "/about/section/save/banner",
+  validateApiKey,
+  validateAccessToken,
+  //userAdminAccessControl(["user_management.update"]),
+  customFileHelper.customFileUpload(aboutFileUpload.single("file")),
+  adminValidation.aboutValidation.saveAboutBanner,
+  adminController.aboutController.saveAboutBanner,
+);
+
+aboutRouter.post(
+  "/about/section/save/about-text",
+  validateApiKey,
+  validateAccessToken,
+  //userAdminAccessControl(["user_management.update"]),
+  customFileHelper.customFileUpload(aboutFileUpload.single("file")),
+  adminValidation.aboutValidation.saveAboutText,
+  adminController.aboutController.saveAboutText,
+);
+
+aboutRouter.post(
+  "/about/section/save/business-excellence",
+  validateApiKey,
+  validateAccessToken,
+  customFileHelper.customFileUpload(
+    aboutFileUpload.fields([
+      { name: "file", maxCount: 1 },
+      { name: "file_1", maxCount: 1 },
+    ]),
+  ),
+  adminValidation.aboutValidation.saveBusinessExcellence,
+  adminController.aboutController.saveBusinessExcellence,
+);
+
+aboutRouter.post(
+  "/about/section/save/career-cta",
+  validateApiKey,
+  validateAccessToken,
+  customFileHelper.customFileUpload(aboutFileUpload.array("files")),
+  adminValidation.aboutValidation.saveCareerCta,
+  adminController.aboutController.saveCareerCta,
+);
+
+aboutRouter.post(
+  "/about/section/delete/career-cta/image",
+  validateApiKey,
+  validateAccessToken,
+  //userAdminAccessControl(["user_management.update"]),
+  adminValidation.aboutValidation.deleteCareerCtaImage,
+  adminController.aboutController.deleteCareerCtaImage,
+);
+
+aboutRouter.post(
+  "/about/section/save/news-event",
+  validateApiKey,
+  validateAccessToken,
+  //userAdminAccessControl(["user_management.update"]),
+  adminValidation.aboutValidation.saveNewsEvent,
+  adminController.aboutController.saveNewsEvent,
+);
+
+aboutRouter.post(
+  "/about/section/save/partner",
+  validateApiKey,
+  validateAccessToken,
+  //userAdminAccessControl(["user_management.update"]),
+  adminValidation.aboutValidation.savePartner,
+  adminController.aboutController.savePartner,
 );
 
 export { aboutRouter };
