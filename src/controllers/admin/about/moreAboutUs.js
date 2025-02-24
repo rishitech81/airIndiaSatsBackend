@@ -10,10 +10,10 @@ import { Op, fn, col } from "sequelize";
  */
 export const moreAboutUs = async (req, res, next) => {
   try {
-    const keyName = "about_us.";
+    const keyName = "more_about_us.";
     let getInfo = await model.sitePage.findAll({
       where: {
-        page_name: "about_us",
+        page_name: "more_about_us",
         key_name: { [Op.like]: `%${keyName}%` },
         status: "active",
       },
@@ -24,17 +24,12 @@ export const moreAboutUs = async (req, res, next) => {
       for (const row of getInfo) {
         let pVa = row.page_value ? JSON.parse(row.page_value) : "";
 
-        if (row.key_name == "about_us.banner") {
+        if (row.key_name == "more_about_us.banner") {
           if (pVa && pVa.file_path) {
             pVa.file_path = pVa.file_path.replace(`public/uploads/`, `public/`);
           }
         }
-        if (row.key_name == "about_us.about_text") {
-          if (pVa && pVa.file_path) {
-            pVa.file_path = pVa.file_path.replace(`public/uploads/`, `public/`);
-          }
-        }
-        if (row.key_name == "about_us.main_content") {
+        if (row.key_name == "aboumore_about_ust_us.about_text") {
           if (pVa && pVa.file_path) {
             pVa.file_path = pVa.file_path.replace(`public/uploads/`, `public/`);
           }
@@ -42,16 +37,10 @@ export const moreAboutUs = async (req, res, next) => {
             pVa.file_path_1 = pVa.file_path_1.replace(`public/uploads/`, `public/`);
           }
         }
-        if (row.key_name == "about_us.career_cta") {
-          if (pVa && pVa.files && pVa.files.length) {
-            pVa.files = pVa.files.map((record) => {
-              record.image_id = record.image_id ?? "";
-              record.file_path = record.file_path.replace(`public/uploads/`, `public/`);
-              return record;
-            });
-          }
+        if (row.key_name == "more_about_us.clients") {
+          pVa = { list: pVa };
         }
-        if (row.key_name == "about_us.news_event") {
+        if (row.key_name == "more_about_us.our_reviews") {
           pVa = { list: pVa };
         }
         data[row.key_name.replace(keyName, "")] = { id: row.id, ...pVa };

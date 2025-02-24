@@ -8,6 +8,8 @@ import { saveBusinessExcellence } from "./saveBusinessExcellence.js";
 import { saveCareerCta } from "./saveCareerCta.js";
 import { deleteCareerCtaImage } from "./deleteCareerCtaImage.js";
 import { moreAboutUs } from "./moreAboutUs.js";
+import { saveMoreAboutBanner } from "./saveMoreAboutBanner.js";
+import { saveMoreAboutText } from "./saveMoreAboutText.js";
 
 export {
   aboutUs,
@@ -20,4 +22,6 @@ export {
   saveCareerCta,
   deleteCareerCtaImage,
   moreAboutUs,
+  saveMoreAboutBanner,
+  saveMoreAboutText,
 };
