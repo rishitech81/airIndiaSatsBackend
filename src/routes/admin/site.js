@@ -6,7 +6,6 @@ import {
   userAdminAccessControl,
 } from "../../middleware/index.js";
 import { adminValidation } from "../../validations/index.js";
-import { customFileHelper } from "../../helpers/index.js";
 
 const siteRouter = Router();
 

@@ -1,6 +1,5 @@
 import model from "../../../models/index.js";
 import { StatusError } from "../../../config/index.js";
-import { Op } from "sequelize";
 
 /**
  * cmsDetails
@@ -10,10 +9,10 @@ import { Op } from "sequelize";
 export const cmsDetails = async (req, res, next) => {
   try {
     const reqBody = req.query;
-    const pageType = reqBody.page_type ? reqBody.page_type : ""; // allowed values privacy-policy/terms-of-service/about-us
+    const pageType = reqBody.page_type ? reqBody.page_type.trim() : ""; // allowed values privacy-policy/terms-of-service/about-us
     //const pageId = reqBody.page_id ? reqBody.page_id : "";
-    const language = req.accept_language ?? "en";
-
+    //const language = req.accept_language ?? "en";
+    const language = "en";
     // check for page id existance in custom pages table
     const getInformations = await model.cmsPage.findOne({
       attributes: [
@@ -32,10 +31,12 @@ export const cmsDetails = async (req, res, next) => {
         site_language: language,
       },
     });
-    if (!getInformations) throw StatusError.badRequest(res.__("Invalid page id or page type"));
+    console.log(getInformations);
+    if (!getInformations) throw StatusError.badRequest(res.__("Invalid page type"));
 
     res.ok(getInformations);
   } catch (error) {
+    console.log(error);
     next(error);
   }
 };

@@ -31,5 +31,7 @@
 	"password updated successfully": "password updated successfully",
 	"User  not found.": "User  not found.",
 	"Successfully submitted": "Successfully submitted",
-	"You have already applied for this job": "You have already applied for this job"
+	"You have already applied for this job": "You have already applied for this job",
+	"Invalid page id or page type": "Invalid page id or page type",
+	"Invalid page type": "Invalid page type"
 }

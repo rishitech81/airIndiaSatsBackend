@@ -2965,7 +2965,7 @@
         "x-codegen-request-body-name": "body"
       }
     },
-    "/settings/cms/page": {
+    "/setting/cms/page": {
       "get": {
         "tags": ["Admin:Setting"],
         "summary": "Admin CMS Page List: Validate Credentials: CMS Page List",
@@ -3047,7 +3047,7 @@
         "x-codegen-request-body-name": "body"
       }
     },
-    "/settings/cms/details": {
+    "/setting/cms/page/details": {
       "get": {
         "tags": ["Admin:Setting"],
         "summary": "Admin CMS Page Details: Validate Credentials: CMS Page Detail",
@@ -3114,7 +3114,7 @@
         "x-codegen-request-body-name": "body"
       }
     },
-    "/settings/cms/add": {
+    "/setting/cms/page/add": {
       "post": {
         "tags": ["Admin:Setting"],
         "summary": "Admin CMS Page Add: Validate Credentials: CMS Page Add",
@@ -3179,7 +3179,7 @@
         "x-codegen-request-body-name": "body"
       }
     },
-    "/settings/cms/edit": {
+    "/setting/cms/page/edit": {
       "post": {
         "tags": ["Admin:Setting"],
         "summary": "Admin CMS Page Edit: Validate Credentials: CMS Page Edit",
@@ -3244,7 +3244,7 @@
         "x-codegen-request-body-name": "body"
       }
     },
-    "/settings/cms/status-change": {
+    "/setting/cms/page/status-change": {
       "post": {
         "tags": ["Admin:Setting"],
         "summary": "Admin Setting CMS Page Status Change: Validate Credentials: CMS Page Status Change",
@@ -3309,7 +3309,7 @@
         "x-codegen-request-body-name": "body"
       }
     },
-    "/settings/cms/delete": {
+    "/setting/cms/page/delete": {
       "post": {
         "tags": ["Admin:Setting"],
         "summary": "Admin Setting CMS Page Delete: Validate Credentials: CMS Page Delete",
