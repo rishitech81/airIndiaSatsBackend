@@ -15,6 +15,7 @@ import { clientFileUpload } from "./clientFileUpload.js";
 import { tenderFileUpload } from "./tenderFileUpload.js";
 import { galleryFileUpload } from "./galleryFileUpload.js";
 import { aboutFileUpload } from "./aboutFileUpload.js";
+import { memberFileUpload } from "./memberFileUpload.js";
 
 export {
   validateAccessToken,
@@ -34,4 +35,5 @@ export {
   tenderFileUpload,
   galleryFileUpload,
   aboutFileUpload,
+  memberFileUpload,
 };

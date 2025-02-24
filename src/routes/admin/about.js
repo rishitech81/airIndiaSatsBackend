@@ -90,4 +90,13 @@ aboutRouter.post(
   adminController.aboutController.savePartner,
 );
 
+aboutRouter.get(
+  "/more-about/page",
+  validateApiKey,
+  validateAccessToken,
+  //userAdminAccessControl(["user_management.list"]),
+  //adminValidation.homeValidation.sectionDetails1,
+  adminController.aboutController.moreAboutUs,
+);
+
 export { aboutRouter };

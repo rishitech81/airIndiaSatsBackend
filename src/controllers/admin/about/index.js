@@ -7,6 +7,7 @@ import { savePartner } from "./savePartner.js";
 import { saveBusinessExcellence } from "./saveBusinessExcellence.js";
 import { saveCareerCta } from "./saveCareerCta.js";
 import { deleteCareerCtaImage } from "./deleteCareerCtaImage.js";
+import { moreAboutUs } from "./moreAboutUs.js";
 
 export {
   aboutUs,
@@ -18,4 +19,5 @@ export {
   saveBusinessExcellence,
   saveCareerCta,
   deleteCareerCtaImage,
+  moreAboutUs,
 };

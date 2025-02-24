@@ -17,6 +17,7 @@ import { clientRouter } from "./client.js";
 import { tenderRouter } from "./tender.js";
 import { galleryRouter } from "./gallery.js";
 import { aboutRouter } from "./about.js";
+import { teamRouter } from "./team.js";
 
 const v1AdminRouter = Router();
 // All routes go here
@@ -37,5 +38,6 @@ v1AdminRouter.use("/inquiry", inquiryRouter);
 v1AdminRouter.use("/clientele", clientRouter);
 v1AdminRouter.use("/tender", tenderRouter);
 v1AdminRouter.use("/media", galleryRouter);
+v1AdminRouter.use("/team", teamRouter);
 
 export { v1AdminRouter };

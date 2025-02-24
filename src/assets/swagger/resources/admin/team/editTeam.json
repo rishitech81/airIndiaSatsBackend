@@ -1,0 +1,96 @@
+{
+  "description": "An object defining our schema for this request",
+  "content": {
+    "multipart/form-data": {
+      "schema": {
+        "required": ["id", "member_name", "designation", "description", "status"],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "example": 1
+          },
+          "member_name": {
+            "type": "string",
+            "example": ""
+          },
+          "designation": {
+            "type": "string",
+            "example": ""
+          },
+          "description": {
+            "type": "string",
+            "example": ""
+          },
+          "facebook_link": {
+            "type": "string",
+            "example": ""
+          },
+          "linkedin_link": {
+            "type": "string",
+            "example": ""
+          },
+          "twitter_link": {
+            "type": "string",
+            "example": ""
+          },
+          "status": {
+            "type": "string",
+            "enum": ["active", "inactive"],
+            "default": "active"
+          },
+          "file": {
+            "type": "string",
+            "format": "binary"
+          }
+        }
+      }
+    },
+    "application/x-www-form-urlencoded": {
+      "schema": {
+        "required": ["id", "member_name", "designation", "description", "status"],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "example": 1
+          },
+          "member_name": {
+            "type": "string",
+            "example": ""
+          },
+          "designation": {
+            "type": "string",
+            "example": ""
+          },
+          "description": {
+            "type": "string",
+            "example": ""
+          },
+          "facebook_link": {
+            "type": "string",
+            "example": ""
+          },
+          "linkedin_link": {
+            "type": "string",
+            "example": ""
+          },
+          "twitter_link": {
+            "type": "string",
+            "example": ""
+          },
+          "status": {
+            "type": "string",
+            "enum": ["active", "inactive"],
+            "default": "active"
+          },
+          "file": {
+            "type": "string",
+            "format": "binary"
+          }
+        }
+      }
+    }
+  },
+  "required": true
+}
