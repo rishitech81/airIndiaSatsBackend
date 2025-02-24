@@ -19,6 +19,7 @@ import * as tenderController from "./tender/index.js";
 import * as galleryController from "./gallery/index.js";
 import * as aboutController from "./about/index.js";
 import * as teamController from "./team/index.js";
+import * as contactPurposeController from "./contactPurpose/index.js";
 
 export {
   authController,
@@ -42,4 +43,5 @@ export {
   galleryController,
   aboutController,
   teamController,
+  contactPurposeController,
 };

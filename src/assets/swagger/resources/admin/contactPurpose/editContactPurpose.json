@@ -1,0 +1,48 @@
+{
+  "description": "An object defining our schema for this request",
+  "content": {
+    "application/x-www-form-urlencoded": {
+      "schema": {
+        "required": ["id", "name", "status"],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "example": 1
+          },
+          "name": {
+            "type": "string",
+            "example": ""
+          },
+          "status": {
+            "type": "string",
+            "enum": ["active", "inactive"],
+            "example": ""
+          }
+        }
+      }
+    },
+    "application/json": {
+      "schema": {
+        "required": ["id", "name", "status"],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "example": 1
+          },
+          "name": {
+            "type": "string",
+            "example": ""
+          },
+          "status": {
+            "type": "string",
+            "enum": ["active", "inactive"],
+            "example": ""
+          }
+        }
+      }
+    }
+  },
+  "required": true
+}

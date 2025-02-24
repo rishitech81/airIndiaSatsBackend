@@ -18,6 +18,7 @@ import * as tenderValidation from "../admin/tender/index.js";
 import * as galleryValidation from "../admin/gallery/index.js";
 import * as aboutValidation from "../admin/about/index.js";
 import * as teamValidation from "../admin/team/index.js";
+import * as contactPurposeValidation from "../admin/contactPurpose/index.js";
 
 export {
   userValidation,
@@ -40,4 +41,5 @@ export {
   galleryValidation,
   aboutValidation,
   teamValidation,
+  contactPurposeValidation,
 };
