@@ -1,9 +1,10 @@
 import { celebrate, Joi } from "celebrate";
 
 export const cmsList = celebrate({
-  body: Joi.object({
-    page_type: Joi.string().required().valid("terms-conditions", "privacy-policies"),
+  query: Joi.object({
     page: Joi.number().optional(),
     limit: Joi.number().optional(),
+    sort_by: Joi.string().optional().allow("", null).valid("created_at"),
+    sort_order: Joi.string().optional().allow("", null).valid("asc", "desc"),
   }),
 });

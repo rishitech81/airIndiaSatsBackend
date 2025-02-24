@@ -9,10 +9,10 @@ import { Op } from "sequelize";
  */
 export const cmsDetails = async (req, res, next) => {
   try {
-    const reqBody = req.body;
+    const reqBody = req.query;
     const pageType = reqBody.page_type ? reqBody.page_type : ""; // allowed values privacy-policy/terms-of-service/about-us
-    const pageId = reqBody.page_id ? reqBody.page_id : "";
-    const language = req.accept_language??"en";
+    //const pageId = reqBody.page_id ? reqBody.page_id : "";
+    const language = req.accept_language ?? "en";
 
     // check for page id existance in custom pages table
     const getInformations = await model.cmsPage.findOne({
@@ -26,7 +26,7 @@ export const cmsDetails = async (req, res, next) => {
         ["created_at", "date"],
       ],
       where: {
-        id: pageId,
+        //id: pageId,
         slug: pageType,
         type: "default",
         site_language: language,

@@ -29,7 +29,7 @@ settingRouter.post(
   adminController.setting.updateSetting,
 );
 
-settingRouter.post(
+settingRouter.get(
   "/cms/page",
   validateApiKey,
   validateAccessToken,
@@ -56,7 +56,7 @@ settingRouter.post(
   adminController.cmsController.cmsEdit,
 );
 
-settingRouter.post(
+settingRouter.get(
   "/cms/page/details",
   validateApiKey,
   validateAccessToken,

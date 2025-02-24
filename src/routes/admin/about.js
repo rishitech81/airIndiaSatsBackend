@@ -99,4 +99,64 @@ aboutRouter.get(
   adminController.aboutController.moreAboutUs,
 );
 
+aboutRouter.post(
+  "/more-about/section/save/banner",
+  validateApiKey,
+  validateAccessToken,
+  //userAdminAccessControl(["user_management.update"]),
+  customFileHelper.customFileUpload(aboutFileUpload.single("file")),
+  adminValidation.aboutValidation.saveMoreAboutBanner,
+  adminController.aboutController.saveMoreAboutBanner,
+);
+
+aboutRouter.post(
+  "/more-about/section/save/about-text",
+  validateApiKey,
+  validateAccessToken,
+  customFileHelper.customFileUpload(
+    aboutFileUpload.fields([
+      { name: "file", maxCount: 1 },
+      { name: "file_1", maxCount: 1 },
+    ]),
+  ),
+  adminValidation.aboutValidation.saveMoreAboutText,
+  adminController.aboutController.saveMoreAboutText,
+);
+
+aboutRouter.post(
+  "/more-about/section/save/company-info",
+  validateApiKey,
+  validateAccessToken,
+  //userAdminAccessControl(["user_management.update"]),
+  adminValidation.aboutValidation.saveMoreAboutCompanyInfo,
+  adminController.aboutController.saveMoreAboutCompanyInfo,
+);
+
+aboutRouter.post(
+  "/more-about/section/save/main-content",
+  validateApiKey,
+  validateAccessToken,
+  //userAdminAccessControl(["user_management.update"]),
+  adminValidation.aboutValidation.saveMoreAboutMainContent,
+  adminController.aboutController.saveMoreAboutMainContent,
+);
+
+aboutRouter.post(
+  "/more-about/section/save/clients",
+  validateApiKey,
+  validateAccessToken,
+  //userAdminAccessControl(["user_management.update"]),
+  adminValidation.aboutValidation.saveMoreAboutClient,
+  adminController.aboutController.saveMoreAboutClient,
+);
+
+aboutRouter.post(
+  "/more-about/section/save/client-review",
+  validateApiKey,
+  validateAccessToken,
+  //userAdminAccessControl(["user_management.update"]),
+  adminValidation.aboutValidation.saveMoreAboutClientReview,
+  adminController.aboutController.saveMoreAboutClientReview,
+);
+
 export { aboutRouter };

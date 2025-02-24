@@ -16,7 +16,7 @@ export const cmsAdd = async (req, res, next) => {
     const pageTitle = reqBody.title ? reqBody.title : "";
     //const publishedDate = reqBody.date ? reqBody.date : "";
     const pageContent = reqBody.content ? reqBody.content : "";
-    const language = req.accept_language??"en";
+    const language = req.accept_language ?? "en";
 
     // check duplicate page title exists
     const isExists = await model.cmsPage.findOne({
@@ -26,7 +26,7 @@ export const cmsAdd = async (req, res, next) => {
         slug: pageType,
         type: "default",
         site_language: language,
-        status:"inactive"
+        status: "inactive",
       },
     });
     if (isExists) throw StatusError.badRequest(res.__("This page title is already exist"));

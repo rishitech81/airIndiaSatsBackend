@@ -2966,13 +2966,30 @@
       }
     },
     "/settings/cms/page": {
-      "post": {
+      "get": {
         "tags": ["Admin:Setting"],
         "summary": "Admin CMS Page List: Validate Credentials: CMS Page List",
         "description": "Used for get the cms page list at admin panel",
-        "parameters": [],
+        "parameters": [
+          {
+            "$ref": "./resources/admin/cms/cmsList.json#page"
+          },
+          {
+            "$ref": "./resources/admin/cms/cmsList.json#limit"
+          },
+          {
+            "$ref": "./resources/admin/cms/cmsList.json#sort_order"
+          },
+          {
+            "$ref": "./resources/admin/cms/cmsList.json#sort_by"
+          }
+        ],
         "requestBody": {
-          "$ref": "./resources/admin/cms/cmsAdd.json"
+          "description": "An object defining our schema for this request",
+          "content": {
+            "application/x-www-form-urlencoded": {},
+            "application/json": {}
+          }
         },
         "responses": {
           "200": {
@@ -3031,14 +3048,16 @@
       }
     },
     "/settings/cms/details": {
-      "post": {
+      "get": {
         "tags": ["Admin:Setting"],
         "summary": "Admin CMS Page Details: Validate Credentials: CMS Page Detail",
         "description": "Used for get the cms page details at admin panel",
-        "parameters": [],
-        "requestBody": {
-          "$ref": "./resources/admin/cms/cmsDetails.json"
-        },
+        "parameters": [
+          {
+            "$ref": "./resources/admin/cms/cmsDetails.json#page_type"
+          }
+        ],
+        "requestBody": {},
         "responses": {
           "200": {
             "description": "Success",

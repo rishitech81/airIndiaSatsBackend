@@ -1,36 +1,15 @@
 {
-    "description": "An object defining our schema for this request",
-    "content": {
-      "application/x-www-form-urlencoded": {
-        "schema": {
-          "type": "object",
-          "required":["page_type","page_id"],
-          "properties":{
-            "page_type": {
-              "type": "string",
-              "example":"terms-conditions/privacy-policies"
-            },
-            "page_id": {
-              "type": "integer"
-            }
-          }
-        }
-      },
-      "application/json": {
-        "schema": {
-          "type": "object",
-          "required":["page_type","page_id"],
-          "properties":{
-            "page_type": {
-              "type": "string",
-              "example":"terms-conditions/privacy-policies"
-            },
-            "page_id": {
-              "type": "integer"
-            }
-          }
-        }
-      }
-    },
-    "required": true
+  "page_type": {
+    "name": "page_type",
+    "in": "query",
+    "required": false,
+    "description": "search page which details you want",
+    "schema": {
+      "type": "string",
+      "description": "please provide terms-conditions/privacy-policies",
+      "enum": ["terms-conditions", "privacy-policies"],
+      "example": "",
+      "default": ""
+    }
+  }
 }

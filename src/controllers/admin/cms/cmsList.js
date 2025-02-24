@@ -10,12 +10,12 @@ import { Op } from "sequelize";
  */
 export const cmsList = async (req, res, next) => {
   try {
-    const reqBody = req.body;
+    const reqBody = req.query;
     const defautlPageNo = 1;
     const page = reqBody.page ? reqBody.page : defautlPageNo;
     const limit = reqBody.limit ? reqBody.limit : PAGINATION_LIMIT;
-    const pageType = reqBody.page_type ? reqBody.page_type : ""; // allowed values privacy-policy/terms-of-service/about-us
-    const language = req.accept_language??"en";
+    //const pageType = reqBody.page_type ? reqBody.page_type : ""; // allowed values privacy-policy/terms-of-service/about-us
+    const language = req.accept_language ?? "en";
 
     const searchParams = {
       page: page,
@@ -26,7 +26,7 @@ export const cmsList = async (req, res, next) => {
     const attributes = ["id", "title", "status", "created_at"];
     const includeQuery = [];
     const condition = {
-      slug: pageType,
+      //slug: pageType,
       type: "default",
       site_language: language,
     };
