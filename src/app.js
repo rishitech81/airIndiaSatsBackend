@@ -33,6 +33,7 @@ const __dirname = dirname(__filename);
 app.use("/api-docs/assets", express.static(path.join(__dirname, "assets", "swagger")));
 const options = {
   explorer: true,
+  basePath: envs.apiBaseUrl,
   swaggerOptions: {
     urls: [
       {
