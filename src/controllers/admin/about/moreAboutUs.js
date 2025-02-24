@@ -1,6 +1,6 @@
 import model from "../../../models/index.js";
-import { StatusError, envs } from "../../../config/index.js";
-import { Op, fn, col } from "sequelize";
+import { StatusError } from "../../../config/index.js";
+import { Op } from "sequelize";
 
 /**
  *get more about us details

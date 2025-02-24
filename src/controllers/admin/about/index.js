@@ -10,6 +10,10 @@ import { deleteCareerCtaImage } from "./deleteCareerCtaImage.js";
 import { moreAboutUs } from "./moreAboutUs.js";
 import { saveMoreAboutBanner } from "./saveMoreAboutBanner.js";
 import { saveMoreAboutText } from "./saveMoreAboutText.js";
+import { saveMoreAboutCompanyInfo } from "./saveMoreAboutCompanyInfo.js";
+import { saveMoreAboutMainContent } from "./saveMoreAboutMainContent.js";
+import { saveMoreAboutClient } from "./saveMoreAboutClient.js";
+import { saveMoreAboutClientReview } from "./saveMoreAboutClientReview.js";
 
 export {
   aboutUs,
@@ -24,4 +28,8 @@ export {
   moreAboutUs,
   saveMoreAboutBanner,
   saveMoreAboutText,
+  saveMoreAboutCompanyInfo,
+  saveMoreAboutClientReview,
+  saveMoreAboutClient,
+  saveMoreAboutMainContent,
 };
