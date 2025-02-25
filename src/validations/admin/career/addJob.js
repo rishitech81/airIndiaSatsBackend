@@ -4,8 +4,8 @@ export const addJob = celebrate({
   body: Joi.object({
     title: Joi.string().required(),
     job_no: Joi.string().required(),
-    experience_level: Joi.string().allow(null).allow("").required(),
-    job_location: Joi.string().allow(null).allow("").required(),
+    experience_level: Joi.string().allow(null).allow("").optional(),
+    job_location: Joi.string().allow(null).allow("").optional(),
     job_type: Joi.string().allow(null).allow("").optional(),
     year_of_experience: Joi.string().allow(null).allow("").optional(),
     work_mode: Joi.string().allow(null).allow("").optional(),

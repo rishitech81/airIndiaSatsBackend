@@ -19,6 +19,7 @@ import { galleryRouter } from "./gallery.js";
 import { aboutRouter } from "./about.js";
 import { teamRouter } from "./team.js";
 import { contactPurposeRouter } from "./contactPurpose.js";
+import { careerRouter } from "./career.js";
 
 const v1AdminRouter = Router();
 // All routes go here
@@ -41,5 +42,6 @@ v1AdminRouter.use("/tender", tenderRouter);
 v1AdminRouter.use("/media", galleryRouter);
 v1AdminRouter.use("/team", teamRouter);
 v1AdminRouter.use("/contact-purpose", contactPurposeRouter);
+v1AdminRouter.use("/career", careerRouter);
 
 export { v1AdminRouter };

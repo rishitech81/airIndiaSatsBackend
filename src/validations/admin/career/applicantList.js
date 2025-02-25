@@ -3,7 +3,20 @@ import { celebrate, Joi } from "celebrate";
 export const applicantList = celebrate({
   query: Joi.object({
     job_id: Joi.number().required(),
-    applicant_status: Joi.string().optional().allow("", null).valid("open", "closed"),
+    applicant_status: Joi.string()
+      .optional()
+      .allow("", null)
+      .valid(
+        "applied",
+        "under_review",
+        "shortlisted",
+        "interview_scheduled",
+        "interviewed",
+        "offer_extended",
+        "accepted",
+        "rejected",
+        "on_hold",
+      ),
     page: Joi.number().optional(),
     limit: Joi.number().optional(),
     name: Joi.string().optional().allow("", null),
