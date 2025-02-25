@@ -60,6 +60,9 @@
       "name": "Admin:Gallery"
     },
     {
+      "name": "Admin:Career"
+    },
+    {
       "name": "Admin:Setting"
     },
     {
@@ -12619,7 +12622,7 @@
       "post": {
         "tags": ["Admin:Setting"],
         "summary": "Admin Contact Purpose Edit: Validate Credentials: Contact Purpose Edit",
-        "description": "Used for edit the team details at admin panel",
+        "description": "Used for edit the contact purpose details at admin panel",
         "parameters": [],
         "requestBody": {
           "$ref": "./resources/admin/contactPurpose/editContactPurpose.json"
@@ -12684,10 +12687,519 @@
       "post": {
         "tags": ["Admin:Setting"],
         "summary": "Admin Contact Purpose Delete: Validate Credentials: Contact Purpose Delete",
-        "description": "Used for delete the team details at admin panel",
+        "description": "Used for delete the contact purpose details at admin panel",
         "parameters": [],
         "requestBody": {
           "$ref": "./resources/admin/contactPurpose/deleteContactPurpose.json"
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/successResponseObject"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/badRequestResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized Access",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/unauthorizedResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/forbiddenResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/serverErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [{ "ApiKeyAuth": [], "bearerAuth": [] }],
+        "x-codegen-request-body-name": "body"
+      }
+    },
+    "/career/lists": {
+      "get": {
+        "tags": ["Admin:Career"],
+        "summary": "Admin Career List: Validate Credentials: Career List",
+        "description": "Used for get the career list at admin panel",
+        "parameters": [
+          {
+            "$ref": "./resources/admin/career/jobList.json#page"
+          },
+          {
+            "$ref": "./resources/admin/career/jobList.json#limit"
+          },
+          {
+            "$ref": "./resources/admin/career/jobList.json#name"
+          },
+          {
+            "$ref": "./resources/admin/career/jobList.json#sort_order"
+          },
+          {
+            "$ref": "./resources/admin/career/jobList.json#sort_by"
+          }
+        ],
+        "requestBody": {
+          "description": "An object defining our schema for this request",
+          "content": {
+            "application/x-www-form-urlencoded": {},
+            "application/json": {}
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/successResponseObject"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/badRequestResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized Access",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/unauthorizedResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/forbiddenResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/serverErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [{ "ApiKeyAuth": [], "bearerAuth": [] }],
+        "x-codegen-request-body-name": "body"
+      }
+    },
+    "/career/details/{id}": {
+      "get": {
+        "tags": ["Admin:Career"],
+        "summary": "Admin Career Details: Validate Credentials: Career Detail",
+        "description": "Used for get the career details at admin panel",
+        "parameters": [
+          {
+            "$ref": "./resources/admin/career/jobDetails.json#id"
+          }
+        ],
+        "requestBody": {
+          "description": "An object defining our schema for this request",
+          "content": {
+            "application/x-www-form-urlencoded": {},
+            "application/json": {}
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/successResponseObject"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/badRequestResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized Access",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/unauthorizedResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/forbiddenResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/serverErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [{ "ApiKeyAuth": [], "bearerAuth": [] }],
+        "x-codegen-request-body-name": "body"
+      }
+    },
+    "/career/add": {
+      "post": {
+        "tags": ["Admin:Career"],
+        "summary": "Admin Career Add: Validate Credentials: Career Add",
+        "description": "Used for add the career details at admin panel",
+        "parameters": [],
+        "requestBody": {
+          "$ref": "./resources/admin/career/addJob.json"
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/successResponseObject"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/badRequestResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized Access",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/unauthorizedResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/forbiddenResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/serverErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [{ "ApiKeyAuth": [], "bearerAuth": [] }],
+        "x-codegen-request-body-name": "body"
+      }
+    },
+    "/career/edit": {
+      "post": {
+        "tags": ["Admin:Career"],
+        "summary": "Admin Career Edit: Validate Credentials: Career Edit",
+        "description": "Used for edit the career details at admin panel",
+        "parameters": [],
+        "requestBody": {
+          "$ref": "./resources/admin/career/editJob.json"
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/successResponseObject"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/badRequestResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized Access",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/unauthorizedResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/forbiddenResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/serverErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [{ "ApiKeyAuth": [], "bearerAuth": [] }],
+        "x-codegen-request-body-name": "body"
+      }
+    },
+    "/career/delete": {
+      "post": {
+        "tags": ["Admin:Career"],
+        "summary": "Admin Career Delete: Validate Credentials: Career Delete",
+        "description": "Used for delete the career details at admin panel",
+        "parameters": [],
+        "requestBody": {
+          "$ref": "./resources/admin/career/deletejob.json"
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/successResponseObject"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/badRequestResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized Access",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/unauthorizedResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/forbiddenResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/serverErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [{ "ApiKeyAuth": [], "bearerAuth": [] }],
+        "x-codegen-request-body-name": "body"
+      }
+    },
+    "/career/applicant/list": {
+      "get": {
+        "tags": ["Admin:Career"],
+        "summary": "Admin Job Applicants List: Validate Credentials: Job Applicants List",
+        "description": "Used for get the job applicants list at admin panel",
+        "parameters": [
+          {
+            "$ref": "./resources/admin/career/applicantList.json#job_id"
+          },
+          {
+            "$ref": "./resources/admin/career/applicantList.json#applicant_status"
+          },
+          {
+            "$ref": "./resources/admin/career/applicantList.json#page"
+          },
+          {
+            "$ref": "./resources/admin/career/applicantList.json#limit"
+          },
+          {
+            "$ref": "./resources/admin/career/applicantList.json#name"
+          },
+          {
+            "$ref": "./resources/admin/career/applicantList.json#sort_order"
+          },
+          {
+            "$ref": "./resources/admin/career/applicantList.json#sort_by"
+          }
+        ],
+        "requestBody": {
+          "description": "An object defining our schema for this request",
+          "content": {
+            "application/x-www-form-urlencoded": {},
+            "application/json": {}
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/successResponseObject"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/badRequestResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized Access",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/unauthorizedResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/forbiddenResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/serverErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [{ "ApiKeyAuth": [], "bearerAuth": [] }],
+        "x-codegen-request-body-name": "body"
+      }
+    },
+    "/career/applicant/edit": {
+      "post": {
+        "tags": ["Admin:Career"],
+        "summary": "Admin Applicants Edit: Validate Credentials: Applicant Edit",
+        "description": "Used for update the applicant details at admin panel",
+        "parameters": [],
+        "requestBody": {
+          "$ref": "./resources/admin/career/applicantStatusUpdate.json"
         },
         "responses": {
           "200": {
