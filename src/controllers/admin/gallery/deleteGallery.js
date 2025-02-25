@@ -9,7 +9,7 @@ import { StatusError } from "../../../config/index.js";
 export const deleteGallery = async (req, res, next) => {
   try {
     const reqBody = req.body;
-    const gid = reqBody.id ? reqBody.id : "";
+    const gId = reqBody.id ? reqBody.id : "";
     if (!gId) throw StatusError.badRequest(res.__("Invalid id"));
 
     const checkId = await model.gallery.count({
