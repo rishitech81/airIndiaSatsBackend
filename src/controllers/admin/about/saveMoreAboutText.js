@@ -77,7 +77,7 @@ export const saveMoreAboutText = async (req, res, next) => {
     }
 
     let reqDetails = {
-      setting_value: JSON.stringify({
+      page_value: JSON.stringify({
         title: reqBody.title ?? "",
         heading_txt: reqBody.heading_txt ?? "",
         description: reqBody.content ?? "",

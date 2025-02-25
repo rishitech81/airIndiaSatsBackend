@@ -66,7 +66,7 @@ export const saveCareerCta = async (req, res, next) => {
     }
     // add details
     let reqDetails = {
-      setting_value: JSON.stringify({
+      page_value: JSON.stringify({
         heading: reqBody.heading ?? "",
         content: reqBody.content ?? "",
         botton_txt: reqBody.botton_txt ?? "",

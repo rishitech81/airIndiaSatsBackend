@@ -78,7 +78,7 @@ export const saveBusinessExcellence = async (req, res, next) => {
     }
 
     let reqDetails = {
-      setting_value: JSON.stringify({
+      page_value: JSON.stringify({
         heading: reqBody.heading ?? "",
         content: reqBody.content ?? "",
         list_of_content: [

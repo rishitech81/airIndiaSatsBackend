@@ -31,7 +31,7 @@ export const saveMoreAboutCompanyInfo = async (req, res, next) => {
     }
 
     let reqDetails = {
-      setting_value: JSON.stringify({
+      page_value: JSON.stringify({
         title: reqBody.heading_txt ?? "",
         sub_txt_1: reqBody.sub_heading_txt ?? "",
         rating: reqBody.rating ?? "",

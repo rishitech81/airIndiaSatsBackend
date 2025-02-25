@@ -54,7 +54,7 @@ export const saveAboutBanner = async (req, res, next) => {
       fpath = "";
     }
     let reqDetails = {
-      setting_value: JSON.stringify({
+      page_value: JSON.stringify({
         display_text: reqBody.display_text ?? "About Us",
         file_path: fpath,
       }),

@@ -31,7 +31,7 @@ export const saveMoreAboutMainContent = async (req, res, next) => {
     }
 
     let reqDetails = {
-      setting_value: JSON.stringify({
+      page_value: JSON.stringify({
         heading: reqBody.heading_txt ?? "",
         sub_heading_txt: reqBody.sub_heading_txt ?? "",
         list_content: {
