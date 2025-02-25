@@ -5,6 +5,6 @@ export const saveGallery = celebrate({
     id: Joi.number().allow("", null).optional(),
     title: Joi.string().allow("", null).optional(),
     description: Joi.string().allow("", null).optional(),
-    gallery: Joi.array().items(Joi.number().required()).optional(),
+    gallery: Joi.array().items(Joi.number().optional()).optional(),
   }),
 });

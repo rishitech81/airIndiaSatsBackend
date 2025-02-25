@@ -15,7 +15,8 @@ export const cmsEdit = async (req, res, next) => {
     const pageType = reqBody.page_type ? reqBody.page_type : ""; // allowed values privacy-policy/terms-of-service/about-us
     const pageId = reqBody.page_id ? reqBody.page_id : "";
     const pageContent = reqBody.content ? reqBody.content : "";
-    const language = req.accept_language ?? "en";
+    //const language = req.accept_language ?? "en";
+    const language = "en";
     const pageTitle = reqBody.title ? reqBody.title : "";
     //const publishedDate = reqBody.date ? reqBody.date : "";
 

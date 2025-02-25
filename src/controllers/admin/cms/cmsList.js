@@ -15,7 +15,8 @@ export const cmsList = async (req, res, next) => {
     const page = reqBody.page ? reqBody.page : defautlPageNo;
     const limit = reqBody.limit ? reqBody.limit : PAGINATION_LIMIT;
     //const pageType = reqBody.page_type ? reqBody.page_type : ""; // allowed values privacy-policy/terms-of-service/about-us
-    const language = req.accept_language ?? "en";
+    //const language = req.accept_language ?? "en";
+    const language = "en";
 
     const searchParams = {
       page: page,

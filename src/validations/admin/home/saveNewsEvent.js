@@ -5,7 +5,7 @@ export const saveNewsEvent = celebrate({
     id: Joi.number().allow("", null).optional(),
     title: Joi.string().allow("", null).optional(),
     description: Joi.string().allow("", null).optional(),
-    news: Joi.array().items(Joi.number().required()).optional(),
-    client_tele: Joi.array().items(Joi.number().required()).optional(),
+    news: Joi.array().items(Joi.number().optional()).optional(),
+    client_tele: Joi.array().items(Joi.number().optional()).optional(),
   }),
 });

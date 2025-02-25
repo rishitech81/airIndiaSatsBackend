@@ -88,4 +88,13 @@ siteRouter.get(
   adminController.homeController.galleryList,
 );
 
+siteRouter.get(
+  "/job-applicant/status-list",
+  validateApiKey,
+  validateAccessToken,
+  //userAdminAccessControl(["user_management.list"]),
+  //adminValidation.homeValidation.galleryList,
+  adminController.careerController.jobApplicantStatusList,
+);
+
 export { siteRouter };
