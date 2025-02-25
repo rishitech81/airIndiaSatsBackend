@@ -1,5 +1,5 @@
 import model from "../../../models/index.js";
-import { Op } from "sequelize";
+import { Op, fn, col } from "sequelize";
 
 /**
  * partnerList
@@ -28,6 +28,7 @@ export const partnerList = async (req, res, next) => {
       results: list,
     });
   } catch (error) {
+    console.log(error);
     next(error);
   }
 };
