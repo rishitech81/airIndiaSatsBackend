@@ -59,7 +59,7 @@ export const galleryList = async (req, res, next) => {
 
     resultData = await paginationService.pagination(
       searchParams,
-      model.service,
+      model.gallery,
       includeQuery,
       condition,
       attributes,
