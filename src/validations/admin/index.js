@@ -19,6 +19,7 @@ import * as galleryValidation from "../admin/gallery/index.js";
 import * as aboutValidation from "../admin/about/index.js";
 import * as teamValidation from "../admin/team/index.js";
 import * as contactPurposeValidation from "../admin/contactPurpose/index.js";
+import * as careerValidation from "../admin/career/index.js";
 
 export {
   userValidation,
@@ -42,4 +43,5 @@ export {
   aboutValidation,
   teamValidation,
   contactPurposeValidation,
+  careerValidation,
 };

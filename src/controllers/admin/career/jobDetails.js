@@ -13,7 +13,7 @@ export const jobDetails = async (req, res, next) => {
     const id = reqBody.id ? reqBody.id : "";
     if (!id) throw StatusError.badRequest(res.__("Invalid id"));
 
-    const checkId = await model.client.count({
+    const checkId = await model.job.count({
       where: { id: id },
     });
     if (checkId == 0) throw StatusError.badRequest(res.__("Invalid id"));
@@ -23,26 +23,45 @@ export const jobDetails = async (req, res, next) => {
     const attributes = [
       "id",
       "uuid",
-      "client_name",
-      "company_name",
-      "designation",
-      "description",
-      "client_feedback",
-      "slug_name",
+      "title",
+      "job_no",
+      "experience_level",
+      "job_location",
+      "job_type",
+      "year_of_experience",
+      "work_mode",
+      "language_known",
+      "salary",
+      "currency_name",
+      "is_salary_not_disclosed",
+      "no_of_vacancy",
+      "responsibilities",
+      "requirements",
+      "is_urgently_needed",
+      "job_status",
       [fn("REPLACE", col("file_path"), `public/uploads/`, `public/`), "file_path"],
       "status",
       "list_order",
       "created_at",
     ];
 
-    const includeQuery = [];
+    const includeQuery = [
+      {
+        model: model.jobApplicant,
+        required: false,
+        attributes: ["id"],
+      },
+    ];
 
-    resultData = await model.client.findOne({
+    resultData = await model.job.findOne({
       attributes: attributes,
       include: includeQuery,
       where: condition,
     });
-
+    if (resultData && resultData.dataValues && resultData.dataValues.jobApplicant) {
+      resultData.dataValues.no_of_applicant = resultData.dataValues.jobApplicant.length ?? 0;
+    }
+    delete resultData.dataValues.jobApplicant;
     res.ok(resultData ? resultData : {});
   } catch (error) {
     next(error);

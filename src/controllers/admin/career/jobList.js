@@ -4,11 +4,11 @@ import { paginationService } from "../../../services/index.js";
 import { Sequelize, Op, col, fn } from "sequelize";
 
 /**
- * clientList
+ * jobList
  * @param req
  * @param res
  */
-export const clientList = async (req, res, next) => {
+export const jobList = async (req, res, next) => {
   try {
     const reqBody = req.query;
 
@@ -32,12 +32,22 @@ export const clientList = async (req, res, next) => {
     const attributes = [
       "id",
       "uuid",
-      "client_name",
-      "company_name",
-      "designation",
-      "description",
-      "client_feedback",
-      "slug_name",
+      "title",
+      "job_no",
+      "experience_level",
+      "job_location",
+      "job_type",
+      "year_of_experience",
+      "work_mode",
+      "language_known",
+      "salary",
+      "currency_name",
+      "is_salary_not_disclosed",
+      "no_of_vacancy",
+      "responsibilities",
+      "requirements",
+      "is_urgently_needed",
+      "job_status",
       [fn("REPLACE", col("file_path"), `public/uploads/`, `public/`), "file_path"],
       "status",
       "list_order",
@@ -45,21 +55,28 @@ export const clientList = async (req, res, next) => {
     ];
 
     if (sortOrder && sortBy == "name") {
-      searchParams.sortOrderObj = [[Sequelize.literal("client_name"), sortOrder]];
+      searchParams.sortOrderObj = [[Sequelize.literal("title"), sortOrder]];
     } else if (sortOrder && sortBy == "created_at") {
       searchParams.sortOrderObj = [[Sequelize.literal("created_at"), sortOrder]];
     } else {
       searchParams.sortOrderObj = [[Sequelize.literal("created_at"), sortOrder]];
     }
 
-    const includeQuery = [];
+    const includeQuery = [
+      {
+        model: model.jobApplicant,
+        required: false,
+        attributes: ["id"],
+      },
+    ];
     if (searchName) {
       let orArr = [
-        { client_name: { [Op.like]: `%${searchName}%` } },
-        { company_name: { [Op.like]: `%${searchName}%` } },
-        { designation: { [Op.like]: `%${searchName}%` } },
-        { description: { [Op.like]: `%${searchName}%` } },
-        { client_feedback: { [Op.like]: `%${searchName}%` } },
+        { title: { [Op.like]: `%${searchName}%` } },
+        { job_no: { [Op.like]: `%${searchName}%` } },
+        { experience_level: { [Op.like]: `%${searchName}%` } },
+        { job_location: { [Op.like]: `%${searchName}%` } },
+        { responsibilities: { [Op.like]: `%${searchName}%` } },
+        { requirements: { [Op.like]: `%${searchName}%` } },
       ];
 
       condition[Op.or] = orArr;
@@ -67,11 +84,24 @@ export const clientList = async (req, res, next) => {
 
     resultData = await paginationService.pagination(
       searchParams,
-      model.client,
+      model.job,
       includeQuery,
       condition,
       attributes,
     );
+
+    if (resultData.rows && resultData.rows.length > 0) {
+      resultData.rows = resultData.rows.map((record) => {
+        record.dataValues.no_of_applicant =
+          !record.dataValues &&
+          !record.dataValues.jobApplicant &&
+          !record.dataValues.jobApplicant.length
+            ? 0
+            : record.dataValues.jobApplicant.length;
+        delete record.dataValues.jobApplicant;
+        return record;
+      });
+    }
 
     res.ok({
       page: page,
