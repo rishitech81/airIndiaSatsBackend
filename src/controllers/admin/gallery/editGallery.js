@@ -1,7 +1,6 @@
 import model from "../../../models/index.js";
 import { customDateTimeHelper, customFileHelper } from "../../../helpers/index.js";
 import { StatusError } from "../../../config/index.js";
-import { Op } from "sequelize";
 import fs from "fs";
 
 /**
@@ -31,7 +30,7 @@ export const editGallery = async (req, res, next) => {
     }
     // check for id existance in table
     const isExists = await model.gallery.findOne({
-      attributes: ["id", "title", "file_name", "created_by", "file_path"],
+      attributes: ["id", "title", "file_name", "file_type", "created_by", "file_path"],
       where: {
         id: id,
       },
@@ -40,11 +39,14 @@ export const editGallery = async (req, res, next) => {
       if (req.file && req.file.path) customFileHelper.customFileUnlink(fs, req.file.path);
       throw StatusError.badRequest(res.__("Invalid id"));
     }
+    let fpath = fileLocation ? fileLocation : isExists?.file_path;
+    let fname = fileLocation ? fileNameOrg : isExists?.file_name;
+    let ftype = fileLocation ? fileType : isExists?.file_type;
     let reqDetails = {
-      file_name: fileNameOrg ?? null,
+      file_name: fname ?? null,
       title: reqBody.title ?? null,
-      file_type: fileType,
-      file_path: fileLocation,
+      file_type: ftype,
+      file_path: fpath,
       status: reqBody.status,
       updated_at: await customDateTimeHelper.getCurrentDateTime(),
       updated_by: loginUserId,

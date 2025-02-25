@@ -56,14 +56,14 @@ export const editClient = async (req, res, next) => {
     } else {
       slugName = isExistsRecord.slug_name;
     }
-
+    let fpath = fileLocation ? fileLocation : isExists?.file_path;
     let requestDetails = {
       client_name: reqBody.client_name ?? null,
       company_name: reqBody.company_name ?? null,
       designation: reqBody.designation ?? null,
       description: reqBody.description ?? null,
       client_feedback: reqBody.client_feedback ?? null,
-      file_path: fileLocation,
+      file_path: fpath,
       slug_name: slugName,
       status: reqBody.status,
       updated_at: await customDateTimeHelper.getCurrentDateTime(),

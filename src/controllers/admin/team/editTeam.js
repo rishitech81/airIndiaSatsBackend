@@ -56,7 +56,7 @@ export const editTeam = async (req, res, next) => {
     } else {
       slugName = isExistsRecord.slug_name;
     }
-
+    let fpath = fileLocation ? fileLocation : isExists?.file_path;
     let requestDetails = {
       member_name: reqBody.member_name ?? null,
       designation: reqBody.designation ?? null,
@@ -64,7 +64,7 @@ export const editTeam = async (req, res, next) => {
       facebook_link: reqBody.facebook_link ?? null,
       linkedin_link: reqBody.linkedin_link ?? null,
       twitter_link: reqBody.twitter_link ?? null,
-      file_path: fileLocation,
+      file_path: fpath,
       slug_name: slugName,
       status: reqBody.status,
       updated_at: await customDateTimeHelper.getCurrentDateTime(),
