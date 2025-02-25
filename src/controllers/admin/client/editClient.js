@@ -1,5 +1,5 @@
 import model from "../../../models/index.js";
-import { customDateTimeHelper, customFileHelper } from "../../../helpers/index.js";
+import { customDateTimeHelper, customFileHelper, generalHelper } from "../../../helpers/index.js";
 import { StatusError } from "../../../config/index.js";
 import fs from "fs";
 
