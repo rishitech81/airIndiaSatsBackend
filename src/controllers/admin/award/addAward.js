@@ -50,7 +50,7 @@ export const addAward = async (req, res, next) => {
       award_description: reqBody.description ?? null,
       slug_name: slugName,
       list_order: listOrder,
-      website_link: reqBody.website_link,
+      website_link: reqBody.website_link ?? null,
       status: reqBody.status,
       created_at: await customDateTimeHelper.getCurrentDateTime(),
       created_by: loginUserId,
