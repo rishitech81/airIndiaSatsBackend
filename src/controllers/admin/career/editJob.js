@@ -14,7 +14,7 @@ export const editJob = async (req, res, next) => {
     const id = reqBody.id ? reqBody.id : "";
     // check for id existance in table
     const isExists = await model.job.findOne({
-      attributes: ["id", "title", "created_by", "file_path"],
+      attributes: ["id", "title", "created_by"],
       where: {
         id: id,
       },

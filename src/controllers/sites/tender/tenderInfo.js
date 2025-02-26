@@ -9,10 +9,10 @@ import { Op } from "sequelize";
  */
 export const tenderInfo = async (req, res, next) => {
   try {
-    const keyName = "news_event.";
+    const keyName = "tender.";
     let getInfo = await model.sitePage.findAll({
       where: {
-        page_name: "news_event",
+        page_name: "tender",
         key_name: { [Op.like]: `%${keyName}%` },
         status: "active",
       },
@@ -23,7 +23,7 @@ export const tenderInfo = async (req, res, next) => {
       for (const row of getInfo) {
         let pVa = row.page_value ? JSON.parse(row.page_value) : "";
 
-        if (row.key_name == "news_event.banner") {
+        if (row.key_name == "tender.banner") {
           if (pVa && pVa.file_path) {
             pVa.file_path = pVa.file_path.replace(`public/uploads/`, `public/`);
           }

@@ -93,11 +93,11 @@ export const jobList = async (req, res, next) => {
       resultData.rows = resultData.rows.map((record) => {
         record.dataValues.no_of_applicant =
           !record.dataValues &&
-          !record.dataValues.jobApplicant &&
-          !record.dataValues.jobApplicant.length
+          !record.dataValues.jobApplicants &&
+          !record.dataValues.jobApplicants.length
             ? 0
-            : record.dataValues.jobApplicant.length;
-        delete record.dataValues.jobApplicant;
+            : record.dataValues.jobApplicants.length;
+        delete record.dataValues.jobApplicants;
         return record;
       });
     }

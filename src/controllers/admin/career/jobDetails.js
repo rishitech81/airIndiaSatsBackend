@@ -58,8 +58,8 @@ export const jobDetails = async (req, res, next) => {
       include: includeQuery,
       where: condition,
     });
-    if (resultData && resultData.dataValues && resultData.dataValues.jobApplicant) {
-      resultData.dataValues.no_of_applicant = resultData.dataValues.jobApplicant.length ?? 0;
+    if (resultData && resultData.dataValues && resultData.dataValues.jobApplicants) {
+      resultData.dataValues.no_of_applicant = resultData.dataValues.jobApplicants.length ?? 0;
     }
     delete resultData.dataValues.jobApplicant;
     res.ok(resultData ? resultData : {});

@@ -1,0 +1,122 @@
+{
+  "description": "An object defining our schema for this request",
+  "content": {
+    "application/x-www-form-urlencoded": {
+      "schema": {
+        "required": [],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "description": "setting id",
+            "example": 1
+          },
+          "title": {
+            "type": "string",
+            "description": "",
+            "example": ""
+          },
+          "heading_txt": {
+            "type": "string",
+            "description": "",
+            "example": ""
+          },
+          "sub_heading_txt": {
+            "type": "string",
+            "description": "",
+            "example": ""
+          },
+          "phone": {
+            "type": "string",
+            "description": "",
+            "example": ""
+          },
+          "mobile": {
+            "type": "string",
+            "description": "",
+            "example": ""
+          },
+          "fax": {
+            "type": "string",
+            "description": "",
+            "example": ""
+          },
+          "email": {
+            "type": "string",
+            "description": "",
+            "example": ""
+          },
+          "main_office_address": {
+            "type": "string",
+            "description": "",
+            "example": ""
+          },
+          "map_link": {
+            "type": "string",
+            "description": "",
+            "example": ""
+          }
+        }
+      }
+    },
+    "application/json": {
+      "schema": {
+        "required": [],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "description": "setting id",
+            "example": 1
+          },
+          "title": {
+            "type": "string",
+            "description": "",
+            "example": ""
+          },
+          "heading_txt": {
+            "type": "string",
+            "description": "",
+            "example": ""
+          },
+          "sub_heading_txt": {
+            "type": "string",
+            "description": "",
+            "example": ""
+          },
+          "phone": {
+            "type": "string",
+            "description": "",
+            "example": ""
+          },
+          "mobile": {
+            "type": "string",
+            "description": "",
+            "example": ""
+          },
+          "fax": {
+            "type": "string",
+            "description": "",
+            "example": ""
+          },
+          "email": {
+            "type": "string",
+            "description": "",
+            "example": ""
+          },
+          "main_office_address": {
+            "type": "string",
+            "description": "",
+            "example": ""
+          },
+          "map_link": {
+            "type": "string",
+            "description": "",
+            "example": ""
+          }
+        }
+      }
+    }
+  },
+  "required": true
+}

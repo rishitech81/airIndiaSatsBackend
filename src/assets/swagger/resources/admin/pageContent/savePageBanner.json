@@ -1,0 +1,56 @@
+{
+  "description": "An object defining our schema for this request",
+  "content": {
+    "multipart/form-data": {
+      "schema": {
+        "required": ["page_name"],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "example": 1
+          },
+          "page_name": {
+            "type": "string",
+            "enum": ["service", "success_story"],
+            "example": ""
+          },
+          "display_text": {
+            "type": "string",
+            "example": ""
+          },
+          "file": {
+            "type": "string",
+            "format": "binary"
+          }
+        }
+      }
+    },
+    "application/x-www-form-urlencoded": {
+      "schema": {
+        "required": ["page_name"],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "example": 1
+          },
+          "page_name": {
+            "type": "string",
+            "enum": ["service", "success_story"],
+            "example": ""
+          },
+          "display_text": {
+            "type": "string",
+            "example": ""
+          },
+          "file": {
+            "type": "string",
+            "format": "binary"
+          }
+        }
+      }
+    }
+  },
+  "required": true
+}
