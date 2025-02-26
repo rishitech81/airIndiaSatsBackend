@@ -48,7 +48,6 @@ export const jobList = async (req, res, next) => {
       "requirements",
       "is_urgently_needed",
       "job_status",
-      [fn("REPLACE", col("file_path"), `public/uploads/`, `public/`), "file_path"],
       "status",
       "list_order",
       "created_at",
