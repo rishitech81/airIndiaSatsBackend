@@ -20,6 +20,7 @@ import * as aboutValidation from "../admin/about/index.js";
 import * as teamValidation from "../admin/team/index.js";
 import * as contactPurposeValidation from "../admin/contactPurpose/index.js";
 import * as careerValidation from "../admin/career/index.js";
+import * as pageContentValidation from "../admin/pageContent/index.js";
 
 export {
   userValidation,
@@ -44,4 +45,5 @@ export {
   teamValidation,
   contactPurposeValidation,
   careerValidation,
+  pageContentValidation,
 };
