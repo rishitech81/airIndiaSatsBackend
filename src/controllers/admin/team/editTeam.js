@@ -54,7 +54,7 @@ export const editTeam = async (req, res, next) => {
         }
       }
     } else {
-      slugName = isExistsRecord.slug_name;
+      slugName = isExists.slug_name;
     }
     let fpath = fileLocation ? fileLocation : isExists?.file_path;
     let requestDetails = {
