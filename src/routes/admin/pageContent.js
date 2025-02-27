@@ -105,6 +105,22 @@ pageContentRouter.post(
   adminValidation.pageContentValidation.saveFaqAboutText,
   adminController.pageContentController.saveFaqAboutText,
 );
+pageContentRouter.post(
+  "/page/page-content/save/clientele-about-text",
+  validateApiKey,
+  validateAccessToken,
+  //userAdminAccessControl(["user_management.update"]),
+  adminValidation.pageContentValidation.saveClienteleAboutText,
+  adminController.pageContentController.saveClienteleAboutText,
+);
+pageContentRouter.post(
+  "/page/page-content/save/gallery-about-text",
+  validateApiKey,
+  validateAccessToken,
+  //userAdminAccessControl(["user_management.update"]),
+  adminValidation.pageContentValidation.saveGalleryAboutText,
+  adminController.pageContentController.saveGalleryAboutText,
+);
 
 pageContentRouter.post(
   "/page/page-content/save/career-about-text",

@@ -1,0 +1,42 @@
+{
+  "description": "An object defining our schema for this request",
+  "content": {
+    "application/x-www-form-urlencoded": {
+      "schema": {
+        "required": [],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "description": "setting id",
+            "example": 1
+          },
+          "heading_txt": {
+            "type": "string",
+            "description": "",
+            "example": ""
+          }
+        }
+      }
+    },
+    "application/json": {
+      "schema": {
+        "required": [],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "description": "setting id",
+            "example": 1
+          },
+          "heading_txt": {
+            "type": "string",
+            "description": "",
+            "example": ""
+          }
+        }
+      }
+    }
+  },
+  "required": true
+}

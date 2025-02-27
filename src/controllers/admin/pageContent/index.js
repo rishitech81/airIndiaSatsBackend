@@ -8,6 +8,8 @@ import { saveFaqAboutText } from "./saveFaqAboutText.js";
 import { savePageAboutText } from "./savePageAboutText.js";
 import { savePageMiddleAboutText } from "./savePageMiddleAboutText.js";
 import { savePageBottomAboutText } from "./savePageBottomAboutText.js";
+import { saveGalleryAboutText } from "./saveGalleryAboutText.js";
+import { saveClienteleAboutText } from "./saveClienteleAboutText.js";
 
 export {
   getPageContent,
@@ -20,4 +22,6 @@ export {
   saveFaqAboutText,
   savePageBottomAboutText,
   savePageAboutText,
+  saveGalleryAboutText,
+  saveClienteleAboutText,
 };
