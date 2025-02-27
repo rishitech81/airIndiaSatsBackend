@@ -10,7 +10,7 @@ const storage = multer.diskStorage({
       file.mimetype === "image/jpeg" ||
       file.mimetype === "image/png"
     ) {
-      directory = UPLOADS_PATH.USER_PROFILE_IMAGE;
+      directory = UPLOADS_PATH.USER_IMAGE;
     } else {
       directory = UPLOADS_PATH.USER_IMAGE;
     }
