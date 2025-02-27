@@ -33,12 +33,7 @@ export const blogDetails = async (req, res, next) => {
           {
             attributes: [
               [
-                fn(
-                  "REPLACE",
-                  col("blogImages.file_path"),
-                  `public/uploads/`,
-                  `${envs.apiBaseUrl}api/v1/public/`,
-                ),
+                fn("REPLACE", col("blogImages.file_path"), `public/uploads/`, `public/`),
                 "file_path",
               ],
             ],

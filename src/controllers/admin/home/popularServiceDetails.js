@@ -32,10 +32,7 @@ export const popularServiceDetails = async (req, res, next) => {
           "id",
           "uuid",
           "name",
-          [
-            fn("REPLACE", col("file_path"), `public/uploads/`, `${envs.apiBaseUrl}api/v1/public/`),
-            "file_path",
-          ],
+          [fn("REPLACE", col("file_path"), `public/uploads/`, `public/`), "file_path"],
         ],
         //order: [["id", "desc"]],
       });

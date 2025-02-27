@@ -39,12 +39,7 @@ export const newsEvent = async (req, res, next) => {
             {
               attributes: [
                 [
-                  fn(
-                    "REPLACE",
-                    col("newsImages.file_path"),
-                    `public/uploads/`,
-                    `${envs.apiBaseUrl}api/v1/public/`,
-                  ),
+                  fn("REPLACE", col("newsImages.file_path"), `public/uploads/`, `public/`),
                   "file_path",
                 ],
               ],
@@ -77,15 +72,7 @@ export const newsEvent = async (req, res, next) => {
             "client_name",
             "company_name",
             "designation",
-            [
-              fn(
-                "REPLACE",
-                col("file_path"),
-                `public/uploads/`,
-                `${envs.apiBaseUrl}api/v1/public/`,
-              ),
-              "file_path",
-            ],
+            [fn("REPLACE", col("file_path"), `public/uploads/`, `public/`), "file_path"],
           ],
           //limit: 4,
         });

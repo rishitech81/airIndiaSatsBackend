@@ -29,13 +29,13 @@ export const careerDetails = async (req, res, next) => {
       resultData.title = pData.title ?? "";
       resultData.description = pData.description ?? "";
       resultData.file_path = pData.file_path
-        ? pData.file_path.replace(`public/uploads/`, `${envs.apiBaseUrl}api/v1/public/`)
+        ? pData.file_path.replace(`public/uploads/`, `public/`)
         : "";
       resultData.certifcates =
         pData.certifcates.length > 0
           ? pData.certifcates.map((rec) => {
               rec.file_path = rec.file_path
-                ? rec.file_path.replace(`public/uploads/`, `${envs.apiBaseUrl}api/v1/public/`)
+                ? rec.file_path.replace(`public/uploads/`, `public/`)
                 : "";
               return rec;
             })

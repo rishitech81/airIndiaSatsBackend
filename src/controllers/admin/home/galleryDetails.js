@@ -37,15 +37,7 @@ export const galleryDetails = async (req, res, next) => {
             "id",
             "uuid",
             "title",
-            [
-              fn(
-                "REPLACE",
-                col("file_path"),
-                `public/uploads/`,
-                `${envs.apiBaseUrl}api/v1/public/`,
-              ),
-              "file_path",
-            ],
+            [fn("REPLACE", col("file_path"), `public/uploads/`, `public/`), "file_path"],
             "file_type",
           ],
         });

@@ -30,7 +30,7 @@ export const aboutAnctplDetails = async (req, res, next) => {
       resultData.homeSec2_sub_heading = pData.heading_text_2 ?? "";
       resultData.homeSec2_description = pData.description ?? "";
       resultData.homeSec2_image = pData.file_path
-        ? pData.file_path.replace(`public/uploads/`, `${envs.apiBaseUrl}api/v1/public/`)
+        ? pData.file_path.replace(`public/uploads/`, `public/`)
         : "";
     } else {
       resultData.setting_id = "";

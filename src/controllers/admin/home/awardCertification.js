@@ -48,12 +48,7 @@ export const awardCertification = async (req, res, next) => {
             {
               attributes: [
                 [
-                  fn(
-                    "REPLACE",
-                    col("awardImages.file_path"),
-                    `public/uploads/`,
-                    `${envs.apiBaseUrl}api/v1/public/`,
-                  ),
+                  fn("REPLACE", col("awardImages.file_path"), `public/uploads/`, `public/`),
                   "file_path",
                 ],
               ],

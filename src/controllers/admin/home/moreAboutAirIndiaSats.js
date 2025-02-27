@@ -31,9 +31,7 @@ export const moreAboutAirIndiaSats = async (req, res, next) => {
         return {
           id: record.id ?? "",
           setting_id: result.id ?? "",
-          file_path: record.file_path
-            ? record.file_path.replace(`public/uploads/`, `${envs.apiBaseUrl}api/v1/public/`)
-            : "",
+          file_path: record.file_path ? record.file_path.replace(`public/uploads/`, `public/`) : "",
         };
       });
     }
