@@ -22,7 +22,6 @@ export const moreAbout = async (req, res, next) => {
     let data = {};
     if (getInfo && getInfo.length > 0) {
       for (const row of getInfo) {
-        console.log(row.page_value);
         let pVa = row.page_value ? JSON.parse(row.page_value) : "";
         if (row.key_name == "more_about_us.banner") {
           if (pVa && pVa.file_path) {
