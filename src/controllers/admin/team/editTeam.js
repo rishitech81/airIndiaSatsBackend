@@ -1,5 +1,5 @@
 import model from "../../../models/index.js";
-import { customDateTimeHelper, customFileHelper } from "../../../helpers/index.js";
+import { customDateTimeHelper, generalHelper, customFileHelper } from "../../../helpers/index.js";
 import { StatusError } from "../../../config/index.js";
 import fs from "fs";
 
@@ -87,6 +87,7 @@ export const editTeam = async (req, res, next) => {
       throw StatusError.badRequest(res.__("SomeThingWentWrong"));
     }
   } catch (error) {
+    console.log(error);
     if (req.file && req.file.path) customFileHelper.customFileUnlink(fs, req.file.path);
     next(error);
   }
