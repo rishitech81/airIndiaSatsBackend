@@ -1,5 +1,5 @@
 import model from "../../../models/index.js";
-import { customDateTimeHelper, generalHelper } from "../../../helpers/index.js";
+import { customDateTimeHelper, generalHelper, customFileHelper } from "../../../helpers/index.js";
 import { StatusError, envs } from "../../../config/index.js";
 import { Op } from "sequelize";
 import { v4 as uuidv4 } from "uuid";
@@ -42,7 +42,10 @@ export const addUser = async (req, res, next) => {
       },
     });
 
-    if (isExistsUser) throw StatusError.badRequest(res.__("emailAlreadyExists"));
+    if (isExistsUser) {
+      if (req.file && req.file.path) customFileHelper.customFileUnlink(fs, req.file.path);
+      throw StatusError.badRequest(res.__("emailAlreadyExists"));
+    }
 
     const isExistsRole = await model.role.findOne({
       attributes: ["id", "role_name"],
@@ -52,7 +55,10 @@ export const addUser = async (req, res, next) => {
       },
     });
 
-    if (!isExistsRole) throw StatusError.badRequest(res.__("invalid role"));
+    if (!isExistsRole) {
+      if (req.file && req.file.path) customFileHelper.customFileUnlink(fs, req.file.path);
+      throw StatusError.badRequest(res.__("invalid role"));
+    }
 
     // add details
     const userDetails = {
@@ -97,9 +103,11 @@ export const addUser = async (req, res, next) => {
         message: res.__("success"),
       });
     } else {
+      if (req.file && req.file.path) customFileHelper.customFileUnlink(fs, req.file.path);
       throw StatusError.badRequest(res.__("SomeThingWentWrong"));
     }
   } catch (error) {
+    if (req.file && req.file.path) customFileHelper.customFileUnlink(fs, req.file.path);
     next(error);
   }
 };

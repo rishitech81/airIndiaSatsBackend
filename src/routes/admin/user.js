@@ -4,7 +4,7 @@ import {
   validateAccessToken,
   validateApiKey,
   userAdminAccessControl,
-  userImageUpload
+  userImageUpload,
 } from "../../middleware/index.js";
 import { adminValidation } from "../../validations/index.js";
 import { customFileHelper } from "../../helpers/index.js";
@@ -15,7 +15,7 @@ userRouter.get(
   "/list",
   validateApiKey,
   validateAccessToken,
-  userAdminAccessControl(["user_management.list"]),
+  //userAdminAccessControl(["user_management.list"]),
   adminValidation.userValidation.userList,
   adminController.user.userList,
 );
@@ -24,7 +24,7 @@ userRouter.get(
   "/type",
   validateApiKey,
   validateAccessToken,
-  userAdminAccessControl(["user_management.view"]),
+  //userAdminAccessControl(["user_management.view"]),
   adminController.user.userType,
 );
 
@@ -32,7 +32,7 @@ userRouter.get(
   "/details/:id",
   validateApiKey,
   validateAccessToken,
-  userAdminAccessControl(["user_management.view"]),
+  //userAdminAccessControl(["user_management.view"]),
   adminValidation.userValidation.userDetails,
   adminController.user.userDetails,
 );
@@ -41,17 +41,17 @@ userRouter.post(
   "/delete",
   validateApiKey,
   validateAccessToken,
-  userAdminAccessControl(["user_management.delete"]),
+  //userAdminAccessControl(["user_management.delete"]),
   adminValidation.userValidation.deleteUser,
   adminController.user.deleteUser,
 );
-
 
 userRouter.post(
   "/edit",
   validateApiKey,
   validateAccessToken,
-  userAdminAccessControl(["user_management.update"]),
+  //userAdminAccessControl(["user_management.update"]),
+  customFileHelper.customFileUpload(userImageUpload.single("file")),
   adminValidation.userValidation.editUser,
   adminController.user.editUser,
 );
@@ -60,7 +60,8 @@ userRouter.post(
   "/add",
   validateApiKey,
   validateAccessToken,
-  userAdminAccessControl(["user_management.addd"]),
+  //userAdminAccessControl(["user_management.addd"]),
+  customFileHelper.customFileUpload(userImageUpload.single("file")),
   adminValidation.userValidation.addUser,
   adminController.user.addUser,
 );

@@ -23,5 +23,7 @@ export const editUser = celebrate({
           return value;
         }
       }),
+    is_fdel: Joi.string().valid("y", "n").allow("", null).optional(),
+    file: Joi.string().allow(null).allow("").optional(),
   }),
 });

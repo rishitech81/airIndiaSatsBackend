@@ -1,5 +1,5 @@
 import model from "../../../models/index.js";
-import { customDateTimeHelper, generalHelper } from "../../../helpers/index.js";
+import { customDateTimeHelper, generalHelper, customFileHelper } from "../../../helpers/index.js";
 import { StatusError, envs } from "../../../config/index.js";
 import { Op } from "sequelize";
 import bcrypt from "bcrypt";
@@ -26,17 +26,35 @@ export const editUser = async (req, res, next) => {
       ? ""
       : fullName.substring(fullName.indexOf(" ") + 1);
 
-    if (!userId) throw StatusError.badRequest(res.__("Invalid id"));
+    if (!userId) {
+      if (req.file && req.file.path) customFileHelper.customFileUnlink(fs, req.file.path);
+      throw StatusError.badRequest(res.__("Invalid id"));
+    }
 
+    let fileLocation = "";
+    let isFileDeleted = reqBody.is_fdel ? reqBody.is_fdel : "";
+    isFileDeleted = isFileDeleted == "" ? "n" : isFileDeleted;
+
+    if (req.file) {
+      const fileDetails = req.file;
+      fileLocation = fileDetails.location ? fileDetails.location : "";
+    }
     // check for user id existance in table
     const isExistsUser = await model.user.findOne({
-      attributes: ["id", "email", "created_by"],
+      attributes: ["id", "email", "created_by", "avatar"],
       where: {
         id: userId,
       },
     });
 
-    if (!isExistsUser) throw StatusError.badRequest(res.__("Invalid id"));
+    let fpath = fileLocation ? fileLocation : isExistsUser?.avatar;
+    if (isFileDeleted == "y") {
+      fpath = "";
+    }
+    if (!isExistsUser) {
+      if (req.file && req.file.path) customFileHelper.customFileUnlink(fs, req.file.path);
+      throw StatusError.badRequest(res.__("Invalid id"));
+    }
 
     const isExistsRole = await model.role.findOne({
       attributes: ["id", "role_name"],
@@ -46,9 +64,13 @@ export const editUser = async (req, res, next) => {
       },
     });
 
-    if (!isExistsRole) throw StatusError.badRequest(res.__("invalid role"));
+    if (!isExistsRole) {
+      if (req.file && req.file.path) customFileHelper.customFileUnlink(fs, req.file.path);
+      throw StatusError.badRequest(res.__("invalid role"));
+    }
 
     if (userId === loginUserId) {
+      if (req.file && req.file.path) customFileHelper.customFileUnlink(fs, req.file.path);
       throw StatusError.badRequest(res.__("you can not edit the current loggedin user details"));
     }
 
@@ -56,6 +78,7 @@ export const editUser = async (req, res, next) => {
     let userDetails = {
       first_name: firstName,
       last_name: lastName,
+      avatar: fpath,
       updated_at: await customDateTimeHelper.getCurrentDateTime(),
       updated_by: loginUserId,
     };
@@ -131,9 +154,11 @@ export const editUser = async (req, res, next) => {
         message: res.__("success"),
       });
     } else {
+      if (req.file && req.file.path) customFileHelper.customFileUnlink(fs, req.file.path);
       throw StatusError.badRequest(res.__("SomeThingWentWrong"));
     }
   } catch (error) {
+    if (req.file && req.file.path) customFileHelper.customFileUnlink(fs, req.file.path);
     next(error);
   }
 };

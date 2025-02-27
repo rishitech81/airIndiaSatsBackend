@@ -18,6 +18,6 @@ export const addUser = celebrate({
           throw new Error(`${validateRes}`);
         }
       }),
-    profile_image: Joi.string().allow(null).allow("").optional(),
+    file: Joi.string().allow(null).allow("").optional(),
   }),
 });
