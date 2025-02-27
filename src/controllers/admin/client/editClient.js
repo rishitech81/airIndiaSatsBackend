@@ -54,7 +54,7 @@ export const editClient = async (req, res, next) => {
         }
       }
     } else {
-      slugName = isExistsRecord.slug_name;
+      slugName = isExists.slug_name;
     }
     let fpath = fileLocation ? fileLocation : isExists?.file_path;
     let requestDetails = {
@@ -86,6 +86,7 @@ export const editClient = async (req, res, next) => {
       throw StatusError.badRequest(res.__("SomeThingWentWrong"));
     }
   } catch (error) {
+    console.log(error);
     if (req.file && req.file.path) customFileHelper.customFileUnlink(fs, req.file.path);
     next(error);
   }
