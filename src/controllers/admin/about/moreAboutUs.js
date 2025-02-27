@@ -29,7 +29,7 @@ export const moreAboutUs = async (req, res, next) => {
             pVa.file_path = pVa.file_path.replace(`public/uploads/`, `public/`);
           }
         }
-        if (row.key_name == "aboumore_about_ust_us.about_text") {
+        if (row.key_name == "more_about_us.about_text") {
           if (pVa && pVa.file_path) {
             pVa.file_path = pVa.file_path.replace(`public/uploads/`, `public/`);
           }
