@@ -6,7 +6,12 @@ import { siteValidation } from "../../validations/index.js";
 const faqRouter = Router();
 
 faqRouter.get("/faq/info", validateApiKey, siteController.faqController.faqInfo);
-faqRouter.get("/faq-list", validateApiKey, siteController.faqController.faq);
+faqRouter.get(
+  "/faq-list",
+  validateApiKey,
+  siteValidation.faqValidation.faqList,
+  siteController.faqController.faq,
+);
 faqRouter.get(
   "/list/page-wise",
   validateApiKey,

@@ -1,6 +1,6 @@
 import model from "../../../models/index.js";
 import { StatusError, envs } from "../../../config/index.js";
-import { Op, fn, col } from "sequelize";
+import { Op, fn, col, Sequelize } from "sequelize";
 
 /**
  *get faq page details
@@ -11,6 +11,8 @@ import { Op, fn, col } from "sequelize";
 export const faq = async (req, res, next) => {
   try {
     const keyName = "faq.";
+    const reqBody = req.query;
+    const categoryName = !reqBody.category_name ? "" : reqBody.category_name;
     let getInfo = await model.sitePage.findAll({
       where: {
         page_name: "faq",
@@ -44,10 +46,14 @@ export const faq = async (req, res, next) => {
     data.faq_category_list = getFaqCategory ?? [];
 
     //faq
+    let faqCon = {
+      status: "active",
+    };
+    if (categoryName) {
+      faqCon[Op.and] = [Sequelize.where(Sequelize.col("faqCategory.slug_name"), categoryName)];
+    }
     const faqs = await model.faq.findAll({
-      where: {
-        status: "active",
-      },
+      where: faqCon,
       include: [
         {
           model: model.faqCategory,

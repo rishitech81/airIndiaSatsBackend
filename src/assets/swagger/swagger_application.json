@@ -7964,7 +7964,11 @@
         "tags": ["Site:Pages"],
         "summary": "Site Faq Page FAQ List Details: Validate Credentials:Faq Page FAQ List Detail",
         "description": "Used for get the faq page faq list details at the front end",
-        "parameters": [],
+        "parameters": [
+          {
+            "$ref": "./resources/site/faq/faqList.json#category_name"
+          }
+        ],
         "requestBody": {
           "description": "An object defining our schema for this request",
           "content": {

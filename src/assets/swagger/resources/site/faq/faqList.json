@@ -1,0 +1,13 @@
+{
+  "category_name": {
+    "name": "category_name",
+    "in": "query",
+    "required": false,
+    "description": "get faq by category which details you want",
+    "schema": {
+      "type": "string",
+      "example": "",
+      "default": ""
+    }
+  }
+}

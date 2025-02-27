@@ -1,3 +1,4 @@
 import { faqListByPage } from "./faqListByPage.js";
+import { faqList } from "./faqList.js";
 
-export { faqListByPage };
+export { faqListByPage, faqList };
