@@ -4,7 +4,7 @@ import {
   validateAccessToken,
   validateApiKey,
   userAdminAccessControl,
-  aboutFileUpload,
+  siteFileUpload,
 } from "../../middleware/index.js";
 import { adminValidation } from "../../validations/index.js";
 import { customFileHelper } from "../../helpers/index.js";
@@ -25,7 +25,7 @@ pageContentRouter.post(
   validateApiKey,
   validateAccessToken,
   //userAdminAccessControl(["user_management.update"]),
-  customFileHelper.customFileUpload(aboutFileUpload.single("file")),
+  customFileHelper.customFileUpload(siteFileUpload.single("file")),
   adminValidation.pageContentValidation.savePageBanner,
   adminController.pageContentController.savePageBanner,
 );
@@ -35,7 +35,7 @@ pageContentRouter.post(
   validateApiKey,
   validateAccessToken,
   //userAdminAccessControl(["user_management.update"]),
-  customFileHelper.customFileUpload(aboutFileUpload.single("file")),
+  customFileHelper.customFileUpload(siteFileUpload.single("file")),
   adminValidation.pageContentValidation.savePageAboutText,
   adminController.pageContentController.savePageAboutText,
 );
@@ -45,7 +45,7 @@ pageContentRouter.post(
   validateApiKey,
   validateAccessToken,
   customFileHelper.customFileUpload(
-    aboutFileUpload.fields([
+    siteFileUpload.fields([
       { name: "file", maxCount: 1 },
       { name: "file_1", maxCount: 1 },
     ]),
@@ -59,7 +59,7 @@ pageContentRouter.post(
   validateApiKey,
   validateAccessToken,
   customFileHelper.customFileUpload(
-    aboutFileUpload.fields([
+    siteFileUpload.fields([
       { name: "file", maxCount: 1 },
       { name: "file_1", maxCount: 1 },
       { name: "file_2", maxCount: 1 },
