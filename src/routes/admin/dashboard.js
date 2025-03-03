@@ -5,8 +5,8 @@ import {
   validateApiKey,
   userAdminAccessControl,
 } from "../../middleware/index.js";
-import { adminValidation } from "../../validations/index.js";
-import { customFileHelper } from "../../helpers/index.js";
+// import { adminValidation } from "../../validations/index.js";
+// import { customFileHelper } from "../../helpers/index.js";
 
 const dashboardRouter = Router();
 
@@ -14,7 +14,7 @@ dashboardRouter.get(
   "/latest-enquiries",
   validateApiKey,
   validateAccessToken,
-  //userAdminAccessControl(["user_management.list"]),
+  userAdminAccessControl(["dashboard.list"]),
   adminController.dashboardController.latestEnquiry,
 );
 
@@ -22,7 +22,7 @@ dashboardRouter.get(
   "/latest-announcement",
   validateApiKey,
   validateAccessToken,
-  //userAdminAccessControl(["user_management.list"]),
+  userAdminAccessControl(["dashboard.list"]),
   adminController.dashboardController.latestAnnouncement,
 );
 
@@ -51,7 +51,6 @@ dashboardRouter.get(
 //   adminValidation.userValidation.deleteUser,
 //   adminController.user.deleteUser,
 // );
-
 
 // userRouter.post(
 //   "/edit",

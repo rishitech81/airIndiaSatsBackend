@@ -7,7 +7,7 @@ import * as primaryIdByUuidService from "./primaryIdByUuid/index.js";
 //import * as s3HandlerService from "./s3Handler/index.js";
 import * as userRoleService from "./userRole/index.js";
 import * as logService from "./logService/index.js";
-
+import * as userPermissionService from "./userPermission/index.js";
 
 export {
   userService,
@@ -18,5 +18,6 @@ export {
   //awsService,
   //s3HandlerService,
   userRoleService,
-  logService
+  logService,
+  userPermissionService,
 };

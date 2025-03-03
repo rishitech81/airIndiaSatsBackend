@@ -3,7 +3,7 @@ import { adminController } from "../../controllers/index.js";
 import {
   validateAccessToken,
   validateApiKey,
-  //userAdminAccessControl,
+  userAdminAccessControl,
   clientFileUpload,
 } from "../../middleware/index.js";
 import { adminValidation } from "../../validations/index.js";
@@ -15,7 +15,7 @@ clientRouter.post(
   "/add",
   validateApiKey,
   validateAccessToken,
-  //userAdminAccessControl(["service_mangement.add"]),
+  userAdminAccessControl(["clientele.add"]),
   customFileHelper.customFileUpload(clientFileUpload.single("file")),
   adminValidation.clientValidation.addClient,
   adminController.clientController.addClient,
@@ -25,7 +25,7 @@ clientRouter.get(
   "/list",
   validateApiKey,
   validateAccessToken,
-  //userAdminAccessControl(["service_mangement.view"]),
+  userAdminAccessControl(["clientele.list"]),
   adminValidation.clientValidation.clientList,
   adminController.clientController.clientList,
 );
@@ -34,7 +34,7 @@ clientRouter.get(
   "/details/:id",
   validateApiKey,
   validateAccessToken,
-  //userAdminAccessControl(["service_mangement.view"]),
+  userAdminAccessControl(["clientele.view"]),
   adminValidation.clientValidation.clientDetails,
   adminController.clientController.clientDetails,
 );
@@ -43,7 +43,7 @@ clientRouter.post(
   "/delete",
   validateApiKey,
   validateAccessToken,
-  //userAdminAccessControl(["service_mangement.delete"]),
+  userAdminAccessControl(["clientele.delete"]),
   adminValidation.clientValidation.deleteClient,
   adminController.clientController.deleteClient,
 );
@@ -52,7 +52,7 @@ clientRouter.post(
   "/edit",
   validateApiKey,
   validateAccessToken,
-  //userAdminAccessControl(["service_mangement.update"]),
+  userAdminAccessControl(["clientele.edit"]),
   customFileHelper.customFileUpload(clientFileUpload.single("file")),
   adminValidation.clientValidation.editClient,
   adminController.clientController.editClient,

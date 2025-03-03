@@ -23,8 +23,7 @@ export const login = async (req, res, next) => {
     // comparing the password:
     const isSame = await bcrypt.compare(reqBody.password, userDetails.password);
     if (!isSame) throw StatusError.badRequest({ password: res.__("Password does not match") });
-    //const verificationCode = await generalHelper.generateRandomAlphanumeric(8);
-    const verificationCode = 123456;
+    const verificationCode = await generalHelper.generateRandomAlphanumeric(8);
     const userFirstName = userDetails.first_name;
     //inserting verification code
     const result = await models.user.update(

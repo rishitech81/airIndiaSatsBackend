@@ -4,7 +4,7 @@ import {
   validateAccessToken,
   validateApiKey,
   userAdminAccessControl,
-  newsFileUpload
+  newsFileUpload,
 } from "../../middleware/index.js";
 import { adminValidation } from "../../validations/index.js";
 import { customFileHelper } from "../../helpers/index.js";
@@ -15,7 +15,7 @@ newsRouter.get(
   "/list",
   validateApiKey,
   validateAccessToken,
-  //userAdminAccessControl(["user_management.list"]),
+  userAdminAccessControl(["news_event.list"]),
   adminValidation.newsValidation.newsList,
   adminController.newsController.newsList,
 );
@@ -32,7 +32,7 @@ newsRouter.get(
   "/details/:id",
   validateApiKey,
   validateAccessToken,
-  //userAdminAccessControl(["user_management.view"]),
+  userAdminAccessControl(["news_event.view"]),
   adminValidation.newsValidation.newsDetails,
   adminController.newsController.newsDetails,
 );
@@ -41,17 +41,16 @@ newsRouter.post(
   "/delete",
   validateApiKey,
   validateAccessToken,
-  ///userAdminAccessControl(["user_management.delete"]),
+  userAdminAccessControl(["news_event.delete"]),
   adminValidation.newsValidation.deleteNews,
   adminController.newsController.deleteNews,
 );
-
 
 newsRouter.post(
   "/edit",
   validateApiKey,
   validateAccessToken,
-  //userAdminAccessControl(["user_management.update"]),
+  userAdminAccessControl(["news_event.edit"]),
   customFileHelper.customFileUpload(newsFileUpload.single("file")),
   adminValidation.newsValidation.editNews,
   adminController.newsController.editNews,
@@ -61,7 +60,7 @@ newsRouter.post(
   "/add",
   validateApiKey,
   validateAccessToken,
-  //userAdminAccessControl(["user_management.addd"]),
+  userAdminAccessControl(["news_event.add"]),
   customFileHelper.customFileUpload(newsFileUpload.single("file")),
   adminValidation.newsValidation.addNews,
   adminController.newsController.addNews,

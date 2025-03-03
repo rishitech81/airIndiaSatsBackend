@@ -3,7 +3,7 @@ import { adminController } from "../../controllers/index.js";
 import {
   validateAccessToken,
   validateApiKey,
-  //userAdminAccessControl,
+  userAdminAccessControl,
   tenderFileUpload,
 } from "../../middleware/index.js";
 import { adminValidation } from "../../validations/index.js";
@@ -15,7 +15,7 @@ tenderRouter.get(
   "/category/list",
   validateApiKey,
   validateAccessToken,
-  //userAdminAccessControl(["service_mangement.view"]),
+  userAdminAccessControl(["tender.list"]),
   adminValidation.tenderValidation.tenderCategoryList,
   adminController.tenderController.tenderCategoryList,
 );
@@ -24,7 +24,7 @@ tenderRouter.post(
   "/add",
   validateApiKey,
   validateAccessToken,
-  //userAdminAccessControl(["service_mangement.add"]),
+  userAdminAccessControl(["tender.add"]),
   customFileHelper.customFileUpload(
     tenderFileUpload.fields([
       { name: "file", maxCount: 1 },
@@ -39,7 +39,7 @@ tenderRouter.get(
   "/tender-list",
   validateApiKey,
   validateAccessToken,
-  //userAdminAccessControl(["service_mangement.view"]),
+  userAdminAccessControl(["tender.list"]),
   adminValidation.tenderValidation.tenderList,
   adminController.tenderController.tenderList,
 );
@@ -48,7 +48,7 @@ tenderRouter.get(
   "/details/:id",
   validateApiKey,
   validateAccessToken,
-  //userAdminAccessControl(["service_mangement.view"]),
+  userAdminAccessControl(["tender.view"]),
   adminValidation.tenderValidation.tenderDetails,
   adminController.tenderController.tenderDetails,
 );
@@ -57,7 +57,7 @@ tenderRouter.post(
   "/delete",
   validateApiKey,
   validateAccessToken,
-  //userAdminAccessControl(["service_mangement.delete"]),
+  userAdminAccessControl(["tender.delete"]),
   adminValidation.tenderValidation.deleteTender,
   adminController.tenderController.deleteTender,
 );
@@ -66,7 +66,7 @@ tenderRouter.post(
   "/edit",
   validateApiKey,
   validateAccessToken,
-  //userAdminAccessControl(["service_mangement.update"]),
+  userAdminAccessControl(["tender.edit"]),
   tenderFileUpload.fields([
     { name: "file", maxCount: 1 },
     { name: "file_co", maxCount: 1 },

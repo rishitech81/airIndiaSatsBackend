@@ -4,7 +4,7 @@ import {
   validateAccessToken,
   validateApiKey,
   userAdminAccessControl,
-  awardFileUpload
+  awardFileUpload,
 } from "../../middleware/index.js";
 import { adminValidation } from "../../validations/index.js";
 import { customFileHelper } from "../../helpers/index.js";
@@ -15,7 +15,7 @@ awardRouter.get(
   "/list",
   validateApiKey,
   validateAccessToken,
-  //userAdminAccessControl(["user_management.list"]),
+  userAdminAccessControl(["award.list"]),
   adminValidation.awardValidation.awardList,
   adminController.awardController.awardList,
 );
@@ -32,7 +32,7 @@ awardRouter.get(
   "/details/:id",
   validateApiKey,
   validateAccessToken,
-  //userAdminAccessControl(["user_management.view"]),
+  userAdminAccessControl(["award.view"]),
   adminValidation.awardValidation.awardDetails,
   adminController.awardController.awardDetails,
 );
@@ -41,7 +41,7 @@ awardRouter.post(
   "/delete",
   validateApiKey,
   validateAccessToken,
-  ///userAdminAccessControl(["user_management.delete"]),
+  userAdminAccessControl(["award.delete"]),
   adminValidation.awardValidation.deleteAward,
   adminController.awardController.deleteAward,
 );
@@ -50,17 +50,16 @@ awardRouter.post(
   "/delete/image",
   validateApiKey,
   validateAccessToken,
-  ///userAdminAccessControl(["user_management.delete"]),
+  userAdminAccessControl(["award.delete"]),
   adminValidation.awardValidation.deleteAwardImage,
   adminController.awardController.deleteAwardImage,
 );
-
 
 awardRouter.post(
   "/edit",
   validateApiKey,
   validateAccessToken,
-  //userAdminAccessControl(["user_management.update"]),
+  userAdminAccessControl(["award.edit"]),
   customFileHelper.customFileUpload(awardFileUpload.single("file")),
   adminValidation.awardValidation.editAward,
   adminController.awardController.editAward,
@@ -70,7 +69,7 @@ awardRouter.post(
   "/add",
   validateApiKey,
   validateAccessToken,
-  //userAdminAccessControl(["user_management.addd"]),
+  userAdminAccessControl(["award.add"]),
   customFileHelper.customFileUpload(awardFileUpload.single("file")),
   adminValidation.awardValidation.addAward,
   adminController.awardController.addAward,

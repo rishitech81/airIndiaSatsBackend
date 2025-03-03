@@ -113,4 +113,141 @@ const UPLOADS_PATH = {
   TENDER: "public/uploads/tender",
   TENDER_ATTACHMENT: "public/uploads/tender/attachment",
 };
-export { PAGINATION_LIMIT, TABLES, consoleColors, MAIL_TEMPLATE, UPLOADS_PATH };
+
+const SIDEBAR_MENU = [
+  {
+    title: "Main",
+    description: "Manage your page",
+    menuItems: [
+      {
+        u_key: "dashboard",
+        label: "Dashboard",
+        icon: "dashboard",
+        url: "/admin/dashboard",
+        exact: true,
+      },
+      {
+        u_key: "pages",
+        label: "Pages",
+        icon: "web",
+        url: "/pages",
+        childMenuItems: [
+          {
+            u_key: "home",
+            label: "Home",
+            url: "/pages/home",
+            exact: true,
+          },
+          {
+            u_key: "about_us",
+            label: "About",
+            url: "/pages/about",
+            exact: true,
+          },
+          {
+            u_key: "more_about_us",
+            label: "Why AI Sats",
+            url: "/pages/why-ai-sats",
+            exact: true,
+          },
+          // {
+          //   label: 'Our Services',
+          //  url: '/pages/our-services',
+          //   exact: true,
+          // },
+        ],
+      },
+      {
+        u_key: "service",
+        label: "Service Management",
+        icon: "format_list_bulleted",
+        url: "/services",
+      },
+      {
+        u_key: "gallery",
+        label: "Media Management",
+        icon: "format_list_bulleted",
+        image_path: "assets/sidebar_icon/media_management.svg",
+        url: "/media",
+      },
+      {
+        u_key: "enquiry",
+        label: "Enquiry Management",
+        icon: "contacts",
+        image_path: "assets/sidebar_icon/enquery_management.svg",
+        url: "/enquiry",
+      },
+      {
+        u_key: "career",
+        label: "Career Management",
+        icon: "format_list_bulleted",
+        image_path: "assets/sidebar_icon/career_managment.svg",
+        url: "/career",
+      },
+      {
+        u_key: "clientele",
+        label: "Clientele",
+        icon: "format_list_bulleted",
+        image_path: "assets/sidebar_icon/clientele.svg",
+        url: "/clientele",
+      },
+      {
+        u_key: "award",
+        label: "Awards",
+        icon: "format_list_bulleted",
+        image_path: "assets/sidebar_icon/award-updated-icon.svg",
+        url: "/awards",
+      },
+      {
+        u_key: "news_event",
+        label: "News & Events",
+        icon: "format_list_bulleted",
+        image_path: "assets/sidebar_icon/award-updated-icon.svg",
+        url: "/newsevent",
+      },
+      {
+        u_key: "tender",
+        label: "Tender",
+        icon: "format_list_bulleted",
+        image_path: "assets/sidebar_icon/award-updated-icon.svg",
+        url: "/tender",
+      },
+      {
+        u_key: "success_story",
+        label: "Gallery",
+        icon: "format_list_bulleted",
+        image_path: "assets/sidebar_icon/award-updated-icon.svg",
+        url: "/gallery",
+      },
+      {
+        u_key: "team",
+        label: "Gallery",
+        icon: "format_list_bulleted",
+        image_path: "assets/sidebar_icon/award-updated-icon.svg",
+        url: "/gallery",
+      },
+    ],
+  },
+  {
+    title: "Others",
+    description: "Manage your details",
+    menuItems: [
+      {
+        u_key: "setting",
+        label: "Settings",
+        icon: "settings",
+        image_path: "assets/sidebar_icon/settings.svg",
+        url: "/settings",
+      },
+      {
+        u_key: "user",
+        label: "User",
+        icon: "contacts",
+        image_path: "assets/sidebar_icon/users.svg",
+        url: "/user",
+      },
+    ],
+  },
+];
+
+export { PAGINATION_LIMIT, TABLES, consoleColors, MAIL_TEMPLATE, UPLOADS_PATH, SIDEBAR_MENU };

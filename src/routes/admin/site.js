@@ -13,7 +13,7 @@ siteRouter.get(
   "/announcement-type",
   validateApiKey,
   validateAccessToken,
-  //userAdminAccessControl(["user_management.list"]),
+  userAdminAccessControl(["news_event.list"]),
   adminController.newsController.announcementTypeList,
 );
 
@@ -21,7 +21,7 @@ siteRouter.get(
   "/faq-category",
   validateApiKey,
   validateAccessToken,
-  //userAdminAccessControl(["user_management.list"]),
+  userAdminAccessControl(["faq.list"]),
   adminController.faqController.faqCategoryList,
 );
 
@@ -29,7 +29,7 @@ siteRouter.get(
   "/award-list",
   validateApiKey,
   validateAccessToken,
-  //userAdminAccessControl(["user_management.list"]),
+  userAdminAccessControl(["award.list"]),
   adminValidation.homeValidation.awardList,
   adminController.homeController.awardList,
 );
@@ -38,7 +38,7 @@ siteRouter.get(
   "/blog-list",
   validateApiKey,
   validateAccessToken,
-  //userAdminAccessControl(["user_management.list"]),
+  userAdminAccessControl(["success_story.list"]),
   adminValidation.homeValidation.blogList,
   adminController.homeController.blogList,
 );
@@ -47,7 +47,7 @@ siteRouter.get(
   "/news-list",
   validateApiKey,
   validateAccessToken,
-  //userAdminAccessControl(["user_management.list"]),
+  userAdminAccessControl(["news_event.list"]),
   adminValidation.homeValidation.newsList,
   adminController.homeController.newsList,
 );
@@ -56,7 +56,7 @@ siteRouter.get(
   "/client-list",
   validateApiKey,
   validateAccessToken,
-  //userAdminAccessControl(["user_management.list"]),
+  userAdminAccessControl(["clientele.list"]),
   adminValidation.homeValidation.clientList,
   adminController.homeController.clientList,
 );
@@ -65,7 +65,7 @@ siteRouter.get(
   "/partner-list",
   validateApiKey,
   validateAccessToken,
-  //userAdminAccessControl(["user_management.list"]),
+  userAdminAccessControl(["clientele.list"]),
   adminValidation.aboutValidation.partnerList,
   adminController.aboutController.partnerList,
 );
@@ -74,7 +74,7 @@ siteRouter.get(
   "/service-list",
   validateApiKey,
   validateAccessToken,
-  //userAdminAccessControl(["user_management.list"]),
+  userAdminAccessControl(["service.list"]),
   adminValidation.homeValidation.serviceList,
   adminController.homeController.serviceList,
 );
@@ -83,7 +83,7 @@ siteRouter.get(
   "/gallery-list",
   validateApiKey,
   validateAccessToken,
-  //userAdminAccessControl(["user_management.list"]),
+  userAdminAccessControl(["gallery.list"]),
   adminValidation.homeValidation.galleryList,
   adminController.homeController.galleryList,
 );
@@ -92,8 +92,7 @@ siteRouter.get(
   "/job-applicant/status-list",
   validateApiKey,
   validateAccessToken,
-  //userAdminAccessControl(["user_management.list"]),
-  //adminValidation.homeValidation.galleryList,
+  userAdminAccessControl(["career.list"]),
   adminController.careerController.jobApplicantStatusList,
 );
 

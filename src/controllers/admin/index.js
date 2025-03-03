@@ -22,6 +22,7 @@ import * as teamController from "./team/index.js";
 import * as contactPurposeController from "./contactPurpose/index.js";
 import * as careerController from "./career/index.js";
 import * as pageContentController from "./pageContent/index.js";
+import * as roleController from "./role/index.js";
 
 export {
   authController,
@@ -48,4 +49,5 @@ export {
   contactPurposeController,
   careerController,
   pageContentController,
+  roleController,
 };
