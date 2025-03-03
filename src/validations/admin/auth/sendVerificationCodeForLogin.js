@@ -1,0 +1,7 @@
+import { celebrate, Joi } from "celebrate";
+
+export const sendVerificationCodeForLogin = celebrate({
+  body: Joi.object({
+    email: Joi.string().required().email(),
+  }),
+});

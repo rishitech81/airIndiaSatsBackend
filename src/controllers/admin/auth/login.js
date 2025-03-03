@@ -1,8 +1,9 @@
 import bcrypt from "bcrypt";
-import { userService } from "../../../services/index.js";
+import { emailService, userService } from "../../../services/index.js";
 import { StatusError } from "../../../config/index.js";
 import models from "../../../models/index.js";
-import { customDateTimeHelper } from "../../../helpers/index.js";
+import { generalHelper, customDateTimeHelper } from "../../../helpers/index.js";
+import { MAIL_TEMPLATE } from "../../../utils/constants.js";
 
 /**
  * User login
@@ -22,51 +23,42 @@ export const login = async (req, res, next) => {
     // comparing the password:
     const isSame = await bcrypt.compare(reqBody.password, userDetails.password);
     if (!isSame) throw StatusError.badRequest({ password: res.__("Password does not match") });
-
-    // generating the tokens
-    const result = await userService.generateTokens(userDetails.email);
-
-    // Fetching the role ID and role_name from edb_user_roles and edb_roles
-    const getUserRole = await models.userRole.findOne({
-      include: [
-        {
-          model: models.role,
-          where: { status: "active" },
-        },
-      ],
-      where: { user_id: userDetails.id, status: "active" },
-    });
-
-    //update last login
-    const updateDate = await customDateTimeHelper.getCurrentDateTime();
-    const updateUserData = {
-      last_login_at: updateDate,
-      updated_at: updateDate,
-      updated_by: userDetails.id,
-    };
-    await models.user.update(updateUserData, {
-      where: { id: userDetails.id },
-    });
-
-    res.ok({
-      user_id: userDetails.id,
-      username: userDetails.username,
-      email: userDetails.email,
-      user_role_id: getUserRole ? getUserRole.role_id : "",
-      user_type: getUserRole && getUserRole.role ? getUserRole.role.role_name : "",
-      is_admin:
-        getUserRole &&
-        getUserRole.role &&
-        (getUserRole.role.role_name == "admin" ||
-          getUserRole.role.role_name == "super_admin" ||
-          getUserRole.role.role_name == "editor")
-          ? "y"
-          : "n",
-      profile_image: userDetails.avatar,
-      token: result.access_token,
-      token_expiry: result.access_token_expiry,
-      user_default_language: userDetails.language ? userDetails.language : "en",
-    });
+    //const verificationCode = await generalHelper.generateRandomAlphanumeric(8);
+    const verificationCode = 123456;
+    const userFirstName = userDetails.first_name;
+    //inserting verification code
+    const result = await models.user.update(
+      {
+        reset_password_code: verificationCode,
+        reset_password_code_exp: await customDateTimeHelper.getDateFromCurrentDate(
+          "add",
+          600,
+          "second",
+          null,
+          "YYYY-MM-DD HH:mm:ss",
+        ),
+        updated_by: userDetails.id,
+        updated_at: await customDateTimeHelper.getCurrentDateTime(),
+      },
+      { where: { id: userDetails.id } },
+    );
+    //email send
+    if (result && result.length > 0) {
+      await emailService.sendEmail(email, "login_otp", "", "", {
+        firstName: userFirstName,
+        resetCode: verificationCode,
+        supportMail: MAIL_TEMPLATE.SUPPORT_MAIL,
+        thanksFrom: MAIL_TEMPLATE.TAHNKS_FROM,
+        address: MAIL_TEMPLATE.ADDRESS,
+        telNo: MAIL_TEMPLATE.TEL,
+        faxNo: MAIL_TEMPLATE.FAX,
+      });
+      res.ok({
+        message: res.__("success"),
+      });
+    } else {
+      throw StatusError.badRequest({ email: res.__("SomeThingWentWrong") });
+    }
   } catch (error) {
     next(error);
   }

@@ -5,6 +5,8 @@ import { emailVerify } from "./emailVerify.js";
 import { sendVerificationCodeToEmail } from "./sendVerificationCodeToEmail.js";
 import { checkVerificationCode } from "./checkVerificationCode.js";
 import { settingPassword } from "./settingPassword.js";
+import { sendVerificationCodeForLogin } from "./sendVerificationCodeForLogin.js";
+import { verifyLogin } from "./verifyLogin.js";
 
 export {
   userLogin,
@@ -14,4 +16,6 @@ export {
   sendVerificationCodeToEmail,
   checkVerificationCode,
   settingPassword,
+  sendVerificationCodeForLogin,
+  verifyLogin,
 };

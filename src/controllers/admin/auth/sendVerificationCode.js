@@ -49,7 +49,7 @@ export const sendVerificationCodeToEmail = async (req, res, next) => {
           message: res.__("success"),
         });
       } else {
-        throw StatusError.badRequest({ userId: res.__("userIdNotExists") });
+        throw StatusError.badRequest({ email: res.__("SomeThingWentWrong") });
       }
     }
   } catch (error) {

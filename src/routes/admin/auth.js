@@ -33,4 +33,18 @@ authRouter.post(
   adminController.authController.settingPassword,
 );
 
+authRouter.post(
+  "/resend/login/verification-code",
+  validateApiKey,
+  adminValidation.authValidation.sendVerificationCodeForLogin,
+  adminController.authController.sendVerificationCodeForLogin,
+);
+
+authRouter.post(
+  "/verify/login-otp",
+  validateApiKey,
+  adminValidation.authValidation.verifyLogin,
+  adminController.authController.verifyLogin,
+);
+
 export { authRouter };

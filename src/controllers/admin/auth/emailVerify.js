@@ -34,7 +34,7 @@ export const emailVerify = async (req, res, next) => {
     res.ok({
       message: res.__("Verification code successfully sent to your mail"),
       email: email,
-      code: await bcrypt.hash(verificationCode, envs.passwordSalt),
+      //code: await bcrypt.hash(verificationCode, envs.passwordSalt),
     });
   } catch (error) {
     next(error);
