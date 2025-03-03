@@ -1,5 +1,5 @@
 import { StatusError } from "../config/index.js";
-import { userRoleService } from "../services/index.js";
+import { userRoleService, userPermissionService } from "../services/index.js";
 
 /**
  * This function is used for validating access control for admin end user
