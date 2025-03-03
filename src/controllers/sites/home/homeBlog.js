@@ -1,5 +1,5 @@
 import model from "../../../models/index.js";
-import { envs, StatusError } from "../../../config/index.js";
+import { StatusError } from "../../../config/index.js";
 import { Op, fn, col } from "sequelize";
 
 /**
@@ -43,7 +43,9 @@ export const homeBlog = async (req, res, next) => {
       });
     }
     if (getBlog && getBlog.length > 0) {
-      getBlog = getBlog.map((record) => {
+      getBlog = getBlog.map((record, i) => {
+        i = i > 3 ? 0 : i;
+        record.dataValues.bg_img = `public/images/bg-img/s${i + 1}-serbg.jpg`;
         record.dataValues.blog_images =
           record.dataValues.blogImages.length > 0 ? record.dataValues.blogImages : [];
         delete record.dataValues.blogImages;

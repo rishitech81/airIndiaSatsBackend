@@ -38,6 +38,8 @@ v1SiteRouter.get("/public/:module/:type/:file", (req, res) => {
   if (fileName && moduleName && typeName) {
     if (fs.existsSync(path.resolve(`public/uploads/${moduleName}/${typeName}`, `${fileName}`)))
       res.sendFile(path.resolve(`public/uploads/${moduleName}/${typeName}`, `${fileName}`));
+    else if (fs.existsSync(path.resolve(`src/assets/${moduleName}/${typeName}`, `${fileName}`)))
+      res.sendFile(path.resolve(`src/assets/${moduleName}/${typeName}`, `${fileName}`));
     else res.sendFile(path.resolve("src/assets/images", "noi.jpg"));
   } else res.sendFile(path.resolve("src/assets/images", "noi.jpg"));
 });
