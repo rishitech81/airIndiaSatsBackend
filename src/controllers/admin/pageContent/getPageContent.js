@@ -60,12 +60,15 @@ export const getPageContent = async (req, res, next) => {
             );
           }
         }
-        if (
-          row.key_name == "success_story.about_text" ||
-          row.key_name == "news_event.about_text" ||
-          row.key_name == "awards.about_text" ||
-          row.key_name == "service.about_text"
-        ) {
+        if (row.key_name == "news_event.about_text" || row.key_name == "awards.about_text") {
+          if (pVa && pVa.file_path) {
+            pVa.file_path = pVa.file_path.replace(`public/uploads/`, `public/`);
+          }
+          if (pVa && pVa.file_path_1) {
+            pVa.file_path_1 = pVa.file_path_1.replace(`public/uploads/`, `public/`);
+          }
+        }
+        if (row.key_name == "success_story.about_text" || row.key_name == "service.about_text") {
           if (pVa && pVa.file_path) {
             pVa.file_path = pVa.file_path.replace(`public/uploads/`, `public/`);
           }
