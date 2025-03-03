@@ -20,7 +20,7 @@ export const userAdminAccessControl = (permission = []) => {
       const userType = req.userDetails.user_type ? req.userDetails.user_type : "";
       if (!userType) throw StatusError.unauthorized("");
       if (userType == "guests" || userType == "users") throw StatusError.unauthorized("");
-
+      next();
       if (permission && permission.length > 0) {
         const checkRole = await userRoleService.checkUserRoleByIds(userId, userRoleId);
         if (!checkRole) throw StatusError.unauthorized("");
