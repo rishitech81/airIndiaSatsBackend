@@ -22,7 +22,37 @@ export const serviceInfo = async (req, res, next) => {
     if (getInfo && getInfo.length > 0) {
       for (const row of getInfo) {
         let pVa = row.page_value ? JSON.parse(row.page_value) : "";
-
+        if (row.key_name == "service.about_text") {
+          if (pVa && pVa.file_path) {
+            pVa.file_path = pVa.file_path.replace(`public/uploads/`, `public/`);
+          }
+        }
+        if (row.key_name == "service.bottom_content") {
+          if (pVa && pVa.list_content && pVa.list_content.file_path) {
+            pVa.list_content.file_path = pVa.list_content.file_path.replace(
+              `public/uploads/`,
+              `public/`,
+            );
+          }
+          if (pVa && pVa.list_content_1 && pVa.list_content_1.file_path) {
+            pVa.list_content_1.file_path = pVa.list_content_1.file_path.replace(
+              `public/uploads/`,
+              `public/`,
+            );
+          }
+          if (pVa && pVa.list_content_2 && pVa.list_content_2.file_path) {
+            pVa.list_content_2.file_path = pVa.list_content_2.file_path.replace(
+              `public/uploads/`,
+              `public/`,
+            );
+          }
+          if (pVa && pVa.list_content_3 && pVa.list_content_3.file_path) {
+            pVa.list_content_3.file_path = pVa.list_content_3.file_path.replace(
+              `public/uploads/`,
+              `public/`,
+            );
+          }
+        }
         if (row.key_name == "service.banner") {
           if (pVa && pVa.file_path) {
             pVa.file_path = pVa.file_path.replace(`public/uploads/`, `public/`);
