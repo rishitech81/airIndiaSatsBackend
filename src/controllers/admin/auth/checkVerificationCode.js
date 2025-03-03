@@ -28,7 +28,7 @@ export const checkVerificationCode = async (req, res, next) => {
       });
     } else {
       throw StatusError.badRequest({
-        verification_code: res.__("incorrectVerificationCode"),
+        verification_code: res.__("Incorrect Verification Code"),
       });
     }
   } catch (error) {
