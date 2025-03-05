@@ -19,18 +19,24 @@ export const userAdminAccessControl = (permission = []) => {
 
       const userType = req.userDetails.user_type ? req.userDetails.user_type : "";
       if (!userType) throw StatusError.unauthorized("");
-      if (userType == "guests" || userType == "users") throw StatusError.unauthorized("");
+      const checkUserRole = await userRoleService.getRoleIdByRoleName(userType, "active");
+      if (!checkUserRole) throw StatusError.unauthorized("");
       if (permission && permission.length > 0) {
         const checkRole = await userRoleService.checkUserRoleByIds(userId, userRoleId);
         if (!checkRole) throw StatusError.unauthorized("");
-        // const checkPermission = await userPermissionService.checkPermission(userRoleId, permission);
-        // if (!checkPermission) throw StatusError.unauthorized("");
+        if (userType != "superadmin") {
+          const checkPermission = await userPermissionService.checkPermission(
+            userRoleId,
+            permission,
+          );
+          if (!checkPermission) throw StatusError.unauthorized("");
+        }
         next();
       } else {
-        next();
-        //throw StatusError.unauthorized("");
+        throw StatusError.unauthorized("");
       }
     } catch (error) {
+      console.log(error);
       next(error);
     }
   };

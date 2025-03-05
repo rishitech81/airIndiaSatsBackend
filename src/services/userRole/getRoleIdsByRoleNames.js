@@ -11,8 +11,6 @@ export const getRoleIdsByRoleNames = async (roles, returnType, status = null) =>
   let condition = { role_name: { [Op.in]: roles } };
   if (status) {
     condition.status = status;
-  } else {
-    condition.status = { [Op.ne]: "deleted" };
   }
   const results = await model.role.findAll({
     attributes: ["id", "role_name"],

@@ -2,24 +2,23 @@ import { Model } from "sequelize";
 import { TABLES } from "../utils/constants.js";
 
 export default (sequelize, DataTypes) => {
-
   class rolePermission extends Model {
     /**
      * Helper method for defining associations.
      * This method is not a part of Sequelize lifecycle.
      * The `models/index` file will call this method automatically.
      */
-    static associate({ permission }) {
+    static associate({ permission, role }) {
       // define association here
-      // this.hasMany(emailTemplate, {
-      //   foreignKey: "created_by",
-      //   constraints: true,
-      // });
-
-      // this.hasOne(permission, {
-      //   foreignKey: "permission_id",
-      //   constraints: true,
-      // });
+      this.hasOne(permission, {
+        foreignKey: "permission_id",
+        constraints: true,
+      });
+      this.hasOne(role, {
+        foreignKey: "id",
+        sourceKey: "user_role_id",
+        constraints: true,
+      });
     }
   }
   rolePermission.init(
@@ -29,33 +28,33 @@ export default (sequelize, DataTypes) => {
         primaryKey: true,
         autoIncrement: true,
       },
-      role_id:{
+      user_role_id: {
         type: DataTypes.INTEGER,
-        allowNull:false
+        allowNull: false,
       },
-      permission_id: { 
+      permission_id: {
         type: DataTypes.INTEGER,
-        allowNull: false
+        allowNull: false,
       },
       status: {
-        type:DataTypes.ENUM("active","inactive"),
-        allowNull:false,
-        defaultValue:"active"
+        type: DataTypes.ENUM("active", "inactive"),
+        allowNull: false,
+        defaultValue: "active",
       },
       created_by: {
-        type: DataTypes.BIGINT
+        type: DataTypes.BIGINT,
       },
       created_at: DataTypes.DATE,
       updated_by: {
-        type: DataTypes.BIGINT
+        type: DataTypes.BIGINT,
       },
       updated_at: DataTypes.DATE,
       // Custom deletedAt column
       customDeletedAt: {
         type: DataTypes.DATE,
         allowNull: true,
-        field: 'deleted_at', // This is the actual column name in the database
-      }
+        field: "deleted_at", // This is the actual column name in the database
+      },
     },
     {
       sequelize,
@@ -63,7 +62,7 @@ export default (sequelize, DataTypes) => {
       tableName: TABLES.ROLE_PERMISSION_TABLE,
       paranoid: true,
       // If you want to give a custom name to the deletedAt column
-      deletedAt: 'customDeletedAt',
+      deletedAt: "customDeletedAt",
       // don't add the timestamp attributes (updatedAt, createdAt)
       //timestamps: false,
       createdAt: false,

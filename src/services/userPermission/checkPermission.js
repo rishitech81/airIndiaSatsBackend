@@ -14,7 +14,7 @@ export const checkPermission = async (roleId, permission) => {
   } else {
     condition.name = permission;
   }
-  const getPermission = await model.userRolePermission.findOne({
+  const getPermission = await model.rolePermission.findOne({
     attributes: ["id"],
     raw: true,
     include: [

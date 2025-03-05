@@ -1,5 +1,4 @@
 import model from "../../models/index.js";
-import { Op } from "sequelize";
 
 /*
  * getRoleIdByRoleName
@@ -11,8 +10,6 @@ export const getRoleIdByRoleName = async (role, status = null) => {
   let condition = { role_name: role };
   if (status) {
     condition.status = status;
-  } else {
-    condition.status = { [Op.ne]: "deleted" };
   }
   const result = await model.role.findOne({
     attributes: ["id"],
