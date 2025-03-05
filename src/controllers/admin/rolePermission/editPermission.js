@@ -1,0 +1,66 @@
+import model from "../../../models/index.js";
+import { Op } from "sequelize";
+import { StatusError } from "../../../config/index.js";
+import { userRoleService } from "../../../services/index.js";
+
+/**
+ * editPermission
+ * @param req
+ * @param res
+ */
+export const editPermission = async (req, res, next) => {
+  try {
+    const reqBody = req.body;
+    const roleId = reqBody.role_id;
+    const permissions = reqBody.permissions ? reqBody.permissions : [];
+    const getRole = await userRoleService.getRoleNameByRoleId(roleId);
+    if (!getRole) throw StatusError.badRequest(res.__("Please provide a valid role"));
+    let getRolePermissionIds = await model.rolePermission.findAll({
+      attributes: ["id"],
+      where: { user_role_id: roleId },
+    });
+    if (getRolePermissionIds && getRolePermissionIds.length > 0) {
+      getRolePermissionIds = getRolePermissionIds.map((rolePermission) => rolePermission.id);
+    }
+    if (permissions && permissions.length > 0) {
+      for (const eachPermission of permissions) {
+        if (eachPermission) {
+          const checkper = await model.permission.findOne({
+            attributes: ["id"],
+            where: { id: eachPermission.permission_id, status: "active" },
+          });
+          if (checkper) {
+            let reqDetails = { user_role_id: roleId, permission_id: eachPermission.permission_id };
+            const finRolePer = await model.rolePermission.findOne({
+              attributes: ["permission_id", "user_role_id", "id"],
+              where: { user_role_id: roleId, permission_id: eachPermission.permission_id },
+            });
+            if (finRolePer) {
+              reqDetails.updated_at = await customDateTimeHelper.getCurrentDateTime();
+              reqDetails.updated_by = loginUserId;
+              const [resInfo] = await model.rolePermission.update(reqDetails, {
+                where: { id: finRolePer.id },
+              });
+              if (resInfo > 0) {
+                permissionIdsArray = permissionIdsArray.filter((id) => id !== finRolePer.id);
+              }
+            } else {
+              reqDetails.created_at = await customDateTimeHelper.getCurrentDateTime();
+              reqDetails.created_by = loginUserId;
+              await model.rolePermission.create(reqDetails);
+            }
+            if (permissionIdsArray && permissionIdsArray.length > 0) {
+              await model.rolePermission.destroy({
+                where: { id: { [Op.in]: permissionIdsArray } },
+              });
+            }
+          }
+        }
+      }
+    }
+    res.ok(resultData ? resultData : {});
+  } catch (error) {
+    console.log(error);
+    next(error);
+  }
+};

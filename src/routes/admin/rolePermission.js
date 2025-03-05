@@ -4,21 +4,63 @@ import {
   validateAccessToken,
   validateApiKey,
   userAdminAccessControl,
-  serviceFileUpload,
 } from "../../middleware/index.js";
 import { adminValidation } from "../../validations/index.js";
-import { customFileHelper } from "../../helpers/index.js";
 
 const rolePermissionRouter = Router();
 
-rolePermissionRouter.post(
-  "/add",
+rolePermissionRouter.get(
+  "/role/list",
   validateApiKey,
   validateAccessToken,
-  userAdminAccessControl(["service.add"]),
-  customFileHelper.customFileUpload(serviceFileUpload.single("file")),
-  adminValidation.serviceValidation.addService,
-  adminController.serviceController.addService,
+  userAdminAccessControl(["setting.role_permission.list"]),
+  adminValidation.roleValidation.roleList,
+  adminController.roleController.roleList,
+);
+
+rolePermissionRouter.get(
+  "role/details/:id",
+  validateApiKey,
+  validateAccessToken,
+  userAdminAccessControl(["setting.role_permission.view"]),
+  adminValidation.roleValidation.roleDetails,
+  adminController.roleController.roleDetails,
+);
+
+rolePermissionRouter.post(
+  "role/delete",
+  validateApiKey,
+  validateAccessToken,
+  userAdminAccessControl(["setting.role_permission.delete"]),
+  adminValidation.roleValidation.deleteRole,
+  adminController.roleController.deleteRole,
+);
+
+rolePermissionRouter.post(
+  "role/add",
+  validateApiKey,
+  validateAccessToken,
+  userAdminAccessControl(["setting.role_permission.add"]),
+  adminValidation.roleValidation.addRole,
+  adminController.roleController.addRole,
+);
+
+rolePermissionRouter.post(
+  "role/edit",
+  validateApiKey,
+  validateAccessToken,
+  userAdminAccessControl(["setting.role_permission.edit"]),
+  adminValidation.roleValidation.editRole,
+  adminController.roleController.editRole,
+);
+
+rolePermissionRouter.get(
+  "/role-list",
+  validateApiKey,
+  validateAccessToken,
+  userAdminAccessControl(["setting.role_permission.list"]),
+  adminValidation.rolePermissionValidation.roleList,
+  adminController.rolePermissionController.roleList,
 );
 
 rolePermissionRouter.get(
@@ -30,32 +72,13 @@ rolePermissionRouter.get(
   adminController.rolePermissionController.permissionList,
 );
 
-rolePermissionRouter.get(
-  "/details/:id",
-  validateApiKey,
-  validateAccessToken,
-  userAdminAccessControl(["service.view"]),
-  adminValidation.serviceValidation.serviceDetails,
-  adminController.serviceController.serviceDetails,
-);
-
 rolePermissionRouter.post(
-  "/delete",
+  "role/permission-edit",
   validateApiKey,
   validateAccessToken,
-  userAdminAccessControl(["service.delete"]),
-  adminValidation.serviceValidation.deleteService,
-  adminController.serviceController.deleteService,
-);
-
-rolePermissionRouter.post(
-  "/edit",
-  validateApiKey,
-  validateAccessToken,
-  userAdminAccessControl(["service.edit"]),
-  customFileHelper.customFileUpload(serviceFileUpload.single("file")),
-  adminValidation.serviceValidation.editService,
-  adminController.serviceController.editService,
+  userAdminAccessControl(["setting.role_permission.edit"]),
+  adminValidation.rolePermissionValidation.editPermission,
+  adminController.rolePermissionController.editPermission,
 );
 
 export { rolePermissionRouter };

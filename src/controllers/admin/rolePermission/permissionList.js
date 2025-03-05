@@ -46,12 +46,11 @@ export const permissionList = async (req, res, next) => {
             required: true,
           },
         ],
-        logging: console.log,
+        //logging: console.log,
         where: { user_role_id: roleId, status: "active" },
         order: [["id"]],
       });
       if (getPermission && getPermission.length == 0) {
-        console.log(conditions);
         getPermission = await model.permission.findAll({
           attributes: [
             [Sequelize.literal("''"), "id"],
@@ -61,10 +60,10 @@ export const permissionList = async (req, res, next) => {
             "sub_group_name",
             "action",
           ],
-          //raw: true,
+          raw: true,
           where: conditions,
           order: [["id"]],
-          logging: console.log,
+          //logging: console.log,
         });
       }
       // // Grouping function
