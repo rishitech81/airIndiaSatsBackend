@@ -11,7 +11,8 @@ export default (sequelize, DataTypes) => {
     static associate({ permission, role }) {
       // define association here
       this.hasOne(permission, {
-        foreignKey: "permission_id",
+        foreignKey: "id",
+        sourceKey: "permission_id",
         constraints: true,
       });
       this.hasOne(role, {

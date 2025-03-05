@@ -21,10 +21,11 @@ import { teamRouter } from "./team.js";
 import { contactPurposeRouter } from "./contactPurpose.js";
 import { careerRouter } from "./career.js";
 import { pageContentRouter } from "./pageContent.js";
+import { rolePermissionRouter } from "./rolePermission.js";
 
 const v1AdminRouter = Router();
 // All routes go here
-v1AdminRouter.use("/", [siteRouter, aboutRouter, pageContentRouter]);
+v1AdminRouter.use("/", [siteRouter, aboutRouter, pageContentRouter, rolePermissionRouter]);
 v1AdminRouter.use("/auth", authRouter);
 v1AdminRouter.use("/setting", settingRouter);
 v1AdminRouter.use("/user", userRouter);

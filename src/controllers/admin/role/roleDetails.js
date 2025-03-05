@@ -33,14 +33,22 @@ export const roleDetails = async (req, res, next) => {
       "updated_at",
     ];
 
-    const includeQuery = [];
+    const includeQuery = [
+      {
+        model: model.userRole,
+        required: false,
+      },
+    ];
 
     resultData = await model.role.findOne({
       attributes: attributes,
       include: includeQuery,
       where: condition,
     });
-
+    if (resultData && resultData.dataValues && resultData.dataValues.userRole) {
+      resultData.dataValues.user_count = resultData.dataValues.userRole.length ?? 0;
+    }
+    delete resultData.dataValues.userRole;
     res.ok(resultData ? resultData : {});
   } catch (error) {
     next(error);

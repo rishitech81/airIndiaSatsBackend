@@ -20,7 +20,7 @@ import { jobApplicantStatusList } from "./jobApplicantStatusList.js";
 import { jobStatusList } from "./jobStatusList.js";
 import { isJson } from "./isJson.js";
 import { announcementTypeList } from "./announcementTypeList.js";
-
+import { permissionDisplayNameList } from "./permissionDisplayNameList.js";
 
 export {
   uuidv4,
@@ -44,5 +44,6 @@ export {
   jobApplicantStatusList,
   jobStatusList,
   isJson,
-  announcementTypeList
+  announcementTypeList,
+  permissionDisplayNameList,
 };

@@ -29,11 +29,16 @@ export const roleList = async (req, res, next) => {
 
     let condition = {};
 
-    const attributes = ["id", "role_name", "role_display_name", "status", "created_at"];
+    const attributes = ["id", "role_display_name", "status", "created_at"];
 
     searchParams.sortOrderObj = [[Sequelize.literal(sortBy), sortOrder]];
 
-    const includeQuery = [];
+    const includeQuery = [
+      {
+        model: model.userRole,
+        required: false,
+      },
+    ];
     if (searchName) {
       const arrName = searchName.split(" ");
       let orArr = [
@@ -50,7 +55,16 @@ export const roleList = async (req, res, next) => {
       condition,
       attributes,
     );
-
+    if (resultData.rows && resultData.rows.length > 0) {
+      resultData.rows = resultData.rows.map((record) => {
+        record.dataValues.user_count =
+          !record.dataValues && !record.dataValues.userRole && !record.dataValues.userRole.length
+            ? 0
+            : record.dataValues.userRole.length;
+        delete record.dataValues.userRole;
+        return record;
+      });
+    }
     res.ok({
       page: page,
       limit: limit,

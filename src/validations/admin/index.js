@@ -21,6 +21,7 @@ import * as teamValidation from "../admin/team/index.js";
 import * as contactPurposeValidation from "../admin/contactPurpose/index.js";
 import * as careerValidation from "../admin/career/index.js";
 import * as pageContentValidation from "../admin/pageContent/index.js";
+import * as rolePermissionValidation from "../admin/rolePermission/index.js";
 
 export {
   userValidation,
@@ -46,4 +47,5 @@ export {
   contactPurposeValidation,
   careerValidation,
   pageContentValidation,
+  rolePermissionValidation,
 };

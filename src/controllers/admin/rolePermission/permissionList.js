@@ -1,7 +1,7 @@
 import model from "../../../models/index.js";
-import { PAGINATION_LIMIT } from "../../../utils/constants.js";
-import { paginationService } from "../../../services/index.js";
-import { Sequelize, Op, col } from "sequelize";
+import { userRoleService } from "../../../services/index.js";
+import { Sequelize, Op } from "sequelize";
+import { generalHelper } from "../../../helpers/index.js";
 
 /**
  * permissionList
@@ -11,71 +11,118 @@ import { Sequelize, Op, col } from "sequelize";
 export const permissionList = async (req, res, next) => {
   try {
     const reqBody = req.query;
+    const actionList = { add: "Add", edit: "Edit", view: "View", list: "List", delete: "Delete" };
+    const userRoleId = req.userDetails.user_role_id ? req.userDetails.user_role_id : "";
+    const roleId = reqBody.role ? reqBody.role : userRoleId;
+    let resultData = [];
+    const getRole = await userRoleService.getRoleNameByRoleId(roleId);
+    if (getRole) {
+      let conditions = { status: "active" };
+      if (getRole == "superadmin" || getRole == "administrator") {
+        conditions["group_name"] = { [Op.ne]: "activity_log" };
+      } else {
+        conditions[Op.and] = [
+          { group_name: { [Op.ne]: "content_approval" } },
+          {
+            [Op.or]: [{ sub_group_name: { [Op.ne]: "role_permission" } }, { sub_group_name: null }],
+          },
+        ];
+      }
+      let getPermission = await model.rolePermission.findAll({
+        attributes: [
+          "id",
+          ["user_role_id", "role_id"],
+          "permission_id",
+          "permission.group_name",
+          "permission.sub_group_name",
+          "permission.action",
+        ],
+        raw: true,
+        include: [
+          {
+            model: model.permission,
+            attributes: [],
+            where: conditions,
+            required: true,
+          },
+        ],
+        logging: console.log,
+        where: { user_role_id: roleId, status: "active" },
+        order: [["id"]],
+      });
+      if (getPermission && getPermission.length == 0) {
+        console.log(conditions);
+        getPermission = await model.permission.findAll({
+          attributes: [
+            [Sequelize.literal("''"), "id"],
+            [Sequelize.literal(roleId), "role_id"],
+            ["id", "permission_id"],
+            "group_name",
+            "sub_group_name",
+            "action",
+          ],
+          //raw: true,
+          where: conditions,
+          order: [["id"]],
+          logging: console.log,
+        });
+      }
+      // // Grouping function
+      const groupBy = async (array) => {
+        return array.reduce((acc, item) => {
+          // Create a group key based on group_name and sub_group_name
+          const groupKey = item.sub_group_name ? item.sub_group_name : "No Sub Group";
 
-    const rolePermission = reqBody.role ? reqBody.role : "";
+          // If the group doesn't exist, create it
+          if (!acc[item.group_name]) {
+            acc[item.group_name] = {};
+          }
 
-    let condition = {};
+          // If the sub-group doesn't exist, create it
+          if (!acc[item.group_name][groupKey]) {
+            acc[item.group_name][groupKey] = [];
+          }
 
-    const attributes = [
-      "id",
-      "name",
-      "email",
-      "message",
-      "has_read",
-      "country_id",
-      [col("country.country_name"), "country_name"],
-      "purpose_type_id",
-      [col("contactPurpose.name"), "purpose_type"],
-      "remarks",
-      "company_name",
-      "created_at",
-    ];
+          // Push the item into the corresponding group and sub-group
+          acc[item.group_name][groupKey].push({
+            id: item.id ?? "",
+            role_id: item.role_id,
+            permission_id: item.permission_id,
+            action: actionList[item.action],
+          });
 
-    if (sortOrder && sortBy == "name") {
-      searchParams.sortOrderObj = [[Sequelize.literal("name"), sortOrder]];
-    } else if (sortOrder && sortBy == "created_at") {
-      searchParams.sortOrderObj = [[Sequelize.literal("created_at"), sortOrder]];
-    } else {
-      searchParams.sortOrderObj = [[Sequelize.literal("created_at"), sortOrder]];
+          return acc;
+        }, {});
+      };
+
+      // // Group the data
+      const groupedData = await groupBy(getPermission);
+
+      // // Convert to an array format if needed
+      const groupedArray = Object.keys(groupedData).map((group) => {
+        if (groupedData[group]["No Sub Group"]) {
+          return {
+            section_name: generalHelper.permissionDisplayNameList(group),
+            //section_name: group,
+            permissions: groupedData[group]["No Sub Group"],
+          };
+        } else {
+          return {
+            section_name: generalHelper.permissionDisplayNameList(group),
+            //section_name: group,
+            sub_section_name: Object.keys(groupedData[group]).map((subGroup) => ({
+              section_name: generalHelper.permissionDisplayNameList(subGroup),
+              //section_name: subGroup,
+              permissions: groupedData[group][subGroup],
+            })),
+          };
+        }
+      });
+
+      resultData = groupedArray;
     }
-
-    const includeQuery = [
-      {
-        model: model.country,
-        attributes: [],
-        //where: { status: "active" },
-        required: false,
-      },
-      {
-        model: model.contactPurpose,
-        attributes: [],
-        required: false,
-      },
-    ];
-    if (searchName) {
-      let orArr = [
-        { name: { [Op.like]: `%${searchName}%` } },
-        { email: { [Op.like]: `%${searchName}%` } },
-        { message: { [Op.like]: `%${searchName}%` } },
-        { company_name: { [Op.like]: `%${searchName}%` } },
-      ];
-
-      condition[Op.or] = orArr;
-    }
-
-    resultData = await paginationService.pagination(
-      searchParams,
-      model.contactUs,
-      includeQuery,
-      condition,
-      attributes,
-    );
     res.ok({
-      page: page,
-      limit: limit,
-      total_records: resultData.count,
-      total_pages: resultData.count > 0 ? Math.ceil(resultData.count / limit) : 0,
-      results: resultData.rows,
+      results: resultData,
     });
   } catch (error) {
     console.log(error);
