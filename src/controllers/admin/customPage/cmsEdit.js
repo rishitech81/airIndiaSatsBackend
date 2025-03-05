@@ -15,7 +15,7 @@ export const cmsEdit = async (req, res, next) => {
     const pageType = reqBody.page_type ? reqBody.page_type : ""; // allowed values privacy-policy/terms-of-service/about-us
     const pageId = reqBody.page_id ? reqBody.page_id : "";
     const pageContent = reqBody.content ? reqBody.content : "";
-    const language = req.accept_language ?? "en";
+    const language = "en";
     const pageTitle = reqBody.title ? reqBody.title : "";
     //const publishedDate = reqBody.date ? reqBody.date : "";
 
@@ -31,13 +31,38 @@ export const cmsEdit = async (req, res, next) => {
     });
     if (!isExists) throw StatusError.badRequest(res.__("Invalid page id or page type"));
 
+    const whl = true;
+    let slugName = "";
+    let rslug = pageTitle;
+    let regenarate = false;
+    if (pageTitle != rslug) {
+      while (whl) {
+        const generatedSlug = await generalHelper.generateSlugName(rslug, regenarate);
+        // check for slug name existance in award table
+        const isExists = await model.cmsPage.findOne({
+          where: { slug_name: generatedSlug },
+          attributes: ["id", "slug"],
+        });
+        if (!isExists) {
+          regenarate = false;
+          slugName = generatedSlug;
+          break;
+        } else {
+          regenarate = true;
+          rslug = generatedSlug;
+        }
+      }
+    } else {
+      slugName = isExists.slug;
+    }
+
     // check duplicate page title exists
     const isExistsTitle = await model.cmsPage.findOne({
       attributes: ["id", "title", "slug", "type"],
       where: {
         title: pageTitle,
         slug: pageType,
-        type: "default",
+        type: "custom",
         id: { [Op.ne]: pageId },
         site_language: language,
       },
@@ -48,10 +73,6 @@ export const cmsEdit = async (req, res, next) => {
       title: pageTitle,
       meta: pageTitle,
       body: pageContent,
-      // published_at: await customDateTimeHelper.changeDateFormat(
-      //   publishedDate,
-      //   "YYYY-MM-DD HH:mm:ss",
-      // ),
       updated_by: userId,
       updated_at: await customDateTimeHelper.getCurrentDateTime(),
     };

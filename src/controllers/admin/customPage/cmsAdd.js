@@ -1,7 +1,6 @@
 import model from "../../../models/index.js";
 import { StatusError } from "../../../config/index.js";
-import { customDateTimeHelper } from "../../../helpers/index.js";
-import { Op } from "sequelize";
+import { customDateTimeHelper, generalHelper } from "../../../helpers/index.js";
 
 /**
  * cmsAdd
@@ -12,35 +11,50 @@ export const cmsAdd = async (req, res, next) => {
   try {
     const userId = req.userDetails.userId;
     const reqBody = req.body;
-    const pageType = reqBody.page_type ? reqBody.page_type : ""; // allowed values privacy-policy/terms-of-service/about-us
     const pageTitle = reqBody.title ? reqBody.title : "";
     //const publishedDate = reqBody.date ? reqBody.date : "";
     const pageContent = reqBody.content ? reqBody.content : "";
-    const language = req.accept_language ?? "en";
+    const language = "en";
 
     // check duplicate page title exists
     const isExists = await model.cmsPage.findOne({
       attributes: ["id", "title", "slug", "type"],
       where: {
         title: pageTitle,
-        slug: pageType,
-        type: "default",
+        type: "custom",
         site_language: language,
-        status: "inactive",
+        status: "active",
       },
     });
     if (isExists) throw StatusError.badRequest(res.__("This page title is already exist"));
 
+    const whl = true;
+    let slugName = "";
+    let rslug = pageTitle;
+    let regenarate = false;
+    while (whl) {
+      const generatedSlug = await generalHelper.generateSlugName(rslug, regenarate);
+      // check for slug name existance in tag category table
+      const isExists = await model.cmsPage.findOne({
+        where: { slug_name: generatedSlug },
+        attributes: ["id", "slug"],
+      });
+      if (!isExists) {
+        regenarate = false;
+        slugName = generatedSlug;
+        break;
+      } else {
+        regenarate = true;
+        rslug = generatedSlug;
+      }
+    }
+
     const dataObj = {
       title: pageTitle,
       body: pageContent,
-      slug: pageType,
+      slug: slugName,
       site_language: language,
       user_id: userId,
-      // published_at: await customDateTimeHelper.changeDateFormat(
-      //   publishedDate,
-      //   "YYYY-MM-DD HH:mm:ss",
-      // ),
       created_at: await customDateTimeHelper.getCurrentDateTime(),
       created_by: userId,
     };

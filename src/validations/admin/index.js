@@ -23,6 +23,7 @@ import * as careerValidation from "../admin/career/index.js";
 import * as pageContentValidation from "../admin/pageContent/index.js";
 import * as rolePermissionValidation from "../admin/rolePermission/index.js";
 import * as roleValidation from "../admin/role/index.js";
+import * as customPageValidation from "../admin/customPage/index.js";
 
 export {
   userValidation,
@@ -50,4 +51,5 @@ export {
   pageContentValidation,
   rolePermissionValidation,
   roleValidation,
+  customPageValidation,
 };

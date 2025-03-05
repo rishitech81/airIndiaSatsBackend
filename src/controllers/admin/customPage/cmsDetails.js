@@ -1,6 +1,5 @@
 import model from "../../../models/index.js";
 import { StatusError } from "../../../config/index.js";
-import { Op } from "sequelize";
 
 /**
  * cmsDetails
@@ -12,7 +11,7 @@ export const cmsDetails = async (req, res, next) => {
     const reqBody = req.query;
     const pageType = reqBody.page_type ? reqBody.page_type : ""; // allowed values privacy-policy/terms-of-service/about-us
     //const pageId = reqBody.page_id ? reqBody.page_id : "";
-    const language = req.accept_language ?? "en";
+    const language = "en";
 
     // check for page id existance in custom pages table
     const getInformations = await model.cmsPage.findOne({
@@ -28,7 +27,7 @@ export const cmsDetails = async (req, res, next) => {
       where: {
         //id: pageId,
         slug: pageType,
-        type: "default",
+        type: "custom",
         site_language: language,
       },
     });

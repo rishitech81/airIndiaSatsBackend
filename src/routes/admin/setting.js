@@ -33,7 +33,7 @@ settingRouter.get(
   "/cms/page",
   validateApiKey,
   validateAccessToken,
-  userAdminAccessControl(["setting.site_setting.list"]),
+  userAdminAccessControl(["setting.static_page.list"]),
   adminValidation.cmsValidation.cmsList,
   adminController.cmsController.cmsList,
 );
@@ -42,7 +42,7 @@ settingRouter.post(
   "/cms/page/add",
   validateApiKey,
   validateAccessToken,
-  userAdminAccessControl(["setting.site_setting.add"]),
+  userAdminAccessControl(["setting.static_page.add"]),
   adminValidation.cmsValidation.cmsAdd,
   adminController.cmsController.cmsAdd,
 );
@@ -51,7 +51,7 @@ settingRouter.post(
   "/cms/page/edit",
   validateApiKey,
   validateAccessToken,
-  userAdminAccessControl(["setting.site_setting.edit"]),
+  userAdminAccessControl(["setting.static_page.edit"]),
   adminValidation.cmsValidation.cmsEdit,
   adminController.cmsController.cmsEdit,
 );
@@ -60,7 +60,7 @@ settingRouter.get(
   "/cms/page/details",
   validateApiKey,
   validateAccessToken,
-  userAdminAccessControl(["setting.site_setting.view"]),
+  userAdminAccessControl(["setting.static_page.view"]),
   adminValidation.cmsValidation.cmsDetails,
   adminController.cmsController.cmsDetails,
 );
@@ -69,7 +69,7 @@ settingRouter.post(
   "/cms/page/status-change",
   validateApiKey,
   validateAccessToken,
-  userAdminAccessControl(["setting.site_setting.edit"]),
+  userAdminAccessControl(["setting.static_page.edit"]),
   adminValidation.cmsValidation.cmsStatusChange,
   adminController.cmsController.cmsStatusChange,
 );
@@ -78,9 +78,63 @@ settingRouter.post(
   "/cms/page/delete",
   validateApiKey,
   validateAccessToken,
-  userAdminAccessControl(["setting.site_setting.delete"]),
+  userAdminAccessControl(["setting.static_page.delete"]),
   adminValidation.cmsValidation.cmsDelete,
   adminController.cmsController.cmsDelete,
+);
+
+settingRouter.get(
+  "/cms/custom-page",
+  validateApiKey,
+  validateAccessToken,
+  userAdminAccessControl(["setting.static_page.list"]),
+  adminValidation.customPageValidation.cmsList,
+  adminController.customPageController.cmsList,
+);
+
+settingRouter.post(
+  "/cms/custom-page/add",
+  validateApiKey,
+  validateAccessToken,
+  userAdminAccessControl(["setting.static_page.add"]),
+  adminValidation.customPageValidation.cmsAdd,
+  adminController.customPageController.cmsAdd,
+);
+
+settingRouter.post(
+  "/cms/custom-page/edit",
+  validateApiKey,
+  validateAccessToken,
+  userAdminAccessControl(["setting.static_page.edit"]),
+  adminValidation.customPageValidation.cmsEdit,
+  adminController.customPageController.cmsEdit,
+);
+
+settingRouter.get(
+  "/cms/custom-page/details",
+  validateApiKey,
+  validateAccessToken,
+  userAdminAccessControl(["setting.static_page.view"]),
+  adminValidation.customPageValidation.cmsDetails,
+  adminController.customPageController.cmsDetails,
+);
+
+settingRouter.post(
+  "/cms/custom-page/status-change",
+  validateApiKey,
+  validateAccessToken,
+  userAdminAccessControl(["setting.static_page.edit"]),
+  adminValidation.customPageValidation.cmsStatusChange,
+  adminController.customPageController.cmsStatusChange,
+);
+
+settingRouter.post(
+  "/cms/custom-page/delete",
+  validateApiKey,
+  validateAccessToken,
+  userAdminAccessControl(["setting.static_page.delete"]),
+  adminValidation.customPageValidation.cmsDelete,
+  adminController.customPageController.cmsDelete,
 );
 
 export { settingRouter };
