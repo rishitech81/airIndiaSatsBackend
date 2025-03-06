@@ -292,6 +292,43 @@ const SIDEBAR_MENU = [
         icon: "settings",
         image_path: "assets/sidebar_icon/settings.svg",
         url: "/settings",
+        childMenuItems: [
+          {
+            u_key: "faq",
+            path: "faq",
+            label: "FAQ",
+          },
+          {
+            u_key: "role_permission",
+            path: "user-role-permissions",
+            label: "User Role & Permissions",
+          },
+          {
+            u_key: "static_page",
+            path: "terms-conditions",
+            label: "Terms & Conditions",
+          },
+          {
+            u_key: "static_page",
+            path: "privacy-policies",
+            label: "Privacy & Policies",
+          },
+          {
+            u_key: "site_setting",
+            path: "site-info",
+            label: "Site Info",
+          },
+          {
+            u_key: "contact_purpose",
+            path: "contact-purpose",
+            label: "Contact Purpose",
+          },
+          {
+            u_key: "site_setting",
+            path: "custom-page",
+            label: "Custom Page",
+          },
+        ],
       },
       {
         u_key: "user",

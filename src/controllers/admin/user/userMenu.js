@@ -54,6 +54,13 @@ export const userMenu = async (req, res, next) => {
                             url: eachSubMenu.url,
                             exact: eachSubMenu.exact,
                           };
+                          if (eachMenu.u_key == "setting") {
+                            subMenu = {
+                              //u_key: eachSubMenu.u_key,
+                              path: eachSubMenu.path,
+                              label: eachSubMenu.label,
+                            };
+                          }
                           subCategory.push(subMenu);
                         }
                       }
