@@ -30,19 +30,19 @@ export default (sequelize, DataTypes) => {
       guests: DataTypes.TINYINT,
       status: DataTypes.STRING,
       created_by: {
-        type: DataTypes.BIGINT
+        type: DataTypes.BIGINT,
       },
       created_at: DataTypes.DATE,
       updated_by: {
-        type: DataTypes.BIGINT
+        type: DataTypes.BIGINT,
       },
       updated_at: DataTypes.DATE,
       // Custom deletedAt column
       customDeletedAt: {
         type: DataTypes.DATE,
         allowNull: true,
-        field: 'deleted_at', // This is the actual column name in the database
-      }
+        field: "deleted_at", // This is the actual column name in the database
+      },
     },
     {
       sequelize,
@@ -50,11 +50,11 @@ export default (sequelize, DataTypes) => {
       tableName: TABLES.ROLE_TABLE,
       paranoid: true,
       // If you want to give a custom name to the deletedAt column
-      deletedAt: 'customDeletedAt',
+      deletedAt: "customDeletedAt",
       // don't add the timestamp attributes (updatedAt, createdAt)
       //timestamps: false,
       createdAt: false,
-      updatedAt: false
+      updatedAt: false,
     },
   );
   return role;

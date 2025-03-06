@@ -1,6 +1,6 @@
 import model from "../../../models/index.js";
 import { userRoleService } from "../../../services/index.js";
-import { Sequelize, Op } from "sequelize";
+import { Sequelize, Op, col } from "sequelize";
 import { generalHelper } from "../../../helpers/index.js";
 
 /**
@@ -28,41 +28,51 @@ export const permissionList = async (req, res, next) => {
           },
         ];
       }
-      let getPermission = await model.rolePermission.findAll({
-        attributes: [
-          "id",
-          ["user_role_id", "role_id"],
-          "permission_id",
-          "permission.group_name",
-          "permission.sub_group_name",
-          "permission.action",
-        ],
-        raw: true,
-        include: [
-          {
-            model: model.permission,
-            attributes: [],
-            where: conditions,
-            required: true,
-          },
-        ],
-        //logging: console.log,
-        where: { user_role_id: roleId, status: "active" },
-        order: [["id"]],
-      });
+      let getPermission = [];
+      // let getPermission = await model.rolePermission.findAll({
+      //   attributes: [
+      //     "id",
+      //     ["user_role_id", "role_id"],
+      //     "permission_id",
+      //     "permission.group_name",
+      //     "permission.sub_group_name",
+      //     "permission.action",
+      //   ],
+      //   raw: true,
+      //   include: [
+      //     {
+      //       model: model.permission,
+      //       attributes: [],
+      //       where: conditions,
+      //       required: true,
+      //     },
+      //   ],
+      //   //logging: console.log,
+      //   where: { user_role_id: roleId, status: "active" },
+      //   order: [["id"]],
+      // });
       if (getPermission && getPermission.length == 0) {
         getPermission = await model.permission.findAll({
           attributes: [
-            [Sequelize.literal("''"), "id"],
+            //[Sequelize.literal("''"), "id"],
+            [col("rolePermissions.id"), "id"],
             [Sequelize.literal(roleId), "role_id"],
-            ["id", "permission_id"],
+            [col("permission.id"), "permission_id"],
             "group_name",
             "sub_group_name",
             "action",
           ],
           raw: true,
+          include: [
+            {
+              model: model.rolePermission,
+              attributes: [],
+              where: { user_role_id: roleId, status: "active" },
+              required: false,
+            },
+          ],
           where: conditions,
-          order: [["id"]],
+          //order: [["permission.id"]],
           //logging: console.log,
         });
       }

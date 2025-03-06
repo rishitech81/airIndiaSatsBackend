@@ -20,14 +20,14 @@ export const roleList = async (req, res, next) => {
     const limit = reqBody.limit ? reqBody.limit : PAGINATION_LIMIT;
 
     const sortOrder = reqBody.sort_order ? reqBody.sort_order : "desc";
-    const sortBy = reqBody.sort_by ? reqBody.sort_by : "created_at";
+    const sortBy = reqBody.sort_by ? reqBody.sort_by : "id";
 
     const searchParams = {
       page: page,
       limit: limit,
     };
 
-    let condition = {};
+    let condition = { defaults: 0 };
 
     const attributes = ["id", "role_display_name", "status", "created_at"];
 
@@ -40,7 +40,6 @@ export const roleList = async (req, res, next) => {
       },
     ];
     if (searchName) {
-      const arrName = searchName.split(" ");
       let orArr = [
         { role_name: { [Op.like]: `%${searchName}%` } },
         { role_display_name: { [Op.like]: `%${searchName}%` } },
@@ -55,13 +54,14 @@ export const roleList = async (req, res, next) => {
       condition,
       attributes,
     );
+    console.log(resultData);
     if (resultData.rows && resultData.rows.length > 0) {
       resultData.rows = resultData.rows.map((record) => {
         record.dataValues.user_count =
-          !record.dataValues && !record.dataValues.userRole && !record.dataValues.userRole.length
+          !record.dataValues && !record.dataValues.userRoles && !record.dataValues.userRoles.length
             ? 0
-            : record.dataValues.userRole.length;
-        delete record.dataValues.userRole;
+            : record.dataValues.userRoles.length;
+        delete record.dataValues.userRoles;
         return record;
       });
     }

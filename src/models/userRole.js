@@ -15,6 +15,7 @@ export default (sequelize, DataTypes) => {
         sourceKey: "user_id",
         constraints: true,
       });
+
       this.hasOne(role, {
         foreignKey: "id",
         sourceKey: "role_id",
@@ -33,19 +34,19 @@ export default (sequelize, DataTypes) => {
       role_id: DataTypes.INTEGER,
       status: DataTypes.STRING,
       created_by: {
-        type: DataTypes.BIGINT
+        type: DataTypes.BIGINT,
       },
       created_at: DataTypes.DATE,
       updated_by: {
-        type: DataTypes.BIGINT
+        type: DataTypes.BIGINT,
       },
       updated_at: DataTypes.DATE,
       // Custom deletedAt column
       customDeletedAt: {
         type: DataTypes.DATE,
         allowNull: true,
-        field: 'deleted_at', // This is the actual column name in the database
-      }
+        field: "deleted_at", // This is the actual column name in the database
+      },
     },
     {
       sequelize,
@@ -54,7 +55,7 @@ export default (sequelize, DataTypes) => {
       // don't add the timestamp attributes (updatedAt, createdAt)
       paranoid: true,
       // If you want to give a custom name to the deletedAt column
-      deletedAt: 'customDeletedAt',
+      deletedAt: "customDeletedAt",
       //timestamps: false,
       createdAt: false,
       updatedAt: false,

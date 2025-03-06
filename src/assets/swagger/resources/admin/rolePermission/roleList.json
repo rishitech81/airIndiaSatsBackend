@@ -48,8 +48,8 @@
     "description": "sort_by which sort_by list you want",
     "schema": {
       "type": "string",
-      "enum": ["created_at"],
-      "default": "created_at"
+      "enum": ["id", "created_at"],
+      "default": ""
     }
   }
 }
