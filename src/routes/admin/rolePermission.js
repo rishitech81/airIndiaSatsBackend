@@ -19,7 +19,7 @@ rolePermissionRouter.get(
 );
 
 rolePermissionRouter.get(
-  "role/details/:id",
+  "/role/details/:id",
   validateApiKey,
   validateAccessToken,
   userAdminAccessControl(["setting.role_permission.view"]),
@@ -28,7 +28,7 @@ rolePermissionRouter.get(
 );
 
 rolePermissionRouter.post(
-  "role/delete",
+  "/role/delete",
   validateApiKey,
   validateAccessToken,
   userAdminAccessControl(["setting.role_permission.delete"]),
@@ -37,7 +37,7 @@ rolePermissionRouter.post(
 );
 
 rolePermissionRouter.post(
-  "role/add",
+  "/role/add",
   validateApiKey,
   validateAccessToken,
   userAdminAccessControl(["setting.role_permission.add"]),
@@ -46,7 +46,7 @@ rolePermissionRouter.post(
 );
 
 rolePermissionRouter.post(
-  "role/edit",
+  "/role/edit",
   validateApiKey,
   validateAccessToken,
   userAdminAccessControl(["setting.role_permission.edit"]),
@@ -73,7 +73,7 @@ rolePermissionRouter.get(
 );
 
 rolePermissionRouter.post(
-  "role/permission-edit",
+  "/role/permission-edit",
   validateApiKey,
   validateAccessToken,
   userAdminAccessControl(["setting.role_permission.edit"]),

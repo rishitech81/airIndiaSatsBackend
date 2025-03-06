@@ -1,0 +1,13 @@
+{
+  "role_id": {
+    "name": "role",
+    "in": "query",
+    "required": true,
+    "description": "role which role permission list you want",
+    "schema": {
+      "type": "integer",
+      "example": 1,
+      "default": ""
+    }
+  }
+}
