@@ -25,10 +25,23 @@ export const userAdminAccessControl = (permission = []) => {
         const checkRole = await userRoleService.checkUserRoleByIds(userId, userRoleId);
         if (!checkRole) throw StatusError.unauthorized("");
         if (userType != "superadmin") {
-          const checkPermission = await userPermissionService.checkPermission(
-            userRoleId,
-            permission,
-          );
+          let checkPermission = false;
+          if (
+            permission.includes("page_content.edit") ||
+            permission.includes("page_content.add") ||
+            permission.includes("page_content.view") ||
+            permission.includes("page_content.list") ||
+            permission.includes("page_content.delete")
+          ) {
+            checkPermission = await userPermissionService.checkPermissionForPageContent(
+              req,
+              userRoleId,
+              permission,
+            );
+          } else {
+            checkPermission = await userPermissionService.checkPermission(userRoleId, permission);
+          }
+
           if (!checkPermission) throw StatusError.unauthorized("");
         }
         next();

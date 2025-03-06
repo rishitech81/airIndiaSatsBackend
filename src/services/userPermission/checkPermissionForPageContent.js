@@ -1,0 +1,39 @@
+import model from "../../models/index.js";
+import { Op } from "sequelize";
+
+/*
+ * checkPermissionForPageContent
+ * check the user permission by user role id & permission for page content section
+ * return boolean
+ */
+export const checkPermissionForPageContent = async (req, roleId, permission) => {
+  let returnStr = false;
+  let condition = { status: "active" };
+  if (permission.length > 1) {
+    condition[Op.or] = permission.map((eachper) => ({ name: eachper }));
+  } else {
+    condition.name = permission;
+  }
+  const reqPer = permission[0] ? permission[0].replace("page_content.", "") : "";
+  if (reqPer) {
+  }
+  const getPermission = await model.rolePermission.findOne({
+    attributes: ["id"],
+    raw: true,
+    include: [
+      {
+        model: model.permission,
+        attributes: [],
+        where: condition,
+        required: true,
+      },
+      { model: model.role, attributes: [], where: { status: "active" }, required: true },
+    ],
+    where: { user_role_id: roleId, status: "active" },
+  });
+  if (getPermission && getPermission != null && getPermission != "undefined") {
+    returnStr = true;
+  }
+
+  return returnStr;
+};

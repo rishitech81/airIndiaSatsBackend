@@ -17,6 +17,11 @@
           "name": {
             "type": "string"
           },
+          "status": {
+            "type": "string",
+            "enum": ["active", "inactive", "withdrawal"],
+            "default": "active"
+          },
           "password": {
             "type": "string"
           },

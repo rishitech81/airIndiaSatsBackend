@@ -6,6 +6,7 @@ export const editUser = celebrate({
     id: Joi.number().required(),
     role_id: Joi.number().required(),
     name: Joi.string().required(),
+    status: Joi.string().required().allow("active", "inactive", "withdrawal"),
     password: Joi.string()
       .optional()
       .allow("", null)

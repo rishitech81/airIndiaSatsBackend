@@ -18,6 +18,7 @@ export const editUser = async (req, res, next) => {
     const roleId = reqBody.role_id ? reqBody.role_id : "";
     const userId = reqBody.id ? reqBody.id : "";
     const fullName = reqBody.name ? reqBody.name : "";
+    const status = reqBody.status ? reqBody.status : "";
     const password = reqBody.password ? reqBody.password : "";
     const firstName = fullName.substring(0, fullName.indexOf(" "))
       ? fullName.substring(0, fullName.indexOf(" "))
@@ -79,6 +80,7 @@ export const editUser = async (req, res, next) => {
       first_name: firstName,
       last_name: lastName,
       avatar: fpath,
+      status: status,
       updated_at: await customDateTimeHelper.getCurrentDateTime(),
       updated_by: loginUserId,
     };

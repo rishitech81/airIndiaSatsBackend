@@ -27,6 +27,7 @@ export const checkPermission = async (roleId, permission) => {
       { model: model.role, attributes: [], where: { status: "active" }, required: true },
     ],
     where: { user_role_id: roleId, status: "active" },
+    logging: console.log,
   });
   if (getPermission && getPermission != null && getPermission != "undefined") {
     returnStr = true;

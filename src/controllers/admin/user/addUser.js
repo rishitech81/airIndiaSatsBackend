@@ -19,6 +19,7 @@ export const addUser = async (req, res, next) => {
     const roleId = reqBody.role_id ? reqBody.role_id : "";
     const email = reqBody.email ? reqBody.email : "";
     const fullName = reqBody.name ? reqBody.name : "";
+    const status = reqBody.status ? reqBody.status : "";
     const password = reqBody.password ? reqBody.password : "";
     const firstName = fullName.substring(0, fullName.indexOf(" "))
       ? fullName.substring(0, fullName.indexOf(" "))
@@ -68,6 +69,7 @@ export const addUser = async (req, res, next) => {
       first_name: firstName,
       last_name: lastName,
       avatar: fileLocation,
+      status: status,
       password: await bcrypt.hash(password, envs.passwordSalt),
       created_at: await customDateTimeHelper.getCurrentDateTime(),
       created_by: loginUserId,

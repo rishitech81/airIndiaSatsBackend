@@ -276,6 +276,7 @@ const SIDEBAR_MENU = [
       },
       {
         u_key: "team",
+        label: "Teams",
         icon: "contacts",
         image_path: "assets/sidebar_icon/users.svg",
         url: "/teams",
