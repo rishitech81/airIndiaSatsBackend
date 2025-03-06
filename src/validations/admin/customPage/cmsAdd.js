@@ -4,5 +4,6 @@ export const cmsAdd = celebrate({
   body: Joi.object({
     title: Joi.string().required(),
     content: Joi.string().required(),
+    status: Joi.string().required().allow("active", "inactive"),
   }),
 });

@@ -5,5 +5,6 @@ export const cmsEdit = celebrate({
     page_id: Joi.number().required(),
     title: Joi.string().required(),
     content: Joi.string().required(),
+    status: Joi.string().required().allow("active", "inactive"),
   }),
 });

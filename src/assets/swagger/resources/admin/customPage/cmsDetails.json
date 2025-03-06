@@ -1,0 +1,14 @@
+{
+  "page_type": {
+    "name": "page_id",
+    "in": "query",
+    "required": false,
+    "description": "search page id which details you want",
+    "schema": {
+      "type": "integer",
+      "description": "please provide page id",
+      "example": "",
+      "default": ""
+    }
+  }
+}

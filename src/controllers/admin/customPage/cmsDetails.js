@@ -9,8 +9,8 @@ import { StatusError } from "../../../config/index.js";
 export const cmsDetails = async (req, res, next) => {
   try {
     const reqBody = req.query;
-    const pageType = reqBody.page_type ? reqBody.page_type : ""; // allowed values privacy-policy/terms-of-service/about-us
-    //const pageId = reqBody.page_id ? reqBody.page_id : "";
+    //const pageType = reqBody.page_type ? reqBody.page_type : ""; // allowed values privacy-policy/terms-of-service/about-us
+    const pageId = reqBody.page_id ? reqBody.page_id : "";
     const language = "en";
 
     // check for page id existance in custom pages table
@@ -25,8 +25,8 @@ export const cmsDetails = async (req, res, next) => {
         ["created_at", "date"],
       ],
       where: {
-        //id: pageId,
-        slug: pageType,
+        id: pageId,
+        //slug: pageType,
         type: "custom",
         site_language: language,
       },

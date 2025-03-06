@@ -15,6 +15,7 @@ export const cmsAdd = async (req, res, next) => {
     //const publishedDate = reqBody.date ? reqBody.date : "";
     const pageContent = reqBody.content ? reqBody.content : "";
     const language = "en";
+    const pageStatus = reqBody.status ? reqBody.status : "";
 
     // check duplicate page title exists
     const isExists = await model.cmsPage.findOne({
@@ -23,7 +24,6 @@ export const cmsAdd = async (req, res, next) => {
         title: pageTitle,
         type: "custom",
         site_language: language,
-        status: "active",
       },
     });
     if (isExists) throw StatusError.badRequest(res.__("This page title is already exist"));
@@ -57,6 +57,7 @@ export const cmsAdd = async (req, res, next) => {
       user_id: userId,
       created_at: await customDateTimeHelper.getCurrentDateTime(),
       created_by: userId,
+      status: pageStatus,
     };
     await model.cmsPage.create(dataObj);
     res.ok({
