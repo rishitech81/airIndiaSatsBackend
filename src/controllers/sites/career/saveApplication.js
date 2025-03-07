@@ -55,7 +55,7 @@ export const saveApplication = async (req, res, next) => {
       applicant_mobile: reqBody.applicant_mobile,
       applicant_address: reqBody.applicant_address,
       applicant_details: reqBody.applicant_details ?? null,
-      applicant_experience: reqBody.applicant_experience,
+      applicant_experience: reqBody.applicant_experience ? reqBody.applicant_experience : null,
       is_available_face_to_face: reqBody.is_available_face_to_face,
       is_ready_to_relocate: reqBody.is_ready_to_relocate,
       highest_qualifiction: reqBody.highest_qualifiction,

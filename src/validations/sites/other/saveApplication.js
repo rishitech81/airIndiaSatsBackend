@@ -8,7 +8,7 @@ export const saveApplication = celebrate({
     applicant_mobile: Joi.string().required(),
     applicant_address: Joi.string().required(),
     applicant_details: Joi.string().optional().allow("", null),
-    applicant_experience: Joi.string().required(),
+    applicant_experience: Joi.string().optional().allow("", null),
     is_available_face_to_face: Joi.string().required().allow("y", "n"),
     is_ready_to_relocate: Joi.string().required().allow("y", "n"),
     highest_qualifiction: Joi.string().required(),
