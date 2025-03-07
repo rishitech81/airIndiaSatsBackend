@@ -53,6 +53,7 @@ export const cmsAdd = async (req, res, next) => {
       title: pageTitle,
       body: pageContent,
       slug: slugName,
+      type: "custom",
       site_language: language,
       user_id: userId,
       created_at: await customDateTimeHelper.getCurrentDateTime(),

@@ -24,7 +24,7 @@ export const cmsEdit = async (req, res, next) => {
       attributes: ["id", "title", "slug", "type"],
       where: {
         id: pageId,
-        type: "default",
+        type: "custom",
         site_language: language,
       },
     });
