@@ -21,6 +21,7 @@ import { jobStatusList } from "./jobStatusList.js";
 import { isJson } from "./isJson.js";
 import { announcementTypeList } from "./announcementTypeList.js";
 import { permissionDisplayNameList } from "./permissionDisplayNameList.js";
+import { qualificationList } from "./qualificationList.js";
 
 export {
   uuidv4,
@@ -46,4 +47,5 @@ export {
   isJson,
   announcementTypeList,
   permissionDisplayNameList,
+  qualificationList,
 };

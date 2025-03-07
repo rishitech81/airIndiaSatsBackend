@@ -39,11 +39,11 @@ export const cmsList = async (req, res, next) => {
       page: page,
       limit: limit,
       total_records: getCmsPageList.count,
-      page_type: pageType,
       total_pages: getCmsPageList.count > 0 ? Math.ceil(getCmsPageList.count / limit) : 0,
       result: getCmsPageList.rows,
     });
   } catch (error) {
+    console.log(error);
     next(error);
   }
 };

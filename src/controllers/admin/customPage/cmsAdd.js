@@ -36,7 +36,7 @@ export const cmsAdd = async (req, res, next) => {
       const generatedSlug = await generalHelper.generateSlugName(rslug, regenarate);
       // check for slug name existance in tag category table
       const isExists = await model.cmsPage.findOne({
-        where: { slug_name: generatedSlug },
+        where: { slug: generatedSlug },
         attributes: ["id", "slug"],
       });
       if (!isExists) {
@@ -64,6 +64,7 @@ export const cmsAdd = async (req, res, next) => {
       message: res.__("Page details added successfully."),
     });
   } catch (error) {
+    console.log(error);
     next(error);
   }
 };

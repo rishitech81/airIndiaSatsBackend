@@ -39,7 +39,7 @@ export const cmsEdit = async (req, res, next) => {
         const generatedSlug = await generalHelper.generateSlugName(rslug, regenarate);
         // check for slug name existance in award table
         const isExists = await model.cmsPage.findOne({
-          where: { slug_name: generatedSlug },
+          where: { slug: generatedSlug },
           attributes: ["id", "slug"],
         });
         if (!isExists) {

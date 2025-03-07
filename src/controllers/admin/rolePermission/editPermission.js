@@ -2,6 +2,7 @@ import model from "../../../models/index.js";
 import { Op } from "sequelize";
 import { StatusError } from "../../../config/index.js";
 import { userRoleService } from "../../../services/index.js";
+import { customDateTimeHelper } from "../../../helpers/index.js";
 
 /**
  * editPermission
@@ -12,6 +13,10 @@ export const editPermission = async (req, res, next) => {
   try {
     const reqBody = req.body;
     const roleId = reqBody.role_id;
+    const loginUserId = req.userDetails.userId;
+    if (!loginUserId) {
+      throw StatusError.badRequest(res.__("Invalid user id"));
+    }
     const permissions = reqBody.permissions ? reqBody.permissions : [];
     const getRole = await userRoleService.getRoleNameByRoleId(roleId);
     if (!getRole) throw StatusError.badRequest(res.__("Please provide a valid role"));
@@ -42,23 +47,25 @@ export const editPermission = async (req, res, next) => {
                 where: { id: finRolePer.id },
               });
               if (resInfo > 0) {
-                permissionIdsArray = permissionIdsArray.filter((id) => id !== finRolePer.id);
+                getRolePermissionIds = getRolePermissionIds.filter((id) => id !== finRolePer.id);
               }
             } else {
               reqDetails.created_at = await customDateTimeHelper.getCurrentDateTime();
               reqDetails.created_by = loginUserId;
               await model.rolePermission.create(reqDetails);
             }
-            if (permissionIdsArray && permissionIdsArray.length > 0) {
+            if (getRolePermissionIds && getRolePermissionIds.length > 0) {
               await model.rolePermission.destroy({
-                where: { id: { [Op.in]: permissionIdsArray } },
+                where: { id: { [Op.in]: getRolePermissionIds } },
               });
             }
           }
         }
       }
     }
-    res.ok(resultData ? resultData : {});
+    res.ok({
+      message: res.__("success"),
+    });
   } catch (error) {
     console.log(error);
     next(error);

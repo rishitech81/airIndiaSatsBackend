@@ -64,13 +64,12 @@ export const saveApplication = async (req, res, next) => {
         reqBody.date_of_completion,
         "YYYY-MM-DD",
       ),
-      company_name: reqBody.company_name,
-      position_holding: reqBody.position_holding,
-      last_working_day: await customDateTimeHelper.changeDateFormat(
-        reqBody.last_working_day,
-        "YYYY-MM-DD",
-      ),
-      reason_of_leaving: reqBody.reason_of_leaving,
+      company_name: reqBody.company_name ? reqBody.company_name : null,
+      position_holding: reqBody.position_holding ? reqBody.position_holding : null,
+      last_working_day: reqBody.last_working_day
+        ? await customDateTimeHelper.changeDateFormat(reqBody.last_working_day, "YYYY-MM-DD")
+        : null,
+      reason_of_leaving: reqBody.reason_of_leaving ? reqBody.reason_of_leaving : null,
       applicant_status: "applied",
       file_name: fileName,
       file_path: fileLocation,

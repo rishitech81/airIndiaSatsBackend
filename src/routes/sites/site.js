@@ -20,6 +20,12 @@ siteRouter.post(
 
 siteRouter.get("/country/list", validateApiKey, siteController.cmsController.countryList);
 
+siteRouter.get(
+  "/qualification/list",
+  validateApiKey,
+  siteController.homeController.qualificationList,
+);
+
 siteRouter.get("/site-info", validateApiKey, siteController.homeController.siteInfo);
 
 siteRouter.get(

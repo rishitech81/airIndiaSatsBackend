@@ -3,6 +3,7 @@ function customFileUpload(multerUploadFunction) {
   return (req, res, next) =>
     multerUploadFunction(req, res, (err) => {
       // handle Multer error
+      //console.log(err);
       if (err && err.name && err.name === "MulterError") {
         throw StatusError.badRequest("MulterError");
       }

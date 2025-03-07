@@ -57,8 +57,10 @@ export const userMenu = async (req, res, next) => {
                           if (eachMenu.u_key == "setting") {
                             subMenu = {
                               //u_key: eachSubMenu.u_key,
-                              path: eachSubMenu.path,
                               label: eachSubMenu.label,
+                              description: eachSubMenu.description,
+                              router_path: eachSubMenu.router_path,
+                              icon: eachSubMenu.icon,
                             };
                           }
                           subCategory.push(subMenu);
