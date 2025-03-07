@@ -1,4 +1,4 @@
-export const announcementTypeList = async (key = null) => {
+export const qualificationList = async (key = null) => {
   const listArr = {
     "Under Secondary": "Under Secondary",
     Secondary: "Secondary",
