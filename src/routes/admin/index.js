@@ -22,6 +22,7 @@ import { contactPurposeRouter } from "./contactPurpose.js";
 import { careerRouter } from "./career.js";
 import { pageContentRouter } from "./pageContent.js";
 import { rolePermissionRouter } from "./rolePermission.js";
+import { credentialRouter } from "./credential.js";
 
 const v1AdminRouter = Router();
 // All routes go here
@@ -45,5 +46,6 @@ v1AdminRouter.use("/media", galleryRouter);
 v1AdminRouter.use("/team", teamRouter);
 v1AdminRouter.use("/contact-purpose", contactPurposeRouter);
 v1AdminRouter.use("/career", careerRouter);
+v1AdminRouter.use("/credential", credentialRouter);
 
 export { v1AdminRouter };

@@ -96,4 +96,12 @@ siteRouter.get(
   adminController.careerController.jobApplicantStatusList,
 );
 
+siteRouter.get(
+  "/credential-category",
+  validateApiKey,
+  validateAccessToken,
+  userAdminAccessControl(["credential.list"]),
+  adminController.credentialController.credentialCategoryList,
+);
+
 export { siteRouter };

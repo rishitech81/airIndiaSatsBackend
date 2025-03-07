@@ -24,6 +24,8 @@ import * as pageContentValidation from "../admin/pageContent/index.js";
 import * as rolePermissionValidation from "../admin/rolePermission/index.js";
 import * as roleValidation from "../admin/role/index.js";
 import * as customPageValidation from "../admin/customPage/index.js";
+import * as credentialCategoryValidation from "../admin/credentialCategory/index.js";
+import * as credentialValidation from "../admin/credential/index.js";
 
 export {
   userValidation,
@@ -52,4 +54,6 @@ export {
   rolePermissionValidation,
   roleValidation,
   customPageValidation,
+  credentialCategoryValidation,
+  credentialValidation,
 };
