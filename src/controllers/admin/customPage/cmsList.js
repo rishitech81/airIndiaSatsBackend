@@ -40,7 +40,7 @@ export const cmsList = async (req, res, next) => {
       limit: limit,
       total_records: getCmsPageList.count,
       total_pages: getCmsPageList.count > 0 ? Math.ceil(getCmsPageList.count / limit) : 0,
-      result: getCmsPageList.rows,
+      results: getCmsPageList.rows,
     });
   } catch (error) {
     console.log(error);

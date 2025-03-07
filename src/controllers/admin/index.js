@@ -25,6 +25,7 @@ import * as pageContentController from "./pageContent/index.js";
 import * as roleController from "./role/index.js";
 import * as rolePermissionController from "./rolePermission/index.js";
 import * as customPageController from "./customPage/index.js";
+import * as credentialCategoryController from "./credentialCategory/index.js";
 
 export {
   authController,
@@ -54,4 +55,5 @@ export {
   roleController,
   rolePermissionController,
   customPageController,
+  credentialCategoryController,
 };

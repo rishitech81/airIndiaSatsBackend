@@ -1,5 +1,5 @@
 import model from "../../../models/index.js";
-import { customDateTimeHelper} from "../../../helpers/index.js";
+import { customDateTimeHelper } from "../../../helpers/index.js";
 import { StatusError } from "../../../config/index.js";
 
 /**
@@ -12,11 +12,17 @@ export const editFaq = async (req, res, next) => {
     const reqBody = req.body;
     const loginUserId = req.userDetails.userId;
     const faqId = reqBody.id ? reqBody.id : "";
-    
+
     if (!loginUserId) throw StatusError.badRequest(res.__("Invalid user id"));
- 
+
     if (!faqId) throw StatusError.badRequest(res.__("Invalid id"));
-    
+
+    // checking for faqCategory existance
+    const faqCategory = await model.faqCategory.findOne({
+      where: { id: reqBody.category_id, status: "active" },
+    });
+    if (!faqCategory) throw StatusError.badRequest(res.__("Faq category is not valid"));
+
     // check for faq id existance in table
     const isExists = await model.faq.findOne({
       attributes: ["id", "created_by"],
@@ -30,8 +36,8 @@ export const editFaq = async (req, res, next) => {
     // edit details
     let reqDetails = {
       faq_category_id: reqBody.category_id,
-      question: reqBody.question??null,
-      answer: reqBody.answer??null,
+      question: reqBody.question ?? null,
+      answer: reqBody.answer ?? null,
       status: reqBody.status,
       updated_at: await customDateTimeHelper.getCurrentDateTime(),
       updated_by: loginUserId,

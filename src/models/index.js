@@ -50,6 +50,8 @@ const allModel = {
   sitePage: await import("./sitePage.js"),
   partner: await import("./partner.js"),
   team: await import("./team.js"),
+  credentialCategory: await import("./credentialCategory.js"),
+  credential: await import("./credential.js"),
 };
 const db = {};
 if (allModel && Object.keys(allModel) && Object.keys(allModel).length > 0) {

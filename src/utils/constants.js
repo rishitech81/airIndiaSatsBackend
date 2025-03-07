@@ -31,6 +31,8 @@ const TABLES = {
   SITE_PAGE_TABLE: "site_pages",
   PARTNER_TABLE: "partners",
   TEAM_TABLE: "teams",
+  CREDENTIAL_CATEGORY_TABLE: "credential_categories",
+  CREDENTIAL_TABLE: "credentials",
 };
 
 const consoleColors = {
@@ -112,6 +114,8 @@ const UPLOADS_PATH = {
   SITE_VIDEO: "public/uploads/site/video",
   TENDER: "public/uploads/tender",
   TENDER_ATTACHMENT: "public/uploads/tender/attachment",
+  CREDENTIALS: "public/uploads/credentials",
+  CREDENTIALS_ATTACHMENT: "public/uploads/credentials/attachment",
 };
 
 const SIDEBAR_MENU = [
@@ -220,7 +224,7 @@ const SIDEBAR_MENU = [
       },
       {
         u_key: "gallery",
-        label: "Media Management",
+        label: "Gallery Management",
         icon: "format_list_bulleted",
         image_path: "assets/sidebar_icon/media_management.svg",
         url: "/media",
@@ -281,6 +285,13 @@ const SIDEBAR_MENU = [
         image_path: "assets/sidebar_icon/users.svg",
         url: "/teams",
       },
+      // {
+      //   u_key: "credentials",
+      //   label: "Credentials",
+      //   icon: "format_list_bulleted",
+      //   image_path: "assets/sidebar_icon/award-updated-icon.svg",
+      //   url: "/credentials",
+      // },
     ],
   },
   {
