@@ -16,7 +16,8 @@
         "gallery",
         "success_story",
         "news_event",
-        "clientele"
+        "clientele",
+        "credentials"
       ],
       "example": "",
       "default": ""

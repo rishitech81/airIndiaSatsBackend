@@ -13,16 +13,24 @@ export const editPermission = async (req, res, next) => {
   try {
     const reqBody = req.body;
     const roleId = reqBody.role_id;
+    const roleUserId = reqBody.user_id;
     const loginUserId = req.userDetails.userId;
     if (!loginUserId) {
       throw StatusError.badRequest(res.__("Invalid user id"));
     }
+
     const permissions = reqBody.permissions ? reqBody.permissions : [];
     const getRole = await userRoleService.getRoleNameByRoleId(roleId);
     if (!getRole) throw StatusError.badRequest(res.__("Please provide a valid role"));
+    const getUserRole = await model.userRole.findOne({
+      attributes: ["id"],
+      where: { role_id: roleId, user_id: roleUserId, status: "active" },
+    });
+    if (!getUserRole) throw StatusError.badRequest(res.__("Please provide a valid role & user"));
+    const userRoleId = getUserRole && getUserRole.id ? getUserRole.id : "";
     let getRolePermissionIds = await model.rolePermission.findAll({
       attributes: ["id"],
-      where: { user_role_id: roleId },
+      where: { user_role_id: userRoleId },
     });
     if (getRolePermissionIds && getRolePermissionIds.length > 0) {
       getRolePermissionIds = getRolePermissionIds.map((rolePermission) => rolePermission.id);
@@ -35,10 +43,13 @@ export const editPermission = async (req, res, next) => {
             where: { id: eachPermission.permission_id, status: "active" },
           });
           if (checkper) {
-            let reqDetails = { user_role_id: roleId, permission_id: eachPermission.permission_id };
+            let reqDetails = {
+              user_role_id: userRoleId,
+              permission_id: eachPermission.permission_id,
+            };
             const finRolePer = await model.rolePermission.findOne({
               attributes: ["permission_id", "user_role_id", "id"],
-              where: { user_role_id: roleId, permission_id: eachPermission.permission_id },
+              where: { user_role_id: userRoleId, permission_id: eachPermission.permission_id },
             });
             if (finRolePer) {
               reqDetails.updated_at = await customDateTimeHelper.getCurrentDateTime();

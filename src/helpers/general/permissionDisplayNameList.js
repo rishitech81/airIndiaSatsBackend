@@ -25,6 +25,7 @@ export const permissionDisplayNameList = (key = null) => {
     site_setting: "Site Settings",
     contact_purpose: "Contact Purpose",
     static_page: "Static Page",
+    credential: "Credentials",
   };
 
   if (key) {

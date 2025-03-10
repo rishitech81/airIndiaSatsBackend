@@ -12,7 +12,19 @@
           },
           "page_name": {
             "type": "string",
-            "enum": ["service", "success_story"],
+            "enum": [
+              "contact_us",
+              "tender",
+              "faq",
+              "career",
+              "awards",
+              "service",
+              "gallery",
+              "success_story",
+              "news_event",
+              "clientele",
+              "credentials"
+            ],
             "example": ""
           },
           "display_text": {
@@ -37,7 +49,19 @@
           },
           "page_name": {
             "type": "string",
-            "enum": ["service", "success_story"],
+            "enum": [
+              "contact_us",
+              "tender",
+              "faq",
+              "career",
+              "awards",
+              "service",
+              "gallery",
+              "success_story",
+              "news_event",
+              "clientele",
+              "credentials"
+            ],
             "example": ""
           },
           "display_text": {

@@ -14885,6 +14885,9 @@
         "parameters": [
           {
             "$ref": "./resources/admin/rolePermission/permissionList.json#role_id"
+          },
+          {
+            "$ref": "./resources/admin/rolePermission/permissionList.json#user_id"
           }
         ],
         "requestBody": {

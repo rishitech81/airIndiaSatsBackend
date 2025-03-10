@@ -11,9 +11,23 @@ import { generalHelper } from "../../../helpers/index.js";
 export const permissionList = async (req, res, next) => {
   try {
     const reqBody = req.query;
-    const actionList = { add: "Add", edit: "Edit", view: "View", list: "List", delete: "Delete" };
-    const userRoleId = req.userDetails.user_role_id ? req.userDetails.user_role_id : "";
-    const roleId = reqBody.role ? reqBody.role : userRoleId;
+    const actionList = {
+      add: "Add",
+      edit: "Edit",
+      view: "View",
+      list: "List",
+      delete: "Delete",
+      status_change: "Update Status",
+    };
+    //const userRoleId = req.userDetails.user_role_id ? req.userDetails.user_role_id : "";
+    const roleUserId = reqBody.user_id ? reqBody.user_id : "";
+    const roleId = reqBody.role ? reqBody.role : "";
+    const getUserRole = await model.userRole.findOne({
+      attributes: ["id"],
+      where: { role_id: roleId, user_id: roleUserId, status: "active" },
+    });
+    if (!getUserRole) throw StatusError.badRequest(res.__("Please provide a valid role & user"));
+    const userRoleId = getUserRole && getUserRole.id ? getUserRole.id : "";
     let resultData = [];
     const getRole = await userRoleService.getRoleNameByRoleId(roleId);
     if (getRole) {
@@ -57,6 +71,7 @@ export const permissionList = async (req, res, next) => {
             //[Sequelize.literal("''"), "id"],
             [col("rolePermissions.id"), "id"],
             [Sequelize.literal(roleId), "role_id"],
+            [Sequelize.literal(userRoleId), "user_id"],
             [col("permission.id"), "permission_id"],
             "group_name",
             "sub_group_name",
@@ -67,7 +82,7 @@ export const permissionList = async (req, res, next) => {
             {
               model: model.rolePermission,
               attributes: [],
-              where: { user_role_id: roleId, status: "active" },
+              where: { user_role_id: userRoleId, status: "active" },
               required: false,
             },
           ],
@@ -96,6 +111,7 @@ export const permissionList = async (req, res, next) => {
           acc[item.group_name][groupKey].push({
             id: item.id ?? "",
             role_id: item.role_id,
+            user_id: item.user_id,
             permission_id: item.permission_id,
             action: actionList[item.action],
           });

@@ -3,10 +3,14 @@
   "content": {
     "application/json": {
       "schema": {
-        "required": ["role_id", "permissions"],
+        "required": ["role_id", "user_id", "permissions"],
         "type": "object",
         "properties": {
           "role_id": {
+            "type": "integer",
+            "example": 1
+          },
+          "user_id": {
             "type": "integer",
             "example": 1
           },

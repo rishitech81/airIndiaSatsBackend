@@ -8,7 +8,7 @@ export default (sequelize, DataTypes) => {
      * This method is not a part of Sequelize lifecycle.
      * The `models/index` file will call this method automatically.
      */
-    static associate({ user, role }) {
+    static associate({ user, role, rolePermission }) {
       // define association here
       this.hasOne(user, {
         foreignKey: "id",
@@ -19,6 +19,11 @@ export default (sequelize, DataTypes) => {
       this.hasOne(role, {
         foreignKey: "id",
         sourceKey: "role_id",
+        constraints: true,
+      });
+
+      this.hasMany(rolePermission, {
+        foreignKey: "user_role_id",
         constraints: true,
       });
     }

@@ -15,6 +15,7 @@ export const getPageContent = celebrate({
         "success_story",
         "news_event",
         "clientele",
+        "credentials",
       ),
   }),
 });
