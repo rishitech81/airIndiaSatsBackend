@@ -12,6 +12,7 @@ import * as clientController from "./client/index.js";
 import * as galleryController from "./gallery/index.js";
 import * as tenderController from "./tender/index.js";
 import * as careerController from "./career/index.js";
+import * as credentailController from "./credential/index.js";
 
 export {
   authController,
@@ -28,4 +29,5 @@ export {
   galleryController,
   tenderController,
   careerController,
+  credentailController,
 };

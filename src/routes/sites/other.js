@@ -64,4 +64,15 @@ otherRouter.post(
   siteValidation.otherValidation.saveApplication,
   siteController.careerController.saveApplication,
 );
+
+otherRouter.get(
+  "/credential/info",
+  validateApiKey,
+  siteController.credentailController.credentialInfo,
+);
+otherRouter.get(
+  "/credential/list",
+  validateApiKey,
+  siteController.credentailController.credentailList,
+);
 export { otherRouter };
