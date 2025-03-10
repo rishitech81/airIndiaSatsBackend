@@ -23,6 +23,7 @@ certificateRouter.get(
   validateApiKey,
   validateAccessToken,
   userAdminAccessControl(["credential.list"]),
+  adminValidation.certificateValidation.certificateList,
   adminController.certificateController.certificateList,
 );
 
