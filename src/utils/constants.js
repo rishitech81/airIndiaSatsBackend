@@ -214,6 +214,12 @@ const SIDEBAR_MENU = [
             url: "/pages/contact_us",
             exact: true,
           },
+          {
+            u_key: "credentials",
+            label: "Credentials",
+            url: "/pages/credentials",
+            exact: true,
+          },
         ],
       },
       {
@@ -285,13 +291,13 @@ const SIDEBAR_MENU = [
         image_path: "assets/sidebar_icon/users.svg",
         url: "/teams",
       },
-      // {
-      //   u_key: "credentials",
-      //   label: "Credentials",
-      //   icon: "format_list_bulleted",
-      //   image_path: "assets/sidebar_icon/award-updated-icon.svg",
-      //   url: "/credentials",
-      // },
+      {
+        u_key: "credentials",
+        label: "Credentials",
+        icon: "format_list_bulleted",
+        image_path: "assets/sidebar_icon/award-updated-icon.svg",
+        url: "/credentials",
+      },
     ],
   },
   {
