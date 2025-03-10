@@ -1,7 +1,9 @@
 import model from "../../../models/index.js";
 import { customDateTimeHelper } from "../../../helpers/index.js";
 import { StatusError } from "../../../config/index.js";
+import { v4 as uuidv4 } from "uuid";
 import { Op } from "sequelize";
+
 /**
  * addCertificate
  * @param req
@@ -9,41 +11,44 @@ import { Op } from "sequelize";
  */
 export const addCertificate = async (req, res, next) => {
   try {
-    console.log(req.body);
-    
-    const { name, description, icon, order_no } = req.body;
+    const reqBody = req.body;
+    const loginUserId = req.userDetails.userId;
+    if (!loginUserId) throw StatusError.badRequest(res.__("Invalid user id"));
 
-    let certificateDetails = {
-      name: name,
-      description: description,
-      // icon:icon,
-      order_no: order_no,
+    const searchName = reqBody.certificate_name;
+    // checking for Certificate existance
+    const certificate = await model.certificate.findOne({
+      where: { name: { [Op.like]: `%${searchName}%` } },
+    });
+    if (certificate) throw StatusError.badRequest(res.__("Certificate is already taken"));
+
+    const totalRe = await model.certificate.max("list_order");
+
+    let listOrder = (totalRe ?? 0) + 1;
+    // add details
+    const inputDetails = {
+      uuid: uuidv4(),
+      name: searchName,
+      description: null,
+      issue_date: null,
+      file_path: null,
+      list_order: listOrder,
+      status: reqBody.status,
       created_at: await customDateTimeHelper.getCurrentDateTime(),
-      created_by: req.userDetails.userId,
+      created_by: loginUserId,
     };
 
-    // check for certificate  existance in table
-    const isExistsService = await model.certificate.findOne({
-      attributes: ["id"],
-      where: {
-        name: name,
-        status: { [Op.ne]: "deleted" },
-      },
-    });
+    const insRes = await model.certificate.create(inputDetails);
 
-    if (isExistsService) throw StatusError.badRequest(res.__("certificateAlreadyExists"));
-
-    const certificateInformation = await model.certificate.create(certificateDetails);
-
-    if (certificateInformation && certificateInformation.id > 0) {
+    if (insRes && insRes.id > 0) {
       res.ok({
         message: res.__("success"),
-        data: certificateInformation,
       });
     } else {
       throw StatusError.badRequest(res.__("SomeThingWentWrong"));
     }
   } catch (error) {
+    console.log(error);
     next(error);
   }
 };

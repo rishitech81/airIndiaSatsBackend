@@ -17,24 +17,25 @@ export default (sequelize, DataTypes) => {
         primaryKey: true,
         autoIncrement: true,
       },
-      name: DataTypes.STRING,
+      uuid: DataTypes.STRING,
+      name: DataTypes.TEXT,
       description: DataTypes.STRING,
-      icon: DataTypes.STRING,
+      file_path: DataTypes.STRING,
       issue_date: DataTypes.DATE,
-      order_no: {
+      list_order: {
         type: DataTypes.INTEGER,
         defaultValue: 0,
       },
       status: {
-        type: DataTypes.ENUM("active", "inactive", "deleted"),
+        type: DataTypes.ENUM("active", "inactive"),
         defaultValue: "active",
       },
       created_by: {
-        type: DataTypes.BIGINT
+        type: DataTypes.BIGINT,
       },
       created_at: DataTypes.DATE,
       updated_by: {
-        type: DataTypes.BIGINT
+        type: DataTypes.BIGINT,
       },
       updated_at: DataTypes.DATE,
       deleted_at: DataTypes.DATE,

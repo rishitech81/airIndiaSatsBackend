@@ -32,7 +32,7 @@ v1AdminRouter.use("/setting", settingRouter);
 v1AdminRouter.use("/user", userRouter);
 v1AdminRouter.use("/menu", menuRouter);
 v1AdminRouter.use("/service", serviceRouter);
-v1AdminRouter.use("/certificate", certificateRouter);
+//v1AdminRouter.use("/certificate", certificateRouter);
 v1AdminRouter.use("/dashboard", dashboardRouter);
 v1AdminRouter.use("/news", newsRouter);
 v1AdminRouter.use("/faq", faqRouter);
@@ -46,6 +46,6 @@ v1AdminRouter.use("/media", galleryRouter);
 v1AdminRouter.use("/team", teamRouter);
 v1AdminRouter.use("/contact-purpose", contactPurposeRouter);
 v1AdminRouter.use("/career", careerRouter);
-v1AdminRouter.use("/credential", credentialRouter);
+v1AdminRouter.use("/credential", [credentialRouter, certificateRouter]);
 
 export { v1AdminRouter };

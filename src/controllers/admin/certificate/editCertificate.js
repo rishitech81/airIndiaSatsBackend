@@ -10,36 +10,43 @@ import { Op } from "sequelize";
  */
 export const editCertificate = async (req, res, next) => {
   try {
+    const reqBody = req.body;
     const loginUserId = req.userDetails.userId;
-    const { id, name, description, caption, icon, order_no } = req.body;
+    const id = reqBody.id ? reqBody.id : "";
+
+    if (!loginUserId) throw StatusError.badRequest(res.__("Invalid user id"));
 
     if (!id) throw StatusError.badRequest(res.__("Invalid id"));
 
     // check for certificate id existance in table
-    const isExistsCertificate = await model.certificate.findOne({
+    const isExists = await model.certificate.findOne({
       attributes: ["id", "name", "created_by"],
       where: {
         id: id,
-        status: { [Op.ne]: "deleted" },
       },
     });
 
-    if (!isExistsCertificate) throw StatusError.badRequest(res.__("Invalid id"));
+    if (!isExists) throw StatusError.badRequest(res.__("Invalid id"));
 
-    let certificateDetails = {
-      name: name,
-      description: description,
-      // icon:icon,
-      order_no: order_no,
+    const searchName = reqBody.certificate_name;
+    // checking for certificate existance
+    const certificate = await model.certificate.findOne({
+      where: { name: { [Op.like]: `%${searchName}%` }, id: { [Op.ne]: id } },
+    });
+    if (certificate) throw StatusError.badRequest(res.__("Certificate is already taken"));
+
+    // edit details
+    let reqDetails = {
+      name: searchName,
+      status: reqBody.status,
       updated_at: await customDateTimeHelper.getCurrentDateTime(),
       updated_by: loginUserId,
     };
-
-    const [certificateInformation] = await model.certificate.update(certificateDetails, {
+    const [resUp] = await model.certificate.update(reqDetails, {
       where: { id: id },
     });
 
-    if (certificateInformation > 0) {
+    if (resUp > 0) {
       res.ok({
         message: res.__("success"),
       });
@@ -47,6 +54,7 @@ export const editCertificate = async (req, res, next) => {
       throw StatusError.badRequest(res.__("SomeThingWentWrong"));
     }
   } catch (error) {
+    console.log(error);
     next(error);
   }
 };

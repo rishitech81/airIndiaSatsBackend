@@ -1,7 +1,5 @@
 import model from "../../../models/index.js";
-import { Op } from "sequelize";
 import { StatusError } from "../../../config/index.js";
-import { customDateTimeHelper } from "../../../helpers/index.js";
 
 /**
  * deleteCertificate
@@ -11,23 +9,23 @@ import { customDateTimeHelper } from "../../../helpers/index.js";
 export const deleteCertificate = async (req, res, next) => {
   try {
     const reqBody = req.body;
-    const certificateId = reqBody.id ? reqBody.id : "";
-    if (!certificateId) throw StatusError.badRequest(res.__("Invalid id"));
+    const id = reqBody.id ? reqBody.id : "";
 
-    const checkCertificateId = await model.certificate.count({
-      where: { status: { [Op.ne]: "deleted" }, id: certificateId },
-    });
-    if (checkCertificateId == 0) throw StatusError.badRequest(res.__("Invalid id"));
+    const loginUserId = req.userDetails.userId;
+    if (!loginUserId) throw StatusError.badRequest(res.__("Invalid user id"));
 
-    const certificateDetails = {
-      status: "deleted",
-      deleted_at: await customDateTimeHelper.getCurrentDateTime(),
-      deleted_by: req.userDetails.userId,
-    };
-    const [certificateInformation] = await model.certificate.update(certificateDetails, {
-      where: { id: certificateId },
+    if (!id) throw StatusError.badRequest(res.__("Invalid id"));
+
+    const checkId = await model.certificate.count({
+      where: { id: id },
     });
-    if (certificateInformation > 0) {
+    if (checkId == 0) throw StatusError.badRequest(res.__("Invalid id"));
+
+    const desRes = await model.certificate.destroy({
+      where: { id: id },
+    });
+
+    if (desRes > 0) {
       res.ok({
         message: res.__("success"),
       });
@@ -35,6 +33,7 @@ export const deleteCertificate = async (req, res, next) => {
       throw StatusError.badRequest(res.__("SomeThingWentWrong"));
     }
   } catch (error) {
+    console.log(error);
     next(error);
   }
 };

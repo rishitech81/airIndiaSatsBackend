@@ -13,7 +13,7 @@ credentialRouter.get(
   "/list",
   validateApiKey,
   validateAccessToken,
-  userAdminAccessControl(["setting.credential.list"]),
+  userAdminAccessControl(["credential.list"]),
   adminValidation.credentialValidation.credentialList,
   adminController.credentialController.credentialList,
 );
@@ -22,7 +22,7 @@ credentialRouter.get(
   "/details/:id",
   validateApiKey,
   validateAccessToken,
-  userAdminAccessControl(["setting.credential.view"]),
+  userAdminAccessControl(["credential.view"]),
   adminValidation.credentialValidation.credentialDetails,
   adminController.credentialController.credentialDetails,
 );
@@ -31,7 +31,7 @@ credentialRouter.post(
   "/delete",
   validateApiKey,
   validateAccessToken,
-  userAdminAccessControl(["setting.credential.delete"]),
+  userAdminAccessControl(["credential.delete"]),
   adminValidation.credentialValidation.deleteCredential,
   adminController.credentialController.deleteCredential,
 );
@@ -40,7 +40,7 @@ credentialRouter.post(
   "/edit",
   validateApiKey,
   validateAccessToken,
-  userAdminAccessControl(["setting.credential.edit"]),
+  userAdminAccessControl(["credential.edit"]),
   adminValidation.credentialValidation.editCredential,
   adminController.credentialController.editCredential,
 );
@@ -49,7 +49,7 @@ credentialRouter.post(
   "/add",
   validateApiKey,
   validateAccessToken,
-  userAdminAccessControl(["setting.credential.add"]),
+  userAdminAccessControl(["credential.add"]),
   adminValidation.credentialValidation.addCredential,
   adminController.credentialController.addCredential,
 );
@@ -58,7 +58,7 @@ credentialRouter.get(
   "/category/list",
   validateApiKey,
   validateAccessToken,
-  userAdminAccessControl(["setting.credential.list"]),
+  userAdminAccessControl(["credential.list"]),
   adminValidation.credentialCategoryValidation.credentialCategoryList,
   adminController.credentialCategoryController.credentialCategoryList,
 );
@@ -67,7 +67,7 @@ credentialRouter.get(
   "/category/details/:id",
   validateApiKey,
   validateAccessToken,
-  userAdminAccessControl(["setting.credential.view"]),
+  userAdminAccessControl(["credential.view"]),
   adminValidation.credentialCategoryValidation.credentialCategoryDetails,
   adminController.credentialCategoryController.credentialCategoryDetails,
 );
@@ -76,7 +76,7 @@ credentialRouter.post(
   "/category/delete",
   validateApiKey,
   validateAccessToken,
-  userAdminAccessControl(["setting.credential.delete"]),
+  userAdminAccessControl(["credential.delete"]),
   adminValidation.credentialCategoryValidation.deleteCredentialCategory,
   adminController.credentialCategoryController.deleteCredentialCategory,
 );
@@ -85,7 +85,7 @@ credentialRouter.post(
   "/category/edit",
   validateApiKey,
   validateAccessToken,
-  userAdminAccessControl(["setting.credential.edit"]),
+  userAdminAccessControl(["credential.edit"]),
   adminValidation.credentialCategoryValidation.editCredentialCategory,
   adminController.credentialCategoryController.editCredentialCategory,
 );
@@ -94,7 +94,7 @@ credentialRouter.post(
   "/category/add",
   validateApiKey,
   validateAccessToken,
-  userAdminAccessControl(["setting.credential.add"]),
+  userAdminAccessControl(["credential.add"]),
   adminValidation.credentialCategoryValidation.addCredentialCategory,
   adminController.credentialCategoryController.addCredentialCategory,
 );

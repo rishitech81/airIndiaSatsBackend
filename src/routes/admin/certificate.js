@@ -3,55 +3,52 @@ import { adminController } from "../../controllers/index.js";
 import {
   validateAccessToken,
   validateApiKey,
-  //imageUpload,
   userAdminAccessControl,
 } from "../../middleware/index.js";
 import { adminValidation } from "../../validations/index.js";
-import { customFileHelper } from "../../helpers/index.js";
 
 const certificateRouter = Router();
 
 certificateRouter.post(
-  "/add",
+  "/certificate/add",
   validateApiKey,
   validateAccessToken,
-  //customFileHelper.customFileUpload(imageUpload.single("poster_image")),
-  userAdminAccessControl(["certificate_mangement.add"]),
+  userAdminAccessControl(["credential.add"]),
   adminValidation.certificateValidation.addCertificate,
   adminController.certificateController.addCertificate,
 );
 
 certificateRouter.get(
-  "/list",
+  "/certificate/list",
   validateApiKey,
   validateAccessToken,
-  userAdminAccessControl(["certificate_mangement.view"]),
+  userAdminAccessControl(["credential.list"]),
   adminController.certificateController.certificateList,
 );
 
 certificateRouter.get(
-  "/details/:id",
+  "/certificate/details/:id",
   validateApiKey,
   validateAccessToken,
-  userAdminAccessControl(["certificate_mangement.view"]),
+  userAdminAccessControl(["credential.view"]),
   adminValidation.certificateValidation.certificateDetails,
   adminController.certificateController.certificateDetails,
 );
 
 certificateRouter.post(
-  "/delete",
+  "/certificate/delete",
   validateApiKey,
   validateAccessToken,
-  userAdminAccessControl(["certificate_mangement.delete"]),
+  userAdminAccessControl(["credential.delete"]),
   adminValidation.certificateValidation.deleteCertificate,
   adminController.certificateController.deleteCertificate,
 );
 
 certificateRouter.post(
-  "/edit",
+  "/certificate/edit",
   validateApiKey,
   validateAccessToken,
-  userAdminAccessControl(["certificate_mangement.update"]),
+  userAdminAccessControl(["credential.edit"]),
   adminValidation.certificateValidation.editCertificate,
   adminController.certificateController.editCertificate,
 );

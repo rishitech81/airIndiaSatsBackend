@@ -5,7 +5,10 @@ export const certificateList = celebrate({
     page: Joi.number().optional(),
     limit: Joi.number().optional(),
     name: Joi.string().optional().allow("", null),
-    sort_by: Joi.string().optional().allow("", null).valid("order_no", "name", "created_at"),
+    search_date_type: Joi.string().optional().allow("", null, "created_date"),
+    start_date: Joi.date().iso().optional().allow("", null),
+    end_date: Joi.date().iso().optional().allow("", null),
+    sort_by: Joi.string().optional().allow("", null).valid("created_at"),
     sort_order: Joi.string().optional().allow("", null).valid("asc", "desc"),
   }),
 });
