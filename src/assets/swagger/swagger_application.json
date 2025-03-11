@@ -2415,7 +2415,7 @@
             }
           }
         },
-        "security": [{ "ApiKeyAuth": [], "bearerAuth": [] }],
+        "security": [{ "ApiKeyAuth": [] }],
         "x-codegen-request-body-name": "body"
       }
     },
@@ -2484,7 +2484,7 @@
             }
           }
         },
-        "security": [{ "ApiKeyAuth": [], "bearerAuth": [] }],
+        "security": [{ "ApiKeyAuth": [] }],
         "x-codegen-request-body-name": "body"
       }
     },
@@ -2557,7 +2557,7 @@
             }
           }
         },
-        "security": [{ "ApiKeyAuth": [], "bearerAuth": [] }],
+        "security": [{ "ApiKeyAuth": [] }],
         "x-codegen-request-body-name": "body"
       }
     },
@@ -2817,7 +2817,7 @@
             }
           }
         },
-        "security": [{ "ApiKeyAuth": [], "bearerAuth": [] }],
+        "security": [{ "ApiKeyAuth": [] }],
         "x-codegen-request-body-name": "body"
       }
     },
@@ -2886,7 +2886,7 @@
             }
           }
         },
-        "security": [{ "ApiKeyAuth": [], "bearerAuth": [] }],
+        "security": [{ "ApiKeyAuth": [] }],
         "x-codegen-request-body-name": "body"
       }
     },
@@ -2955,7 +2955,7 @@
             }
           }
         },
-        "security": [{ "ApiKeyAuth": [], "bearerAuth": [] }],
+        "security": [{ "ApiKeyAuth": [] }],
         "x-codegen-request-body-name": "body"
       }
     },
@@ -3024,7 +3024,7 @@
             }
           }
         },
-        "security": [{ "ApiKeyAuth": [], "bearerAuth": [] }],
+        "security": [{ "ApiKeyAuth": [] }],
         "x-codegen-request-body-name": "body"
       }
     },
@@ -3093,7 +3093,7 @@
             }
           }
         },
-        "security": [{ "ApiKeyAuth": [], "bearerAuth": [] }],
+        "security": [{ "ApiKeyAuth": [] }],
         "x-codegen-request-body-name": "body"
       }
     },
@@ -3162,7 +3162,7 @@
             }
           }
         },
-        "security": [{ "ApiKeyAuth": [], "bearerAuth": [] }],
+        "security": [{ "ApiKeyAuth": [] }],
         "x-codegen-request-body-name": "body"
       }
     },
@@ -3231,7 +3231,7 @@
             }
           }
         },
-        "security": [{ "ApiKeyAuth": [], "bearerAuth": [] }],
+        "security": [{ "ApiKeyAuth": [] }],
         "x-codegen-request-body-name": "body"
       }
     },
@@ -3304,7 +3304,7 @@
             }
           }
         },
-        "security": [{ "ApiKeyAuth": [], "bearerAuth": [] }],
+        "security": [{ "ApiKeyAuth": [] }],
         "x-codegen-request-body-name": "body"
       }
     },
@@ -7881,7 +7881,7 @@
             }
           }
         },
-        "security": [{ "ApiKeyAuth": [], "bearerAuth": [] }],
+        "security": [{ "ApiKeyAuth": [] }],
         "x-codegen-request-body-name": "body"
       }
     },
@@ -7950,7 +7950,7 @@
             }
           }
         },
-        "security": [{ "ApiKeyAuth": [], "bearerAuth": [] }],
+        "security": [{ "ApiKeyAuth": [] }],
         "x-codegen-request-body-name": "body"
       }
     },
@@ -8019,7 +8019,7 @@
             }
           }
         },
-        "security": [{ "ApiKeyAuth": [], "bearerAuth": [] }],
+        "security": [{ "ApiKeyAuth": [] }],
         "x-codegen-request-body-name": "body"
       }
     },
@@ -8088,7 +8088,7 @@
             }
           }
         },
-        "security": [{ "ApiKeyAuth": [], "bearerAuth": [] }],
+        "security": [{ "ApiKeyAuth": [] }],
         "x-codegen-request-body-name": "body"
       }
     },
@@ -8157,7 +8157,7 @@
             }
           }
         },
-        "security": [{ "ApiKeyAuth": [], "bearerAuth": [] }],
+        "security": [{ "ApiKeyAuth": [] }],
         "x-codegen-request-body-name": "body"
       }
     },
@@ -8226,7 +8226,7 @@
             }
           }
         },
-        "security": [{ "ApiKeyAuth": [], "bearerAuth": [] }],
+        "security": [{ "ApiKeyAuth": [] }],
         "x-codegen-request-body-name": "body"
       }
     },
@@ -8299,7 +8299,7 @@
             }
           }
         },
-        "security": [{ "ApiKeyAuth": [], "bearerAuth": [] }],
+        "security": [{ "ApiKeyAuth": [] }],
         "x-codegen-request-body-name": "body"
       }
     },
@@ -8368,7 +8368,7 @@
             }
           }
         },
-        "security": [{ "ApiKeyAuth": [], "bearerAuth": [] }],
+        "security": [{ "ApiKeyAuth": [] }],
         "x-codegen-request-body-name": "body"
       }
     },
@@ -8437,7 +8437,7 @@
             }
           }
         },
-        "security": [{ "ApiKeyAuth": [], "bearerAuth": [] }],
+        "security": [{ "ApiKeyAuth": [] }],
         "x-codegen-request-body-name": "body"
       }
     },
@@ -8510,7 +8510,7 @@
             }
           }
         },
-        "security": [{ "ApiKeyAuth": [], "bearerAuth": [] }],
+        "security": [{ "ApiKeyAuth": [] }],
         "x-codegen-request-body-name": "body"
       }
     },
@@ -8579,7 +8579,7 @@
             }
           }
         },
-        "security": [{ "ApiKeyAuth": [], "bearerAuth": [] }],
+        "security": [{ "ApiKeyAuth": [] }],
         "x-codegen-request-body-name": "body"
       }
     },
@@ -8776,7 +8776,7 @@
             }
           }
         },
-        "security": [{ "ApiKeyAuth": [], "bearerAuth": [] }],
+        "security": [{ "ApiKeyAuth": [] }],
         "x-codegen-request-body-name": "body"
       }
     },
@@ -8845,7 +8845,7 @@
             }
           }
         },
-        "security": [{ "ApiKeyAuth": [], "bearerAuth": [] }],
+        "security": [{ "ApiKeyAuth": [] }],
         "x-codegen-request-body-name": "body"
       }
     },
@@ -8914,7 +8914,7 @@
             }
           }
         },
-        "security": [{ "ApiKeyAuth": [], "bearerAuth": [] }],
+        "security": [{ "ApiKeyAuth": [] }],
         "x-codegen-request-body-name": "body"
       }
     },
@@ -8983,7 +8983,7 @@
             }
           }
         },
-        "security": [{ "ApiKeyAuth": [], "bearerAuth": [] }],
+        "security": [{ "ApiKeyAuth": [] }],
         "x-codegen-request-body-name": "body"
       }
     },
@@ -9056,7 +9056,7 @@
             }
           }
         },
-        "security": [{ "ApiKeyAuth": [], "bearerAuth": [] }],
+        "security": [{ "ApiKeyAuth": [] }],
         "x-codegen-request-body-name": "body"
       }
     },
@@ -9125,7 +9125,7 @@
             }
           }
         },
-        "security": [{ "ApiKeyAuth": [], "bearerAuth": [] }],
+        "security": [{ "ApiKeyAuth": [] }],
         "x-codegen-request-body-name": "body"
       }
     },
@@ -9194,7 +9194,7 @@
             }
           }
         },
-        "security": [{ "ApiKeyAuth": [], "bearerAuth": [] }],
+        "security": [{ "ApiKeyAuth": [] }],
         "x-codegen-request-body-name": "body"
       }
     },
@@ -9267,7 +9267,7 @@
             }
           }
         },
-        "security": [{ "ApiKeyAuth": [], "bearerAuth": [] }],
+        "security": [{ "ApiKeyAuth": [] }],
         "x-codegen-request-body-name": "body"
       }
     },
@@ -9336,7 +9336,7 @@
             }
           }
         },
-        "security": [{ "ApiKeyAuth": [], "bearerAuth": [] }],
+        "security": [{ "ApiKeyAuth": [] }],
         "x-codegen-request-body-name": "body"
       }
     },
@@ -9405,7 +9405,7 @@
             }
           }
         },
-        "security": [{ "ApiKeyAuth": [], "bearerAuth": [] }],
+        "security": [{ "ApiKeyAuth": [] }],
         "x-codegen-request-body-name": "body"
       }
     },
@@ -9474,7 +9474,7 @@
             }
           }
         },
-        "security": [{ "ApiKeyAuth": [], "bearerAuth": [] }],
+        "security": [{ "ApiKeyAuth": [] }],
         "x-codegen-request-body-name": "body"
       }
     },
@@ -9543,7 +9543,7 @@
             }
           }
         },
-        "security": [{ "ApiKeyAuth": [], "bearerAuth": [] }],
+        "security": [{ "ApiKeyAuth": [] }],
         "x-codegen-request-body-name": "body"
       }
     },
@@ -9616,7 +9616,7 @@
             }
           }
         },
-        "security": [{ "ApiKeyAuth": [], "bearerAuth": [] }],
+        "security": [{ "ApiKeyAuth": [] }],
         "x-codegen-request-body-name": "body"
       }
     },
@@ -9685,7 +9685,7 @@
             }
           }
         },
-        "security": [{ "ApiKeyAuth": [], "bearerAuth": [] }],
+        "security": [{ "ApiKeyAuth": [] }],
         "x-codegen-request-body-name": "body"
       }
     },
@@ -9754,7 +9754,7 @@
             }
           }
         },
-        "security": [{ "ApiKeyAuth": [], "bearerAuth": [] }],
+        "security": [{ "ApiKeyAuth": [] }],
         "x-codegen-request-body-name": "body"
       }
     },
@@ -9827,7 +9827,7 @@
             }
           }
         },
-        "security": [{ "ApiKeyAuth": [], "bearerAuth": [] }],
+        "security": [{ "ApiKeyAuth": [] }],
         "x-codegen-request-body-name": "body"
       }
     },
@@ -9896,7 +9896,7 @@
             }
           }
         },
-        "security": [{ "ApiKeyAuth": [], "bearerAuth": [] }],
+        "security": [{ "ApiKeyAuth": [] }],
         "x-codegen-request-body-name": "body"
       }
     },
@@ -9965,7 +9965,7 @@
             }
           }
         },
-        "security": [{ "ApiKeyAuth": [], "bearerAuth": [] }],
+        "security": [{ "ApiKeyAuth": [] }],
         "x-codegen-request-body-name": "body"
       }
     },
@@ -10047,7 +10047,7 @@
             }
           }
         },
-        "security": [{ "ApiKeyAuth": [], "bearerAuth": [] }],
+        "security": [{ "ApiKeyAuth": [] }],
         "x-codegen-request-body-name": "body"
       }
     },
@@ -10116,7 +10116,7 @@
             }
           }
         },
-        "security": [{ "ApiKeyAuth": [], "bearerAuth": [] }],
+        "security": [{ "ApiKeyAuth": [] }],
         "x-codegen-request-body-name": "body"
       }
     },
@@ -10185,7 +10185,7 @@
             }
           }
         },
-        "security": [{ "ApiKeyAuth": [], "bearerAuth": [] }],
+        "security": [{ "ApiKeyAuth": [] }],
         "x-codegen-request-body-name": "body"
       }
     },
@@ -10267,7 +10267,7 @@
             }
           }
         },
-        "security": [{ "ApiKeyAuth": [], "bearerAuth": [] }],
+        "security": [{ "ApiKeyAuth": [] }],
         "x-codegen-request-body-name": "body"
       }
     },
@@ -10340,7 +10340,7 @@
             }
           }
         },
-        "security": [{ "ApiKeyAuth": [], "bearerAuth": [] }],
+        "security": [{ "ApiKeyAuth": [] }],
         "x-codegen-request-body-name": "body"
       }
     },
@@ -10405,7 +10405,7 @@
             }
           }
         },
-        "security": [{ "ApiKeyAuth": [], "bearerAuth": [] }],
+        "security": [{ "ApiKeyAuth": [] }],
         "x-codegen-request-body-name": "body"
       }
     },
@@ -15083,7 +15083,7 @@
             }
           }
         },
-        "security": [{ "ApiKeyAuth": [], "bearerAuth": [] }],
+        "security": [{ "ApiKeyAuth": [] }],
         "x-codegen-request-body-name": "body"
       }
     },
@@ -15152,7 +15152,7 @@
             }
           }
         },
-        "security": [{ "ApiKeyAuth": [], "bearerAuth": [] }],
+        "security": [{ "ApiKeyAuth": [] }],
         "x-codegen-request-body-name": "body"
       }
     }
