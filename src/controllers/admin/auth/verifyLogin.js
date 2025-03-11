@@ -58,9 +58,13 @@ export const verifyLogin = async (req, res, next) => {
       res.ok({
         user_id: userDetails.id,
         username: userDetails.username,
+        first_name: userDetails.first_name,
+        last_name: userDetails.last_name,
         email: userDetails.email,
         user_role_id: getUserRole ? getUserRole.role_id : "",
         user_type: getUserRole && getUserRole.role ? getUserRole.role.role_name : "",
+        display_role_name:
+          getUserRole && getUserRole.role ? getUserRole.role.role_display_name : "",
         is_admin:
           getUserRole &&
           getUserRole.role &&
