@@ -81,4 +81,13 @@ rolePermissionRouter.post(
   adminController.rolePermissionController.editPermission,
 );
 
+rolePermissionRouter.post(
+  "/role-permission/check",
+  validateApiKey,
+  validateAccessToken,
+  //userAdminAccessControl(["setting.role_permission.edit"]),
+  //adminValidation.rolePermissionValidation.editPermission,
+  adminController.rolePermissionController.checkPermission,
+);
+
 export { rolePermissionRouter };

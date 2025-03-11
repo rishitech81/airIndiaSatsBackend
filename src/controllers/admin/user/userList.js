@@ -2,7 +2,7 @@ import model from "../../../models/index.js";
 import { PAGINATION_LIMIT } from "../../../utils/constants.js";
 import { paginationService } from "../../../services/index.js";
 import { Sequelize, Op, col, fn } from "sequelize";
-import {  envs } from "../../../config/index.js";
+import { envs } from "../../../config/index.js";
 
 /**
  * userList
@@ -73,18 +73,14 @@ export const userList = async (req, res, next) => {
     const attributes = [
       "id",
       [
-        fn(
-          "REPLACE",
-          col("avatar"),
-          `public/uploads/`,
-          `${envs.apiBaseUrl}api/v1/public/`,
-        ),
+        fn("REPLACE", col("avatar"), `public/uploads/`, `${envs.apiBaseUrl}api/v1/public/`),
         "user_image",
       ],
       "first_name",
       "last_name",
       "email",
       [col("userRole.role.role_name"), "role"],
+      [col("userRole.role.id"), "role_id"],
       "created_at",
       "last_login_at",
     ];
