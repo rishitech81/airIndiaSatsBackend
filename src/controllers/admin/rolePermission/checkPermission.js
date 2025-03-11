@@ -1,7 +1,5 @@
 import model from "../../../models/index.js";
 import { userRoleService } from "../../../services/index.js";
-import { Sequelize, Op, col } from "sequelize";
-import { generalHelper } from "../../../helpers/index.js";
 
 /**
  * checkPermission
@@ -11,14 +9,6 @@ import { generalHelper } from "../../../helpers/index.js";
 export const checkPermission = async (req, res, next) => {
   try {
     const reqBody = req.body;
-    const actionList = {
-      add: "Add",
-      edit: "Edit",
-      view: "View",
-      list: "List",
-      delete: "Delete",
-      status_change: "Update Status",
-    };
     const roleId = req.userDetails.user_role_id ? req.userDetails.user_role_id : "";
     const loginUserId = req.userDetails.userId;
     if (!loginUserId) {
@@ -68,8 +58,55 @@ export const checkPermission = async (req, res, next) => {
         //order: [["permission.id"]],
         //logging: console.log,
       });
+      // // Grouping function
+      const groupBy = async (array) => {
+        return array.reduce((acc, item) => {
+          // Create a group key based on group_name and sub_group_name
+          const groupKey = item.sub_group_name ? item.sub_group_name : "No Sub Group";
+
+          // If the group doesn't exist, create it
+          if (!acc[item.group_name]) {
+            acc[item.group_name] = {};
+          }
+
+          // If the sub-group doesn't exist, create it
+          if (!acc[item.group_name][groupKey]) {
+            acc[item.group_name][groupKey] = [];
+          }
+
+          // Push the item into the corresponding group and sub-group
+          acc[item.group_name][groupKey].push(item.action);
+
+          return acc;
+        }, {});
+      };
+
+      // // Group the data
+      const groupedData = await groupBy(getPermission);
+
+      // // Convert to an array format if needed
+      const groupedArray = Object.keys(groupedData).map((group) => {
+        if (groupedData[group]["No Sub Group"]) {
+          return {
+            section_name: group,
+            //section_name: group,
+            permissions: groupedData[group]["No Sub Group"],
+          };
+        } else {
+          return {
+            section_name: group,
+            //section_name: group,
+            sub_section_name: Object.keys(groupedData[group]).map((subGroup) => ({
+              section_name: subGroup,
+              //section_name: subGroup,
+              permissions: groupedData[group][subGroup],
+            })),
+          };
+        }
+      });
+
+      resultData = groupedArray;
     }
-    resultData = getPermission;
 
     res.ok({
       results: resultData,

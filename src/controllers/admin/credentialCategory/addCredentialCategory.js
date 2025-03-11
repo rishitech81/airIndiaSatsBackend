@@ -16,11 +16,12 @@ export const addCredentialCategory = async (req, res, next) => {
     if (!loginUserId) throw StatusError.badRequest(res.__("Invalid user id"));
 
     const searchName = reqBody.category_name;
-    // checking for faqCategory existance
+    // checking for credentialCategory existance
     const credentialCategory = await model.credentialCategory.findOne({
       where: { name: { [Op.like]: `%${searchName}%` } },
     });
-    if (faqCategory) throw StatusError.badRequest(res.__("Credential category is already taken"));
+    if (credentialCategory)
+      throw StatusError.badRequest(res.__("Credential category is already taken"));
 
     const totalCredential = await model.credentialCategory.max("list_order");
     const whl = true;
