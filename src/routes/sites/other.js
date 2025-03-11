@@ -66,12 +66,12 @@ otherRouter.post(
 );
 
 otherRouter.get(
-  "/credential/info",
+  "/credentials/info",
   validateApiKey,
   siteController.credentailController.credentialInfo,
 );
 otherRouter.get(
-  "/credential/list",
+  "/credentials/list",
   validateApiKey,
   siteController.credentailController.credentailList,
 );
