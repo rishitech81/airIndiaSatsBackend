@@ -215,7 +215,7 @@ const SIDEBAR_MENU = [
             exact: true,
           },
           {
-            u_key: "credentials",
+            u_key: "credential",
             label: "Credentials",
             url: "/pages/credentials",
             exact: true,
@@ -292,7 +292,7 @@ const SIDEBAR_MENU = [
         url: "/teams",
       },
       {
-        u_key: "credentials",
+        u_key: "credential",
         label: "Credentials",
         icon: "format_list_bulleted",
         image_path: "assets/sidebar_icon/award-updated-icon.svg",
