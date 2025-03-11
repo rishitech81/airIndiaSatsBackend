@@ -24,7 +24,7 @@ export const userMenu = async (req, res, next) => {
         include: [
           { model: model.permission, attributes: [], where: { status: "active" }, required: true },
         ],
-        where: { user_role_id: getRole.role_id, status: "active" },
+        where: { user_role_id: getRole.id, status: "active" },
         order: [["id"]],
         group: ["permission.group_name", "permission.sub_group_name"],
         //logging: console.log,
@@ -52,6 +52,7 @@ export const userMenu = async (req, res, next) => {
                             //u_key: eachSubMenu.u_key,
                             label: eachSubMenu.label,
                             url: eachSubMenu.url,
+                            image_path: eachSubMenu.image_path ?? "",
                             exact: eachSubMenu.exact,
                           };
                           if (eachMenu.u_key == "setting") {
@@ -74,6 +75,7 @@ export const userMenu = async (req, res, next) => {
                     label: eachMenu.label,
                     icon: eachMenu.icon,
                     url: eachMenu.url,
+                    image_path: eachMenu.image_path ?? "",
                     exact: eachMenu.exact,
                   };
                   if (subCategory.length > 0) menu.childMenuItems = subCategory;

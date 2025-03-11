@@ -17,7 +17,7 @@ export const permissionList = async (req, res, next) => {
       view: "View",
       list: "List",
       delete: "Delete",
-      status_change: "Update Status",
+      status_change: "Approver",
     };
     //const userRoleId = req.userDetails.user_role_id ? req.userDetails.user_role_id : "";
     const roleUserId = reqBody.user_id ? reqBody.user_id : "";
@@ -71,7 +71,7 @@ export const permissionList = async (req, res, next) => {
             //[Sequelize.literal("''"), "id"],
             [col("rolePermissions.id"), "id"],
             [Sequelize.literal(roleId), "role_id"],
-            [Sequelize.literal(userRoleId), "user_id"],
+            [Sequelize.literal(roleUserId), "user_id"],
             [col("permission.id"), "permission_id"],
             "group_name",
             "sub_group_name",

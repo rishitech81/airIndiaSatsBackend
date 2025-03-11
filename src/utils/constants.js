@@ -414,6 +414,7 @@ const SIDEBAR_MENU = [
         label: "Content Approvals",
         icon: "format_list_bulleted",
         url: "/admin/content_approval",
+        image_path: "assets/sidebar_icon/users.svg",
         exact: true,
       },
       {
@@ -421,6 +422,7 @@ const SIDEBAR_MENU = [
         label: "Activity Logs",
         icon: "format_list_bulleted",
         url: "/admin/activity_log",
+        image_path: "assets/sidebar_icon/users.svg",
         exact: true,
       },
     ],

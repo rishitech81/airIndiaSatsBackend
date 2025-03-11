@@ -25,7 +25,7 @@ export const getUserRole = async (userId) => {
     where: { status: "active", user_id: userId },
   });
   if (result && result != null && result != "undefined") {
-    returnStr = { role_id: result.role_id, role_name: result.role.role_name };
+    returnStr = { id: result.id, role_id: result.role_id, role_name: result.role.role_name };
   }
 
   return returnStr;
