@@ -15018,6 +15018,71 @@
         "x-codegen-request-body-name": "body"
       }
     },
+    "/role-permission/check": {
+      "post": {
+        "tags": ["Admin:Setting"],
+        "summary": "Admin Role Permission Check: Validate Credentials:Role Permission Check",
+        "description": "Used for check the role permission details at admin panel",
+        "parameters": [],
+        "requestBody": {
+          "$ref": "./resources/admin/rolePermission/checkPermission.json"
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/successResponseObject"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/badRequestResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized Access",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/unauthorizedResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/forbiddenResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/serverErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [{ "ApiKeyAuth": [], "bearerAuth": [] }],
+        "x-codegen-request-body-name": "body"
+      }
+    },
     "/credentials/info": {
       "get": {
         "tags": ["Site:Other"],
