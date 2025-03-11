@@ -4,8 +4,10 @@ import {
   validateAccessToken,
   validateApiKey,
   userAdminAccessControl,
+  credentialFileUpload,
 } from "../../middleware/index.js";
 import { adminValidation } from "../../validations/index.js";
+import { customFileHelper } from "../../helpers/index.js";
 
 const credentialRouter = Router();
 
@@ -41,6 +43,7 @@ credentialRouter.post(
   validateApiKey,
   validateAccessToken,
   userAdminAccessControl(["credential.edit"]),
+  customFileHelper.customFileUpload(credentialFileUpload.single("file")),
   adminValidation.credentialValidation.editCredential,
   adminController.credentialController.editCredential,
 );
@@ -50,6 +53,7 @@ credentialRouter.post(
   validateApiKey,
   validateAccessToken,
   userAdminAccessControl(["credential.add"]),
+  customFileHelper.customFileUpload(credentialFileUpload.single("file")),
   adminValidation.credentialValidation.addCredential,
   adminController.credentialController.addCredential,
 );
