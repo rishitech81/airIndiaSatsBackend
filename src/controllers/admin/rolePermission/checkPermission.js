@@ -83,7 +83,6 @@ export const checkPermission = async (req, res, next) => {
 
       // // Group the data
       const groupedData = await groupBy(getPermission);
-
       // // Convert to an array format if needed
       const groupedArray = Object.keys(groupedData).map((group) => {
         if (groupedData[group]["No Sub Group"]) {
@@ -104,7 +103,6 @@ export const checkPermission = async (req, res, next) => {
           };
         }
       });
-
       resultData = groupedArray;
     }
 

@@ -2,7 +2,7 @@ import model from "../../../models/index.js";
 import { userRoleService } from "../../../services/index.js";
 import { Sequelize, Op, col } from "sequelize";
 import { generalHelper } from "../../../helpers/index.js";
-
+import { StatusError } from "../../../config/index.js";
 /**
  * permissionList
  * @param req
@@ -32,16 +32,16 @@ export const permissionList = async (req, res, next) => {
     const getRole = await userRoleService.getRoleNameByRoleId(roleId);
     if (getRole) {
       let conditions = { status: "active" };
-      if (getRole == "superadmin" || getRole == "administrator") {
-        conditions["group_name"] = { [Op.ne]: "activity_log" };
-      } else {
-        conditions[Op.and] = [
-          { group_name: { [Op.ne]: "content_approval" } },
-          {
-            [Op.or]: [{ sub_group_name: { [Op.ne]: "role_permission" } }, { sub_group_name: null }],
-          },
-        ];
-      }
+      // if (getRole == "superadmin" || getRole == "administrator") {
+      //   conditions["group_name"] = { [Op.ne]: "activity_log" };
+      // } else {
+      //   conditions[Op.and] = [
+      //     { group_name: { [Op.ne]: "content_approval" } },
+      //     {
+      //       [Op.or]: [{ sub_group_name: { [Op.ne]: "role_permission" } }, { sub_group_name: null }],
+      //     },
+      //   ];
+      // }
       let getPermission = [];
       // let getPermission = await model.rolePermission.findAll({
       //   attributes: [
@@ -113,7 +113,7 @@ export const permissionList = async (req, res, next) => {
             role_id: item.role_id,
             user_id: item.user_id,
             permission_id: item.permission_id,
-            action: actionList[item.action],
+            action: actionList[item.action] ?? "",
           });
 
           return acc;
