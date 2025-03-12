@@ -398,13 +398,13 @@ const SIDEBAR_MENU = [
             router_path: "/settings/contact-purpose",
             icon: "assets/sidebar_icon/smcop.png",
           },
-          {
-            u_key: "static_page",
-            label: "Custom Pages",
-            description: "Manage Custom Pages",
-            router_path: "/settings/custom-page",
-            icon: "assets/sidebar_icon/smcp.png",
-          },
+          // {
+          //   u_key: "static_page",
+          //   label: "Custom Pages",
+          //   description: "Manage Custom Pages",
+          //   router_path: "/settings/custom-page",
+          //   icon: "assets/sidebar_icon/smcp.png",
+          // },
         ],
       },
       {
