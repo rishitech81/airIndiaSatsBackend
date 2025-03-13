@@ -34,6 +34,10 @@ export const careerList = async (req, res, next) => {
       "year_of_experience",
       "work_mode",
       "language_known",
+      "responsibilities",
+      "requirements",
+      "no_of_vacancy",
+      "is_urgently_needed",
     ];
 
     searchParams.sortOrderObj = [[Sequelize.literal("job.created_at"), "desc"]];
