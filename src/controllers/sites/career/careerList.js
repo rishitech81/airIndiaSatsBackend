@@ -23,6 +23,7 @@ export const careerList = async (req, res, next) => {
     };
     let condition = {
       status: "active",
+      job_status: "open",
     };
     const attributes = [
       "uuid",

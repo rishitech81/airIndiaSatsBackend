@@ -18,7 +18,7 @@ export const saveApplication = async (req, res, next) => {
     }
     // checking for country existance
     const checkJob = await model.job.findOne({
-      where: { uuid: reqBody.job_id, status: "active" },
+      where: { uuid: reqBody.job_id, status: "active", job_status: "open" },
     });
 
     if (!checkJob) {

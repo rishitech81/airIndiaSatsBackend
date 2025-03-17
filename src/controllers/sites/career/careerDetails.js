@@ -12,12 +12,12 @@ export const careerDetails = async (req, res, next) => {
     const uuid = reqBody.id ? reqBody.id : "";
     if (!uuid) throw StatusError.badRequest(res.__("Invalid id"));
     const checkRecordId = await model.job.count({
-      where: { uuid: uuid },
+      where: { uuid: uuid, status: "active", job_status: "open" },
     });
     if (checkRecordId == 0) throw StatusError.badRequest(res.__("Invalid id"));
 
     let resultData = {};
-    const condition = { uuid: uuid, status: "active" };
+    const condition = { uuid: uuid, status: "active", job_status: "open" };
     const attributes = [
       "uuid",
       ["title", "job_title"],

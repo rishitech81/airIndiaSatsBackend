@@ -12,6 +12,7 @@ export const experienceLevelList = async (req, res, next) => {
     const levelList = await model.job.findAll({
       where: {
         status: "active",
+        job_status: "open",
       },
       attributes: [[Sequelize.fn("DISTINCT", Sequelize.col("experience_level")), "name"]],
       group: ["experience_level"],
