@@ -86,15 +86,7 @@ export const awardList = async (req, res, next) => {
       {
         model: model.awardImage,
         attributes: [
-          [
-            fn(
-              "REPLACE",
-              col("awardImages.file_path"),
-              `public/uploads/`,
-              `${envs.apiBaseUrl}api/v1/public/`,
-            ),
-            "file_path",
-          ],
+          [fn("REPLACE", col("awardImages.file_path"), `public/uploads/`, `public/`), "file_path"],
         ],
         //where: { status: "active" },
         required: false,

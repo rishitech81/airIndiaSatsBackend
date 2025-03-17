@@ -27,15 +27,7 @@ export const awardDetails = async (req, res, next) => {
         attributes: [
           ["id", "image_id"],
           "file_name",
-          [
-            fn(
-              "REPLACE",
-              col("awardImages.file_path"),
-              `public/uploads/`,
-              `${envs.apiBaseUrl}api/v1/public/`,
-            ),
-            "file_path",
-          ],
+          [fn("REPLACE", col("awardImages.file_path"), `public/uploads/`, `public/`), "file_path"],
         ],
         //where: { status: "active" },
         required: false,
