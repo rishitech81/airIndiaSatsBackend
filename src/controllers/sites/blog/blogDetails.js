@@ -12,11 +12,11 @@ export const blogDetails = async (req, res, next) => {
   try {
     const reqBody = req.params;
     const uuid = reqBody.id ? reqBody.id : "";
-    if (!uuid) throw StatusError.badRequest(res.__("Invalid id"));
+    if (!uuid) throw StatusError.badRequest(res.__("Invalid success story"));
     const checkRecordId = await model.blog.count({
-      where: { uuid: uuid },
+      where: { slug_name: uuid },
     });
-    if (checkRecordId == 0) throw StatusError.badRequest(res.__("Invalid id"));
+    if (checkRecordId == 0) throw StatusError.badRequest(res.__("Invalid success story"));
     let getBlog = await model.blog.findOne({
       where: {
         status: "active",

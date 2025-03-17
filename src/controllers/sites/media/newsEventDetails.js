@@ -11,11 +11,11 @@ export const newsEventDetails = async (req, res, next) => {
   try {
     const reqBody = req.params;
     const uuid = reqBody.id ? reqBody.id : "";
-    if (!uuid) throw StatusError.badRequest(res.__("Invalid id"));
+    if (!uuid) throw StatusError.badRequest(res.__("Invalid news & events"));
     const checkRecordId = await model.news.count({
-      where: { uuid: uuid },
+      where: { slug_name: uuid },
     });
-    if (checkRecordId == 0) throw StatusError.badRequest(res.__("Invalid id"));
+    if (checkRecordId == 0) throw StatusError.badRequest(res.__("Invalid news & events"));
 
     let resultData = {};
     const condition = { uuid: uuid };
