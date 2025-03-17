@@ -60,10 +60,9 @@ export const deleteCareerCtaImage = async (req, res, next) => {
             }
           })
         : [];
-
     // add details
     let reqDetails = {
-      setting_value: JSON.stringify({
+      page_value: JSON.stringify({
         heading: oldData && oldData.heading ? oldData.heading : "",
         content: oldData && oldData.content ? oldData.content : "",
         botton_txt: oldData && oldData.botton_txt ? oldData.botton_txt : "",
