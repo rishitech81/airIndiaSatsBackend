@@ -69,7 +69,7 @@ export const editAward = async (req, res, next) => {
       award_title: reqBody.title,
       award_description: reqBody.description ?? null,
       slug_name: slugName,
-      website_link: reqBody.website_link ?? null,
+      website_link: !reqBody.website_link ? null : reqBody.website_link,
       status: reqBody.status,
       updated_at: await customDateTimeHelper.getCurrentDateTime(),
       updated_by: loginUserId,

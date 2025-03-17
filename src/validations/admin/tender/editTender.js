@@ -8,19 +8,18 @@ export const editTender = celebrate({
     tender_no: Joi.string().required(),
     description: Joi.string().required(),
     start_at: Joi.date().iso().required(),
-    end_at: Joi.date().iso().greater(Joi.ref("start_at")).required(),
+    end_at: Joi.date().iso().min(Joi.ref("start_at")).required(),
     is_fdel: Joi.string().required().allow("y", "n"),
     file: Joi.string().allow(null).allow("").optional(),
     corrigendum_tender: Joi.string().required().allow("yes", "no"),
-    // corrigendum_start_at: Joi.date().iso().allow(null).allow("").optional(),
+    // corrigendum_start_at: Joi.allow(null, "").date().iso().optional(),
     // corrigendum_end_at: Joi.date()
     //   .iso()
-    //   .greater(Joi.ref("corrigendum_start_at"))
-    //   .allow(null)
-    //   .allow("")
+    //   .min(Joi.ref("corrigendum_start_at"))
+    //   .allow(null, "")
     //   .optional(),
-    corrigendum_start_at: Joi.string().allow(null).allow("").optional(),
-    corrigendum_end_at: Joi.string().allow(null).allow("").optional(),
+    corrigendum_start_at: Joi.allow(null).optional(),
+    corrigendum_end_at: Joi.allow(null).optional(),
     is_fco_del: Joi.string().required().allow("y", "n"),
     file_co: Joi.string().allow(null).allow("").optional(),
     tender_status: Joi.string().required().allow("open", "closed"),
