@@ -53,12 +53,12 @@ export const addTeam = async (req, res, next) => {
     // add details
     const inputDetails = {
       uuid: uuidv4(),
-      member_name: reqBody.member_name ?? null,
-      designation: reqBody.designation ?? null,
-      description: reqBody.description ?? null,
-      facebook_link: reqBody.facebook_link ?? null,
-      linkedin_link: reqBody.linkedin_link ?? null,
-      twitter_link: reqBody.twitter_link ?? null,
+      member_name: !reqBody.member_name ? null : reqBody.member_name,
+      designation: !reqBody.designation ? null : reqBody.designation,
+      description: !reqBody.description ? null : reqBody.description,
+      facebook_link: !reqBody.facebook_link ? null : reqBody.facebook_link,
+      linkedin_link: !reqBody.linkedin_link ? null : reqBody.linkedin_link,
+      twitter_link: !reqBody.twitter_link ? null : reqBody.twitter_link,
       file_path: fileLocation,
       list_order: listOrder,
       slug_name: slugName,

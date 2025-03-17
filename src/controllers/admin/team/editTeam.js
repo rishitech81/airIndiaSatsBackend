@@ -58,12 +58,12 @@ export const editTeam = async (req, res, next) => {
     }
     let fpath = fileLocation ? fileLocation : isExists?.file_path;
     let requestDetails = {
-      member_name: reqBody.member_name ?? null,
-      designation: reqBody.designation ?? null,
-      description: reqBody.description ?? null,
-      facebook_link: reqBody.facebook_link ?? null,
-      linkedin_link: reqBody.linkedin_link ?? null,
-      twitter_link: reqBody.twitter_link ?? null,
+      member_name: !reqBody.member_name ? null : reqBody.member_name,
+      designation: !reqBody.designation ? null : reqBody.designation,
+      description: !reqBody.description ? null : reqBody.description,
+      facebook_link: !reqBody.facebook_link ? null : reqBody.facebook_link,
+      linkedin_link: !reqBody.linkedin_link ? null : reqBody.linkedin_link,
+      twitter_link: !reqBody.twitter_link ? null : reqBody.twitter_link,
       file_path: fpath,
       slug_name: slugName,
       status: reqBody.status,

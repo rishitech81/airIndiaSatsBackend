@@ -27,6 +27,9 @@ export const settingDetails = async (req, res, next) => {
     if (getInfo && getInfo.length > 0) {
       for (const row of getInfo) {
         let pVa = row.setting_value ? row.setting_value : "";
+        if (row.key_name == "site.logo") {
+          pVa = pVa.replace(`public/uploads/`, `public/`);
+        }
         if (row.key_name == "site.gps_coordinates") {
           pVa = row.setting_value ? JSON.parse(row.setting_value) : "";
         }
