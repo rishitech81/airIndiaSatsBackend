@@ -36,11 +36,13 @@ export const editService = async (req, res, next) => {
       name: reqBody.name ?? null,
       description: reqBody.description ?? null,
       caption_text: reqBody.caption_text ?? null,
-      file_path: fileLocation,
       status: reqBody.status,
       updated_at: await customDateTimeHelper.getCurrentDateTime(),
       updated_by: loginUserId,
     };
+    if (req.file && req.file.path && fileLocation) {
+      serviceDetails.file_path = fileLocation;
+    }
 
     const [upResp] = await model.service.update(serviceDetails, {
       where: { id: id },
