@@ -53,6 +53,14 @@ export const homeAwards = async (req, res, next) => {
     // } else {
     //   throw StatusError.notFound(res.__("data not found"));
     // }
+    if (getAwards && getAwards.length > 0) {
+      getAwards = getAwards.map((record) => {
+        record.dataValues.award_images =
+          record.dataValues.awardImages.length > 0 ? record.dataValues.awardImages : [];
+        delete record.dataValues.awardImages;
+        return record;
+      });
+    }
     res.ok({ results: getAwards });
   } catch (error) {
     next(error);

@@ -56,6 +56,16 @@ export const homeBlog = async (req, res, next) => {
     // } else {
     //   throw StatusError.notFound(res.__("data not found"));
     // }
+    if (getBlog && getBlog.length > 0) {
+      getBlog = getBlog.map((record, i) => {
+        i = i > 3 ? 0 : i;
+        record.dataValues.bg_img = `public/images/bg-img/s${i + 1}-serbg.jpg`;
+        record.dataValues.blog_images =
+          record.dataValues.blogImages.length > 0 ? record.dataValues.blogImages : [];
+        delete record.dataValues.blogImages;
+        return record;
+      });
+    }
     res.ok({ results: getBlog });
   } catch (error) {
     console.log(error);
