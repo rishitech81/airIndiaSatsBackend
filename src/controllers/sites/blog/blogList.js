@@ -1,6 +1,7 @@
 import model from "../../../models/index.js";
 import { StatusError, envs } from "../../../config/index.js";
 import { Op, fn, col } from "sequelize";
+import { generalHelper } from "../../../helpers/index.js";
 
 /**
  *get blog list page details
@@ -41,6 +42,9 @@ export const blogList = async (req, res, next) => {
 
     if (blogs && blogs.length > 0) {
       blogs = blogs.map((record) => {
+        record.dataValues.blog_description = !record.dataValues.blog_description
+          ? ""
+          : generalHelper.stripHtmlAndLimit(record.dataValues.blog_description);
         record.dataValues.blog_images =
           record.dataValues.blogImages.length > 0 ? record.dataValues.blogImages : [];
         delete record.dataValues.blogImages;

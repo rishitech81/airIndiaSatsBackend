@@ -22,6 +22,7 @@ import { isJson } from "./isJson.js";
 import { announcementTypeList } from "./announcementTypeList.js";
 import { permissionDisplayNameList } from "./permissionDisplayNameList.js";
 import { qualificationList } from "./qualificationList.js";
+import { stripHtmlAndLimit } from "./stripHtmlAndLimit.js";
 
 export {
   uuidv4,
@@ -48,4 +49,5 @@ export {
   announcementTypeList,
   permissionDisplayNameList,
   qualificationList,
+  stripHtmlAndLimit,
 };

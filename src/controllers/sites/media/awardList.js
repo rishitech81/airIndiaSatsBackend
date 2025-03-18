@@ -33,6 +33,9 @@ export const awardList = async (req, res, next) => {
 
     if (awards && awards.length > 0) {
       awards = awards.map((record) => {
+        record.dataValues.award_description = !record.dataValues.award_description
+          ? ""
+          : generalHelper.stripHtmlAndLimit(record.dataValues.award_description);
         record.dataValues.award_images =
           record.dataValues.awardImages.length > 0 ? record.dataValues.awardImages : [];
         delete record.dataValues.awardImages;

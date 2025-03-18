@@ -2,7 +2,6 @@ import model from "../../../models/index.js";
 import { PAGINATION_LIMIT } from "../../../utils/constants.js";
 import { paginationService } from "../../../services/index.js";
 import { Sequelize, Op, col, fn } from "sequelize";
-import { envs } from "../../../config/envs.js";
 
 /**
  * awardList
