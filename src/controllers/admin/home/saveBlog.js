@@ -39,8 +39,7 @@ export const saveBlog = async (req, res, next) => {
 
     // add details
     let reqDetails = {
-      setting_value:
-        reqBody.blogs && reqBody.blogs.length > 0 ? JSON.stringify(reqBody.blogs) : null,
+      setting_value: reqBody.blogs && reqBody.blogs.length > 0 ? JSON.stringify(reqBody.blogs) : [],
     };
     if (!isExists && !setId) {
       reqDetails.key_name = "home.blog";

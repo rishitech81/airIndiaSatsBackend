@@ -22,7 +22,7 @@ export const blogDetails = async (req, res, next) => {
       attributes: ["id", "setting_value"],
     });
     let getBlog = [];
-    if (getSetBlog && JSON.parse(getSetBlog.setting_value).length > 0) {
+    if (getSetBlog && getSetBlog.setting_value && JSON.parse(getSetBlog.setting_value).length > 0) {
       getBlog = await model.blog.findAll({
         where: {
           status: "active",
@@ -47,14 +47,15 @@ export const blogDetails = async (req, res, next) => {
     } else {
       getBlog = [];
     }
-    if (getBlog && getBlog.length > 0) {
-      getBlog = getBlog.map((record) => {
-        record.dataValues.blog_images =
-          record.dataValues.blogImages.length > 0 ? record.dataValues.blogImages : [];
-        delete record.dataValues.blogImages;
-        return record;
-      });
-
+    if (getSetBlog) {
+      if (getBlog && getBlog.length > 0) {
+        getBlog = getBlog.map((record) => {
+          record.dataValues.blog_images =
+            record.dataValues.blogImages.length > 0 ? record.dataValues.blogImages : [];
+          delete record.dataValues.blogImages;
+          return record;
+        });
+      }
       res.ok({ setting_id: !getSetBlog.id ? "" : getSetBlog.id, results: getBlog });
     } else {
       throw StatusError.notFound(res.__("data not found"));
