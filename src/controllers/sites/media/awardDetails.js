@@ -18,7 +18,7 @@ export const awardDetails = async (req, res, next) => {
     if (checkRecordId == 0) throw StatusError.badRequest(res.__("Invalid awards"));
 
     let resultData = {};
-    const condition = { uuid: awardId };
+    const condition = { slug_name: awardId };
     const attributes = ["uuid", "award_title", "award_description", "website_link"];
 
     const includeQuery = [

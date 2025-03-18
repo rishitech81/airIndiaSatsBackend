@@ -20,7 +20,7 @@ export const blogDetails = async (req, res, next) => {
     let getBlog = await model.blog.findOne({
       where: {
         status: "active",
-        uuid: uuid,
+        slug_name: uuid,
       },
       attributes: [
         "uuid",

@@ -18,7 +18,7 @@ export const newsEventDetails = async (req, res, next) => {
     if (checkRecordId == 0) throw StatusError.badRequest(res.__("Invalid news & events"));
 
     let resultData = {};
-    const condition = { uuid: uuid };
+    const condition = { slug_name: uuid };
     const attributes = [
       "uuid",
       "type",
