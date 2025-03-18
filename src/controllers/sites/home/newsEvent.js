@@ -90,11 +90,12 @@ export const newsEvent = async (req, res, next) => {
     if (getClient && getClient.length > 0) {
       results.client_tele = getClient;
     }
-    if (results) {
-      res.ok(results);
-    } else {
-      throw StatusError.notFound(res.__("data not found"));
-    }
+    // if (results) {
+    //   res.ok(results);
+    // } else {
+    //   throw StatusError.notFound(res.__("data not found"));
+    // }
+    res.ok(results);
   } catch (error) {
     console.log(error);
     next(error);

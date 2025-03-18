@@ -46,11 +46,12 @@ export const siteInfo = async (req, res, next) => {
       ],
     });
     data.custom_menus = getCustomPage;
-    if (data) {
-      res.ok(data);
-    } else {
-      throw StatusError.notFound(res.__("data not found"));
-    }
+    // if (data) {
+    //   res.ok(data);
+    // } else {
+    //   throw StatusError.notFound(res.__("data not found"));
+    // }
+    res.ok(data);
   } catch (error) {
     console.log(error);
     next(error);

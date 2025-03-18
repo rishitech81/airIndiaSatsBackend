@@ -25,7 +25,7 @@ export const userMenu = async (req, res, next) => {
           { model: model.permission, attributes: [], where: { status: "active" }, required: true },
         ],
         where: { user_role_id: getRole.id, status: "active" },
-        order: [["id"]],
+        //order: [["id"]],
         group: ["permission.group_name", "permission.sub_group_name"],
         //logging: console.log,
       });

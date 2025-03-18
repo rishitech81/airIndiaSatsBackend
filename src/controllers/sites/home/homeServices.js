@@ -34,11 +34,12 @@ export const homeServices = async (req, res, next) => {
       });
     }
 
-    if (service && service.length > 0) {
-      res.ok({ results: service });
-    } else {
-      throw StatusError.notFound(res.__("data not found"));
-    }
+    // if (service && service.length > 0) {
+    //   res.ok({ results: service });
+    // } else {
+    //   throw StatusError.notFound(res.__("data not found"));
+    // }
+    res.ok({ results: service });
   } catch (error) {
     console.log(error);
     next(error);

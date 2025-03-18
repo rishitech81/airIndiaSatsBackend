@@ -41,11 +41,12 @@ export const newsGallery = async (req, res, next) => {
     if (getGallery && getGallery.length > 0) {
       results.gallery = getGallery;
     }
-    if (results) {
-      res.ok(results);
-    } else {
-      throw StatusError.notFound(res.__("data not found"));
-    }
+    // if (results) {
+    //   res.ok(results);
+    // } else {
+    //   throw StatusError.notFound(res.__("data not found"));
+    // }
+    res.ok(results);
   } catch (error) {
     console.log(error);
     next(error);
