@@ -2755,6 +2755,71 @@
         "x-codegen-request-body-name": "body"
       }
     },
+    "/user-activity": {
+      "post": {
+        "tags": ["Site:General"],
+        "summary": "Site:General: Validate Credentials",
+        "description": "Used for track the new page activity by a user",
+        "parameters": [],
+        "requestBody": {
+          "$ref": "./resources/site/log/logUserActivity.json"
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/successResponseObject"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/badRequestResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized Access",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/unauthorizedResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/forbiddenResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/serverErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [{ "ApiKeyAuth": [] }],
+        "x-codegen-request-body-name": "body"
+      }
+    },
     "/home/landing": {
       "get": {
         "tags": ["Site:Home"],

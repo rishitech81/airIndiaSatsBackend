@@ -7,6 +7,7 @@ import * as faqValidation from "./faq/index.js";
 import * as mediaValidation from "./media/index.js";
 import * as galleryValidation from "./gallery/index.js";
 import * as otherValidation from "./other/index.js";
+import * as logValidation from "./log/index.js";
 
 export {
   authValidation,
@@ -18,4 +19,5 @@ export {
   mediaValidation,
   galleryValidation,
   otherValidation,
+  logValidation,
 };

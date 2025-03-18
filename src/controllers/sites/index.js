@@ -13,6 +13,7 @@ import * as galleryController from "./gallery/index.js";
 import * as tenderController from "./tender/index.js";
 import * as careerController from "./career/index.js";
 import * as credentailController from "./credential/index.js";
+import * as logController from "./log/index.js";
 
 export {
   authController,
@@ -30,4 +31,5 @@ export {
   tenderController,
   careerController,
   credentailController,
+  logController,
 };

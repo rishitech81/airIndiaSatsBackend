@@ -34,6 +34,13 @@ siteRouter.get(
   siteController.downloadController.fileDownload,
 );
 
+siteRouter.post(
+  "/user-activity",
+  validateApiKey,
+  siteValidation.logValidation.logUserActivity,
+  siteController.logController.logUserActivity,
+);
+
 siteRouter.get(
   "/page/:page",
   validateApiKey,
