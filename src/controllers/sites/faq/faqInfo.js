@@ -31,9 +31,10 @@ export const faqInfo = async (req, res, next) => {
         data[row.key_name.replace(keyName, "")] = pVa;
       }
     }
-    if (data) {
-      res.ok(data);
-    }
+    // if (data) {
+    //   res.ok(data);
+    // }
+    res.ok(data);
   } catch (error) {
     console.log(error);
     next(error);

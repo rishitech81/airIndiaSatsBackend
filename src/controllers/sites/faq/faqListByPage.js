@@ -34,11 +34,12 @@ export const faqListByPage = async (req, res, next) => {
       ],
       order: [["id", "asc"]],
     });
-    if (faqs && faqs.length > 0) {
-      res.ok({ results: faqs });
-    } else {
-      throw StatusError.notFound(res.__("data not found"));
-    }
+    // if (faqs && faqs.length > 0) {
+    //   res.ok({ results: faqs });
+    // } else {
+    //   throw StatusError.notFound(res.__("data not found"));
+    // }
+    res.ok({ results: faqs });
   } catch (error) {
     console.log(error);
     next(error);

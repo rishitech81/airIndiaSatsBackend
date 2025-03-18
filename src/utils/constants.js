@@ -236,7 +236,7 @@ const SIDEBAR_MENU = [
         label: "Gallery Management",
         icon: "format_list_bulleted",
         image_path: "assets/sidebar_icon/sbmg.svg",
-        url: "/media",
+        url: "/gallery",
       },
       {
         u_key: "enquiry",

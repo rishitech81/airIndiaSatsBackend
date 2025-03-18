@@ -16,11 +16,12 @@ export const faqCategoryList = async (req, res, next) => {
       attributes: ["id", "uuid", ["name", "category_name"], "slug_name"],
       order: [["id", "asc"]],
     });
-    if (faqCategoryList && faqCategoryList.length > 0) {
-      res.ok({ results: faqCategoryList });
-    } else {
-      throw StatusError.notFound(res.__("data not found"));
-    }
+    // if (faqCategoryList && faqCategoryList.length > 0) {
+    //   res.ok({ results: faqCategoryList });
+    // } else {
+    //   throw StatusError.notFound(res.__("data not found"));
+    // }
+    res.ok({ results: faqCategoryList });
   } catch (error) {
     console.log(error);
     next(error);
