@@ -45,6 +45,7 @@ export const blogDetails = async (req, res, next) => {
         //order: [["id", "desc"]],
       });
     } else {
+      getBlog = [];
     }
     if (getBlog && getBlog.length > 0) {
       getBlog = getBlog.map((record) => {
