@@ -31,6 +31,11 @@ export const siteInfo = async (req, res, next) => {
         } else {
           setVal = "";
         }
+        if (row.key_name == "site.logo") {
+          if (setVal) {
+            setVal = setVal.replace(`public/uploads/`, `public/`);
+          }
+        }
         data[row.key_name.replace(keyName, "")] = setVal;
       }
     }

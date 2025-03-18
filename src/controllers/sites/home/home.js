@@ -39,6 +39,12 @@ export const home = async (req, res, next) => {
           }
           //data[row.key_name.replace(keyName,'')] = pVa;
         }
+        if (row.key_name == "home.page.sat_logo") {
+          if (pVa && pVa.length > 0) {
+            pVa.file_path = pVa.file_path.replace(`public/uploads/`, `public/`);
+          }
+          //data[row.key_name.replace(keyName,'')] = pVa;
+        }
         if (row.key_name == "home.page.transport_solutions") {
           if (pVa && pVa.length > 0) {
             pVa.file_path = pVa.file_path.replace(`public/uploads/`, `public/`);
