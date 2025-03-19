@@ -41,7 +41,9 @@ export const saveMoreAboutClient = async (req, res, next) => {
     // add details
     let reqDetails = {
       page_value:
-        reqBody.clients && reqBody.clients.length > 0 ? JSON.stringify(reqBody.clients) : null,
+        reqBody.clients && reqBody.clients.length > 0
+          ? JSON.stringify(reqBody.clients)
+          : JSON.stringify([]),
     };
     if (!isExists && !setId) {
       reqDetails.page_name = "more_about_us";

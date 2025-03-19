@@ -43,7 +43,7 @@ export const saveNewsEvent = async (req, res, next) => {
       page_value:
         reqBody.news_event && reqBody.news_event.length > 0
           ? JSON.stringify(reqBody.news_event)
-          : null,
+          : JSON.stringify([]),
     };
     if (!isExists && !setId) {
       reqDetails.page_name = "about_us";

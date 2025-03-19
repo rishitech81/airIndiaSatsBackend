@@ -43,7 +43,7 @@ export const saveMoreAboutClientReview = async (req, res, next) => {
       page_value:
         reqBody.client_review && reqBody.client_review.length > 0
           ? JSON.stringify(reqBody.client_review)
-          : null,
+          : JSON.stringify([]),
     };
     if (!isExists && !setId) {
       reqDetails.page_name = "more_about_us";
