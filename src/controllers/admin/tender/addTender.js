@@ -54,12 +54,14 @@ export const addTender = async (req, res, next) => {
         : null,
       attachment: fileLocation,
       corrigendum_tender: reqBody.corrigendum_tender ?? "no",
-      corrigendum_start_at: !reqBody.corrigendum_start_at
-        ? null
-        : await customDateTimeHelper.changeDateFormat(reqBody.corrigendum_start_at, "YYYY-MM-DD"),
-      corrigendum_end_at: !reqBody.corrigendum_end_at
-        ? null
-        : await customDateTimeHelper.changeDateFormat(reqBody.corrigendum_end_at, "YYYY-MM-DD"),
+      corrigendum_start_at:
+        !reqBody.corrigendum_start_at || reqBody.corrigendum_start_at == "null"
+          ? null
+          : await customDateTimeHelper.changeDateFormat(reqBody.corrigendum_start_at, "YYYY-MM-DD"),
+      corrigendum_end_at:
+        !reqBody.corrigendum_end_at || reqBody.corrigendum_end_at == "null"
+          ? null
+          : await customDateTimeHelper.changeDateFormat(reqBody.corrigendum_end_at, "YYYY-MM-DD"),
       corrigendum_attachment: fileLocationCo,
       list_order: listOrder,
       tender_status: reqBody.tender_status,
