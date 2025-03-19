@@ -2,6 +2,7 @@ import model from "../../../models/index.js";
 import { PAGINATION_LIMIT } from "../../../utils/constants.js";
 import { paginationService } from "../../../services/index.js";
 import { Sequelize, Op, col, fn } from "sequelize";
+import { generalHelper } from "../../../helpers/index.js";
 
 /**
  * applicantList
@@ -86,6 +87,17 @@ export const applicantList = async (req, res, next) => {
       condition,
       attributes,
     );
+
+    if (resultData.rows && resultData.rows.length > 0) {
+      const jobApplicantStatusList = await generalHelper.jobApplicantStatusList();
+      resultData.rows = resultData.rows.map((record) => {
+        record.dataValues.applicant_status_text =
+          !record.dataValues && !record.dataValues.applicant_status
+            ? ""
+            : (jobApplicantStatusList[record.dataValues.applicant_status] ?? "");
+        return record;
+      });
+    }
 
     res.ok({
       page: page,
