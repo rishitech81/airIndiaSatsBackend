@@ -1,5 +1,5 @@
 import model from "../../../models/index.js";
-import { envs, StatusError } from "../../../config/index.js";
+import { StatusError } from "../../../config/index.js";
 import { Op, fn, col } from "sequelize";
 
 /**
@@ -36,13 +36,13 @@ export const popularServiceDetails = async (req, res, next) => {
         ],
         //order: [["id", "desc"]],
       });
-    } else {
     }
-    if (getServices && getServices.length > 0) {
-      res.ok({ setting_id: !getSetService.id ? "" : getSetService.id, results: getServices });
-    } else {
-      throw StatusError.notFound(res.__("data not found"));
-    }
+    // if (getServices && getServices.length > 0) {
+    //   res.ok({ setting_id: !getSetService.id ? "" : getSetService.id, results: getServices });
+    // } else {
+    //   throw StatusError.notFound(res.__("data not found"));
+    // }
+    res.ok({ setting_id: !getSetService.id ? "" : getSetService.id, results: getServices ?? [] });
   } catch (error) {
     console.log(error);
     next(error);

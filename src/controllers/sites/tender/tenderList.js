@@ -2,7 +2,6 @@ import model from "../../../models/index.js";
 import { PAGINATION_LIMIT } from "../../../utils/constants.js";
 import { paginationService } from "../../../services/index.js";
 import { Sequelize, Op, col, fn } from "sequelize";
-import { envs } from "../../../config/envs.js";
 
 /**
  * tenderList
@@ -30,7 +29,16 @@ export const tenderList = async (req, res, next) => {
       ["name", "tender_name"],
       ["description", "tender_description"],
       [fn("REPLACE", col("tenderCategory.name"), "Both", ""), "category_name"],
-      "tender_status",
+      //"tender_status",
+      [
+        Sequelize.literal(
+          `CASE 
+            WHEN tender_status = 'open' THEN 'Open'
+            WHEN tender_status = 'closed' THEN 'Closed'
+           END`,
+        ),
+        "tender_status",
+      ],
       "start_at",
       "end_at",
       [fn("REPLACE", col("attachment"), `public/uploads/`, `public/`), "attachment"],

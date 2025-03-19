@@ -1,6 +1,6 @@
 import model from "../../../models/index.js";
-import { customDateTimeHelper, generalHelper, customFileHelper } from "../../../helpers/index.js";
-import { StatusError, envs } from "../../../config/index.js";
+import { customDateTimeHelper } from "../../../helpers/index.js";
+import { StatusError } from "../../../config/index.js";
 import { Op } from "sequelize";
 
 /**
@@ -24,7 +24,7 @@ export const savePopularService = async (req, res, next) => {
     const isExists = await model.siteSetting.findOne({
       where: condition,
     });
-    if (reqBody.services) {
+    if (reqBody.services && reqBody.services.length > 0) {
       const isExistsA = await model.service.count({
         where: { status: "active", id: { [Op.in]: reqBody.services } },
       });
@@ -40,7 +40,9 @@ export const savePopularService = async (req, res, next) => {
     // add details
     let reqDetails = {
       setting_value:
-        reqBody.services && reqBody.services.length > 0 ? JSON.stringify(reqBody.services) : null,
+        reqBody.services && reqBody.services.length > 0
+          ? JSON.stringify(reqBody.services)
+          : JSON.stringify([]),
     };
     if (!isExists && !setId) {
       reqDetails.key_name = "home.popular_services";

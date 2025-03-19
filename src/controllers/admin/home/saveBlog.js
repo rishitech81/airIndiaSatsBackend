@@ -24,7 +24,7 @@ export const saveBlog = async (req, res, next) => {
     const isExists = await model.siteSetting.findOne({
       where: condition,
     });
-    if (reqBody.blogs) {
+    if (reqBody.blogs && reqBody.blogs.length > 0) {
       const isExistsA = await model.blog.count({
         where: { status: "active", id: { [Op.in]: reqBody.blogs } },
       });
@@ -39,7 +39,10 @@ export const saveBlog = async (req, res, next) => {
 
     // add details
     let reqDetails = {
-      setting_value: reqBody.blogs && reqBody.blogs.length > 0 ? JSON.stringify(reqBody.blogs) : [],
+      setting_value:
+        reqBody.blogs && reqBody.blogs.length > 0
+          ? JSON.stringify(reqBody.blogs)
+          : JSON.stringify([]),
     };
     if (!isExists && !setId) {
       reqDetails.key_name = "home.blog";
