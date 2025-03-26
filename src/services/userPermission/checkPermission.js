@@ -32,7 +32,7 @@ export const checkPermission = async (roleId, permission) => {
       },
     ],
     where: { status: "active" },
-    logging: console.log,
+    //logging: console.log,
   });
   if (getPermission && getPermission != null && getPermission != "undefined") {
     returnStr = true;

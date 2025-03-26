@@ -3,6 +3,7 @@ import { customDateTimeHelper, customFileHelper } from "../../../helpers/index.j
 import model from "../../../models/index.js";
 import fs from "fs";
 import { Op } from "sequelize";
+import { notificationService } from "../../../services/index.js";
 
 /**
  * user request for job saveApplication
@@ -79,6 +80,14 @@ export const saveApplication = async (req, res, next) => {
     // contact details insertion
     const result = await model.jobApplicant.create(data);
     if (result.id) {
+      const param = {
+        title: "A new application request received",
+        item_id: result.id,
+        item_description: `${data.applicant_name} has applied for the job ${checkJob.title}`,
+        item: data,
+        created_by: null,
+      };
+      await notificationService.generateNotification(param);
       res.ok({
         message: res.__("Successfully submitted"),
       });

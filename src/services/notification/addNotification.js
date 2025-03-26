@@ -13,6 +13,6 @@ export const addNotification = async (paramsData) => {
     created_by: paramsData.created_by ? paramsData.created_by : null,
     created_at: await customDateTimeHelper.getCurrentDateTime(),
   };
-  const retRes = await model.usersActivity.create(logData);
+  const retRes = await model.notification.create(logData);
   return retRes;
 };
