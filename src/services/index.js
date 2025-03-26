@@ -8,6 +8,7 @@ import * as primaryIdByUuidService from "./primaryIdByUuid/index.js";
 import * as userRoleService from "./userRole/index.js";
 import * as logService from "./logService/index.js";
 import * as userPermissionService from "./userPermission/index.js";
+import * as notificationService from "./notification/index.js";
 
 export {
   userService,
@@ -20,4 +21,5 @@ export {
   userRoleService,
   logService,
   userPermissionService,
+  notificationService,
 };

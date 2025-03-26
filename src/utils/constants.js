@@ -33,6 +33,33 @@ const TABLES = {
   TEAM_TABLE: "teams",
   CREDENTIAL_CATEGORY_TABLE: "credential_categories",
   CREDENTIAL_TABLE: "credentials",
+  NOTIFICATION_TABLE: "notifications",
+  NOTIFICATION_RECIPIENT_TABLE: "notification_recipients",
+};
+
+const TEMP_TABLES = {
+  SITE_SETTING: "temp_site_settings",
+  CMS_PAGE_TABLE: "temp_custom_pages",
+  SERVICE_TABLE: "temp_services",
+  CERTIFICATE_TABLE: "temp_certificates",
+  FAQ_CATEGORY_TABLE: "temp_faq_categories",
+  FAQ_TABLE: "temp_faqs",
+  AWARD_TABLE: "temp_awards",
+  AWARD_IMAGE_TABLE: "temp_award_images",
+  CLIENT_TABLE: "temp_clients",
+  JOB_TABLE: "temp_jobs",
+  TENDER_TABLE: "temp_tenders",
+  BLOG_TABLE: "temp_blogs",
+  BLOG_IMAGE_TABLE: "temp_blog_images",
+  NEWS_TABLE: "temp_news",
+  NEWS_IMAGE_TABLE: "temp_news_images",
+  GALLERY_TABLE: "temp_galleries",
+  CONTACT_PURPOSE_TABLE: "temp_contact_purposes",
+  SITE_PAGE_TABLE: "temp_site_pages",
+  PARTNER_TABLE: "temp_partners",
+  TEAM_TABLE: "temp_teams",
+  CREDENTIAL_CATEGORY_TABLE: "temp_credential_categories",
+  CREDENTIAL_TABLE: "temp_credentials",
 };
 
 const consoleColors = {
@@ -127,7 +154,7 @@ const SIDEBAR_MENU = [
         u_key: "dashboard",
         label: "Dashboard",
         icon: "dashboard",
-        url: "/admin/dashboard",
+        url: "/dashboard",
         image_path: "assets/sidebar_icon/sbmd.svg",
         exact: true,
       },
@@ -398,13 +425,13 @@ const SIDEBAR_MENU = [
             router_path: "/settings/contact-purpose",
             icon: "assets/sidebar_icon/smcop.png",
           },
-          // {
-          //   u_key: "static_page",
-          //   label: "Custom Pages",
-          //   description: "Manage Custom Pages",
-          //   router_path: "/settings/custom-page",
-          //   icon: "assets/sidebar_icon/smcp.png",
-          // },
+          {
+            u_key: "static_page",
+            label: "Custom Pages",
+            description: "Manage Custom Pages",
+            router_path: "/settings/custom-page",
+            icon: "assets/sidebar_icon/smcp.png",
+          },
         ],
       },
       {
@@ -414,24 +441,32 @@ const SIDEBAR_MENU = [
         image_path: "assets/sidebar_icon/sbmu.svg",
         url: "/user",
       },
-      // {
-      //   u_key: "content_approval",
-      //   label: "Content Approvals",
-      //   icon: "format_list_bulleted",
-      //   url: "/admin/content_approval",
-      //   image_path: "assets/sidebar_icon/sbmca.svg",
-      //   exact: true,
-      // },
-      // {
-      //   u_key: "activity_log",
-      //   label: "Activity Logs",
-      //   icon: "format_list_bulleted",
-      //   url: "/admin/activity_log",
-      //   image_path: "assets/sidebar_icon/sbmal.svg",
-      //   exact: true,
-      // },
+      {
+        u_key: "content_approval",
+        label: "Content Approvals",
+        icon: "format_list_bulleted",
+        url: "/content-approvals",
+        image_path: "assets/sidebar_icon/sbmca.svg",
+        exact: true,
+      },
+      {
+        u_key: "activity_log",
+        label: "Activity Logs",
+        icon: "format_list_bulleted",
+        url: "/activity-log",
+        image_path: "assets/sidebar_icon/sbmal.svg",
+        exact: true,
+      },
     ],
   },
 ];
 
-export { PAGINATION_LIMIT, TABLES, consoleColors, MAIL_TEMPLATE, UPLOADS_PATH, SIDEBAR_MENU };
+export {
+  PAGINATION_LIMIT,
+  TABLES,
+  consoleColors,
+  MAIL_TEMPLATE,
+  UPLOADS_PATH,
+  SIDEBAR_MENU,
+  TEMP_TABLES,
+};
