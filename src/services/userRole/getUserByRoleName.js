@@ -1,4 +1,5 @@
 import model from "../../models/index.js";
+import { Op } from "sequelize";
 
 /*
  * getUserByRoleName
@@ -6,7 +7,7 @@ import model from "../../models/index.js";
  * return array
  */
 export const getUserByRoleName = async (roles, returnType, status = null) => {
-  let returnStr;
+  let returnArr;
   const results = await model.userRole.findAll({
     include: [
       {
@@ -34,5 +35,5 @@ export const getUserByRoleName = async (roles, returnType, status = null) => {
     }
   }
 
-  return returnStr;
+  return returnArr;
 };

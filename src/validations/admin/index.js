@@ -26,6 +26,7 @@ import * as roleValidation from "../admin/role/index.js";
 import * as customPageValidation from "../admin/customPage/index.js";
 import * as credentialCategoryValidation from "../admin/credentialCategory/index.js";
 import * as credentialValidation from "../admin/credential/index.js";
+import * as notificationValidation from "../admin/notification/index.js";
 
 export {
   userValidation,
@@ -56,4 +57,5 @@ export {
   customPageValidation,
   credentialCategoryValidation,
   credentialValidation,
+  notificationValidation,
 };

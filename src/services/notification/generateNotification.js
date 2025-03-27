@@ -22,7 +22,7 @@ export const generateNotification = async (params) => {
       );
       const approverRoleId = await userRoleService.getRoleIdByRoleName("approver", "active");
       if (getApproverUserId.length > 0) {
-        for (const userId in getApproverUserId) {
+        for (const userId of getApproverUserId) {
           const check = await userPermissionService.checkUserPermission(approverRoleId, userId, [
             "enquiry.list",
             "enquiry.view",
@@ -33,7 +33,7 @@ export const generateNotification = async (params) => {
         }
       }
       if (getSuperAdminUserId.length > 0) {
-        for (const userId in getSuperAdminUserId) {
+        for (const userId of getSuperAdminUserId) {
           const paramData = params;
           paramData.user_id = userId;
           paramData.type = "message";
@@ -42,7 +42,7 @@ export const generateNotification = async (params) => {
           paramData.content = {
             item_id: params.item_id,
             item_description: params.item_description,
-            item: item,
+            item: params.item,
           };
           await notificationService.addNotification(paramData);
         }
@@ -60,7 +60,7 @@ export const generateNotification = async (params) => {
       );
       const approverRoleId = await userRoleService.getRoleIdByRoleName("approver", "active");
       if (getApproverUserId.length > 0) {
-        for (const userId in getApproverUserId) {
+        for (const userId of getApproverUserId) {
           const check = await userPermissionService.checkUserPermission(approverRoleId, userId, [
             "career.list",
             "career.view",
@@ -71,7 +71,7 @@ export const generateNotification = async (params) => {
         }
       }
       if (getSuperAdminUserId.length > 0) {
-        for (const userId in getSuperAdminUserId) {
+        for (const userId of getSuperAdminUserId) {
           const paramData = params;
           paramData.user_id = userId;
           paramData.type = "alert";
@@ -80,7 +80,7 @@ export const generateNotification = async (params) => {
           paramData.content = {
             item_id: params.item_id,
             item_description: params.item_description,
-            item: item,
+            item: params.item,
           };
           await notificationService.addNotification(paramData);
         }

@@ -1,5 +1,6 @@
 import model from "../../../models/index.js";
 import { StatusError } from "../../../config/index.js";
+import { customDateTimeHelper } from "../../../helpers/index.js";
 
 /**
  * markReadNotification
@@ -9,7 +10,7 @@ import { StatusError } from "../../../config/index.js";
 export const markReadNotification = async (req, res, next) => {
   try {
     const userId = req.userDetails.userId ? req.userDetails.userId : null;
-    const id = req.userDetails.id ? req.userDetails.id : null;
+    const id = req.body.id ? req.body.id : null;
     if (!userId) throw StatusError.badRequest(res.__("Invalid User"));
     const checkUserId = await model.user.count({
       where: { id: userId },

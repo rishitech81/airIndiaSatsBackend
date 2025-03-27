@@ -9,7 +9,7 @@ export const addNotification = async (paramsData) => {
     type: paramsData.type ? paramsData.type : "alert",
     title: paramsData.title ? paramsData.title : "",
     is_read: paramsData.is_read ? paramsData.is_read : "n",
-    content: paramsData.content,
+    content: paramsData.content ? JSON.stringify(paramsData.content) : JSON.stringify({}),
     created_by: paramsData.created_by ? paramsData.created_by : null,
     created_at: await customDateTimeHelper.getCurrentDateTime(),
   };

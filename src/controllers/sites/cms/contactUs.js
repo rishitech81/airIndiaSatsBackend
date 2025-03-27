@@ -42,6 +42,7 @@ export const contact = async (req, res, next) => {
         item_description: `${data.name} has made an inquiry`,
         item: data,
         created_by: null,
+        notification_type: "inquiry",
       };
       await notificationService.generateNotification(param);
       res.ok({
@@ -51,6 +52,7 @@ export const contact = async (req, res, next) => {
       throw StatusError.badRequest(res.__("serverError"));
     }
   } catch (error) {
+    console.log(error);
     next(error);
   }
 };

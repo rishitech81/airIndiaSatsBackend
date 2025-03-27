@@ -23,10 +23,17 @@ import { careerRouter } from "./career.js";
 import { pageContentRouter } from "./pageContent.js";
 import { rolePermissionRouter } from "./rolePermission.js";
 import { credentialRouter } from "./credential.js";
+import { notificationRouter } from "./notification.js";
 
 const v1AdminRouter = Router();
 // All routes go here
-v1AdminRouter.use("/", [siteRouter, aboutRouter, pageContentRouter, rolePermissionRouter]);
+v1AdminRouter.use("/", [
+  siteRouter,
+  aboutRouter,
+  pageContentRouter,
+  rolePermissionRouter,
+  notificationRouter,
+]);
 v1AdminRouter.use("/auth", authRouter);
 v1AdminRouter.use("/setting", settingRouter);
 v1AdminRouter.use("/user", userRouter);

@@ -27,7 +27,7 @@ export const notificationList = async (req, res, next) => {
       limit: limit,
     };
 
-    let condition = {};
+    let condition = { user_id: loginUserId };
 
     const attributes = [
       "id",
@@ -70,7 +70,7 @@ export const notificationList = async (req, res, next) => {
       page: page,
       limit: limit,
       total_records: resultData.count,
-      total_unread_record: await notificationService.userUnreadNotification(userId, "count"),
+      total_unread_record: await notificationService.userUnreadNotification(loginUserId, "count"),
       total_pages: resultData.count > 0 ? Math.ceil(resultData.count / limit) : 0,
       results: resultData.rows,
     });

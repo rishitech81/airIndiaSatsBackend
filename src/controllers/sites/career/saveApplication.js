@@ -86,6 +86,7 @@ export const saveApplication = async (req, res, next) => {
         item_description: `${data.applicant_name} has applied for the job ${checkJob.title}`,
         item: data,
         created_by: null,
+        notification_type: "job_application",
       };
       await notificationService.generateNotification(param);
       res.ok({

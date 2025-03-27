@@ -7,10 +7,10 @@
   },
   "servers": [
     {
-      "url": "/api/v1/admin"
+      "url": "/dev/api/v1/admin"
     },
     {
-      "url": "/api/v1"
+      "url": "/dev/api/v1"
     }
   ],
   "tags": [
@@ -16295,6 +16295,219 @@
         "requestBody": {
           "$ref": "./resources/admin/certificate/deleteCertificate.json"
         },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/successResponseObject"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/badRequestResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized Access",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/unauthorizedResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/forbiddenResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/serverErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [{ "ApiKeyAuth": [], "bearerAuth": [] }],
+        "x-codegen-request-body-name": "body"
+      }
+    },
+    "/notification/list": {
+      "get": {
+        "tags": ["Admin:General"],
+        "summary": "Admin User Notification List: Validate Credentials: Notification List",
+        "description": "Used for get the user notification list at admin panel",
+        "parameters": [
+          {
+            "$ref": "./resources/admin/notification/notificationList.json#page"
+          },
+          {
+            "$ref": "./resources/admin/notification/notificationList.json#limit"
+          },
+          {
+            "$ref": "./resources/admin/notification/notificationList.json#name"
+          },
+          {
+            "$ref": "./resources/admin/notification/notificationList.json#sort_order"
+          },
+          {
+            "$ref": "./resources/admin/notification/notificationList.json#sort_by"
+          }
+        ],
+        "requestBody": {
+          "description": "An object defining our schema for this request",
+          "content": {
+            "application/x-www-form-urlencoded": {},
+            "application/json": {}
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/successResponseObject"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/badRequestResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized Access",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/unauthorizedResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/forbiddenResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/serverErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [{ "ApiKeyAuth": [], "bearerAuth": [] }],
+        "x-codegen-request-body-name": "body"
+      }
+    },
+    "/notification/mark-read": {
+      "post": {
+        "tags": ["Admin:General"],
+        "summary": "Admin Notification Mask as read: Validate Credentials: Notification mark as read",
+        "description": "Used for notification mark as read details at admin panel",
+        "parameters": [],
+        "requestBody": {
+          "$ref": "./resources/admin/notification/markReadNotification.json"
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/successResponseObject"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/badRequestResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized Access",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/unauthorizedResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/forbiddenResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/serverErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [{ "ApiKeyAuth": [], "bearerAuth": [] }],
+        "x-codegen-request-body-name": "body"
+      }
+    },
+    "/notification/mark-read-all": {
+      "post": {
+        "tags": ["Admin:General"],
+        "summary": "Admin Notification Mask as read all: Validate Credentials: Notification mark as read all",
+        "description": "Used for notification mark as read all details at admin panel",
+        "parameters": [],
+        "requestBody": {},
         "responses": {
           "200": {
             "description": "Success",
