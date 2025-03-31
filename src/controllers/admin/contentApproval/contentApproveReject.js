@@ -1,5 +1,6 @@
 import { StatusError } from "../../../config/index.js";
 import { contentModificationService } from "../../../services/index.js";
+import model from "../../../models/index.js";
 
 /**
  * contentApproveReject

@@ -1,5 +1,6 @@
 import { StatusError } from "../../../config/index.js";
 import { contentModificationService } from "../../../services/index.js";
+import model from "../../../models/index.js";
 
 /**
  * contentDetails
@@ -8,7 +9,7 @@ import { contentModificationService } from "../../../services/index.js";
  */
 export const contentDetails = async (req, res, next) => {
   try {
-    const reqBody = req.body;
+    const reqBody = req.params;
     const loginUserId = req.userDetails.userId;
     const id = reqBody.id ? reqBody.id : ""; //request id
 
