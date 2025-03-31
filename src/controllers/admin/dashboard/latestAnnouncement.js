@@ -13,7 +13,6 @@ export const latestAnnouncement = async (req, res, next) => {
       where: {
         status: "active",
       },
-      //attributes: ["id", "uuid", ["title", "news_title"], "type", ["published_at", "news_date"]],
       attributes: [
         "id",
         "title",
