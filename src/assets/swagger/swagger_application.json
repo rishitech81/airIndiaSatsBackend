@@ -72,6 +72,12 @@
       "name": "Admin:Credential"
     },
     {
+      "name": "Admin:Content Approvals"
+    },
+    {
+      "name": "Admin:Activity Logs"
+    },
+    {
       "name": "Site:Home"
     },
     {
@@ -16508,6 +16514,241 @@
         "description": "Used for notification mark as read all details at admin panel",
         "parameters": [],
         "requestBody": {},
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/successResponseObject"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/badRequestResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized Access",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/unauthorizedResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/forbiddenResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/serverErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [{ "ApiKeyAuth": [], "bearerAuth": [] }],
+        "x-codegen-request-body-name": "body"
+      }
+    },
+    "/content-approval/list": {
+      "get": {
+        "tags": ["Admin:Content Approvals"],
+        "summary": "Admin User Content Approvals List: Validate Credentials: Content Approvals List",
+        "description": "Used for get the user content approvals list at admin panel",
+        "parameters": [
+          {
+            "$ref": "./resources/admin/contentApproval/contentApprovalList.json#page"
+          },
+          {
+            "$ref": "./resources/admin/contentApproval/contentApprovalList.json#limit"
+          },
+          {
+            "$ref": "./resources/admin/contentApproval/contentApprovalList.json#name"
+          },
+          {
+            "$ref": "./resources/admin/contentApproval/contentApprovalList.json#sort_order"
+          },
+          {
+            "$ref": "./resources/admin/contentApproval/contentApprovalList.json#sort_by"
+          }
+        ],
+        "requestBody": {
+          "description": "An object defining our schema for this request",
+          "content": {
+            "application/x-www-form-urlencoded": {},
+            "application/json": {}
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/successResponseObject"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/badRequestResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized Access",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/unauthorizedResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/forbiddenResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/serverErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [{ "ApiKeyAuth": [], "bearerAuth": [] }],
+        "x-codegen-request-body-name": "body"
+      }
+    },
+    "/content-approval/change-request-status": {
+      "post": {
+        "tags": ["Admin:Content Approvals"],
+        "summary": "Admin Content Approvals Approve Reject: Validate Credentials: Content Approvals Approve Reject",
+        "description": "Used for Content Approvals approve or reject details at admin panel",
+        "parameters": [],
+        "requestBody": {
+          "$ref": "./resources/admin/contentApproval/contentApproveReject.json"
+        },
+        "responses": {
+          "200": {
+            "description": "Success",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/successResponseObject"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad Request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/badRequestResponse"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "Unauthorized Access",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/unauthorizedResponse"
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/forbiddenResponse"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "Server Error",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/serverErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "security": [{ "ApiKeyAuth": [], "bearerAuth": [] }],
+        "x-codegen-request-body-name": "body"
+      }
+    },
+    "/activity/list": {
+      "get": {
+        "tags": ["Admin:Activity Logs"],
+        "summary": "Admin User Activity Logs List: Validate Credentials: Activity Logs List",
+        "description": "Used for get the user activity logs list at admin panel",
+        "parameters": [
+          {
+            "$ref": "./resources/admin/activityLog/activityLogList.json#page"
+          },
+          {
+            "$ref": "./resources/admin/activityLog/activityLogList.json#limit"
+          },
+          {
+            "$ref": "./resources/admin/activityLog/activityLogList.json#name"
+          },
+          {
+            "$ref": "./resources/admin/activityLog/activityLogList.json#sort_order"
+          },
+          {
+            "$ref": "./resources/admin/activityLog/activityLogList.json#sort_by"
+          }
+        ],
+        "requestBody": {
+          "description": "An object defining our schema for this request",
+          "content": {
+            "application/x-www-form-urlencoded": {},
+            "application/json": {}
+          }
+        },
         "responses": {
           "200": {
             "description": "Success",
