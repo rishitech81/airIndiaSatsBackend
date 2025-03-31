@@ -38,4 +38,13 @@ contentApprovalRouter.get(
   adminController.contentApprovalController.contentDetails,
 );
 
+contentApprovalRouter.get(
+  "/activity/details/:id",
+  validateApiKey,
+  validateAccessToken,
+  //userAdminAccessControl(["credential.view"]),
+  adminValidation.activityLogValidation.activityDetails,
+  adminController.activityLogController.activityDetails,
+);
+
 export { contentApprovalRouter };

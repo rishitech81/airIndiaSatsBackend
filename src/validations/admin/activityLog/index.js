@@ -1,3 +1,4 @@
 import { activityLogList } from "./activityLogList.js";
+import { activityDetails } from "./activityDetails.js";
 
-export { activityLogList };
+export { activityLogList, activityDetails };

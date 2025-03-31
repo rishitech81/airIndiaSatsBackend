@@ -1,0 +1,38 @@
+import { StatusError } from "../../../config/index.js";
+import { contentModificationService } from "../../../services/index.js";
+import model from "../../../models/index.js";
+
+/**
+ * activityDetails
+ * @param req
+ * @param res
+ */
+export const activityDetails = async (req, res, next) => {
+  try {
+    const reqBody = req.params;
+    const loginUserId = req.userDetails.userId;
+    const id = reqBody.id ? reqBody.id : ""; //request id
+
+    if (!id) throw StatusError.badRequest(res.__("Invalid id"));
+
+    const checkId = await model.contentModificationRequest.findOne({
+      where: { uuid: id, user_id: loginUserId },
+    });
+    if (!checkId) throw StatusError.badRequest(res.__("Invalid id"));
+
+    let resultData = {};
+    resultData.request_details = checkId ?? {};
+    if (checkId.request_for == "teams") {
+      const teamContentDetails = await contentModificationService.teamContentDetails(
+        checkId.temp_id,
+        checkId.status,
+      );
+      resultData = { ...resultData, ...teamContentDetails };
+    }
+
+    res.ok(resultData ? resultData : {});
+  } catch (error) {
+    console.log(error);
+    next(error);
+  }
+};
