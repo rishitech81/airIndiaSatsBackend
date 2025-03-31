@@ -29,4 +29,13 @@ contentApprovalRouter.post(
   adminController.contentApprovalController.contentApproveReject,
 );
 
+contentApprovalRouter.get(
+  "/content-approval/details/:id",
+  validateApiKey,
+  validateAccessToken,
+  //userAdminAccessControl(["credential.view"]),
+  adminValidation.contentApprovalValidation.contentDetails,
+  adminController.contentApprovalController.contentDetails,
+);
+
 export { contentApprovalRouter };
