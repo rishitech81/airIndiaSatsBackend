@@ -30,7 +30,6 @@ export const contentApprovalList = async (req, res, next) => {
     let condition = {};
     const userRoleId = req.userDetails.user_role_id ?? "";
     const userRole = req.userDetails.user_type ?? "";
-    //await userPermissionService.findContentApprovalSection(loginUserId, userRoleId);
     if (!userRoleId) throw StatusError.badRequest(res.__("Invalid user role"));
     if (userRole == "approver" || userRole == "publisher") {
       const findContentApprovalSection = await userPermissionService.findContentApprovalSection(
