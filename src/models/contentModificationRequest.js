@@ -1,0 +1,109 @@
+import { Model } from "sequelize";
+import { TABLES } from "../utils/constants.js";
+
+export default (sequelize, DataTypes) => {
+  class contentModificationRequest extends Model {
+    /**
+     * Helper method for defining associations.
+     * This method is not a part of Sequelize lifecycle.
+     * The `models/index` file will call this method automatically.
+     */
+    static associate({ user }) {
+      // define association here
+      // this.hasOne(credentialCategory, {
+      //   foreignKey: "id",
+      //   sourceKey: "credential_category_id",
+      //   constraints: true,
+      // });
+
+      this.hasOne(user, {
+        as: "createdBy",
+        foreignKey: "id",
+        sourceKey: "created_by",
+        constraints: true,
+      });
+      this.hasOne(user, {
+        as: "updateBy",
+        foreignKey: "id",
+        sourceKey: "updated_by",
+        constraints: true,
+      });
+    }
+  }
+  contentModificationRequest.init(
+    {
+      id: {
+        type: DataTypes.BIGINT,
+        primaryKey: true,
+        autoIncrement: true,
+      },
+      uuid: DataTypes.STRING,
+      temp_id: {
+        type: DataTypes.BIGINT,
+        allowNull: false,
+      },
+      request_for: {
+        type: DataTypes.ENUM(
+          "awards",
+          "blogs",
+          "certificates",
+          "clients",
+          "contact_purposes",
+          "contact_us",
+          "credentials",
+          "credential_categories",
+          "custom_pages",
+          "faqs",
+          "faq_categories",
+          "galleries",
+          "jobs",
+          "job_applicants",
+          "news",
+          "partners",
+          "services",
+          "site_pages",
+          "site_settings",
+          "teams",
+          "tenders",
+          "tender_categories",
+        ),
+      },
+      action_type: {
+        type: DataTypes.ENUM("add", "edit", "delete"),
+      },
+      comment: DataTypes.TEXT,
+      status: {
+        type: DataTypes.ENUM("pending", "approved", "rejected"),
+        allowNull: false,
+        defaultValue: "pending",
+      },
+      created_by: {
+        type: DataTypes.BIGINT,
+      },
+      created_at: DataTypes.DATE,
+      updated_by: {
+        type: DataTypes.BIGINT,
+      },
+      updated_at: DataTypes.DATE,
+      // Custom deletedAt column
+      customDeletedAt: {
+        type: DataTypes.DATE,
+        allowNull: true,
+        field: "deleted_at", // This is the actual column name in the database
+      },
+    },
+    {
+      sequelize,
+      modelName: "contentModificationRequest",
+      tableName: TABLES.CONTENT_MODIFICATION_REQUEST_TABLE,
+      paranoid: true,
+      // If you want to give a custom name to the deletedAt column
+      deletedAt: "customDeletedAt",
+      // don't add the timestamp attributes (updatedAt, createdAt)
+      //timestamps: false,
+      createdAt: false,
+      updatedAt: false,
+    },
+  );
+  return contentModificationRequest;
+};

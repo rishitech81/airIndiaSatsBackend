@@ -53,6 +53,15 @@ const allModel = {
   credentialCategory: await import("./credentialCategory.js"),
   credential: await import("./credential.js"),
   notification: await import("./notification.js"),
+  contentModificationRequest: await import("./contentModificationRequest.js"),
+  tempTender: await import("./tempTender.js"),
+  tempTeam: await import("./tempTeam.js"),
+  tempSiteSetting: await import("./tempSiteSetting.js"),
+  tempSitePage: await import("./tempSitePage.js"),
+  tempService: await import("./tempService.js"),
+  tempClient: await import("./tempClient.js"),
+  tempCertificate: await import("./tempCertificate.js"),
+  tempAward: await import("./tempAward.js"),
 };
 const db = {};
 if (allModel && Object.keys(allModel) && Object.keys(allModel).length > 0) {

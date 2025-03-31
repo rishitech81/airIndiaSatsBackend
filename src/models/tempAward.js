@@ -44,9 +44,9 @@ export default (sequelize, DataTypes) => {
         type: DataTypes.TEXT,
       },
       status: {
-        type: DataTypes.ENUM("approved", "rejected", "pending"),
+        type: DataTypes.ENUM("active", "inactive"),
         allowNull: false,
-        defaultValue: "pending",
+        defaultValue: "active",
       },
       created_by: {
         type: DataTypes.BIGINT,

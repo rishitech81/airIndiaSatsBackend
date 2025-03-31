@@ -7,10 +7,10 @@
   },
   "servers": [
     {
-      "url": "/dev/api/v1/admin"
+      "url": "/api/v1/admin"
     },
     {
-      "url": "/dev/api/v1"
+      "url": "/api/v1"
     }
   ],
   "tags": [

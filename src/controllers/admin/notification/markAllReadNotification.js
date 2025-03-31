@@ -17,7 +17,7 @@ export const markAllReadNotification = async (req, res, next) => {
     if (checkUserId == 0) throw StatusError.badRequest(res.__("Invalid User"));
 
     let resultData = {};
-    const condition = { user_id: userId };
+    const condition = { is_read: "n", user_id: userId };
     const attributes = ["id", "user_id"];
 
     const includeQuery = [];
@@ -35,7 +35,7 @@ export const markAllReadNotification = async (req, res, next) => {
         updated_by: userId,
       };
       const [notificationInformation] = await model.notification.update(updateDetails, {
-        where: { id: userId },
+        where: { user_id: userId, is_read: "n" },
       });
 
       if (notificationInformation > 0) {

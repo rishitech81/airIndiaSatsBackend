@@ -2,6 +2,7 @@ import model from "../../../models/index.js";
 import { customDateTimeHelper, generalHelper, customFileHelper } from "../../../helpers/index.js";
 import { StatusError } from "../../../config/index.js";
 import fs from "fs";
+import { contentModificationService, notificationService } from "../../../services/index.js";
 
 /**
  * editTeam
@@ -20,9 +21,25 @@ export const editTeam = async (req, res, next) => {
       fileName = fileDetails.filename ? fileDetails.filename : "";
       fileLocation = fileDetails.destination ? fileDetails.destination + "/" + fileName : "";
     }
+
+    const userRole = req.userDetails.user_type ?? "";
+    const roleId = req.userDetails.user_role_id ?? "";
+    if (!userRole) {
+      if (req.file && req.file.path) customFileHelper.customFileUnlink(fs, req.file.path);
+      throw StatusError.badRequest(res.__("Invalid user role"));
+    }
+
     // check for id existance in table
     const isExists = await model.team.findOne({
-      attributes: ["id", "member_name", "created_by", "file_path"],
+      attributes: [
+        "id",
+        "uuid",
+        "slug_name",
+        "list_order",
+        "member_name",
+        "created_by",
+        "file_path",
+      ],
       where: {
         id: id,
       },
@@ -70,17 +87,62 @@ export const editTeam = async (req, res, next) => {
       updated_at: await customDateTimeHelper.getCurrentDateTime(),
       updated_by: loginUserId,
     };
+    let updt = 0;
+    let sucMess = "success";
+    if (userRole == "superadmin" || userRole == "administrator" || userRole == "approver") {
+      const check = await userPermissionService.checkUserPermission(roleId, loginUserId, [
+        "team.edit",
+      ]);
+      if (check) {
+        requestDetails.updated_at = await customDateTimeHelper.getCurrentDateTime();
+        requestDetails.updated_by = loginUserId;
+        const [upResp] = await model.team.update(requestDetails, {
+          where: { id: id },
+        });
+        if (upResp > 0) {
+          updt = 1;
+        }
+      }
+    } else {
+      requestDetails.team_id = id;
+      requestDetails.uuid = isExists.uuid;
+      requestDetails.list_order = isExists.list_order;
+      requestDetails.created_at = requestDetails.updated_at;
+      requestDetails.created_by = requestDetails.updated_by;
+      const insRes = await model.tempTeam.create(requestDetails);
 
-    const [upResp] = await model.team.update(requestDetails, {
-      where: { id: id },
-    });
+      if (insRes && insRes.id > 0) {
+        sucMess = "Your modification request has been save successfully. Please wait for approval!";
+        await contentModificationService.addRequest({
+          temp_id: insRes.id,
+          request_for: "teams",
+          action_type: "edit",
+          created_at: requestDetails.updated_at,
+          created_by: requestDetails.updated_by,
+        });
+        await notificationService.generateNotificationForContentApproval(
+          {
+            created_by: loginUserId,
+            notification_type: "content_approval",
+            type: "update",
+            title: `A team modification requested`,
+            item_id: insRes.id,
+            item_description: `A team,  ${insRes.member_name} modification requested by publisher`,
+            item: insRes,
+          },
+          null,
+          ["team.status_change"],
+        );
+        updt = 1;
+      }
+    }
 
-    if (upResp > 0) {
+    if (updt > 0) {
       if (req.file && req.file.path && isExists.file_path) {
         customFileHelper.customFileUnlink(fs, isExists.file_path);
       }
       res.ok({
-        message: res.__("success"),
+        message: res.__(sucMess),
       });
     } else {
       if (req.file && req.file.path) customFileHelper.customFileUnlink(fs, req.file.path);

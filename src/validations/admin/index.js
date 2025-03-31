@@ -27,6 +27,8 @@ import * as customPageValidation from "../admin/customPage/index.js";
 import * as credentialCategoryValidation from "../admin/credentialCategory/index.js";
 import * as credentialValidation from "../admin/credential/index.js";
 import * as notificationValidation from "../admin/notification/index.js";
+import * as activityLogValidation from "../admin/activityLog/index.js";
+import * as contentApprovalValidation from "../admin/contentApproval/index.js";
 
 export {
   userValidation,
@@ -58,4 +60,6 @@ export {
   credentialCategoryValidation,
   credentialValidation,
   notificationValidation,
+  activityLogValidation,
+  contentApprovalValidation,
 };

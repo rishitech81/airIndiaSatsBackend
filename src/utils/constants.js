@@ -35,6 +35,7 @@ const TABLES = {
   CREDENTIAL_TABLE: "credentials",
   NOTIFICATION_TABLE: "notifications",
   NOTIFICATION_RECIPIENT_TABLE: "notification_recipients",
+  CONTENT_MODIFICATION_REQUEST_TABLE: "content_modification_requests",
 };
 
 const TEMP_TABLES = {
@@ -460,7 +461,31 @@ const SIDEBAR_MENU = [
     ],
   },
 ];
-
+const GLOBAL_PARAMS = {
+  ACTION_LIST: { add: "Add", edit: "Edit", delete: "Delete" },
+  FOR_LIST: {
+    awards: "Award",
+    blogs: "Success Story",
+    certificates: "Certificate",
+    clients: "Client",
+    contact_purposes: "Contact Purposes",
+    contact_us: "Inquiry",
+    credentials: "Credentials",
+    credential_categories: "Credential Category",
+    custom_pages: "Custom Pages",
+    faqs: "FAQs",
+    faq_categories: "Faq Category",
+    galleries: "Gallery",
+    jobs: "Career",
+    job_applicants: "Job Applicants",
+    news: "News & Event",
+    services: "Services",
+    site_pages: "Site Pages",
+    site_settings: "Site Settings",
+    teams: "Teams",
+    tenders: "Tenders",
+  },
+};
 export {
   PAGINATION_LIMIT,
   TABLES,
@@ -469,4 +494,5 @@ export {
   UPLOADS_PATH,
   SIDEBAR_MENU,
   TEMP_TABLES,
+  GLOBAL_PARAMS,
 };

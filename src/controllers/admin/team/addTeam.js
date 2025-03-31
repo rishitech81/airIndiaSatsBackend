@@ -3,6 +3,11 @@ import { customDateTimeHelper, generalHelper, customFileHelper } from "../../../
 import { StatusError, envs } from "../../../config/index.js";
 import { v4 as uuidv4 } from "uuid";
 import fs from "fs";
+import {
+  contentModificationService,
+  notificationService,
+  userPermissionService,
+} from "../../../services/index.js";
 
 /**
  * addTeam
@@ -17,6 +22,13 @@ export const addTeam = async (req, res, next) => {
       if (req.file && req.file.path) customFileHelper.customFileUnlink(fs, req.file.path);
       throw StatusError.badRequest(res.__("Invalid user id"));
     }
+    const userRole = req.userDetails.user_type ?? "";
+    const roleId = req.userDetails.user_role_id ?? "";
+    if (!userRole) {
+      if (req.file && req.file.path) customFileHelper.customFileUnlink(fs, req.file.path);
+      throw StatusError.badRequest(res.__("Invalid user role"));
+    }
+
     const totalRecord = await model.team.max("list_order");
 
     const whl = true;
@@ -51,7 +63,7 @@ export const addTeam = async (req, res, next) => {
     }
 
     // add details
-    const inputDetails = {
+    let inputDetails = {
       uuid: uuidv4(),
       member_name: !reqBody.member_name ? null : reqBody.member_name,
       designation: !reqBody.designation ? null : reqBody.designation,
@@ -66,12 +78,47 @@ export const addTeam = async (req, res, next) => {
       created_at: await customDateTimeHelper.getCurrentDateTime(),
       created_by: loginUserId,
     };
-
-    const insRes = await model.team.create(inputDetails);
+    let insRes;
+    let sucMess = "success";
+    if (userRole == "superadmin" || userRole == "administrator" || userRole == "approver") {
+      const check = await userPermissionService.checkUserPermission(roleId, loginUserId, [
+        "team.add",
+      ]);
+      if (check) {
+        insRes = await model.team.create(inputDetails);
+      } else {
+        insRes = null;
+      }
+    } else {
+      insRes = await model.tempTeam.create(inputDetails);
+      if (insRes && insRes.id > 0) {
+        sucMess = "Your addition request has been save successfully. Please wait for approval!";
+        await contentModificationService.addRequest({
+          temp_id: insRes.id,
+          request_for: "teams",
+          action_type: "add",
+          created_at: inputDetails.created_at,
+          created_by: inputDetails.created_by,
+        });
+        await notificationService.generateNotificationForContentApproval(
+          {
+            created_by: loginUserId,
+            notification_type: "content_approval",
+            type: "update",
+            title: `A new team addition requested`,
+            item_id: insRes.id,
+            item_description: `A new team,  ${inputDetails.member_name} addition requested by publisher`,
+            item: inputDetails,
+          },
+          null,
+          ["team.status_change"],
+        );
+      }
+    }
 
     if (insRes && insRes.id > 0) {
       res.ok({
-        message: res.__("success"),
+        message: res.__(sucMess),
       });
     } else {
       if (req.file && req.file.path) customFileHelper.customFileUnlink(fs, req.file.path);

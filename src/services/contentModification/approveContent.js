@@ -1,0 +1,64 @@
+import model from "../../models/index.js";
+import { customDateTimeHelper } from "../../helpers/index.js";
+import { contentModificationService } from "../index.js";
+
+export const approveContent = async (req) => {
+  let retRes = false;
+  const loginUserId = req.userDetails.userId;
+  if (tempId && requestFor == "teams") {
+    const contentModificationRequest = await model.contentModificationRequest.findOne({
+      where: { temp_id: req.body.temp_id, id: req.body.id },
+    });
+    if (contentModificationRequest) {
+      const requestedBy = contentModificationRequest.created_by;
+      const tempTeam = await model.tempTeam.findOne({
+        where: { id: contentModificationRequest.temp_id },
+      });
+      const [upResp] = await model.contentModificationRequest.update(
+        {
+          status: "approved",
+          comment: req.body.comment ?? null,
+          updated_at: await customDateTimeHelper.getCurrentDateTime(),
+          updated_by: loginUserId ?? null,
+        },
+        {
+          where: { id: contentModificationRequest.id },
+        },
+      );
+      if (upResp > 0) {
+        let noTitle = "";
+        let noDes = "";
+        if (contentModificationRequest.action_type == "add") {
+          noTitle = `Your team addition request approved`;
+          noDes = `Your team,  ${tempTeam.member_name} addition requested has been approved by Approver due to ${req.body.comment}`;
+        } else if (contentModificationRequest.action_type == "edit") {
+          noTitle = `Your team modification request rejected`;
+          noDes = `Your team,  ${tempTeam.member_name} modification requested has been approved by Approver due to ${req.body.comment}`;
+        } else if (contentModificationRequest.action_type == "delete") {
+          noTitle = `Your team deletion request rejected`;
+          noDes = `Your team,  ${tempTeam.member_name} deletion requested has been approved by Approver due to ${req.body.comment}`;
+        }
+        await contentModificationService.approveTeamContent(
+          contentModificationRequest.action_type,
+          tempTeam,
+          loginUserId,
+        );
+        await notificationService.generateNotificationForContentApproval(
+          {
+            created_by: loginUserId,
+            notification_type: "content_approval",
+            type: "alert",
+            title: noTitle,
+            item_id: contentModificationRequest.temp_id,
+            item_description: noDes,
+            item: tempTeam,
+          },
+          requestedBy,
+          [],
+        );
+        retRes = true;
+      }
+    }
+  }
+  return retRes;
+};

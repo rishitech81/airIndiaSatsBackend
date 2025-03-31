@@ -28,8 +28,8 @@ export default (sequelize, DataTypes) => {
         type: DataTypes.TEXT("long"),
       },
       status: {
-        type: DataTypes.ENUM("approved", "rejected", "pending"),
-        defaultValue: "pending",
+        type: DataTypes.ENUM("active", "inactive"),
+        defaultValue: "active",
       },
       created_by: {
         type: DataTypes.BIGINT,

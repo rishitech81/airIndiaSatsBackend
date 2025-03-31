@@ -28,6 +28,8 @@ import * as customPageController from "./customPage/index.js";
 import * as credentialCategoryController from "./credentialCategory/index.js";
 import * as credentialController from "./credential/index.js";
 import * as notificationController from "./notification/index.js";
+import * as contentApprovalController from "./contentApproval/index.js";
+import * as activityLogController from "./activityLog/index.js";
 
 export {
   authController,
@@ -60,4 +62,6 @@ export {
   credentialCategoryController,
   credentialController,
   notificationController,
+  contentApprovalController,
+  activityLogController,
 };

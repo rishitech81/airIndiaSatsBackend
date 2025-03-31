@@ -9,6 +9,7 @@ import * as userRoleService from "./userRole/index.js";
 import * as logService from "./logService/index.js";
 import * as userPermissionService from "./userPermission/index.js";
 import * as notificationService from "./notification/index.js";
+import * as contentModificationService from "./contentModification/index.js";
 
 export {
   userService,
@@ -22,4 +23,5 @@ export {
   logService,
   userPermissionService,
   notificationService,
+  contentModificationService,
 };
