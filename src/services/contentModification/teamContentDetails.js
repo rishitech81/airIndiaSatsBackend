@@ -1,7 +1,7 @@
 import model from "../../models/index.js";
 import { Op, col, fn } from "sequelize";
 
-export const teamContentDetails = async (tempId) => {
+export const teamContentDetails = async (tempId, status) => {
   let resultData = {};
   const attributes = [
     ["id", "temp_id"],
@@ -27,7 +27,7 @@ export const teamContentDetails = async (tempId) => {
   resultData.changes_data = tempTeam ?? {};
   const teamId = tempTeam.team_id ?? null;
   const condition = { id: teamId };
-  if (checkId.status == "pending") {
+  if (status == "pending") {
     const previousData = await model.team.findOne({
       attributes: [
         "id",

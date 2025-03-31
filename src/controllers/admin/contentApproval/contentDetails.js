@@ -25,6 +25,7 @@ export const contentDetails = async (req, res, next) => {
     if (checkId.request_for == "teams") {
       const teamContentDetails = await contentModificationService.teamContentDetails(
         checkId.temp_id,
+        checkId.status,
       );
       resultData = { resultData, ...teamContentDetails };
     }
