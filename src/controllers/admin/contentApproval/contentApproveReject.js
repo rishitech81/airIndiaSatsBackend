@@ -16,7 +16,7 @@ export const contentApproveReject = async (req, res, next) => {
     const requestFor = reqBody.request_for ? reqBody.request_for : "";
     if (!id) throw StatusError.badRequest(res.__("Invalid id"));
 
-    const checkId = await model.contentApproval.count({
+    const checkId = await model.contentModificationRequest.count({
       where: { id: id, status: "pending" },
     });
     if (checkId == 0) throw StatusError.badRequest(res.__("Invalid id"));

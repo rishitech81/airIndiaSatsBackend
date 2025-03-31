@@ -14,7 +14,7 @@ export const contentDetails = async (req, res, next) => {
 
     if (!id) throw StatusError.badRequest(res.__("Invalid id"));
 
-    const checkId = await model.contentApproval.findOne({
+    const checkId = await model.contentModificationRequest.findOne({
       where: { uuid: id },
     });
     if (!checkId) throw StatusError.badRequest(res.__("Invalid id"));
