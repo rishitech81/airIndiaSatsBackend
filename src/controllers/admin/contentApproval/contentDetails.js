@@ -21,13 +21,13 @@ export const contentDetails = async (req, res, next) => {
     if (!checkId) throw StatusError.badRequest(res.__("Invalid id"));
 
     let resultData = {};
-    resultData.request_details = resultData.checkId ?? {};
+    resultData.request_details = checkId ?? {};
     if (checkId.request_for == "teams") {
       const teamContentDetails = await contentModificationService.teamContentDetails(
         checkId.temp_id,
         checkId.status,
       );
-      resultData = { resultData, ...teamContentDetails };
+      resultData = { ...resultData, ...teamContentDetails };
     }
 
     res.ok(resultData ? resultData : {});
