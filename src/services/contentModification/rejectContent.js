@@ -5,11 +5,16 @@ import { notificationService } from "../index.js";
 export const rejectContent = async (req) => {
   let retRes = false;
   const loginUserId = req.userDetails.userId;
-  if (tempId && requestFor == "teams") {
+  const tempId = req.body.temp_id ? req.body.temp_id : ""; //temp id
+
+  if (tempId) {
     const contentModificationRequest = await model.contentModificationRequest.findOne({
-      where: { temp_id: req.body.temp_id, id: req.body.id },
+      where: { temp_id: tempId, id: req.body.id },
     });
-    if (contentModificationRequest) {
+    const requestFor = contentModificationRequest.request_for
+      ? contentModificationRequest.request_for
+      : "";
+    if (contentModificationRequest && requestFor == "teams") {
       const requestedBy = contentModificationRequest.created_by;
       const tempTeam = await model.tempTeam.findOne({
         where: { id: contentModificationRequest.temp_id },
