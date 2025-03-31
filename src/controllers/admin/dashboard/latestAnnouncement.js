@@ -13,7 +13,18 @@ export const latestAnnouncement = async (req, res, next) => {
       where: {
         status: "active",
       },
-      attributes: ["id", "uuid", ["title", "news_title"], "type", ["published_at", "news_date"]],
+      //attributes: ["id", "uuid", ["title", "news_title"], "type", ["published_at", "news_date"]],
+      attributes: [
+        "id",
+        "title",
+        "type",
+        "short_description",
+        "description",
+        "website_link",
+        "published_at",
+        "status",
+        "created_at",
+      ],
       include: [
         {
           attributes: [
@@ -31,7 +42,7 @@ export const latestAnnouncement = async (req, res, next) => {
         },
       ],
       order: [["id", "desc"]],
-      limit: 10,
+      limit: 3,
     });
     if (list && list.length > 0) {
       list = await Promise.all(
@@ -39,7 +50,7 @@ export const latestAnnouncement = async (req, res, next) => {
           record.dataValues.news_images =
             record.dataValues.newsImages.length > 0 ? record.dataValues.newsImages : [];
           record.dataValues.view_count = record.dataValues.usersActivities.length ?? 0;
-          record.dataValues.type = record.dataValues.type
+          record.dataValues.display_type = record.dataValues.type
             ? await generalHelper.announcementTypeList(record.dataValues.type)
             : "";
           delete record.dataValues.newsImages;
@@ -49,7 +60,6 @@ export const latestAnnouncement = async (req, res, next) => {
       );
     }
     res.ok({
-      total_count: list.length ?? 0,
       results: list,
     });
   } catch (error) {
