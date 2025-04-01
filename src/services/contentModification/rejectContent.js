@@ -35,13 +35,13 @@ export const rejectContent = async (req) => {
         let noDes = "";
         if (contentModificationRequest.action_type == "add") {
           noTitle = `Your team addition request rejected`;
-          noDes = `Your team,  ${tempTeam.member_name} addition requested has been rejected by Approver due to ${req.body.comment}`;
+          noDes = `Your team,  ${tempTeam.member_name} addition requested has been rejected by Approver due to ${req.body.comment ?? ""}`;
         } else if (contentModificationRequest.action_type == "edit") {
           noTitle = `Your team modification request rejected`;
-          noDes = `Your team,  ${tempTeam.member_name} modification requested has been rejected by Approver due to ${req.body.comment}`;
+          noDes = `Your team,  ${tempTeam.member_name} modification requested has been rejected by Approver due to ${req.body.comment ?? ""}`;
         } else if (contentModificationRequest.action_type == "delete") {
           noTitle = `Your team deletion request rejected`;
-          noDes = `Your team,  ${tempTeam.member_name} deletion requested has been rejected by Approver due to ${req.body.comment}`;
+          noDes = `Your team,  ${tempTeam.member_name} deletion requested has been rejected by Approver due to ${req.body.comment ?? ""}`;
         }
         await notificationService.generateNotificationForContentApproval(
           {
@@ -79,13 +79,13 @@ export const rejectContent = async (req) => {
         let noDes = "";
         if (contentModificationRequest.action_type == "add") {
           noTitle = `Your clientele addition request rejected`;
-          noDes = `Your clientele,  ${tempClient.client_name} addition requested has been rejected by Approver due to ${req.body.comment}`;
+          noDes = `Your clientele,  ${tempClient.client_name} addition requested has been rejected by Approver due to ${req.body.comment ?? ""}`;
         } else if (contentModificationRequest.action_type == "edit") {
           noTitle = `Your clientele modification request rejected`;
-          noDes = `Your clientele,  ${tempClient.client_name} modification requested has been rejected by Approver due to ${req.body.comment}`;
+          noDes = `Your clientele,  ${tempClient.client_name} modification requested has been rejected by Approver due to ${req.body.comment ?? ""}`;
         } else if (contentModificationRequest.action_type == "delete") {
           noTitle = `Your clientele deletion request rejected`;
-          noDes = `Your clientele,  ${tempClient.client_name} deletion requested has been rejected by Approver due to ${req.body.comment}`;
+          noDes = `Your clientele,  ${tempClient.client_name} deletion requested has been rejected by Approver due to ${req.body.comment ?? ""}`;
         }
         await notificationService.generateNotificationForContentApproval(
           {
