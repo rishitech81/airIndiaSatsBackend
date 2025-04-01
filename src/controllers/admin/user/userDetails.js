@@ -28,14 +28,10 @@ export const userDetails = async (req, res, next) => {
       [col("userRole.role.id"), "role_id"],
       [col("userRole.role.role_display_name"), "role_name"],
       [
-        fn(
-          "REPLACE",
-          col("avatar"),
-          `public/uploads/`,
-          `${envs.apiBaseUrl}api/v1/public/`,
-        ),
+        fn("REPLACE", col("avatar"), `public/uploads/`, `${envs.apiBaseUrl}api/v1/public/`),
         "user_image",
       ],
+      "status",
       "created_at",
     ];
 

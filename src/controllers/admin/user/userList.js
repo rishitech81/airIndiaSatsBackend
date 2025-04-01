@@ -81,6 +81,7 @@ export const userList = async (req, res, next) => {
       "email",
       [col("userRole.role.role_name"), "role"],
       [col("userRole.role.id"), "role_id"],
+      "status",
       "created_at",
       "last_login_at",
     ];
