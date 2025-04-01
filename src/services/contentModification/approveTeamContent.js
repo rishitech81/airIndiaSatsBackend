@@ -29,7 +29,7 @@ export const approveTeamContent = async (action, tempTeam, loginUserId) => {
 
     let listOrder = (totalRecord ?? 0) + 1;
     let inputDetails = {
-      uuid: uuidv4(),
+      uuid: tempTeam.uuid ?? uuidv4(),
       member_name: !tempTeam.member_name ? null : tempTeam.member_name,
       designation: !tempTeam.designation ? null : tempTeam.designation,
       description: !tempTeam.description ? null : tempTeam.description,
@@ -42,8 +42,10 @@ export const approveTeamContent = async (action, tempTeam, loginUserId) => {
       list_order: listOrder,
       slug_name: slugName,
       status: !tempTeam.status ? null : tempTeam.status,
-      created_at: await customDateTimeHelper.getCurrentDateTime(),
-      created_by: loginUserId,
+      created_at: tempTeam.created_at,
+      created_by: tempTeam.created_by,
+      updated_at: await customDateTimeHelper.getCurrentDateTime(),
+      updated_by: loginUserId,
     };
     const insRes = await model.team.create(inputDetails);
     if (insRes && insRes.id) {

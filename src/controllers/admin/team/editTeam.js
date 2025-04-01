@@ -2,7 +2,11 @@ import model from "../../../models/index.js";
 import { customDateTimeHelper, generalHelper, customFileHelper } from "../../../helpers/index.js";
 import { StatusError } from "../../../config/index.js";
 import fs from "fs";
-import { contentModificationService, notificationService } from "../../../services/index.js";
+import {
+  contentModificationService,
+  notificationService,
+  userPermissionService,
+} from "../../../services/index.js";
 
 /**
  * editTeam

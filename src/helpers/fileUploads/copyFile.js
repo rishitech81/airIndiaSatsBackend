@@ -4,9 +4,9 @@ import fs from "fs";
 export const copyFile = async (sourceFilePath, destinationFilePath) => {
   let retStr = false;
   try {
-    const exists = await fs.pathExists(sourceFilePath);
+    const exists = fs.existsSync(sourceFilePath);
     if (exists) {
-      const desexists = await fs.pathExists(destinationFilePath);
+      const desexists = fs.existsSync(destinationFilePath);
       if (!desexists) {
         await fs.copy(sourceFilePath, destinationFilePath);
         retStr = true;

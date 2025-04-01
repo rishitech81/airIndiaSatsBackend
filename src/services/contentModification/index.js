@@ -3,5 +3,13 @@ import { rejectContent } from "./rejectContent.js";
 import { approveContent } from "./approveContent.js";
 import { approveTeamContent } from "./approveTeamContent.js";
 import { teamContentDetails } from "./teamContentDetails.js";
+import { approveClientContent } from "./approveClientContent.js";
 
-export { addRequest, rejectContent, approveContent, approveTeamContent, teamContentDetails };
+export {
+  addRequest,
+  rejectContent,
+  approveContent,
+  approveTeamContent,
+  teamContentDetails,
+  approveClientContent,
+};
