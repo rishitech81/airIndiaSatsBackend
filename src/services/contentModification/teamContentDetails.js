@@ -1,5 +1,5 @@
 import model from "../../models/index.js";
-import { Op, col, fn } from "sequelize";
+import { Op, col, fn, Sequelize } from "sequelize";
 
 export const teamContentDetails = async (tempId, status) => {
   let resultData = {};
@@ -30,7 +30,8 @@ export const teamContentDetails = async (tempId, status) => {
   if (status == "pending") {
     const previousData = await model.team.findOne({
       attributes: [
-        "id",
+        [Sequelize.literal(tempId), "temp_id"],
+        ["id", "team_id"],
         "uuid",
         "member_name",
         "designation",
@@ -56,7 +57,8 @@ export const teamContentDetails = async (tempId, status) => {
     // if (!previousData) {
     //   previousData = await model.team.findOne({
     //     attributes: [
-    //       "id",
+    //        [Sequelize.literal(tempId), "temp_id"],
+    //        ["id", "team_id"],
     //       "uuid",
     //       "member_name",
     //       "designation",

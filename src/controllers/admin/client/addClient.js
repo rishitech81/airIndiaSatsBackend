@@ -3,6 +3,11 @@ import { customDateTimeHelper, customFileHelper, generalHelper } from "../../../
 import { StatusError, envs } from "../../../config/index.js";
 import { v4 as uuidv4 } from "uuid";
 import fs from "fs";
+import {
+  contentModificationService,
+  notificationService,
+  userPermissionService,
+} from "../../../services/index.js";
 
 /**
  * addClient
@@ -77,7 +82,7 @@ export const addClient = async (req, res, next) => {
     let sucMess = "success";
     if (userRole == "superadmin" || userRole == "administrator" || userRole == "approver") {
       const check = await userPermissionService.checkUserPermission(roleId, loginUserId, [
-        "team.add",
+        "clientele.add",
       ]);
       if (check) {
         insRes = await model.client.create(inputDetails);

@@ -2,6 +2,11 @@ import model from "../../../models/index.js";
 import { customDateTimeHelper, customFileHelper, generalHelper } from "../../../helpers/index.js";
 import { StatusError } from "../../../config/index.js";
 import fs from "fs";
+import {
+  contentModificationService,
+  notificationService,
+  userPermissionService,
+} from "../../../services/index.js";
 
 /**
  * editClient
@@ -20,6 +25,14 @@ export const editClient = async (req, res, next) => {
       fileName = fileDetails.filename ? fileDetails.filename : "";
       fileLocation = fileDetails.destination ? fileDetails.destination + "/" + fileName : "";
     }
+
+    const userRole = req.userDetails.user_type ?? "";
+    const roleId = req.userDetails.user_role_id ?? "";
+    if (!userRole) {
+      if (req.file && req.file.path) customFileHelper.customFileUnlink(fs, req.file.path);
+      throw StatusError.badRequest(res.__("Invalid user role"));
+    }
+
     // check for id existance in table
     const isExists = await model.client.findOne({
       attributes: ["id", "client_name", "created_by", "file_path"],
@@ -69,17 +82,62 @@ export const editClient = async (req, res, next) => {
       updated_at: await customDateTimeHelper.getCurrentDateTime(),
       updated_by: loginUserId,
     };
+    let updt = 0;
+    let sucMess = "success";
+    if (userRole == "superadmin" || userRole == "administrator" || userRole == "approver") {
+      const check = await userPermissionService.checkUserPermission(roleId, loginUserId, [
+        "clientele.edit",
+      ]);
+      if (check) {
+        requestDetails.updated_at = await customDateTimeHelper.getCurrentDateTime();
+        requestDetails.updated_by = loginUserId;
+        const [upResp] = await model.client.update(requestDetails, {
+          where: { id: id },
+        });
+        if (upResp > 0) {
+          updt = 1;
+        }
+      }
+    } else {
+      requestDetails.client_id = id;
+      requestDetails.uuid = isExists.uuid;
+      requestDetails.list_order = isExists.list_order;
+      requestDetails.created_at = requestDetails.updated_at;
+      requestDetails.created_by = requestDetails.updated_by;
+      const insRes = await model.tempClient.create(requestDetails);
 
-    const [upResp] = await model.client.update(requestDetails, {
-      where: { id: id },
-    });
+      if (insRes && insRes.id > 0) {
+        sucMess = "Your modification request has been save successfully. Please wait for approval!";
+        await contentModificationService.addRequest({
+          temp_id: insRes.id,
+          request_for: "clients",
+          action_type: "edit",
+          created_at: requestDetails.updated_at,
+          created_by: requestDetails.updated_by,
+        });
+        await notificationService.generateNotificationForContentApproval(
+          {
+            created_by: loginUserId,
+            notification_type: "content_approval",
+            type: "update",
+            title: `A clientele modification requested`,
+            item_id: insRes.id,
+            item_description: `A clientele,  ${insRes.client_name} modification requested by publisher`,
+            item: insRes,
+          },
+          null,
+          ["clientele.status_change"],
+        );
+        updt = 1;
+      }
+    }
 
-    if (upResp > 0) {
+    if (updt > 0) {
       if (req.file && req.file.path && isExists.file_path) {
         customFileHelper.customFileUnlink(fs, isExists.file_path);
       }
       res.ok({
-        message: res.__("success"),
+        message: res.__(sucMess),
       });
     } else {
       if (req.file && req.file.path) customFileHelper.customFileUnlink(fs, req.file.path);
