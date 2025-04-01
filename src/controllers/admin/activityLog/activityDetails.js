@@ -28,6 +28,12 @@ export const activityDetails = async (req, res, next) => {
         checkId.status,
       );
       resultData = { ...resultData, ...teamContentDetails };
+    } else if (checkId.request_for == "clients") {
+      const teamContentDetails = await contentModificationService.clientContentDetails(
+        checkId.temp_id,
+        checkId.status,
+      );
+      resultData = { ...resultData, ...teamContentDetails };
     }
 
     res.ok(resultData ? resultData : {});
