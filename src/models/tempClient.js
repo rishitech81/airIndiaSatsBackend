@@ -52,6 +52,9 @@ export default (sequelize, DataTypes) => {
       file_path: {
         type: DataTypes.TEXT,
       },
+      earlier_data: {
+        type: DataTypes.TEXT("long"),
+      },
       status: {
         type: DataTypes.ENUM("active", "inactive"),
         allowNull: false,

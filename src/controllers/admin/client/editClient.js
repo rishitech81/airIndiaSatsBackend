@@ -35,7 +35,7 @@ export const editClient = async (req, res, next) => {
 
     // check for id existance in table
     const isExists = await model.client.findOne({
-      attributes: ["id", "client_name", "created_by", "file_path"],
+      //attributes: ["id", "client_name", "created_by", "file_path"],
       where: {
         id: id,
       },
@@ -100,6 +100,7 @@ export const editClient = async (req, res, next) => {
       }
     } else {
       requestDetails.client_id = id;
+      requestDetails.earlier_data = isExists ? JSON.stringify(isExists) : null;
       requestDetails.uuid = isExists.uuid;
       requestDetails.list_order = isExists.list_order;
       requestDetails.created_at = requestDetails.updated_at;

@@ -25,13 +25,13 @@ export const activityDetails = async (req, res, next) => {
     if (checkId.request_for == "teams") {
       const teamContentDetails = await contentModificationService.teamContentDetails(
         checkId.temp_id,
-        checkId.status,
+        checkId.action_type,
       );
       resultData = { ...resultData, ...teamContentDetails };
     } else if (checkId.request_for == "clients") {
       const teamContentDetails = await contentModificationService.clientContentDetails(
         checkId.temp_id,
-        checkId.status,
+        checkId.action_type,
       );
       resultData = { ...resultData, ...teamContentDetails };
     }

@@ -37,10 +37,10 @@ export const approveContent = async (req) => {
           noTitle = `Your team addition request approved`;
           noDes = `Your team,  ${tempTeam.member_name} addition requested has been approved by Approver due to ${req.body.comment}`;
         } else if (contentModificationRequest.action_type == "edit") {
-          noTitle = `Your team modification request rejected`;
+          noTitle = `Your team modification request approved`;
           noDes = `Your team,  ${tempTeam.member_name} modification requested has been approved by Approver due to ${req.body.comment}`;
         } else if (contentModificationRequest.action_type == "delete") {
-          noTitle = `Your team deletion request rejected`;
+          noTitle = `Your team deletion request approved`;
           noDes = `Your team,  ${tempTeam.member_name} deletion requested has been approved by Approver due to ${req.body.comment}`;
         }
         await contentModificationService.approveTeamContent(
@@ -86,10 +86,10 @@ export const approveContent = async (req) => {
           noTitle = `Your clientele addition request approved`;
           noDes = `Your clientele,  ${tempClient.client_name} addition requested has been approved by Approver due to ${req.body.comment}`;
         } else if (contentModificationRequest.action_type == "edit") {
-          noTitle = `Your clientele modification request rejected`;
+          noTitle = `Your clientele modification request approved`;
           noDes = `Your clientele,  ${tempClient.client_name} modification requested has been approved by Approver due to ${req.body.comment}`;
         } else if (contentModificationRequest.action_type == "delete") {
-          noTitle = `Your clientele deletion request rejected`;
+          noTitle = `Your clientele deletion request approved`;
           noDes = `Your clientele,  ${tempClient.client_name} deletion requested has been approved by Approver due to ${req.body.comment}`;
         }
         await contentModificationService.approveClientContent(
