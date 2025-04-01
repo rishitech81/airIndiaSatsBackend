@@ -134,9 +134,9 @@ export const editClient = async (req, res, next) => {
     }
 
     if (updt > 0) {
-      if (req.file && req.file.path && isExists.file_path) {
-        customFileHelper.customFileUnlink(fs, isExists.file_path);
-      }
+      // if (req.file && req.file.path && isExists.file_path) {
+      //   customFileHelper.customFileUnlink(fs, isExists.file_path);
+      // }
       res.ok({
         message: res.__(sucMess),
       });

@@ -8,7 +8,8 @@ export const copyFile = async (sourceFilePath, destinationFilePath) => {
     if (exists) {
       const desexists = fs.existsSync(destinationFilePath);
       if (!desexists) {
-        await fs.copy(sourceFilePath, destinationFilePath);
+        const data = fs.readFileSync(sourceFilePath);
+        fs.writeFileSync(destinationFilePath, data);
         retStr = true;
       } else {
         console.log(`Destination file already exist: ${sourceFilePath}`);
