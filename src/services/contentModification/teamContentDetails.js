@@ -53,26 +53,26 @@ export const teamContentDetails = async (tempId, status) => {
       where: { id: { [Op.ne]: tempId } },
       order: [["id", "desc"]],
     });
-    if (!previousData) {
-      previousData = await model.team.findOne({
-        attributes: [
-          "id",
-          "uuid",
-          "member_name",
-          "designation",
-          "description",
-          "slug_name",
-          "list_order",
-          "facebook_link",
-          "linkedin_link",
-          "twitter_link",
-          [fn("REPLACE", col("file_path"), `public/uploads/`, `public/`), "file_path"],
-          "status",
-          "created_at",
-        ],
-        where: condition,
-      });
-    }
+    // if (!previousData) {
+    //   previousData = await model.team.findOne({
+    //     attributes: [
+    //       "id",
+    //       "uuid",
+    //       "member_name",
+    //       "designation",
+    //       "description",
+    //       "slug_name",
+    //       "list_order",
+    //       "facebook_link",
+    //       "linkedin_link",
+    //       "twitter_link",
+    //       [fn("REPLACE", col("file_path"), `public/uploads/`, `public/`), "file_path"],
+    //       "status",
+    //       "created_at",
+    //     ],
+    //     where: condition,
+    //   });
+    // }
     resultData.previous_data = previousData ?? {};
   }
   return resultData;

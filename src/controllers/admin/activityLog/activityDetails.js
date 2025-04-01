@@ -16,7 +16,7 @@ export const activityDetails = async (req, res, next) => {
     if (!id) throw StatusError.badRequest(res.__("Invalid id"));
 
     const checkId = await model.contentModificationRequest.findOne({
-      where: { uuid: id, user_id: loginUserId },
+      where: { uuid: id, created_by: loginUserId },
     });
     if (!checkId) throw StatusError.badRequest(res.__("Invalid id"));
 
