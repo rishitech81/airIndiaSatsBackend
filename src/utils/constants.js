@@ -105,6 +105,7 @@ const MAIL_TEMPLATE = {
   FAX: "02-123-4567",
   TAHNKS_FROM: "AirIndia Help",
 };
+
 const UPLOADS_PATH = {
   ROOT_PATH: "public",
   UPLOAD_PATH: "public/uploads",
@@ -144,6 +145,47 @@ const UPLOADS_PATH = {
   TENDER_ATTACHMENT: "public/uploads/tender/attachment",
   CREDENTIALS: "public/uploads/credentials",
   CREDENTIALS_ATTACHMENT: "public/uploads/credentials/attachment",
+};
+
+const UPLOADS_PATH_TEMP = {
+  ROOT_PATH: "public",
+  UPLOAD_PATH: "public/uploads/temp",
+  AWARD: "public/uploads/temp/awards",
+  AWARD_IMAGE: "public/uploads/temp/awards/images",
+  SERVICE: "public/uploads/temp/service",
+  SERVICE_IMAGE: "public/uploads/temp/service/images",
+  HOME: "public/uploads/temp/home",
+  HOME_IMAGE: "public/uploads/temp/home/images",
+  HOME_VIDEO: "public/uploads/temp/home/video",
+  NEWS: "public/uploads/temp/news",
+  NEWS_IMAGE: "public/uploads/temp/news/images",
+  BLOG: "public/uploads/temp/blog",
+  BLOG_IMAGE: "public/uploads/temp/blog/images",
+  CLIENT: "public/uploads/temp/client",
+  CLIENT_IMAGE: "public/uploads/temp/client/images",
+  CAREER: "public/uploads/temp/career",
+  CAREER_IMAGE: "public/uploads/temp/career/images",
+  CAREER_DOC: "public/uploads/temp/career/attachment",
+  GALLERY: "public/uploads/temp/gallery",
+  GALLERY_IMAGE: "public/uploads/temp/gallery/images",
+  GALLERY_VIDEO: "public/uploads/temp/gallery/video",
+  USER_IMAGE: "public/uploads/temp/user",
+  USER_PROFILE_IMAGE: "public/uploads/temp/user/profile_image",
+  PARTNER: "public/uploads/temp/partner",
+  PARTNER_IMAGE: "public/uploads/temp/partner/images",
+  MEMBER: "public/uploads/temp/member",
+  MEMBER_IMAGE: "public/uploads/temp/member/images",
+  ABOUT: "public/uploads/temp/about",
+  ABOUT_IMAGE: "public/uploads/temp/about/images",
+  CONTACT: "public/uploads/temp/contact",
+  CONTACT_IMAGE: "public/uploads/temp/contact/images",
+  SITE: "public/uploads/temp/site/images",
+  SITE_IMAGE: "public/uploads/temp/site/images",
+  SITE_VIDEO: "public/uploads/temp/site/video",
+  TENDER: "public/uploads/temp/tender",
+  TENDER_ATTACHMENT: "public/uploads/temp/tender/attachment",
+  CREDENTIALS: "public/uploads/temp/credentials",
+  CREDENTIALS_ATTACHMENT: "public/uploads/temp/credentials/attachment",
 };
 
 const SIDEBAR_MENU = [
@@ -495,4 +537,5 @@ export {
   SIDEBAR_MENU,
   TEMP_TABLES,
   GLOBAL_PARAMS,
+  UPLOADS_PATH_TEMP,
 };

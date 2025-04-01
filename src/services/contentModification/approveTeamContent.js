@@ -1,12 +1,11 @@
 import model from "../../models/index.js";
-import { customDateTimeHelper, generalHelper } from "../../helpers/index.js";
+import { customDateTimeHelper, generalHelper, customFileHelper } from "../../helpers/index.js";
 import { v4 as uuidv4 } from "uuid";
 
 export const approveTeamContent = async (action, tempTeam, loginUserId) => {
   let retStr = false;
   if (action == "add") {
     const totalRecord = await model.team.max("list_order");
-
     const whl = true;
     let slugName = "";
     let rslug = tempTeam.member_name;
@@ -37,7 +36,9 @@ export const approveTeamContent = async (action, tempTeam, loginUserId) => {
       facebook_link: !tempTeam.facebook_link ? null : tempTeam.facebook_link,
       linkedin_link: !tempTeam.linkedin_link ? null : tempTeam.linkedin_link,
       twitter_link: !tempTeam.twitter_link ? null : tempTeam.twitter_link,
-      file_path: !tempTeam.twitter_link ? null : tempTeam.twitter_link,
+      file_path: !tempTeam.file_path
+        ? null
+        : await customFileHelper.getOriginalPathFromTemp(tempTeam.file_path),
       list_order: listOrder,
       slug_name: slugName,
       status: !tempTeam.status ? null : tempTeam.status,
@@ -57,6 +58,8 @@ export const approveTeamContent = async (action, tempTeam, loginUserId) => {
         },
       );
       retStr = true;
+      const checkTemp = !tempTeam.file_path ? false : tempTeam.file_path.includes("/temp");
+      if (checkTemp) await customFileHelper.copyFile(tempTeam.file_path, inputDetails.file_path);
     }
   } else if (action == "edit") {
     let requestDetails = {
@@ -66,7 +69,9 @@ export const approveTeamContent = async (action, tempTeam, loginUserId) => {
       facebook_link: !tempTeam.facebook_link ? null : tempTeam.facebook_link,
       linkedin_link: !tempTeam.linkedin_link ? null : tempTeam.linkedin_link,
       twitter_link: !tempTeam.twitter_link ? null : tempTeam.twitter_link,
-      file_path: !tempTeam.file_path ? null : tempTeam.file_path,
+      file_path: !tempTeam.file_path
+        ? null
+        : await customFileHelper.getOriginalPathFromTemp(tempTeam.file_path),
       slug_name: !tempTeam.slug_name ? null : tempTeam.slug_name,
       status: !tempTeam.status ? null : tempTeam.status,
       updated_at: await customDateTimeHelper.getCurrentDateTime(),
@@ -77,6 +82,8 @@ export const approveTeamContent = async (action, tempTeam, loginUserId) => {
     });
     if (upRes > 0) {
       retStr = true;
+      const checkTemp = !tempTeam.file_path ? false : tempTeam.file_path.includes("/temp");
+      if (checkTemp) await customFileHelper.copyFile(tempTeam.file_path, requestDetails.file_path);
     }
   } else if (action == "delete") {
     const desRes = await model.team.destroy({
