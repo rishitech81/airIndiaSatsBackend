@@ -137,7 +137,7 @@ export const editClient = async (req, res, next) => {
               type: "update",
               title: `A clientele modification requested`,
               item_id: insRes.id,
-              item_description: `A clientele,  ${insRes.client_name} modification requested by publisher`,
+              item_description: `A clientele "${insRes.client_name}" modification requested by publisher`,
               item: insRes,
             },
             null,

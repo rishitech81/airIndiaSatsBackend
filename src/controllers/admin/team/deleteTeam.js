@@ -79,7 +79,7 @@ export const deleteTeam = async (req, res, next) => {
               type: "update",
               title: `A team delete requested`,
               item_id: detail.id,
-              item_description: `A team, ${detail.member_name} delete requested by publisher`,
+              item_description: `A team "${detail.member_name}" delete requested by publisher`,
               item: detail,
             },
             null,

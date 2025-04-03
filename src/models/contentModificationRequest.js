@@ -8,7 +8,7 @@ export default (sequelize, DataTypes) => {
      * This method is not a part of Sequelize lifecycle.
      * The `models/index` file will call this method automatically.
      */
-    static associate({ user, tempTeam, tempClient }) {
+    static associate({ user, tempTeam, tempClient, tempGallery }) {
       // define association here
       this.hasOne(tempTeam, {
         foreignKey: "id",
@@ -25,6 +25,15 @@ export default (sequelize, DataTypes) => {
         constraints: true,
         scope: {
           request_for: "clients", // Condition to filter
+        },
+      });
+
+      this.hasOne(tempGallery, {
+        foreignKey: "id",
+        sourceKey: "temp_id",
+        constraints: true,
+        scope: {
+          request_for: "galleries", // Condition to filter
         },
       });
 

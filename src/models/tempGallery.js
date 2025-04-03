@@ -46,6 +46,9 @@ export default (sequelize, DataTypes) => {
         type: DataTypes.INTEGER,
         defaultValue: 0,
       },
+      earlier_data: {
+        type: DataTypes.TEXT("long"),
+      },
       status: {
         type: DataTypes.ENUM("active", "inactive"),
         allowNull: false,

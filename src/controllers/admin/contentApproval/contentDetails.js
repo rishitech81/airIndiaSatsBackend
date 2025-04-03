@@ -29,11 +29,17 @@ export const contentDetails = async (req, res, next) => {
       );
       resultData = { ...resultData, ...teamContentDetails };
     } else if (checkId.request_for == "clients") {
-      const teamContentDetails = await contentModificationService.clientContentDetails(
+      const clientContentDetails = await contentModificationService.clientContentDetails(
         checkId.temp_id,
         checkId.action_type,
       );
-      resultData = { ...resultData, ...teamContentDetails };
+      resultData = { ...resultData, ...clientContentDetails };
+    } else if (checkId.request_for == "galleries") {
+      const galleryContentDetails = await contentModificationService.galleryContentDetails(
+        checkId.temp_id,
+        checkId.action_type,
+      );
+      resultData = { ...resultData, ...galleryContentDetails };
     }
 
     res.ok(resultData ? resultData : {});

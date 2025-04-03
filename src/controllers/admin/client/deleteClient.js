@@ -17,6 +17,12 @@ export const deleteClient = async (req, res, next) => {
     const delId = reqBody.id ? reqBody.id : "";
     if (!delId) throw StatusError.badRequest(res.__("Invalid id"));
 
+    const userRole = req.userDetails.user_type ?? "";
+    const roleId = req.userDetails.user_role_id ?? "";
+    if (!userRole) {
+      throw StatusError.badRequest(res.__("Invalid user role"));
+    }
+
     const checkId = await model.client.count({
       where: { id: delId },
     });
@@ -68,7 +74,7 @@ export const deleteClient = async (req, res, next) => {
               type: "update",
               title: `A clientele delete requested`,
               item_id: detail.id,
-              item_description: `A clientele, ${detail.clientele_name} delete requested by publisher`,
+              item_description: `A clientele "${detail.clientele_name}" delete requested by publisher`,
               item: detail,
             },
             null,

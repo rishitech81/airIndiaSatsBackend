@@ -107,7 +107,7 @@ export const addClient = async (req, res, next) => {
             type: "update",
             title: `A new clientele addition requested`,
             item_id: insRes.id,
-            item_description: `A new clientele,  ${inputDetails.client_name} addition requested by publisher`,
+            item_description: `A new clientele "${inputDetails.client_name}" addition requested by publisher`,
             item: inputDetails,
           },
           null,

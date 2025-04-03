@@ -6,6 +6,8 @@ import { teamContentDetails } from "./teamContentDetails.js";
 import { approveClientContent } from "./approveClientContent.js";
 import { clientContentDetails } from "./clientContentDetails.js";
 import { checkForPendingRequest } from "./checkForPendingRequest.js";
+import { approveGalleryContent } from "./approveGalleryContent.js";
+import { galleryContentDetails } from "./galleryContentDetails.js";
 
 export {
   addRequest,
@@ -16,4 +18,6 @@ export {
   approveClientContent,
   clientContentDetails,
   checkForPendingRequest,
+  approveGalleryContent,
+  galleryContentDetails,
 };

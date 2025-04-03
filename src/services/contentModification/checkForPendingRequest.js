@@ -17,6 +17,12 @@ export const checkForPendingRequest = async (paramsData) => {
         where: { team_id: paramsData.id },
         required: true,
       });
+    } else if (paramsData.request_for == "galleries") {
+      includeQuery.push({
+        model: model.tempGallery,
+        where: { gallery_id: paramsData.id },
+        required: true,
+      });
     }
     if (includeQuery.length > 0) {
       const retRes = await model.contentModificationRequest.findOne({
