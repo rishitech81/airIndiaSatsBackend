@@ -12,6 +12,7 @@ export const cmsAdd = async (req, res, next) => {
     const userId = req.userDetails.userId;
     const reqBody = req.body;
     const pageTitle = reqBody.title ? reqBody.title : "";
+    const pageBannerTitle = reqBody.banner_text ? reqBody.banner_text : "";
     //const publishedDate = reqBody.date ? reqBody.date : "";
     const pageContent = reqBody.content ? reqBody.content : "";
     const language = "en";
@@ -26,7 +27,10 @@ export const cmsAdd = async (req, res, next) => {
         site_language: language,
       },
     });
-    if (isExists) throw StatusError.badRequest(res.__("This page title is already exist"));
+    if (isExists) {
+      if (req.file && req.file.path) customFileHelper.customFileUnlink(fs, req.file.path);
+      throw StatusError.badRequest(res.__("This page title is already exist"));
+    }
 
     const whl = true;
     let slugName = "";
@@ -49,12 +53,22 @@ export const cmsAdd = async (req, res, next) => {
       }
     }
 
+    let fileLocation = "";
+    let fileName = "";
+    if (req.file) {
+      const fileDetails = req.file;
+      fileName = fileDetails.filename ? fileDetails.filename : "";
+      fileLocation = fileDetails.destination ? fileDetails.destination + "/" + fileName : "";
+    }
+
     const dataObj = {
       title: pageTitle,
       body: pageContent,
       slug: slugName,
       type: "custom",
       site_language: language,
+      display_text: pageBannerTitle,
+      file_path: fileLocation,
       user_id: userId,
       created_at: await customDateTimeHelper.getCurrentDateTime(),
       created_by: userId,
@@ -66,6 +80,7 @@ export const cmsAdd = async (req, res, next) => {
     });
   } catch (error) {
     console.log(error);
+    if (req.file && req.file.path) customFileHelper.customFileUnlink(fs, req.file.path);
     next(error);
   }
 };

@@ -6,5 +6,7 @@ export const cmsEdit = celebrate({
     title: Joi.string().required(),
     content: Joi.string().required(),
     status: Joi.string().required().allow("active", "inactive"),
+    banner_text: Joi.string().allow("", null),
+    file: Joi.string().allow(null).allow("").optional(),
   }),
 });

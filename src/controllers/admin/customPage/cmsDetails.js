@@ -1,6 +1,6 @@
 import model from "../../../models/index.js";
 import { StatusError } from "../../../config/index.js";
-
+import { fn, col } from "sequelize";
 /**
  * cmsDetails
  * @param req
@@ -21,6 +21,8 @@ export const cmsDetails = async (req, res, next) => {
         ["title", "page_title"],
         ["body", "page_content"],
         "status",
+        ["display_text", "banner_text"],
+        [fn("REPLACE", col("file_path"), `public/uploads/`, `public/`), "file_path"],
         //["published_at", "date"],
         ["created_at", "date"],
       ],

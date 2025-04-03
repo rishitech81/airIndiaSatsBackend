@@ -17,6 +17,7 @@ import { galleryFileUpload } from "./galleryFileUpload.js";
 import { aboutFileUpload } from "./aboutFileUpload.js";
 import { memberFileUpload } from "./memberFileUpload.js";
 import { credentialFileUpload } from "./credentialFileUpload.js";
+import { customPageFileUpload } from "./customPageFileUpload.js";
 
 export {
   validateAccessToken,
@@ -38,4 +39,5 @@ export {
   aboutFileUpload,
   memberFileUpload,
   credentialFileUpload,
+  customPageFileUpload,
 };

@@ -1,6 +1,33 @@
 {
   "description": "An object defining our schema for this request",
   "content": {
+    "multipart/form-data": {
+      "schema": {
+        "type": "object",
+        "required": ["title", "content", "status"],
+        "properties": {
+          "title": {
+            "type": "string"
+          },
+          "content": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "enum": ["active", "inactive"],
+            "default": "active"
+          },
+          "banner_text": {
+            "type": "string",
+            "example": ""
+          },
+          "file": {
+            "type": "string",
+            "format": "binary"
+          }
+        }
+      }
+    },
     "application/x-www-form-urlencoded": {
       "schema": {
         "type": "object",
@@ -16,25 +43,14 @@
             "type": "string",
             "enum": ["active", "inactive"],
             "default": "active"
-          }
-        }
-      }
-    },
-    "application/json": {
-      "schema": {
-        "type": "object",
-        "required": ["title", "content", "status"],
-        "properties": {
-          "title": {
-            "type": "string"
           },
-          "content": {
-            "type": "string"
-          },
-          "status": {
+          "banner_text": {
             "type": "string",
-            "enum": ["active", "inactive"],
-            "default": "active"
+            "example": ""
+          },
+          "file": {
+            "type": "string",
+            "format": "binary"
           }
         }
       }

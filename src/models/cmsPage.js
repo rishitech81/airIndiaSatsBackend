@@ -25,6 +25,7 @@ export default (sequelize, DataTypes) => {
       meta: DataTypes.STRING,
       type: DataTypes.STRING,
       site_language: DataTypes.STRING,
+      display_text: DataTypes.STRING,
       file_path: DataTypes.STRING,
       status: DataTypes.ENUM("active", "inactive"),
       created_by: {

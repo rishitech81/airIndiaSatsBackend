@@ -17,18 +17,30 @@ export const cmsEdit = async (req, res, next) => {
     const language = "en";
     const pageTitle = reqBody.title ? reqBody.title : "";
     const pageStatus = reqBody.status ? reqBody.status : "";
+    const pageBannerTitle = reqBody.banner_text ? reqBody.banner_text : "";
     //const publishedDate = reqBody.date ? reqBody.date : "";
+
+    let fileLocation = "";
+    let fileName = "";
+    if (req.file) {
+      const fileDetails = req.file;
+      fileName = fileDetails.filename ? fileDetails.filename : "";
+      fileLocation = fileDetails.destination ? fileDetails.destination + "/" + fileName : "";
+    }
 
     // check for page id existance in custom pages table
     const isExists = await model.cmsPage.findOne({
-      attributes: ["id", "title", "slug", "type"],
+      //attributes: ["id", "title", "slug", "type"],
       where: {
         id: pageId,
         type: "custom",
         site_language: language,
       },
     });
-    if (!isExists) throw StatusError.badRequest(res.__("Invalid page id or page type"));
+    if (!isExists) {
+      if (req.file && req.file.path) customFileHelper.customFileUnlink(fs, req.file.path);
+      throw StatusError.badRequest(res.__("Invalid page id or page type"));
+    }
 
     const whl = true;
     let slugName = "";
@@ -65,13 +77,18 @@ export const cmsEdit = async (req, res, next) => {
         site_language: language,
       },
     });
-    if (isExistsTitle) throw StatusError.badRequest(res.__("This page title is already exist"));
-
+    if (isExistsTitle) {
+      if (req.file && req.file.path) customFileHelper.customFileUnlink(fs, req.file.path);
+      throw StatusError.badRequest(res.__("This page title is already exist"));
+    }
+    let fpath = fileLocation ? fileLocation : isExists?.file_path;
     const updateData = {
       title: pageTitle,
       meta: pageTitle,
       body: pageContent,
       status: pageStatus,
+      display_text: pageBannerTitle,
+      file_path: fpath,
       updated_by: userId,
       updated_at: await customDateTimeHelper.getCurrentDateTime(),
     };
@@ -82,6 +99,7 @@ export const cmsEdit = async (req, res, next) => {
       message: res.__("Content updated successfully."),
     });
   } catch (error) {
+    if (req.file && req.file.path) customFileHelper.customFileUnlink(fs, req.file.path);
     next(error);
   }
 };

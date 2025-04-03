@@ -5,6 +5,7 @@ import {
   validateApiKey,
   userAdminAccessControl,
   siteFileUpload,
+  customPageFileUpload,
 } from "../../middleware/index.js";
 import { adminValidation } from "../../validations/index.js";
 import { customFileHelper } from "../../helpers/index.js";
@@ -97,6 +98,7 @@ settingRouter.post(
   validateApiKey,
   validateAccessToken,
   userAdminAccessControl(["setting.static_page.add"]),
+  customFileHelper.customFileUpload(customPageFileUpload.single("file")),
   adminValidation.customPageValidation.cmsAdd,
   adminController.customPageController.cmsAdd,
 );
@@ -106,6 +108,7 @@ settingRouter.post(
   validateApiKey,
   validateAccessToken,
   userAdminAccessControl(["setting.static_page.edit"]),
+  customFileHelper.customFileUpload(customPageFileUpload.single("file")),
   adminValidation.customPageValidation.cmsEdit,
   adminController.customPageController.cmsEdit,
 );
