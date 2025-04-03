@@ -30,8 +30,8 @@ export const checkForPendingRequest = async (paramsData) => {
           status: "pending",
           request_for: paramsData.request_for,
           action_type: { [Op.ne]: "add" },
-          include: includeQuery,
         },
+        include: includeQuery,
       });
       if (retRes) {
         retStr = true;
