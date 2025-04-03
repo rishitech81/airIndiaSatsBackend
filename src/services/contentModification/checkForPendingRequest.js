@@ -23,6 +23,12 @@ export const checkForPendingRequest = async (paramsData) => {
         where: { gallery_id: paramsData.id },
         required: true,
       });
+    } else if (paramsData.request_for == "services") {
+      includeQuery.push({
+        model: model.tempService,
+        where: { service_id: paramsData.id },
+        required: true,
+      });
     }
     if (includeQuery.length > 0) {
       const retRes = await model.contentModificationRequest.findOne({

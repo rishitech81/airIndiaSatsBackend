@@ -123,7 +123,7 @@ export const rejectContent = async (req) => {
         let noDes = "";
         if (contentModificationRequest.action_type == "add") {
           noTitle = `Your gallery addition request rejected`;
-          noDes = `Your clientele "${tempGallery.title}" addition requested has been rejected by Approver due to ${req.body.comment ?? ""}`;
+          noDes = `Your gallery "${tempGallery.title}" addition requested has been rejected by Approver due to ${req.body.comment ?? ""}`;
         } else if (contentModificationRequest.action_type == "edit") {
           noTitle = `Your gallery modification request rejected`;
           noDes = `Your gallery "${tempGallery.title}" modification requested has been rejected by Approver due to ${req.body.comment ?? ""}`;
@@ -140,6 +140,50 @@ export const rejectContent = async (req) => {
             item_id: contentModificationRequest.temp_id,
             item_description: noDes,
             item: tempGallery,
+          },
+          requestedBy,
+          [],
+        );
+        retRes = true;
+      }
+    } else if (contentModificationRequest && requestFor == "services") {
+      const requestedBy = contentModificationRequest.created_by;
+      const tempService = await model.tempService.findOne({
+        where: { id: contentModificationRequest.temp_id },
+      });
+      const [upResp] = await model.contentModificationRequest.update(
+        {
+          status: "rejected",
+          comment: req.body.comment ?? null,
+          updated_at: await customDateTimeHelper.getCurrentDateTime(),
+          updated_by: loginUserId ?? null,
+        },
+        {
+          where: { id: contentModificationRequest.id },
+        },
+      );
+      if (upResp > 0) {
+        let noTitle = "";
+        let noDes = "";
+        if (contentModificationRequest.action_type == "add") {
+          noTitle = `Your service addition request rejected`;
+          noDes = `Your service "${tempService.name}" addition requested has been rejected by Approver due to ${req.body.comment ?? ""}`;
+        } else if (contentModificationRequest.action_type == "edit") {
+          noTitle = `Your service modification request rejected`;
+          noDes = `Your service "${tempService.name}" modification requested has been rejected by Approver due to ${req.body.comment ?? ""}`;
+        } else if (contentModificationRequest.action_type == "delete") {
+          noTitle = `Your service deletion request rejected`;
+          noDes = `Your service "${tempService.name}" deletion requested has been rejected by Approver due to ${req.body.comment ?? ""}`;
+        }
+        await notificationService.generateNotificationForContentApproval(
+          {
+            created_by: loginUserId,
+            notification_type: "content_approval",
+            type: "alert",
+            title: noTitle,
+            item_id: contentModificationRequest.temp_id,
+            item_description: noDes,
+            item: tempService,
           },
           requestedBy,
           [],

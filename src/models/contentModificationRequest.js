@@ -37,12 +37,22 @@ export default (sequelize, DataTypes) => {
         },
       });
 
+      this.hasOne(tempService, {
+        foreignKey: "id",
+        sourceKey: "temp_id",
+        constraints: true,
+        scope: {
+          "$contentModificationRequest.request_for$": "services", // Condition to filter
+        },
+      });
+
       this.hasOne(user, {
         as: "createdBy",
         foreignKey: "id",
         sourceKey: "created_by",
         constraints: true,
       });
+
       this.hasOne(user, {
         as: "updateBy",
         foreignKey: "id",
