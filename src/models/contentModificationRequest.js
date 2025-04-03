@@ -8,7 +8,7 @@ export default (sequelize, DataTypes) => {
      * This method is not a part of Sequelize lifecycle.
      * The `models/index` file will call this method automatically.
      */
-    static associate({ user, tempTeam, tempClient, tempGallery }) {
+    static associate({ user, tempTeam, tempClient, tempGallery, tempService }) {
       // define association here
       this.hasOne(tempTeam, {
         foreignKey: "id",
