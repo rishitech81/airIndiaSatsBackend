@@ -15,7 +15,7 @@ export default (sequelize, DataTypes) => {
         sourceKey: "temp_id",
         constraints: true,
         scope: {
-          request_for: "teams", // Condition to filter
+          "$contentModificationRequest.request_for$": "teams", // Condition to filter
         },
       });
 
@@ -24,7 +24,7 @@ export default (sequelize, DataTypes) => {
         sourceKey: "temp_id",
         constraints: true,
         scope: {
-          request_for: "clients", // Condition to filter
+          "$contentModificationRequest.request_for$": "clients", // Condition to filter
         },
       });
 
@@ -33,7 +33,7 @@ export default (sequelize, DataTypes) => {
         sourceKey: "temp_id",
         constraints: true,
         scope: {
-          request_for: "galleries", // Condition to filter
+          "$contentModificationRequest.request_for$": "galleries", // Condition to filter
         },
       });
 
