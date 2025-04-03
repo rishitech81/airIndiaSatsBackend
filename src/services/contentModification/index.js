@@ -5,6 +5,7 @@ import { approveTeamContent } from "./approveTeamContent.js";
 import { teamContentDetails } from "./teamContentDetails.js";
 import { approveClientContent } from "./approveClientContent.js";
 import { clientContentDetails } from "./clientContentDetails.js";
+import { checkForPendingRequest } from "./checkForPendingRequest.js";
 
 export {
   addRequest,
@@ -14,4 +15,5 @@ export {
   teamContentDetails,
   approveClientContent,
   clientContentDetails,
+  checkForPendingRequest,
 };

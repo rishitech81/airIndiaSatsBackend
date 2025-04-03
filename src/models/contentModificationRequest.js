@@ -8,13 +8,25 @@ export default (sequelize, DataTypes) => {
      * This method is not a part of Sequelize lifecycle.
      * The `models/index` file will call this method automatically.
      */
-    static associate({ user }) {
+    static associate({ user, tempTeam, tempClient }) {
       // define association here
-      // this.hasOne(credentialCategory, {
-      //   foreignKey: "id",
-      //   sourceKey: "credential_category_id",
-      //   constraints: true,
-      // });
+      this.hasOne(tempTeam, {
+        foreignKey: "id",
+        sourceKey: "temp_id",
+        constraints: true,
+        scope: {
+          request_for: "teams", // Condition to filter
+        },
+      });
+
+      this.hasOne(tempClient, {
+        foreignKey: "id",
+        sourceKey: "temp_id",
+        constraints: true,
+        scope: {
+          request_for: "clients", // Condition to filter
+        },
+      });
 
       this.hasOne(user, {
         as: "createdBy",

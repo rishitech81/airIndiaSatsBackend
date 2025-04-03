@@ -1,0 +1,36 @@
+import model from "../../models/index.js";
+import { Op } from "sequelize";
+
+export const checkForPendingRequest = async (paramsData) => {
+  let retStr = false;
+  if (paramsData && paramsData?.id > 0) {
+    let includeQuery = [];
+    if (paramsData.request_for == "teams") {
+      includeQuery.push({
+        model: model.tempTeam,
+        where: { team_id: paramsData.id },
+        required: true,
+      });
+    } else if (paramsData.request_for == "clients") {
+      includeQuery.push({
+        model: model.tempTeam,
+        where: { team_id: paramsData.id },
+        required: true,
+      });
+    }
+    if (includeQuery.length > 0) {
+      const retRes = await model.contentModificationRequest.findOne({
+        where: {
+          status: "pending",
+          request_for: paramsData.request_for,
+          action_type: { [Op.ne]: "add" },
+          include: includeQuery,
+        },
+      });
+      if (retRes) {
+        retStr = true;
+      }
+    }
+  }
+  return retStr;
+};

@@ -108,37 +108,52 @@ export const editTeam = async (req, res, next) => {
         }
       }
     } else {
-      requestDetails.team_id = id;
-      requestDetails.earlier_data = isExists ? JSON.stringify(isExists) : null;
-      requestDetails.uuid = isExists.uuid;
-      requestDetails.list_order = isExists.list_order;
-      requestDetails.created_at = requestDetails.updated_at;
-      requestDetails.created_by = requestDetails.updated_by;
-      const insRes = await model.tempTeam.create(requestDetails);
-
-      if (insRes && insRes.id > 0) {
-        sucMess = "Your modification request has been save successfully. Please wait for approval!";
-        await contentModificationService.addRequest({
-          temp_id: insRes.id,
-          request_for: "teams",
-          action_type: "edit",
-          created_at: requestDetails.updated_at,
-          created_by: requestDetails.updated_by,
-        });
-        await notificationService.generateNotificationForContentApproval(
-          {
-            created_by: loginUserId,
-            notification_type: "content_approval",
-            type: "update",
-            title: `A team modification requested`,
-            item_id: insRes.id,
-            item_description: `A team,  ${insRes.member_name} modification requested by publisher`,
-            item: insRes,
-          },
-          null,
-          ["team.status_change"],
+      const checkForPendingRequest = await contentModificationService.checkForPendingRequest({
+        id: id,
+        request_for: "teams",
+        action_type: "edit",
+      });
+      if (checkForPendingRequest) {
+        if (req.file && req.file.path) customFileHelper.customFileUnlink(fs, req.file.path);
+        throw StatusError.badRequest(
+          res.__(
+            "A modification request is already in progress. Please wait for the approval response and try again later.",
+          ),
         );
-        updt = 1;
+      } else {
+        requestDetails.team_id = id;
+        requestDetails.earlier_data = isExists ? JSON.stringify(isExists) : null;
+        requestDetails.uuid = isExists.uuid;
+        requestDetails.list_order = isExists.list_order;
+        requestDetails.created_at = requestDetails.updated_at;
+        requestDetails.created_by = requestDetails.updated_by;
+        const insRes = await model.tempTeam.create(requestDetails);
+
+        if (insRes && insRes.id > 0) {
+          sucMess =
+            "Your modification request has been save successfully. Please wait for approval!";
+          await contentModificationService.addRequest({
+            temp_id: insRes.id,
+            request_for: "teams",
+            action_type: "edit",
+            created_at: requestDetails.updated_at,
+            created_by: requestDetails.updated_by,
+          });
+          await notificationService.generateNotificationForContentApproval(
+            {
+              created_by: loginUserId,
+              notification_type: "content_approval",
+              type: "update",
+              title: `A team modification requested`,
+              item_id: insRes.id,
+              item_description: `A team,  ${insRes.member_name} modification requested by publisher`,
+              item: insRes,
+            },
+            null,
+            ["team.status_change"],
+          );
+          updt = 1;
+        }
       }
     }
 
