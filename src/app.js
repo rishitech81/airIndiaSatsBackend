@@ -20,12 +20,15 @@ import { schedulers } from "./controllers/cronJobs/index.js";
 import basicAuth from "express-basic-auth";
 import { envs } from "./config/index.js";
 import { createServer as createServers } from "https";
+//import crypto from "crypto";
 
 const app = express();
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
 
+// const secretKey = crypto.randomBytes(32).toString("hex"); // 32 bytes = 256 bits
+// console.log(`Your new secret key: ${secretKey}`);
 /**
  * Initilization of API's documentation.
  * We used Swagger 3.

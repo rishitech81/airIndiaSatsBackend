@@ -41,6 +41,7 @@ const TABLES = {
 const TEMP_TABLES = {
   SITE_SETTING: "temp_site_settings",
   CMS_PAGE_TABLE: "temp_custom_pages",
+  CONTACT_US_TABLE: "temp_contact_us",
   SERVICE_TABLE: "temp_services",
   CERTIFICATE_TABLE: "temp_certificates",
   FAQ_CATEGORY_TABLE: "temp_faq_categories",

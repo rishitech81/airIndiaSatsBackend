@@ -34,7 +34,7 @@ export const editService = async (req, res, next) => {
 
     // check for service id existance in table
     const isExistsService = await model.service.findOne({
-      attributes: ["id", "name", "created_by", "file_path"],
+      //attributes: ["id", "name", "created_by", "file_path"],
       where: {
         id: id,
       },
@@ -85,9 +85,9 @@ export const editService = async (req, res, next) => {
         );
       } else {
         requestDetails.service_id = id;
-        requestDetails.earlier_data = isExists ? JSON.stringify(isExists) : null;
-        requestDetails.uuid = isExists.uuid;
-        requestDetails.list_order = isExists.list_order;
+        requestDetails.earlier_data = isExistsService ? JSON.stringify(isExistsService) : null;
+        requestDetails.uuid = isExistsService.uuid;
+        requestDetails.list_order = isExistsService.list_order;
         requestDetails.created_at = requestDetails.updated_at;
         requestDetails.created_by = requestDetails.updated_by;
         const insRes = await model.tempService.create(requestDetails);
@@ -131,6 +131,7 @@ export const editService = async (req, res, next) => {
       throw StatusError.badRequest(res.__("SomeThingWentWrong"));
     }
   } catch (error) {
+    console.log(error);
     if (req.file && req.file.path) customFileHelper.customFileUnlink(fs, req.file.path);
     next(error);
   }

@@ -1,6 +1,6 @@
 import model from "../../models/index.js";
 import { customDateTimeHelper } from "../../helpers/index.js";
-import { notificationService } from "../index.js";
+import { notificationService, userRoleService, userPermissionService } from "../index.js";
 
 export const rejectContent = async (req) => {
   let retRes = false;
@@ -186,6 +186,84 @@ export const rejectContent = async (req) => {
             item: tempService,
           },
           requestedBy,
+          [],
+        );
+        retRes = true;
+      }
+    } else if (contentModificationRequest && requestFor == "enquiry") {
+      //const requestedBy = contentModificationRequest.created_by;
+      const tempContactUs = await model.tempContactUs.findOne({
+        where: { id: contentModificationRequest.temp_id },
+      });
+      const [upResp] = await model.contentModificationRequest.update(
+        {
+          status: "rejected",
+          comment: req.body.comment ?? null,
+          updated_at: await customDateTimeHelper.getCurrentDateTime(),
+          updated_by: loginUserId ?? null,
+        },
+        {
+          where: { id: contentModificationRequest.id },
+        },
+      );
+      if (upResp > 0) {
+        let noTitle = "";
+        let noDes = "";
+        let permission = [];
+        const getPublisherUserId = await userRoleService.getUserByRoleName(
+          ["publisher"],
+          "ids",
+          "active",
+        );
+        const publisherRoleId = await userRoleService.getRoleIdByRoleName("publisher", "active");
+        let publisherIds = [];
+        if (contentModificationRequest.action_type == "add") {
+          noTitle = `Your enquiry addition request rejected`;
+          noDes = `Your enquiry "${tempContactUs.name}" addition requested has been rejected by Approver due to ${req.body.comment ?? ""}`;
+        } else if (contentModificationRequest.action_type == "edit") {
+          permission = ["enquiry.edit"];
+          if (getPublisherUserId.length > 0) {
+            for (const userId of getPublisherUserId) {
+              const check = await userPermissionService.checkUserPermission(
+                publisherRoleId,
+                userId,
+                permission,
+              );
+              if (check) {
+                publisherIds.push(userId);
+              }
+            }
+          }
+          noTitle = `Your enquiry modification request rejected`;
+          noDes = `Your enquiry "${tempContactUs.name}" modification requested has been rejected by Approver due to ${req.body.comment ?? ""}`;
+        } else if (contentModificationRequest.action_type == "delete") {
+          permission = ["enquiry.delete"];
+          if (getPublisherUserId.length > 0) {
+            for (const userId of getPublisherUserId) {
+              const check = await userPermissionService.checkUserPermission(
+                publisherRoleId,
+                userId,
+                permission,
+              );
+              if (check) {
+                publisherIds.push(userId);
+              }
+            }
+          }
+          noTitle = `Your enquiry deletion request rejected`;
+          noDes = `Your enquiry "${tempContactUs.name}" deletion requested has been rejected by Approver due to ${req.body.comment ?? ""}`;
+        }
+        await notificationService.generateNotificationForContentApproval(
+          {
+            created_by: loginUserId,
+            notification_type: "content_approval",
+            type: "alert",
+            title: noTitle,
+            item_id: contentModificationRequest.temp_id,
+            item_description: noDes,
+            item: tempContactUs,
+          },
+          publisherIds,
           [],
         );
         retRes = true;

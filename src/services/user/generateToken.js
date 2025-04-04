@@ -7,6 +7,7 @@ import { envs } from "../../config/index.js";
  */
 export const generateTokens = async (email) => {
   const accessToken = jwt.sign({ email }, envs.jwt.accessToken.secret, {
+    algorithm: "HS256",
     expiresIn: envs.jwt.accessToken.expiry,
   });
 

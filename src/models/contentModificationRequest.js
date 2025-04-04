@@ -8,7 +8,7 @@ export default (sequelize, DataTypes) => {
      * This method is not a part of Sequelize lifecycle.
      * The `models/index` file will call this method automatically.
      */
-    static associate({ user, tempTeam, tempClient, tempGallery, tempService }) {
+    static associate({ user, tempTeam, tempClient, tempGallery, tempService, tempContactUs }) {
       // define association here
       this.hasOne(tempTeam, {
         foreignKey: "id",
@@ -43,6 +43,15 @@ export default (sequelize, DataTypes) => {
         constraints: true,
         scope: {
           "$contentModificationRequest.request_for$": "services", // Condition to filter
+        },
+      });
+
+      this.hasOne(tempContactUs, {
+        foreignKey: "id",
+        sourceKey: "temp_id",
+        constraints: true,
+        scope: {
+          "$contentModificationRequest.request_for$": "enquiry", // Condition to filter
         },
       });
 
@@ -81,6 +90,7 @@ export default (sequelize, DataTypes) => {
           "clients",
           "contact_purposes",
           "contact_us",
+          "enquiry",
           "credentials",
           "credential_categories",
           "custom_pages",

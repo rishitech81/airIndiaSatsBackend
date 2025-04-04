@@ -20,12 +20,35 @@ export const generateNotification = async (params) => {
         "ids",
         "active",
       );
+
       const approverRoleId = await userRoleService.getRoleIdByRoleName("approver", "active");
       if (getApproverUserId.length > 0) {
         for (const userId of getApproverUserId) {
           const check = await userPermissionService.checkUserPermission(approverRoleId, userId, [
             "enquiry.list",
             "enquiry.view",
+            "enquiry.edit",
+            "enquiry.delete",
+            "enquiry.status_change",
+          ]);
+          if (check) {
+            getSuperAdminUserId.push(userId);
+          }
+        }
+      }
+      const getPublisherUserId = await userRoleService.getUserByRoleName(
+        ["publisher"],
+        "ids",
+        "active",
+      );
+      const publisherRoleId = await userRoleService.getRoleIdByRoleName("publisher", "active");
+      if (getPublisherUserId.length > 0) {
+        for (const userId of getPublisherUserId) {
+          const check = await userPermissionService.checkUserPermission(publisherRoleId, userId, [
+            "enquiry.list",
+            "enquiry.view",
+            "enquiry.edit",
+            "enquiry.delete",
           ]);
           if (check) {
             getSuperAdminUserId.push(userId);

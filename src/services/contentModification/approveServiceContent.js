@@ -17,7 +17,6 @@ export const approveServiceContent = async (action, tempService, loginUserId) =>
         ? null
         : await customFileHelper.getOriginalPathFromTemp(tempService.file_path),
       list_order: listOrder,
-      slug_name: slugName,
       status: tempService.status,
       created_at: tempService.created_at,
       created_by: tempService.created_by,

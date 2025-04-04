@@ -40,7 +40,13 @@ export const generateNotificationForContentApproval = async (
           }
         }
       } else {
-        if (currentUserId) getSuperAdminUserId.push(currentUserId);
+        if (currentUserId) {
+          if (Array.isArray(currentUserId)) {
+            getSuperAdminUserId = currentUserId ?? [];
+          } else {
+            getSuperAdminUserId.push(currentUserId);
+          }
+        }
       }
       if (getSuperAdminUserId.length > 0) {
         for (const userId of getSuperAdminUserId) {
