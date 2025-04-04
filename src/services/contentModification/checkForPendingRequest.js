@@ -35,6 +35,12 @@ export const checkForPendingRequest = async (paramsData) => {
         where: { contact_us_id: paramsData.id },
         required: true,
       });
+    } else if (paramsData.request_for == "awards") {
+      includeQuery.push({
+        model: model.tempAward,
+        where: { award_id: paramsData.id },
+        required: true,
+      });
     }
     if (includeQuery.length > 0) {
       const retRes = await model.contentModificationRequest.findOne({

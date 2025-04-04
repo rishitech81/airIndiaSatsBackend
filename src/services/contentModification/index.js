@@ -12,6 +12,8 @@ import { approveServiceContent } from "./approveServiceContent.js";
 import { serviceContentDetails } from "./serviceContentDetails.js";
 import { enquiryContentDetails } from "./enquiryContentDetails.js";
 import { approveEnquiryContent } from "./approveEnquiryContent.js";
+import { approveAwardContent } from "./approveAwardContent.js";
+import { awardContentDetails } from "./awardContentDetails.js";
 
 export {
   addRequest,
@@ -28,4 +30,6 @@ export {
   serviceContentDetails,
   enquiryContentDetails,
   approveEnquiryContent,
+  approveAwardContent,
+  awardContentDetails,
 };

@@ -3,6 +3,11 @@ import { customDateTimeHelper, generalHelper, customFileHelper } from "../../../
 import { StatusError, envs } from "../../../config/index.js";
 import { v4 as uuidv4 } from "uuid";
 import fs from "fs";
+import {
+  contentModificationService,
+  notificationService,
+  userPermissionService,
+} from "../../../services/index.js";
 
 /**
  * addAward
@@ -19,6 +24,13 @@ export const addAward = async (req, res, next) => {
       const fileDetails = req.file;
       fileName = fileDetails.filename ? fileDetails.filename : "";
       fileLocation = fileDetails.destination ? fileDetails.destination + "/" + fileName : "";
+    }
+
+    const userRole = req.userDetails.user_type ?? "";
+    const roleId = req.userDetails.user_role_id ?? "";
+    if (!userRole) {
+      if (req.file && req.file.path) customFileHelper.customFileUnlink(fs, req.file.path);
+      throw StatusError.badRequest(res.__("Invalid user role"));
     }
 
     const totalRecord = await model.award.max("list_order");
@@ -55,18 +67,65 @@ export const addAward = async (req, res, next) => {
       created_at: await customDateTimeHelper.getCurrentDateTime(),
       created_by: loginUserId,
     };
-
-    const insResponse = await model.award.create(inputDetails);
-
-    if (insResponse && insResponse.id > 0) {
+    let insRes;
+    let sucMess = "success";
+    let isdelimg = false;
+    if (userRole == "superadmin" || userRole == "administrator" || userRole == "approver") {
+      const check = await userPermissionService.checkUserPermission(roleId, loginUserId, [
+        "award.add",
+      ]);
+      if (check) {
+        insRes = await model.award.create(inputDetails);
+        isdelimg = true;
+      } else {
+        insRes = null;
+      }
+    } else {
       if (fileName) {
+        const uploadImage = {
+          award_id: "",
+          file_name: fileName,
+          file_path: fileLocation,
+          list_order: 1,
+          created_by: loginUserId,
+          created_at: await customDateTimeHelper.getCurrentDateTime(),
+        };
+        inputDetails.award_image = JSON.stringify(uploadImage);
+      }
+      insRes = await model.tempAward.create(inputDetails);
+      if (insRes && insRes.id > 0) {
+        sucMess = "Your addition request has been save successfully. Please wait for approval!";
+        await contentModificationService.addRequest({
+          temp_id: insRes.id,
+          request_for: "awards",
+          action_type: "add",
+          created_at: inputDetails.created_at,
+          created_by: inputDetails.created_by,
+        });
+        await notificationService.generateNotificationForContentApproval(
+          {
+            created_by: loginUserId,
+            notification_type: "content_approval",
+            type: "update",
+            title: `A new award addition requested`,
+            item_id: insRes.id,
+            item_description: `A new award "${inputDetails.award_title}" addition requested by publisher`,
+            item: inputDetails,
+          },
+          null,
+          ["awards.status_change"],
+        );
+      }
+    }
+    if (insRes && insRes.id > 0) {
+      if (fileName && isdelimg) {
         const liOrder = await model.awardImage.max("list_order", {
           where: {
-            award_id: insResponse.id,
+            award_id: insRes.id,
           },
         });
         const uploadImage = {
-          award_id: insResponse.id,
+          award_id: insRes.id,
           file_name: fileName,
           file_path: fileLocation,
           list_order: (liOrder ?? 0) + 1,
@@ -76,7 +135,7 @@ export const addAward = async (req, res, next) => {
         await model.awardImage.create(uploadImage);
       }
       res.ok({
-        message: res.__("success"),
+        message: res.__(sucMess),
       });
     } else {
       if (req.file && req.file.path) customFileHelper.customFileUnlink(fs, req.file.path);

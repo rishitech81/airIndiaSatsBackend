@@ -43,6 +43,12 @@ export default (sequelize, DataTypes) => {
       website_link: {
         type: DataTypes.TEXT,
       },
+      earlier_data: {
+        type: DataTypes.TEXT("long"),
+      },
+      award_image: {
+        type: DataTypes.TEXT("long"),
+      },
       status: {
         type: DataTypes.ENUM("active", "inactive"),
         allowNull: false,

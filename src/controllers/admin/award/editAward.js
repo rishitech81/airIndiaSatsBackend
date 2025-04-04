@@ -2,6 +2,11 @@ import model from "../../../models/index.js";
 import { customDateTimeHelper, generalHelper, customFileHelper } from "../../../helpers/index.js";
 import { StatusError, envs } from "../../../config/index.js";
 import fs from "fs";
+import {
+  contentModificationService,
+  notificationService,
+  userPermissionService,
+} from "../../../services/index.js";
 
 /**
  * editAward
@@ -20,6 +25,12 @@ export const editAward = async (req, res, next) => {
       fileName = fileDetails.filename ? fileDetails.filename : "";
       fileLocation = fileDetails.destination ? fileDetails.destination + "/" + fileName : "";
     }
+    const userRole = req.userDetails.user_type ?? "";
+    const roleId = req.userDetails.user_role_id ?? "";
+    if (!userRole) {
+      if (req.file && req.file.path) customFileHelper.customFileUnlink(fs, req.file.path);
+      throw StatusError.badRequest(res.__("Invalid user role"));
+    }
 
     if (!awardId) {
       if (req.file && req.file.path) customFileHelper.customFileUnlink(fs, req.file.path);
@@ -28,10 +39,16 @@ export const editAward = async (req, res, next) => {
 
     // check for award id existance in table
     const isExistsRecord = await model.award.findOne({
-      attributes: ["id", "award_title", "slug_name", "created_by"],
+      //attributes: ["id", "award_title", "slug_name", "created_by"],
       where: {
         id: awardId,
       },
+      include: [
+        {
+          model: model.awardImage,
+          required: false,
+        },
+      ],
     });
 
     if (!isExistsRecord) {
@@ -74,12 +91,92 @@ export const editAward = async (req, res, next) => {
       updated_at: await customDateTimeHelper.getCurrentDateTime(),
       updated_by: loginUserId,
     };
-    const [upResp] = await model.award.update(requestDetails, {
-      where: { id: awardId },
-    });
+    let updt = 0;
+    let sucMess = "success";
+    let adi = false;
+    if (userRole == "superadmin" || userRole == "administrator" || userRole == "approver") {
+      const check = await userPermissionService.checkUserPermission(roleId, loginUserId, [
+        "award.edit",
+      ]);
+      if (check) {
+        requestDetails.updated_at = await customDateTimeHelper.getCurrentDateTime();
+        requestDetails.updated_by = loginUserId;
+        const [upResp] = await model.award.update(requestDetails, {
+          where: { id: awardId },
+        });
+        if (upResp > 0) {
+          updt = 1;
+        }
+        adi = true;
+      }
+    } else {
+      const checkForPendingRequest = await contentModificationService.checkForPendingRequest({
+        id: id,
+        request_for: "awards",
+        action_type: "edit",
+      });
+      if (checkForPendingRequest) {
+        if (req.file && req.file.path) customFileHelper.customFileUnlink(fs, req.file.path);
+        throw StatusError.badRequest(
+          res.__(
+            "A modification request is already in progress. Please wait for the approval response and try again later.",
+          ),
+        );
+      } else {
+        if (fileName) {
+          const liOrder = await model.awardImage.max("list_order", {
+            where: {
+              award_id: awardId,
+            },
+          });
+          const uploadImage = {
+            award_id: awardId,
+            file_name: fileName,
+            file_path: fileLocation,
+            list_order: (liOrder ?? 0) + 1,
+            created_by: loginUserId,
+            created_at: await customDateTimeHelper.getCurrentDateTime(),
+          };
+          requestDetails.award_image = JSON.stringify(uploadImage);
+        }
+        requestDetails.award_id = id;
+        requestDetails.earlier_data = isExistsRecord ? JSON.stringify(isExistsRecord) : null;
+        requestDetails.uuid = isExistsRecord.uuid;
+        requestDetails.list_order = isExistsRecord.list_order;
+        requestDetails.created_at = requestDetails.updated_at;
+        requestDetails.created_by = requestDetails.updated_by;
+        const insRes = await model.tempAward.create(requestDetails);
 
-    if (upResp > 0) {
-      if (fileName) {
+        if (insRes && insRes.id > 0) {
+          sucMess =
+            "Your modification request has been save successfully. Please wait for approval!";
+          await contentModificationService.addRequest({
+            temp_id: insRes.id,
+            request_for: "awards",
+            action_type: "edit",
+            created_at: requestDetails.updated_at,
+            created_by: requestDetails.updated_by,
+          });
+          await notificationService.generateNotificationForContentApproval(
+            {
+              created_by: loginUserId,
+              notification_type: "content_approval",
+              type: "update",
+              title: `A award modification requested`,
+              item_id: insRes.id,
+              item_description: `A award "${insRes.award_title}" modification requested by publisher`,
+              item: insRes,
+            },
+            null,
+            ["award.status_change"],
+          );
+          updt = 1;
+        }
+      }
+    }
+
+    if (updt > 0) {
+      if (fileName && adi) {
         const oldImage = await model.awardImage.findOne({
           attributes: ["id", "created_by"],
           where: { award_id: awardId },
@@ -102,13 +199,13 @@ export const editAward = async (req, res, next) => {
           const desRes = await model.awardImage.destroy({
             where: { award_id: awardId, id: oldImage.id },
           });
-          if (desRes && oldImage.file_path) {
-            customFileHelper.customFileUnlink(fs, oldImage.file_path);
-          }
+          // if (desRes && oldImage.file_path) {
+          //   customFileHelper.customFileUnlink(fs, oldImage.file_path);
+          // }
         }
       }
       res.ok({
-        message: res.__("success"),
+        message: res.__(sucMess),
       });
     } else {
       if (req.file && req.file.path) customFileHelper.customFileUnlink(fs, req.file.path);
