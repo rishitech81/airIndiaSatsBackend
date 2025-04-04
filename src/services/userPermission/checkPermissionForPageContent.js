@@ -9,13 +9,20 @@ import { Op } from "sequelize";
 export const checkPermissionForPageContent = async (req, roleId, permission) => {
   let returnStr = false;
   let condition = { status: "active" };
+  // if (permission.length > 1) {
+  //   condition[Op.or] = permission.map((eachper) => ({ name: eachper }));
+  // } else {
+  //   condition.name = permission;
+  // }
+  const reqPer = permission[0] ? permission[0].replace("page_content.", "") : "";
+  const pageName = req.query.page_name ?? "";
+  if (reqPer && pageName) {
+    permission.push(`pages.${pageName}.${reqPer}`);
+  }
   if (permission.length > 1) {
     condition[Op.or] = permission.map((eachper) => ({ name: eachper }));
   } else {
     condition.name = permission;
-  }
-  const reqPer = permission[0] ? permission[0].replace("page_content.", "") : "";
-  if (reqPer) {
   }
   const getPermission = await model.rolePermission.findOne({
     attributes: ["id"],
