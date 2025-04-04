@@ -210,6 +210,55 @@ export const approveContent = async (req) => {
         );
         retRes = true;
       }
+    } else if (contentModificationRequest && requestFor == "enquiry") {
+      const requestedBy = contentModificationRequest.created_by;
+      const tempContactUs = await model.tempContactUs.findOne({
+        where: { id: contentModificationRequest.temp_id },
+      });
+      const [upResp] = await model.contentModificationRequest.update(
+        {
+          status: "approved",
+          comment: req.body.comment ?? null,
+          updated_at: await customDateTimeHelper.getCurrentDateTime(),
+          updated_by: loginUserId ?? null,
+        },
+        {
+          where: { id: contentModificationRequest.id },
+        },
+      );
+      if (upResp > 0) {
+        let noTitle = "";
+        let noDes = "";
+        if (contentModificationRequest.action_type == "add") {
+          noTitle = `Your enquiry addition request approved`;
+          noDes = `Your enquiry "${tempContactUs.name}" addition requested has been approved by Approver`;
+        } else if (contentModificationRequest.action_type == "edit") {
+          noTitle = `Your enquiry modification request approved`;
+          noDes = `Your enquiry "${tempContactUs.name}" modification requested has been approved by Approver`;
+        } else if (contentModificationRequest.action_type == "delete") {
+          noTitle = `Your enquiry deletion request approved`;
+          noDes = `Your enquiry "${tempContactUs.name}" deletion requested has been approved by Approver`;
+        }
+        await contentModificationService.approveEnquiryContent(
+          contentModificationRequest.action_type,
+          tempContactUs,
+          loginUserId,
+        );
+        await notificationService.generateNotificationForContentApproval(
+          {
+            created_by: loginUserId,
+            notification_type: "content_approval",
+            type: "alert",
+            title: noTitle,
+            item_id: contentModificationRequest.temp_id,
+            item_description: noDes,
+            item: tempContactUs,
+          },
+          requestedBy,
+          [],
+        );
+        retRes = true;
+      }
     }
   }
   return retRes;

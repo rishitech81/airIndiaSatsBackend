@@ -1,6 +1,6 @@
 import model from "../../models/index.js";
 import { customDateTimeHelper } from "../../helpers/index.js";
-import { notificationService, userRoleService, userPermissionService } from "../index.js";
+import { notificationService } from "../index.js";
 
 export const rejectContent = async (req) => {
   let retRes = false;
@@ -191,7 +191,7 @@ export const rejectContent = async (req) => {
         retRes = true;
       }
     } else if (contentModificationRequest && requestFor == "enquiry") {
-      //const requestedBy = contentModificationRequest.created_by;
+      const requestedBy = contentModificationRequest.created_by;
       const tempContactUs = await model.tempContactUs.findOne({
         where: { id: contentModificationRequest.temp_id },
       });
@@ -209,47 +209,13 @@ export const rejectContent = async (req) => {
       if (upResp > 0) {
         let noTitle = "";
         let noDes = "";
-        let permission = [];
-        const getPublisherUserId = await userRoleService.getUserByRoleName(
-          ["publisher"],
-          "ids",
-          "active",
-        );
-        const publisherRoleId = await userRoleService.getRoleIdByRoleName("publisher", "active");
-        let publisherIds = [];
         if (contentModificationRequest.action_type == "add") {
           noTitle = `Your enquiry addition request rejected`;
           noDes = `Your enquiry "${tempContactUs.name}" addition requested has been rejected by Approver due to ${req.body.comment ?? ""}`;
         } else if (contentModificationRequest.action_type == "edit") {
-          permission = ["enquiry.edit"];
-          if (getPublisherUserId.length > 0) {
-            for (const userId of getPublisherUserId) {
-              const check = await userPermissionService.checkUserPermission(
-                publisherRoleId,
-                userId,
-                permission,
-              );
-              if (check) {
-                publisherIds.push(userId);
-              }
-            }
-          }
           noTitle = `Your enquiry modification request rejected`;
           noDes = `Your enquiry "${tempContactUs.name}" modification requested has been rejected by Approver due to ${req.body.comment ?? ""}`;
         } else if (contentModificationRequest.action_type == "delete") {
-          permission = ["enquiry.delete"];
-          if (getPublisherUserId.length > 0) {
-            for (const userId of getPublisherUserId) {
-              const check = await userPermissionService.checkUserPermission(
-                publisherRoleId,
-                userId,
-                permission,
-              );
-              if (check) {
-                publisherIds.push(userId);
-              }
-            }
-          }
           noTitle = `Your enquiry deletion request rejected`;
           noDes = `Your enquiry "${tempContactUs.name}" deletion requested has been rejected by Approver due to ${req.body.comment ?? ""}`;
         }
@@ -263,7 +229,7 @@ export const rejectContent = async (req) => {
             item_description: noDes,
             item: tempContactUs,
           },
-          publisherIds,
+          requestedBy,
           [],
         );
         retRes = true;

@@ -10,6 +10,8 @@ import { approveGalleryContent } from "./approveGalleryContent.js";
 import { galleryContentDetails } from "./galleryContentDetails.js";
 import { approveServiceContent } from "./approveServiceContent.js";
 import { serviceContentDetails } from "./serviceContentDetails.js";
+import { enquiryContentDetails } from "./enquiryContentDetails.js";
+import { approveEnquiryContent } from "./approveEnquiryContent.js";
 
 export {
   addRequest,
@@ -24,4 +26,6 @@ export {
   galleryContentDetails,
   approveServiceContent,
   serviceContentDetails,
+  enquiryContentDetails,
+  approveEnquiryContent,
 };

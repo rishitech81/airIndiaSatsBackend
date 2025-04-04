@@ -46,6 +46,12 @@ export const activityDetails = async (req, res, next) => {
         checkId.action_type,
       );
       resultData = { ...resultData, ...serviceContentDetails };
+    } else if (checkId.request_for == "enquiry") {
+      const enquiryContentDetails = await contentModificationService.enquiryContentDetails(
+        checkId.temp_id,
+        checkId.action_type,
+      );
+      resultData = { ...resultData, ...enquiryContentDetails };
     }
 
     res.ok(resultData ? resultData : {});

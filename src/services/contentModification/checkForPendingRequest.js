@@ -29,6 +29,12 @@ export const checkForPendingRequest = async (paramsData) => {
         where: { service_id: paramsData.id },
         required: true,
       });
+    } else if (paramsData.request_for == "enquiry") {
+      includeQuery.push({
+        model: model.tempContactUs,
+        where: { contact_us_id: paramsData.id },
+        required: true,
+      });
     }
     if (includeQuery.length > 0) {
       const retRes = await model.contentModificationRequest.findOne({
