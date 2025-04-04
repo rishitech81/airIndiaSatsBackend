@@ -21,6 +21,7 @@ export const customPage = async (req, res, next) => {
         "id",
         "title",
         "body",
+        ["display_text", "banner_text"],
         [fn("REPLACE", col("file_path"), `public/uploads/`, `public/`), "banner"],
       ],
     });
