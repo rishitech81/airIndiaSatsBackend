@@ -102,6 +102,13 @@ userRouter.post(
   adminController.myProfileController.changePassword,
 );
 
+userRouter.post(
+  "/logout",
+  validateApiKey,
+  validateAccessToken,
+  adminController.myProfileController.logout,
+);
+
 userRouter.get("/menu", validateApiKey, validateAccessToken, adminController.user.userMenu);
 
 export { userRouter };
