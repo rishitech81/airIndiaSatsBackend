@@ -20,6 +20,7 @@ import { schedulers } from "./controllers/cronJobs/index.js";
 import basicAuth from "express-basic-auth";
 import { envs } from "./config/index.js";
 import { createServer as createServers } from "https";
+import helmet from "helmet";
 //import crypto from "crypto";
 
 const app = express();
@@ -29,6 +30,7 @@ const __dirname = dirname(__filename);
 
 // const secretKey = crypto.randomBytes(32).toString("hex"); // 32 bytes = 256 bits
 // console.log(`Your new secret key: ${secretKey}`);
+app.use(helmet());
 /**
  * Initilization of API's documentation.
  * We used Swagger 3.
