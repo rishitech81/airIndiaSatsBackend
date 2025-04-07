@@ -42,7 +42,7 @@ export const editGallery = async (req, res, next) => {
 
     // check for id existance in table
     const isExists = await model.gallery.findOne({
-      attributes: ["id", "title", "file_name", "file_type", "created_by", "file_path"],
+      //attributes: ["id", "title", "file_name", "file_type", "created_by", "file_path"],
       where: {
         id: id,
       },
@@ -134,13 +134,14 @@ export const editGallery = async (req, res, next) => {
       //   customFileHelper.customFileUnlink(fs, isExists.file_path);
       // }
       res.ok({
-        message: res.__("success"),
+        message: res.__(sucMess),
       });
     } else {
       if (req.file && req.file.path) customFileHelper.customFileUnlink(fs, req.file.path);
       throw StatusError.badRequest(res.__("SomeThingWentWrong"));
     }
   } catch (error) {
+    console.log(error);
     if (req.file && req.file.path) customFileHelper.customFileUnlink(fs, req.file.path);
     next(error);
   }

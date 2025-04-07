@@ -111,7 +111,7 @@ export const editAward = async (req, res, next) => {
       }
     } else {
       const checkForPendingRequest = await contentModificationService.checkForPendingRequest({
-        id: id,
+        id: awardId,
         request_for: "awards",
         action_type: "edit",
       });
@@ -139,7 +139,7 @@ export const editAward = async (req, res, next) => {
           };
           requestDetails.award_image = JSON.stringify(uploadImage);
         }
-        requestDetails.award_id = id;
+        requestDetails.award_id = awardId;
         requestDetails.earlier_data = isExistsRecord ? JSON.stringify(isExistsRecord) : null;
         requestDetails.uuid = isExistsRecord.uuid;
         requestDetails.list_order = isExistsRecord.list_order;

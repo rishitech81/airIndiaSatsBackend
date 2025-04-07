@@ -113,7 +113,7 @@ export const addAward = async (req, res, next) => {
             item: inputDetails,
           },
           null,
-          ["awards.status_change"],
+          ["award.status_change"],
         );
       }
     }

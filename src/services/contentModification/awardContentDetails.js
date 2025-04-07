@@ -6,8 +6,8 @@ export const awardContentDetails = async (tempId, status) => {
     ["id", "temp_id"],
     "award_id",
     "uuid",
-    "award_title",
-    "award_description",
+    ["award_title", "title"],
+    ["award_description", "description"],
     "website_link",
     "status",
     "list_order",
@@ -49,6 +49,10 @@ export const awardContentDetails = async (tempId, status) => {
     delete tempAward.award_image;
     resultData.previous_data = tempAward.earlier_data ? JSON.parse(tempAward.earlier_data) : {};
     resultData.previous_data.award_images = [{ image_id: "", file_name: "", file_path: "" }];
+    resultData.previous_data.title = resultData?.previous_data?.award_title ?? "";
+    resultData.previous_data.description = resultData?.previous_data?.award_description ?? "";
+    delete resultData?.previous_data?.award_title;
+    delete resultData?.previous_data?.award_description;
     if (resultData.previous_data && resultData.previous_data.awardImages) {
       resultData.previous_data.award_images[0].image_id =
         resultData.previous_data.awardImages &&
@@ -78,6 +82,10 @@ export const awardContentDetails = async (tempId, status) => {
     resultData.previous_data = tempAward ?? {};
     let awardImage = tempAward.award_image ? JSON.parse(tempAward.award_image) : {};
     resultData.previous_data.award_images = [{ image_id: "", file_name: "", file_path: "" }];
+    resultData.previous_data.title = resultData?.previous_data?.award_title ?? "";
+    resultData.previous_data.description = resultData?.previous_data?.award_description ?? "";
+    delete resultData?.previous_data?.award_title;
+    delete resultData?.previous_data?.award_description;
     if (awardImage) {
       resultData.previous_data.award_images[0].image_id = awardImage?.id ?? "";
       resultData.previous_data.award_images[0].file_name = awardImage?.file_name ?? "";
