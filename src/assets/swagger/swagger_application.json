@@ -4056,7 +4056,7 @@
       }
     },
     "/user/logout": {
-      "get": {
+      "post": {
         "tags": ["Admin:User"],
         "summary": "Admin User Logout: Validate Credentials: User Logout",
         "description": "Used for user logout at admin panel",
