@@ -30,7 +30,6 @@ const __dirname = dirname(__filename);
 
 // const secretKey = crypto.randomBytes(32).toString("hex"); // 32 bytes = 256 bits
 // console.log(`Your new secret key: ${secretKey}`);
-app.use(helmet());
 /**
  * Initilization of API's documentation.
  * We used Swagger 3.
@@ -72,6 +71,12 @@ app.use(i18n.init);
  * It is recomanded to update this section, depending on application's needs
  */
 app.use(cors());
+// Use Helmet to set security-related HTTP headers
+app.use(
+  helmet({
+    crossOriginResourcePolicy: { policy: "cross-origin" }, // Allows resources to be loaded from any origin
+  }),
+);
 
 /**
  * All express middleware goes here
