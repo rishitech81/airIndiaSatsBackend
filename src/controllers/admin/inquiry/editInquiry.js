@@ -45,9 +45,8 @@ export const editInquiry = async (req, res, next) => {
         "enquiry.edit",
       ]);
       if (check) {
-        requestDetails.updated_at = await customDateTimeHelper.getCurrentDateTime();
-        requestDetails.updated_by = loginUserId;
-
+        // requestDetails.updated_at = await customDateTimeHelper.getCurrentDateTime();
+        //requestDetails.updated_by = loginUserId;
         const [upResp] = await model.contactUs.update(requestDetails, {
           where: { id: id },
         });
@@ -73,8 +72,10 @@ export const editInquiry = async (req, res, next) => {
         requestDetails.earlier_data = isExists ? JSON.stringify(isExists) : null;
         requestDetails.created_at = requestDetails.updated_at;
         requestDetails.created_by = requestDetails.updated_by;
-        const insRes = await model.tempContactUs.create({ ...isExists, ...requestDetails });
-
+        const insRes = await model.tempContactUs.create({
+          ...isExists?.dataValues,
+          ...requestDetails,
+        });
         if (insRes && insRes.id > 0) {
           sucMess =
             "Your modification request has been save successfully. Please wait for approval!";
