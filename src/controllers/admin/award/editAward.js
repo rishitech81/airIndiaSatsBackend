@@ -138,6 +138,13 @@ export const editAward = async (req, res, next) => {
             created_at: await customDateTimeHelper.getCurrentDateTime(),
           };
           requestDetails.award_image = JSON.stringify(uploadImage);
+        } else {
+          const uploadImage = await model.awardImage.findOne({
+            where: {
+              award_id: awardId,
+            },
+          });
+          requestDetails.award_image = JSON.stringify(uploadImage);
         }
         requestDetails.award_id = awardId;
         requestDetails.earlier_data = isExistsRecord ? JSON.stringify(isExistsRecord) : null;
