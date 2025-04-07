@@ -73,7 +73,7 @@ export const editInquiry = async (req, res, next) => {
         requestDetails.earlier_data = isExists ? JSON.stringify(isExists) : null;
         requestDetails.created_at = requestDetails.updated_at;
         requestDetails.created_by = requestDetails.updated_by;
-        const insRes = await model.tempContactUs.create(requestDetails);
+        const insRes = await model.tempContactUs.create({ ...isExists, ...requestDetails });
 
         if (insRes && insRes.id > 0) {
           sucMess =
