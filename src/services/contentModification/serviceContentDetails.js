@@ -11,6 +11,12 @@ export const serviceContentDetails = async (tempId, status) => {
     "description",
     "caption_text",
     [fn("REPLACE", col("file_path"), `public/uploads/`, `public/`), "file_path"],
+    [fn("REPLACE", col("detail_file_path"), `public/uploads/`, `public/`), "detail_file_path"],
+    "why_caption",
+    "why_introduction",
+    "why_description",
+    "why_reason_list",
+    [fn("REPLACE", col("why_file_path"), `public/uploads/`, `public/`), "why_file_path"],
     "status",
     "list_order",
     "created_at",
@@ -29,6 +35,14 @@ export const serviceContentDetails = async (tempId, status) => {
     resultData.previous_data = tempService.earlier_data ? JSON.parse(tempService.earlier_data) : {};
     if (resultData.previous_data) {
       resultData.previous_data.file_path = resultData.previous_data.file_path.replace(
+        "public/uploads/",
+        "public/",
+      );
+      resultData.previous_data.detail_file_path = resultData.previous_data.detail_file_path.replace(
+        "public/uploads/",
+        "public/",
+      );
+      resultData.previous_data.why_file_path = resultData.previous_data.why_file_path.replace(
         "public/uploads/",
         "public/",
       );

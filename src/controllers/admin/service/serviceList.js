@@ -36,6 +36,12 @@ export const serviceList = async (req, res, next) => {
       "description",
       "caption_text",
       [fn("REPLACE", col("file_path"), `public/uploads/`, `public/`), "file_path"],
+      [fn("REPLACE", col("detail_file_path"), `public/uploads/`, `public/`), "detail_file_path"],
+      "why_caption",
+      "why_introduction",
+      "why_description",
+      "why_reason_list",
+      [fn("REPLACE", col("why_file_path"), `public/uploads/`, `public/`), "why_file_path"],
       "status",
       "created_at",
     ];
@@ -62,12 +68,14 @@ export const serviceList = async (req, res, next) => {
       condition,
       attributes,
     );
-    // if (resultData.rows && resultData.rows.length > 0) {
-    //   resultData.rows = resultData.rows.map((service) => {
-    //     service.dataValues.service = res.__(service.dataValues.service);
-    //     return service;
-    //   });
-    // }
+    if (resultData.rows && resultData.rows.length > 0) {
+      resultData.rows = resultData.rows.map((service) => {
+        service.dataValues.why_reason_list = !service.dataValues.why_reason_list
+          ? null
+          : JSON.parse(service.dataValues.why_reason_list);
+        return service;
+      });
+    }
     res.ok({
       page: page,
       limit: limit,

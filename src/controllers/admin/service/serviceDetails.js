@@ -27,6 +27,12 @@ export const serviceDetails = async (req, res, next) => {
       "description",
       "caption_text",
       [fn("REPLACE", col("file_path"), `public/uploads/`, `public/`), "file_path"],
+      [fn("REPLACE", col("detail_file_path"), `public/uploads/`, `public/`), "detail_file_path"],
+      "why_caption",
+      "why_introduction",
+      "why_description",
+      "why_reason_list",
+      [fn("REPLACE", col("why_file_path"), `public/uploads/`, `public/`), "why_file_path"],
       "status",
       "list_order",
       "created_at",
@@ -39,7 +45,9 @@ export const serviceDetails = async (req, res, next) => {
       include: includeQuery,
       where: condition,
     });
-
+    if (resultData?.dataValues?.why_reason_list) {
+      resultData.dataValues.why_reason_list = JSON.parse(resultData.dataValues.why_reason_list);
+    }
     res.ok(resultData ? resultData : {});
   } catch (error) {
     next(error);
