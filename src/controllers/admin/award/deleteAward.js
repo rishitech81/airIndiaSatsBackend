@@ -43,7 +43,7 @@ export const deleteAward = async (req, res, next) => {
       }
     } else {
       const checkForPendingRequest = await contentModificationService.checkForPendingRequest({
-        id: delId,
+        id: awardId,
         request_for: "awards",
         action_type: "delete",
       });
@@ -54,7 +54,7 @@ export const deleteAward = async (req, res, next) => {
           ),
         );
       } else {
-        const detail = await model.award.findOne({ where: { id: delId } });
+        const detail = await model.award.findOne({ where: { id: awardId } });
         const oldImage = await model.awardImage.findOne({
           //attributes: ["id", "created_by"],
           where: { award_id: awardId },

@@ -308,6 +308,55 @@ export const approveContent = async (req) => {
         );
         retRes = true;
       }
+    } else if (contentModificationRequest && requestFor == "news") {
+      const requestedBy = contentModificationRequest.created_by;
+      const tempNews = await model.tempNews.findOne({
+        where: { id: contentModificationRequest.temp_id },
+      });
+      const [upResp] = await model.contentModificationRequest.update(
+        {
+          status: "approved",
+          comment: req.body.comment ?? null,
+          updated_at: await customDateTimeHelper.getCurrentDateTime(),
+          updated_by: loginUserId ?? null,
+        },
+        {
+          where: { id: contentModificationRequest.id },
+        },
+      );
+      if (upResp > 0) {
+        let noTitle = "";
+        let noDes = "";
+        if (contentModificationRequest.action_type == "add") {
+          noTitle = `Your News & Event addition request approved`;
+          noDes = `Your News & Event "${tempNews.title}" addition requested has been approved by Approver`;
+        } else if (contentModificationRequest.action_type == "edit") {
+          noTitle = `Your News & Event modification request approved`;
+          noDes = `Your News & Event "${tempNews.title}" modification requested has been approved by Approver`;
+        } else if (contentModificationRequest.action_type == "delete") {
+          noTitle = `Your News & Event deletion request approved`;
+          noDes = `Your News & Event "${tempNews.title}" deletion requested has been approved by Approver`;
+        }
+        await contentModificationService.approveNewsContent(
+          contentModificationRequest.action_type,
+          tempNews,
+          loginUserId,
+        );
+        await notificationService.generateNotificationForContentApproval(
+          {
+            created_by: loginUserId,
+            notification_type: "content_approval",
+            type: "alert",
+            title: noTitle,
+            item_id: contentModificationRequest.temp_id,
+            item_description: noDes,
+            item: tempNews,
+          },
+          requestedBy,
+          [],
+        );
+        retRes = true;
+      }
     }
   }
   return retRes;

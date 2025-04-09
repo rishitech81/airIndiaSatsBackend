@@ -16,6 +16,7 @@ export default (sequelize, DataTypes) => {
       tempService,
       tempContactUs,
       tempAward,
+      tempNews,
     }) {
       // define association here
       this.hasOne(tempTeam, {
@@ -69,6 +70,15 @@ export default (sequelize, DataTypes) => {
         constraints: true,
         scope: {
           "$contentModificationRequest.request_for$": "awards", // Condition to filter
+        },
+      });
+
+      this.hasOne(tempNews, {
+        foreignKey: "id",
+        sourceKey: "temp_id",
+        constraints: true,
+        scope: {
+          "$contentModificationRequest.request_for$": "news", // Condition to filter
         },
       });
 

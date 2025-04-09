@@ -10,10 +10,10 @@ export default (sequelize, DataTypes) => {
      */
     static associate({ awardImage }) {
       // define association here
-      this.hasMany(awardImage, {
-        foreignKey: "award_id",
-        constraints: true,
-      });
+      // this.hasMany(awardImage, {
+      //   foreignKey: "award_id",
+      //   constraints: true,
+      // });
     }
   }
   tempAward.init(

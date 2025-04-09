@@ -55,6 +55,12 @@ export default (sequelize, DataTypes) => {
         type: DataTypes.TEXT,
       },
       published_at: DataTypes.DATE,
+      earlier_data: {
+        type: DataTypes.TEXT("long"),
+      },
+      news_image: {
+        type: DataTypes.TEXT("long"),
+      },
       status: {
         type: DataTypes.ENUM("active", "inactive"),
         allowNull: false,

@@ -64,6 +64,7 @@ const allModel = {
   tempAward: await import("./tempAward.js"),
   tempGallery: await import("./tempGallery.js"),
   tempContactUs: await import("./tempContactUs.js"),
+  tempNews: await import("./tempNews.js"),
 };
 const db = {};
 if (allModel && Object.keys(allModel) && Object.keys(allModel).length > 0) {

@@ -144,6 +144,9 @@ export const approveAwardContent = async (action, tempAward, loginUserId) => {
       where: { id: tempAward.award_id },
     });
     if (desRes > 0) {
+      await model.awardImage.destroy({
+        where: { award_id: tempAward.award_id },
+      });
       retStr = true;
     }
   }
