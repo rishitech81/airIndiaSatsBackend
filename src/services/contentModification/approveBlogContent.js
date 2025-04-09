@@ -92,54 +92,58 @@ export const approveBlogContent = async (action, tempBlog, loginUserId) => {
     }
   } else if (action == "edit") {
     let requestDetails = {
-      award_title: tempAward.award_title ?? null,
-      award_description: tempAward.award_description ?? null,
-      website_link: tempAward.website_link ?? null,
-      slug_name: !tempAward.slug_name ? null : tempAward.slug_name,
-      status: tempAward.status,
-      updated_at: tempAward.updated_at
-        ? tempAward.updated_at
+      blog_title: tempBlog.blog_title ?? null,
+      blog_short_description: tempBlog.blog_short_description ?? null,
+      blog_description: tempBlog.blog_description ?? null,
+      website_link: tempBlog.website_link ?? null,
+      published_at: !tempBlog.published_at
+        ? null
+        : await customDateTimeHelper.changeDateFormat(tempBlog.published_at, "YYYY-MM-DD HH:mm:ss"),
+      slug_name: !tempBlog.slug_name ? null : tempBlog.slug_name,
+      status: tempBlog.status,
+      updated_at: tempBlog.updated_at
+        ? tempBlog.updated_at
         : await customDateTimeHelper.getCurrentDateTime(),
-      updated_by: tempAward.updated_by ? tempAward.updated_by : loginUserId,
+      updated_by: tempBlog.updated_by ? tempBlog.updated_by : loginUserId,
     };
-    const [upRes] = await model.award.update(requestDetails, {
-      where: { id: tempAward.award_id },
+    const [upRes] = await model.blog.update(requestDetails, {
+      where: { id: tempBlog.blog_id },
     });
     if (upRes > 0) {
       retStr = true;
-      const awardImage = !tempAward.award_image ? null : JSON.parse(tempAward.award_image);
-      if (awardImage && awardImage?.fileName) {
-        const oldImage = await model.awardImage.findOne({
-          attributes: ["id", "file_name", "created_by"],
-          where: { award_id: tempAward.award_id },
+      const blogImage = !tempBlog.blog_image ? null : JSON.parse(tempBlog.blog_image);
+      if (blogImage && blogImage?.fileName) {
+        const oldImage = await model.blogImage.findOne({
+          //attributes: ["id", "file_name", "created_by"],
+          where: { blog_id: tempBlog.blog_id },
         });
-        if (oldImage.file_name != awardImage?.fileName) {
-          const liOrder = await model.awardImage.max("list_order", {
+        if (oldImage.file_name != blogImage?.fileName) {
+          const liOrder = await model.blogImage.max("list_order", {
             where: {
-              award_id: tempAward.award_id,
+              blog_id: tempBlog.blog_id,
             },
           });
           const uploadImage = {
-            award_id: awardImage.award_id,
-            file_name: awardImage.file_name,
-            file_path: !awardImage.fileLocation
+            blog_id: blogImage.blog_id,
+            file_name: blogImage.file_name,
+            file_path: !blogImage.fileLocation
               ? null
-              : await customFileHelper.getOriginalPathFromTemp(awardImage.fileLocation),
+              : await customFileHelper.getOriginalPathFromTemp(blogImage.fileLocation),
             list_order: (liOrder ?? 0) + 1,
-            created_by: awardImage.created_by ? awardImage.created_by : loginUserId,
-            created_at: awardImage.created_at
-              ? awardImage.created_at
+            created_by: blogImage.created_by ? blogImage.created_by : loginUserId,
+            created_at: blogImage.created_at
+              ? blogImage.created_at
               : await customDateTimeHelper.getCurrentDateTime(),
           };
-          const newImg = await model.awardImage.create(uploadImage);
+          const newImg = await model.blogImage.create(uploadImage);
           if (newImg && newImg.id > 0 && oldImage && oldImage.id > 0) {
-            await model.awardImage.destroy({
-              where: { award_id: awardImage.award_id, id: oldImage.id },
+            await model.blogImage.destroy({
+              where: { blog_id: blogImage.blog_id, id: oldImage.id },
             });
           }
-          const checkTemp = !awardImage.file_path ? false : awardImage.file_path.includes("/temp");
+          const checkTemp = !blogImage.file_path ? false : blogImage.file_path.includes("/temp");
           if (checkTemp)
-            await customFileHelper.copyFile(uploadImage.file_path, awardImage.file_path);
+            await customFileHelper.copyFile(uploadImage.file_path, blogImage.file_path);
         }
       }
     }
