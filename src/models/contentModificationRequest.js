@@ -17,6 +17,7 @@ export default (sequelize, DataTypes) => {
       tempContactUs,
       tempAward,
       tempNews,
+      tempBlog,
     }) {
       // define association here
       this.hasOne(tempTeam, {
