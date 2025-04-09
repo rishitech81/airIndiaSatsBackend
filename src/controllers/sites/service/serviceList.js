@@ -16,9 +16,10 @@ export const serviceList = async (req, res, next) => {
         status: "active",
       },
       attributes: [
-        "id",
+        //"id",
         "uuid",
         ["name", "service_name"],
+        "slug_name",
         ["caption_text", "short_description"],
         "description",
         [fn("REPLACE", col("file_path"), `public/uploads/`, `public/`), "file_path"],

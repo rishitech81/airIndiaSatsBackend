@@ -1,0 +1,13 @@
+{
+  "id": {
+    "name": "id",
+    "in": "path",
+    "required": true,
+    "description": "provide slug of the blog which details you want",
+    "schema": {
+      "type": "string",
+      "example": "",
+      "default": ""
+    }
+  }
+}

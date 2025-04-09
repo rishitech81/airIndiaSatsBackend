@@ -6,7 +6,7 @@ import { siteValidation } from "../../validations/index.js";
 const blogRouter = Router();
 
 blogRouter.get(
-  "/details",
+  "/detail/:id",
   validateApiKey,
   siteValidation.blogValidation.blogDetails,
   siteController.blogController.blogDetails,
