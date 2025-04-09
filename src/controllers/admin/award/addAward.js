@@ -1,6 +1,6 @@
 import model from "../../../models/index.js";
 import { customDateTimeHelper, generalHelper, customFileHelper } from "../../../helpers/index.js";
-import { StatusError, envs } from "../../../config/index.js";
+import { StatusError } from "../../../config/index.js";
 import { v4 as uuidv4 } from "uuid";
 import fs from "fs";
 import {
