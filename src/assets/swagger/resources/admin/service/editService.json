@@ -35,21 +35,8 @@
             "example": ""
           },
           "why_reason_list": {
-            "type": "array",
-            "items": {
-              "type": "object",
-              "properties": {
-                "title": {
-                  "type": "string",
-                  "example": ""
-                },
-                "description": {
-                  "type": "string",
-                  "example": ""
-                }
-              },
-              "required": ["title", "description"]
-            }
+            "type": "string",
+            "example": [{ "title": "", "description": "" }]
           },
           "status": {
             "type": "string",
@@ -114,21 +101,8 @@
             "example": ""
           },
           "why_reason_list": {
-            "type": "array",
-            "items": {
-              "type": "object",
-              "properties": {
-                "title": {
-                  "type": "string",
-                  "example": ""
-                },
-                "description": {
-                  "type": "string",
-                  "example": ""
-                }
-              },
-              "required": ["title", "description"]
-            }
+            "type": "string",
+            "example": [{ "title": "", "description": "" }]
           },
           "status": {
             "type": "string",

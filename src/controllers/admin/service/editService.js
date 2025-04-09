@@ -77,7 +77,7 @@ export const editService = async (req, res, next) => {
     let slugName = "";
     let rslug = reqBody.name;
     let regenarate = false;
-    if (isExists.name != rslug) {
+    if (isExistsService.name != rslug) {
       while (whl) {
         const generatedSlug = await generalHelper.generateSlugName(rslug, regenarate);
         // check for slug name existance in award table
@@ -95,7 +95,7 @@ export const editService = async (req, res, next) => {
         }
       }
     } else {
-      slugName = isExists.slug_name;
+      slugName = isExistsService.slug_name;
     }
 
     let fileLocation = "";
