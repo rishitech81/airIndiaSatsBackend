@@ -9,15 +9,16 @@ export const editService = celebrate({
     why_caption: Joi.string().allow("", null).optional(),
     why_introduction: Joi.string().allow("", null).optional(),
     why_description: Joi.string().allow("", null).optional(),
-    why_reason_list: Joi.array()
-      .items(
-        Joi.object({
-          title: Joi.string().required(),
-          description: Joi.string().required(),
-        }),
-      )
-      .allow("", null)
-      .optional(),
+    // why_reason_list: Joi.array()
+    //   .items(
+    //     Joi.object({
+    //       title: Joi.string().required(),
+    //       description: Joi.string().required(),
+    //     }),
+    //   )
+    //   .allow("", null)
+    //   .optional(),
+    why_reason_list: Joi.string().allow("", null).optional(),
     status: Joi.string().required().allow("active", "inactive"),
     is_fdel_d: Joi.string().valid("y", "n").allow("", null).optional(),
     is_fdel_y: Joi.string().valid("y", "n").allow("", null).optional(),
