@@ -102,6 +102,9 @@ export const newsContentDetails = async (tempId, status) => {
           ? newsImage.file_path.replace("public/uploads/", "public/")
           : "";
     }
+    resultData.previous_data.temp_id = tempId;
+    resultData.previous_data.news_id = resultData.previous_data.id;
+    delete resultData.previous_data.id;
     delete resultData.previous_data.dataValues.news_image;
   } else {
     resultData.changes_data = {};

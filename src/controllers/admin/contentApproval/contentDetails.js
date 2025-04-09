@@ -64,6 +64,12 @@ export const contentDetails = async (req, res, next) => {
         checkId.action_type,
       );
       resultData = { ...resultData, ...newsContentDetails };
+    } else if (checkId.request_for == "blogs") {
+      const blogContentDetails = await contentModificationService.blogContentDetails(
+        checkId.temp_id,
+        checkId.action_type,
+      );
+      resultData = { ...resultData, ...blogContentDetails };
     }
 
     res.ok(resultData ? resultData : {});

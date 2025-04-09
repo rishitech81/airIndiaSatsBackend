@@ -110,6 +110,9 @@ export const awardContentDetails = async (tempId, status) => {
           ? awardImage.file_path.replace("public/uploads/", "public/")
           : "";
     }
+    resultData.previous_data.temp_id = tempId;
+    resultData.previous_data.award_id = resultData.previous_data.id;
+    delete resultData.previous_data.id;
     delete resultData.previous_data.dataValues.award_image;
   } else {
     resultData.changes_data = {};

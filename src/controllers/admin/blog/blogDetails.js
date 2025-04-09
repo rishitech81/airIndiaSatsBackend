@@ -50,7 +50,7 @@ export const blogDetails = async (req, res, next) => {
       where: condition,
     });
 
-    if (resultData && resultData.dataValues && resultData.dataValues.newsImages) {
+    if (resultData && resultData.dataValues && resultData.dataValues.blogImages) {
       resultData.dataValues.blog_images = resultData.dataValues.blogImages;
     }
 
