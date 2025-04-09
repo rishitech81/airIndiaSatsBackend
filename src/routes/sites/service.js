@@ -12,7 +12,7 @@ serviceRouter.get(
   siteController.serviceController.serviceList,
 );
 serviceRouter.get(
-  "/detail/:id",
+  "/service/detail/:id",
   validateApiKey,
   siteValidation.serviceValidation.serviceDetails,
   siteController.serviceController.serviceDetails,
