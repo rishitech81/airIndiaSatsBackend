@@ -38,7 +38,7 @@ export const serviceDetails = async (req, res, next) => {
     });
     if (getDetails) {
       getDetails.dataValues.why_reason_list = !getDetails.dataValues.why_reason_list
-        ? null
+        ? []
         : JSON.parse(getDetails.dataValues.why_reason_list);
     } else {
       throw StatusError.notFound(res.__("data not found"));
