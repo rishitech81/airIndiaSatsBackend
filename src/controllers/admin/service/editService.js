@@ -18,17 +18,31 @@ export const editService = async (req, res, next) => {
     const reqBody = req.body;
     const loginUserId = req.userDetails.userId;
     const id = reqBody.id ? reqBody.id : "";
-    let fileLocation = "";
-    let fileName = "";
-    if (req.file) {
-      const fileDetails = req.file;
-      fileName = fileDetails.filename ? fileDetails.filename : "";
-      fileLocation = fileDetails.destination ? fileDetails.destination + "/" + fileName : "";
-    }
+    let isdFileDeleted = reqBody.is_fdel_d ? reqBody.is_fdel_d : "";
+    isdFileDeleted = isdFileDeleted == "" ? "n" : isdFileDeleted;
+
+    let iswFileDeleted = reqBody.is_fdel_w ? reqBody.is_fdel_w : "";
+    iswFileDeleted = iswFileDeleted == "" ? "n" : iswFileDeleted;
+
     const userRole = req.userDetails.user_type ?? "";
     const roleId = req.userDetails.user_role_id ?? "";
     if (!userRole) {
-      if (req.file && req.file.path) customFileHelper.customFileUnlink(fs, req.file.path);
+      if (req.files && req.files.file && req.files.file.length > 0 && req.files.file[0].path)
+        customFileHelper.customFileUnlink(fs, req.files.file[0].path);
+      if (
+        req.files &&
+        req.files.detail_file &&
+        req.files.detail_file.length > 0 &&
+        req.files.detail_file[0].path
+      )
+        customFileHelper.customFileUnlink(fs, req.files.detail_file[0].path);
+      if (
+        req.files &&
+        req.files.why_file &&
+        req.files.why_file.length > 0 &&
+        req.files.why_file[0].path
+      )
+        customFileHelper.customFileUnlink(fs, req.files.why_file[0].path);
       throw StatusError.badRequest(res.__("Invalid user role"));
     }
 
@@ -40,20 +54,102 @@ export const editService = async (req, res, next) => {
       },
     });
     if (!isExistsService) {
-      if (req.file && req.file.path) customFileHelper.customFileUnlink(fs, req.file.path);
+      if (req.files && req.files.file && req.files.file.length > 0 && req.files.file[0].path)
+        customFileHelper.customFileUnlink(fs, req.files.file[0].path);
+      if (
+        req.files &&
+        req.files.detail_file &&
+        req.files.detail_file.length > 0 &&
+        req.files.detail_file[0].path
+      )
+        customFileHelper.customFileUnlink(fs, req.files.detail_file[0].path);
+      if (
+        req.files &&
+        req.files.why_file &&
+        req.files.why_file.length > 0 &&
+        req.files.why_file[0].path
+      )
+        customFileHelper.customFileUnlink(fs, req.files.why_file[0].path);
       throw StatusError.badRequest(res.__("Invalid id"));
     }
+
+    const whl = true;
+    let slugName = "";
+    let rslug = reqBody.name;
+    let regenarate = false;
+    if (isExists.name != rslug) {
+      while (whl) {
+        const generatedSlug = await generalHelper.generateSlugName(rslug, regenarate);
+        // check for slug name existance in award table
+        const isExists = await model.service.findOne({
+          where: { slug_name: generatedSlug },
+          attributes: ["id", "slug_name"],
+        });
+        if (!isExists) {
+          regenarate = false;
+          slugName = generatedSlug;
+          break;
+        } else {
+          regenarate = true;
+          rslug = generatedSlug;
+        }
+      }
+    } else {
+      slugName = isExists.slug_name;
+    }
+
+    let fileLocation = "";
+    let fileName = "";
+    if (req.files && req.files.file && req.files.file.length > 0) {
+      const fileDetails = req.files.file[0];
+      fileName = fileDetails.filename ? fileDetails.filename : "";
+      fileLocation = fileDetails.destination ? fileDetails.destination + "/" + fileName : "";
+    }
+
+    let dfileLocation = "";
+    let dfileName = "";
+    if (req.files && req.files.detail_file && req.files.detail_file.length > 0) {
+      const fileDetails = req.files.detail_file[0];
+      dfileName = fileDetails.filename ? fileDetails.filename : "";
+      dfileLocation = fileDetails.destination ? fileDetails.destination + "/" + dfileName : "";
+    }
+
+    let wfileLocation = "";
+    let wfileName = "";
+    if (req.files && req.files.why_file && req.files.why_file.length > 0) {
+      const fileDetails = req.files.why_file[0];
+      wfileName = fileDetails.filename ? fileDetails.filename : "";
+      wfileLocation = fileDetails.destination ? fileDetails.destination + "/" + wfileName : "";
+    }
+
+    let fpath = fileLocation ? fileLocation : isExistsService?.file_path;
+
+    let fpathd = dfileLocation ? dfileLocation : isExistsService?.detail_file_path;
+    if (isdFileDeleted == "y") {
+      fpathd = "";
+    }
+
+    let fpathw = wfileLocation ? wfileLocation : isExistsService?.why_file_path;
+    if (iswFileDeleted == "y") {
+      fpathw = "";
+    }
+
     let requestDetails = {
       name: reqBody.name ?? null,
+      slug_name: slugName,
+      file_path: fpath,
       description: reqBody.description ?? null,
       caption_text: reqBody.caption_text ?? null,
+      detail_file_path: fpathd,
+      why_caption: reqBody.why_caption ?? null,
+      why_introduction: reqBody.why_introduction ?? null,
+      why_description: reqBody.why_description ?? null,
+      why_reason_list: !reqBody.why_reason_list ? null : JSON.stringify(reqBody.why_reason_list),
+      why_file_path: fpathw,
       status: reqBody.status,
       updated_at: await customDateTimeHelper.getCurrentDateTime(),
       updated_by: loginUserId,
     };
-    if (req.file && req.file.path && fileLocation) {
-      requestDetails.file_path = fileLocation;
-    }
     let updt = 0;
     let sucMess = "success";
     if (userRole == "superadmin" || userRole == "administrator" || userRole == "approver") {
@@ -77,7 +173,22 @@ export const editService = async (req, res, next) => {
         action_type: "edit",
       });
       if (checkForPendingRequest) {
-        if (req.file && req.file.path) customFileHelper.customFileUnlink(fs, req.file.path);
+        if (req.files && req.files.file && req.files.file.length > 0 && req.files.file[0].path)
+          customFileHelper.customFileUnlink(fs, req.files.file[0].path);
+        if (
+          req.files &&
+          req.files.detail_file &&
+          req.files.detail_file.length > 0 &&
+          req.files.detail_file[0].path
+        )
+          customFileHelper.customFileUnlink(fs, req.files.detail_file[0].path);
+        if (
+          req.files &&
+          req.files.why_file &&
+          req.files.why_file.length > 0 &&
+          req.files.why_file[0].path
+        )
+          customFileHelper.customFileUnlink(fs, req.files.why_file[0].path);
         throw StatusError.badRequest(
           res.__(
             "A modification request is already in progress. Please wait for the approval response and try again later.",
@@ -127,12 +238,42 @@ export const editService = async (req, res, next) => {
         message: res.__(sucMess),
       });
     } else {
-      if (req.file && req.file.path) customFileHelper.customFileUnlink(fs, req.file.path);
+      if (req.files && req.files.file && req.files.file.length > 0 && req.files.file[0].path)
+        customFileHelper.customFileUnlink(fs, req.files.file[0].path);
+      if (
+        req.files &&
+        req.files.detail_file &&
+        req.files.detail_file.length > 0 &&
+        req.files.detail_file[0].path
+      )
+        customFileHelper.customFileUnlink(fs, req.files.detail_file[0].path);
+      if (
+        req.files &&
+        req.files.why_file &&
+        req.files.why_file.length > 0 &&
+        req.files.why_file[0].path
+      )
+        customFileHelper.customFileUnlink(fs, req.files.why_file[0].path);
       throw StatusError.badRequest(res.__("SomeThingWentWrong"));
     }
   } catch (error) {
     console.log(error);
-    if (req.file && req.file.path) customFileHelper.customFileUnlink(fs, req.file.path);
+    if (req.files && req.files.file && req.files.file.length > 0 && req.files.file[0].path)
+      customFileHelper.customFileUnlink(fs, req.files.file[0].path);
+    if (
+      req.files &&
+      req.files.detail_file &&
+      req.files.detail_file.length > 0 &&
+      req.files.detail_file[0].path
+    )
+      customFileHelper.customFileUnlink(fs, req.files.detail_file[0].path);
+    if (
+      req.files &&
+      req.files.why_file &&
+      req.files.why_file.length > 0 &&
+      req.files.why_file[0].path
+    )
+      customFileHelper.customFileUnlink(fs, req.files.why_file[0].path);
     next(error);
   }
 };

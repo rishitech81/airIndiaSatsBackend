@@ -16,7 +16,14 @@ serviceRouter.post(
   validateApiKey,
   validateAccessToken,
   userAdminAccessControl(["service.add"]),
-  customFileHelper.customFileUpload(serviceFileUpload.single("file")),
+  //customFileHelper.customFileUpload(serviceFileUpload.single("file")),
+  customFileHelper.customFileUpload(
+    serviceFileUpload.fields([
+      { name: "file", maxCount: 1 },
+      { name: "detail_file", maxCount: 1 },
+      { name: "why_file", maxCount: 1 },
+    ]),
+  ),
   adminValidation.serviceValidation.addService,
   adminController.serviceController.addService,
 );
@@ -53,7 +60,14 @@ serviceRouter.post(
   validateApiKey,
   validateAccessToken,
   userAdminAccessControl(["service.edit"]),
-  customFileHelper.customFileUpload(serviceFileUpload.single("file")),
+  //customFileHelper.customFileUpload(serviceFileUpload.single("file")),
+  customFileHelper.customFileUpload(
+    serviceFileUpload.fields([
+      { name: "file", maxCount: 1 },
+      { name: "detail_file", maxCount: 1 },
+      { name: "why_file", maxCount: 1 },
+    ]),
+  ),
   adminValidation.serviceValidation.editService,
   adminController.serviceController.editService,
 );

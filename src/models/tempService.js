@@ -22,6 +22,9 @@ export default (sequelize, DataTypes) => {
       },
       uuid: DataTypes.STRING,
       name: DataTypes.STRING,
+      slug_name: {
+        type: DataTypes.STRING,
+      },
       description: {
         type: DataTypes.TEXT,
       },
@@ -31,6 +34,12 @@ export default (sequelize, DataTypes) => {
         type: DataTypes.INTEGER,
         defaultValue: 0,
       },
+      detail_file_path: DataTypes.STRING,
+      why_caption: DataTypes.STRING,
+      why_introduction: DataTypes.TEXT,
+      why_description: DataTypes.TEXT("long"),
+      why_reason_list: DataTypes.TEXT("long"),
+      why_file_path: DataTypes.STRING,
       earlier_data: {
         type: DataTypes.TEXT("long"),
       },

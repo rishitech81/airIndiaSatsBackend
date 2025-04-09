@@ -1,70 +1,164 @@
 {
-    "description": "An object defining our schema for this request",
-    "content": {
-        "multipart/form-data": {
-            "schema": {
-                "required": ["id","name","description","caption_text","status"],
-                "type": "object",
-                "properties":{
-                    "id": {
-                        "type": "integer",
-                        "example":1
-                    },
-                    "name": {
-                        "type": "string",
-                        "example":""
-                    },
-                    "description": {
-                        "type": "string",
-                        "example":""
-                    },
-                    "caption_text": {
-                        "type": "string",
-                        "example":""
-                    },
-                    "status": {
-                        "type": "string",
-                        "example":"active/inactive"
-                    },
-                    "file": {
-                        "type": "string",
-                        "format":"binary"
-                    }
+  "description": "An object defining our schema for this request",
+  "content": {
+    "multipart/form-data": {
+      "schema": {
+        "required": ["id", "name", "description", "caption_text", "status"],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "example": 1
+          },
+          "name": {
+            "type": "string",
+            "example": ""
+          },
+          "description": {
+            "type": "string",
+            "example": ""
+          },
+          "caption_text": {
+            "type": "string",
+            "example": ""
+          },
+          "why_caption": {
+            "type": "string",
+            "example": ""
+          },
+          "why_introduction": {
+            "type": "string",
+            "example": ""
+          },
+          "why_description": {
+            "type": "string",
+            "example": ""
+          },
+          "why_reason_list": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string",
+                  "example": ""
+                },
+                "description": {
+                  "type": "string",
+                  "example": ""
                 }
+              },
+              "required": ["title", "description"]
             }
-        },
-        "application/x-www-form-urlencoded": {
-            "schema": {
-                "required": ["id","name","description","caption_text","status"],
-                "type": "object",
-                "properties":{
-                    "id": {
-                        "type": "integer",
-                        "example":1
-                    },
-                    "name": {
-                        "type": "string",
-                        "example":""
-                    },
-                    "description": {
-                        "type": "string",
-                        "example":""
-                    },
-                    "caption_text": {
-                        "type": "string",
-                        "example":""
-                    },
-                    "status": {
-                        "type": "string",
-                        "example":"active/inactive"
-                    },
-                    "file": {
-                        "type": "string",
-                        "format":"binary"
-                    }
-                }
-            }
-        }   
+          },
+          "status": {
+            "type": "string",
+            "example": "active/inactive"
+          },
+          "file": {
+            "type": "string",
+            "format": "binary"
+          },
+          "is_fdel_d": {
+            "type": "string",
+            "enum": ["y", "n"],
+            "default": "n"
+          },
+          "is_fdel_w": {
+            "type": "string",
+            "enum": ["y", "n"],
+            "default": "n"
+          },
+          "detail_file": {
+            "type": "string",
+            "format": "binary"
+          },
+          "why_file": {
+            "type": "string",
+            "format": "binary"
+          }
+        }
+      }
     },
-    "required": true
+    "application/x-www-form-urlencoded": {
+      "schema": {
+        "required": ["id", "name", "description", "caption_text", "status"],
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer",
+            "example": 1
+          },
+          "name": {
+            "type": "string",
+            "example": ""
+          },
+          "description": {
+            "type": "string",
+            "example": ""
+          },
+          "caption_text": {
+            "type": "string",
+            "example": ""
+          },
+          "why_caption": {
+            "type": "string",
+            "example": ""
+          },
+          "why_introduction": {
+            "type": "string",
+            "example": ""
+          },
+          "why_description": {
+            "type": "string",
+            "example": ""
+          },
+          "why_reason_list": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "title": {
+                  "type": "string",
+                  "example": ""
+                },
+                "description": {
+                  "type": "string",
+                  "example": ""
+                }
+              },
+              "required": ["title", "description"]
+            }
+          },
+          "status": {
+            "type": "string",
+            "example": "active/inactive"
+          },
+          "file": {
+            "type": "string",
+            "format": "binary"
+          },
+          "is_fdel_d": {
+            "type": "string",
+            "enum": ["y", "n"],
+            "default": "n"
+          },
+          "is_fdel_w": {
+            "type": "string",
+            "enum": ["y", "n"],
+            "default": "n"
+          },
+          "detail_file": {
+            "type": "string",
+            "format": "binary"
+          },
+          "why_file": {
+            "type": "string",
+            "format": "binary"
+          }
+        }
+      }
+    }
+  },
+  "required": true
 }
