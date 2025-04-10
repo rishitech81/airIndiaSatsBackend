@@ -602,6 +602,104 @@ export const approveContent = async (req) => {
         );
         retRes = true;
       }
+    } else if (contentModificationRequest && requestFor == "credential_categories") {
+      const requestedBy = contentModificationRequest.created_by;
+      const tempCredentialCategory = await model.tempCredentialCategory.findOne({
+        where: { id: contentModificationRequest.temp_id },
+      });
+      const [upResp] = await model.contentModificationRequest.update(
+        {
+          status: "approved",
+          comment: req.body.comment ?? null,
+          updated_at: await customDateTimeHelper.getCurrentDateTime(),
+          updated_by: loginUserId ?? null,
+        },
+        {
+          where: { id: contentModificationRequest.id },
+        },
+      );
+      if (upResp > 0) {
+        let noTitle = "";
+        let noDes = "";
+        if (contentModificationRequest.action_type == "add") {
+          noTitle = `Your credential category addition request approved`;
+          noDes = `Your credential category "${tempCredentialCategory.name}" addition requested has been approved by Approver`;
+        } else if (contentModificationRequest.action_type == "edit") {
+          noTitle = `Your credential category modification request approved`;
+          noDes = `Your credential category "${tempCredentialCategory.name}" modification requested has been approved by Approver`;
+        } else if (contentModificationRequest.action_type == "delete") {
+          noTitle = `Your credential category deletion request approved`;
+          noDes = `Your credential category "${tempCredentialCategory.name}" deletion requested has been approved by Approver`;
+        }
+        await contentModificationService.approveCredentialCategoryContent(
+          contentModificationRequest.action_type,
+          tempCredentialCategory,
+          loginUserId,
+        );
+        await notificationService.generateNotificationForContentApproval(
+          {
+            created_by: loginUserId,
+            notification_type: "content_approval",
+            type: "alert",
+            title: noTitle,
+            item_id: contentModificationRequest.temp_id,
+            item_description: noDes,
+            item: tempCredentialCategory,
+          },
+          requestedBy,
+          [],
+        );
+        retRes = true;
+      }
+    } else if (contentModificationRequest && requestFor == "certificates") {
+      const requestedBy = contentModificationRequest.created_by;
+      const tempCertificate = await model.tempCertificate.findOne({
+        where: { id: contentModificationRequest.temp_id },
+      });
+      const [upResp] = await model.contentModificationRequest.update(
+        {
+          status: "approved",
+          comment: req.body.comment ?? null,
+          updated_at: await customDateTimeHelper.getCurrentDateTime(),
+          updated_by: loginUserId ?? null,
+        },
+        {
+          where: { id: contentModificationRequest.id },
+        },
+      );
+      if (upResp > 0) {
+        let noTitle = "";
+        let noDes = "";
+        if (contentModificationRequest.action_type == "add") {
+          noTitle = `Your credential cartificate addition request approved`;
+          noDes = `Your credential cartificate "${tempCertificate.name}" addition requested has been approved by Approver`;
+        } else if (contentModificationRequest.action_type == "edit") {
+          noTitle = `Your credential cartificate modification request approved`;
+          noDes = `Your credential cartificate "${tempCertificate.name}" modification requested has been approved by Approver`;
+        } else if (contentModificationRequest.action_type == "delete") {
+          noTitle = `Your credential cartificate deletion request approved`;
+          noDes = `Your credential cartificate "${tempCertificate.name}" deletion requested has been approved by Approver`;
+        }
+        await contentModificationService.approveCredentialCertificateContent(
+          contentModificationRequest.action_type,
+          tempCertificate,
+          loginUserId,
+        );
+        await notificationService.generateNotificationForContentApproval(
+          {
+            created_by: loginUserId,
+            notification_type: "content_approval",
+            type: "alert",
+            title: noTitle,
+            item_id: contentModificationRequest.temp_id,
+            item_description: noDes,
+            item: tempCertificate,
+          },
+          requestedBy,
+          [],
+        );
+        retRes = true;
+      }
     }
   }
   return retRes;

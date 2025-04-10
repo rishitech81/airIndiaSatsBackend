@@ -28,6 +28,8 @@ import { credentialContentDetails } from "./credentialContentDetails.js";
 import { credentialCategoryContentDetails } from "./credentialCategoryContentDetails.js";
 import { credentialCertificateContentDetails } from "./credentialCertificateContentDetails.js";
 import { approveCredentialContent } from "./approveCredentialContent.js";
+import { approveCredentialCategoryContent } from "./approveCredentialCategoryContent.js";
+import { approveCredentialCertificateContent } from "./approveCredentialCertificateContent.js";
 
 export {
   addRequest,
@@ -60,4 +62,6 @@ export {
   credentialCategoryContentDetails,
   credentialCertificateContentDetails,
   approveCredentialContent,
+  approveCredentialCategoryContent,
+  approveCredentialCertificateContent,
 };
