@@ -1,10 +1,11 @@
 import multer from "multer";
 import fs from "fs";
-import { UPLOADS_PATH } from "../utils/constants.js";
+import { UPLOADS_PATH, UPLOADS_PATH_TEMP } from "../utils/constants.js";
 
 const storage = multer.diskStorage({
   destination: function (req, file, cb) {
     let directory = UPLOADS_PATH;
+    const userRole = req?.userDetails?.user_type ?? "";
     if (
       file.mimetype === "application/zip" || // Allow ZIP files
       file.mimetype === "application/x-zip-compressed" || // Sometimes used for ZIP files
@@ -13,9 +14,12 @@ const storage = multer.diskStorage({
       file.mimetype === "application/msword" || // For DOC files
       file.mimetype === "application/vnd.openxmlformats-officedocument.wordprocessingml.document" //
     ) {
-      directory = UPLOADS_PATH.TENDER_ATTACHMENT;
+      directory =
+        userRole == "publisher"
+          ? UPLOADS_PATH_TEMP.TENDER_ATTACHMENT
+          : UPLOADS_PATH.TENDER_ATTACHMENT;
     } else {
-      directory = UPLOADS_PATH.TENDER;
+      directory = userRole == "publisher" ? UPLOADS_PATH_TEMP.TENDER : UPLOADS_PATH.TENDER;
     }
     if (!fs.existsSync(directory)) {
       fs.mkdirSync(directory, { recursive: true });

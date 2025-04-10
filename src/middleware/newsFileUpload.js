@@ -1,18 +1,19 @@
 import multer from "multer";
 import fs from "fs";
-import { UPLOADS_PATH } from "../utils/constants.js";
+import { UPLOADS_PATH, UPLOADS_PATH_TEMP } from "../utils/constants.js";
 
 const storage = multer.diskStorage({
   destination: function (req, file, cb) {
     let directory = UPLOADS_PATH;
+    const userRole = req?.userDetails?.user_type ?? "";
     if (
       file.mimetype === "image/jpg" ||
       file.mimetype === "image/jpeg" ||
       file.mimetype === "image/png"
     ) {
-      directory = UPLOADS_PATH.NEWS_IMAGE;
+      directory = userRole == "publisher" ? UPLOADS_PATH_TEMP.NEWS_IMAGE : UPLOADS_PATH.NEWS_IMAGE;
     } else {
-      directory = UPLOADS_PATH.NEWS;
+      directory = userRole == "publisher" ? UPLOADS_PATH_TEMP.NEWS : UPLOADS_PATH.NEWS;
     }
     if (!fs.existsSync(directory)) {
       fs.mkdirSync(directory, { recursive: true });
