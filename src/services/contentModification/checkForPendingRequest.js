@@ -59,6 +59,18 @@ export const checkForPendingRequest = async (paramsData) => {
         where: { tender_id: paramsData.id },
         required: true,
       });
+    } else if (paramsData.request_for == "jobs") {
+      includeQuery.push({
+        model: model.tempJob,
+        where: { job_id: paramsData.id },
+        required: true,
+      });
+    } else if (paramsData.request_for == "job_applicants") {
+      includeQuery.push({
+        model: model.tempJobApplicant,
+        where: { job_applicant_id: paramsData.id },
+        required: true,
+      });
     }
     if (includeQuery.length > 0) {
       const retRes = await model.contentModificationRequest.findOne({

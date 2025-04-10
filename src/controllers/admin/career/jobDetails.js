@@ -1,6 +1,5 @@
 import model from "../../../models/index.js";
-import { Op, col, fn } from "sequelize";
-import { StatusError, envs } from "../../../config/index.js";
+import { StatusError } from "../../../config/index.js";
 
 /**
  * jobDetails
@@ -39,7 +38,6 @@ export const jobDetails = async (req, res, next) => {
       "requirements",
       "is_urgently_needed",
       "job_status",
-      [fn("REPLACE", col("file_path"), `public/uploads/`, `public/`), "file_path"],
       "status",
       "list_order",
       "created_at",

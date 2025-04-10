@@ -20,6 +20,8 @@ import { blogContentDetails } from "./blogContentDetails.js";
 import { approveBlogContent } from "./approveBlogContent.js";
 import { tenderContentDetails } from "./tenderContentDetails.js";
 import { approveTenderContent } from "./approveTenderContent.js";
+import { jobContentDetails } from "./jobContentDetails.js";
+import { jobApplicantContentDetails } from "./jobApplicantContentDetails.js";
 
 export {
   addRequest,
@@ -44,4 +46,6 @@ export {
   approveBlogContent,
   tenderContentDetails,
   approveTenderContent,
+  jobContentDetails,
+  jobApplicantContentDetails,
 };

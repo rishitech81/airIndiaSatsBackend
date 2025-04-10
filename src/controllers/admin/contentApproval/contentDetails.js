@@ -76,6 +76,19 @@ export const contentDetails = async (req, res, next) => {
         checkId.action_type,
       );
       resultData = { ...resultData, ...tenderContentDetails };
+    } else if (checkId.request_for == "jobs") {
+      const jobContentDetails = await contentModificationService.jobContentDetails(
+        checkId.temp_id,
+        checkId.action_type,
+      );
+      resultData = { ...resultData, ...jobContentDetails };
+    } else if (checkId.request_for == "job_applicants") {
+      const jobApplicantContentDetails =
+        await contentModificationService.jobApplicantContentDetails(
+          checkId.temp_id,
+          checkId.action_type,
+        );
+      resultData = { ...resultData, ...jobApplicantContentDetails };
     }
 
     res.ok(resultData ? resultData : {});
