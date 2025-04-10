@@ -50,6 +50,7 @@ const TEMP_TABLES = {
   AWARD_IMAGE_TABLE: "temp_award_images",
   CLIENT_TABLE: "temp_clients",
   JOB_TABLE: "temp_jobs",
+  JOB_APPLICANT_TABLE: "temp_job_applicants",
   TENDER_TABLE: "temp_tenders",
   BLOG_TABLE: "temp_blogs",
   BLOG_IMAGE_TABLE: "temp_blog_images",

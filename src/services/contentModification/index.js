@@ -22,6 +22,8 @@ import { tenderContentDetails } from "./tenderContentDetails.js";
 import { approveTenderContent } from "./approveTenderContent.js";
 import { jobContentDetails } from "./jobContentDetails.js";
 import { jobApplicantContentDetails } from "./jobApplicantContentDetails.js";
+import { approveJobContent } from "./approveJobContent.js";
+import { approveJobApplicantContent } from "./approveJobApplicantContent.js";
 
 export {
   addRequest,
@@ -48,4 +50,6 @@ export {
   approveTenderContent,
   jobContentDetails,
   jobApplicantContentDetails,
+  approveJobContent,
+  approveJobApplicantContent,
 };

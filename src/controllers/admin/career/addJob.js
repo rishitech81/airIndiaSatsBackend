@@ -2,6 +2,11 @@ import model from "../../../models/index.js";
 import { customDateTimeHelper } from "../../../helpers/index.js";
 import { StatusError } from "../../../config/index.js";
 import { v4 as uuidv4 } from "uuid";
+import {
+  contentModificationService,
+  notificationService,
+  userPermissionService,
+} from "../../../services/index.js";
 
 /**
  * addJob
@@ -14,6 +19,11 @@ export const addJob = async (req, res, next) => {
     const loginUserId = req.userDetails.userId;
     if (!loginUserId) {
       throw StatusError.badRequest(res.__("Invalid user id"));
+    }
+    const userRole = req.userDetails.user_type ?? "";
+    const roleId = req.userDetails.user_role_id ?? "";
+    if (!userRole) {
+      throw StatusError.badRequest(res.__("Invalid user role"));
     }
     const totalRecord = await model.job.max("list_order");
 
@@ -42,12 +52,46 @@ export const addJob = async (req, res, next) => {
       created_at: await customDateTimeHelper.getCurrentDateTime(),
       created_by: loginUserId,
     };
-
-    const insRes = await model.job.create(inputDetails);
-
+    let insRes;
+    let sucMess = "success";
+    if (userRole == "superadmin" || userRole == "administrator" || userRole == "approver") {
+      const check = await userPermissionService.checkUserPermission(roleId, loginUserId, [
+        "career.add",
+      ]);
+      if (check) {
+        insRes = await model.job.create(inputDetails);
+      } else {
+        insRes = null;
+      }
+    } else {
+      insRes = await model.tempJob.create(inputDetails);
+      if (insRes && insRes.id > 0) {
+        sucMess = "Your addition request has been save successfully. Please wait for approval!";
+        await contentModificationService.addRequest({
+          temp_id: insRes.id,
+          request_for: "jobs",
+          action_type: "add",
+          created_at: inputDetails.created_at,
+          created_by: inputDetails.created_by,
+        });
+        await notificationService.generateNotificationForContentApproval(
+          {
+            created_by: loginUserId,
+            notification_type: "content_approval",
+            type: "update",
+            title: `A new job addition requested`,
+            item_id: insRes.id,
+            item_description: `A new job,  ${inputDetails.title} addition requested by publisher`,
+            item: inputDetails,
+          },
+          null,
+          ["career.status_change"],
+        );
+      }
+    }
     if (insRes && insRes.id > 0) {
       res.ok({
-        message: res.__("success"),
+        message: res.__(sucMess),
       });
     } else {
       throw StatusError.badRequest(res.__("SomeThingWentWrong"));
