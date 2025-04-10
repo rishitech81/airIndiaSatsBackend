@@ -75,7 +75,7 @@ export const findContentApprovalSection = async (userId, roleId) => {
     const changeGKey = {
       award: "awards",
       career: "jobs",
-      clients: "clientele",
+      clientele: "clients",
       credential: "credentials",
       enquiry: "contact_us",
       gallery: "galleries",
@@ -91,6 +91,13 @@ export const findContentApprovalSection = async (userId, roleId) => {
     subGroupName = subGroupName.map((row) => {
       return !changeGKey[row] ? row : changeGKey[row];
     });
+    if (groupName.includes("jobs")) {
+      groupName.push("job_applicants");
+    }
+    if (groupName.includes("credentials")) {
+      groupName.push("certificates");
+      groupName.push("credential_categories");
+    }
     // 'award',         'career',
 
     // 'clientele',     'credential',
