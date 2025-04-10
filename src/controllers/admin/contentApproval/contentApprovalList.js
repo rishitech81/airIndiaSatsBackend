@@ -36,7 +36,14 @@ export const contentApprovalList = async (req, res, next) => {
         loginUserId,
         userRoleId,
       );
-      condition = { request_for: { [Op.in]: findContentApprovalSection.group_name ?? [] } };
+      condition = {
+        request_for: {
+          [Op.in]:
+            findContentApprovalSection.group_name.length > 0
+              ? findContentApprovalSection.group_name
+              : ["none"],
+        },
+      };
     }
     const attributes = [
       "id",
