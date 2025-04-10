@@ -71,6 +71,24 @@ export const checkForPendingRequest = async (paramsData) => {
         where: { job_applicant_id: paramsData.id },
         required: true,
       });
+    } else if (paramsData.request_for == "credentials") {
+      includeQuery.push({
+        model: model.tempCredential,
+        where: { credential_id: paramsData.id },
+        required: true,
+      });
+    } else if (paramsData.request_for == "credential_categories") {
+      includeQuery.push({
+        model: model.tempCredential,
+        where: { credential_category_id: paramsData.id },
+        required: true,
+      });
+    } else if (paramsData.request_for == "certificates") {
+      includeQuery.push({
+        model: model.tempCertificate,
+        where: { certificate_id: paramsData.id },
+        required: true,
+      });
     }
     if (includeQuery.length > 0) {
       const retRes = await model.contentModificationRequest.findOne({

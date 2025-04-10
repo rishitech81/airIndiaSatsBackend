@@ -122,6 +122,33 @@ export default (sequelize, DataTypes) => {
         },
       });
 
+      this.hasOne(tempCredential, {
+        foreignKey: "id",
+        sourceKey: "temp_id",
+        constraints: true,
+        scope: {
+          "$contentModificationRequest.request_for$": "credentials", // Condition to filter
+        },
+      });
+
+      this.hasOne(tempCredentialCategory, {
+        foreignKey: "id",
+        sourceKey: "temp_id",
+        constraints: true,
+        scope: {
+          "$contentModificationRequest.request_for$": "credential_categories", // Condition to filter
+        },
+      });
+
+      this.hasOne(tempCertificate, {
+        foreignKey: "id",
+        sourceKey: "temp_id",
+        constraints: true,
+        scope: {
+          "$contentModificationRequest.request_for$": "certificates", // Condition to filter
+        },
+      });
+
       this.hasOne(user, {
         as: "createdBy",
         foreignKey: "id",

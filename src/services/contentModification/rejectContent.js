@@ -498,6 +498,138 @@ export const rejectContent = async (req) => {
         );
         retRes = true;
       }
+    } else if (contentModificationRequest && requestFor == "credentials") {
+      const requestedBy = contentModificationRequest.created_by;
+      const tempCredential = await model.tempCredential.findOne({
+        where: { id: contentModificationRequest.temp_id },
+      });
+      const [upResp] = await model.contentModificationRequest.update(
+        {
+          status: "rejected",
+          comment: req.body.comment ?? null,
+          updated_at: await customDateTimeHelper.getCurrentDateTime(),
+          updated_by: loginUserId ?? null,
+        },
+        {
+          where: { id: contentModificationRequest.id },
+        },
+      );
+      if (upResp > 0) {
+        let noTitle = "";
+        let noDes = "";
+        if (contentModificationRequest.action_type == "add") {
+          noTitle = `Your credential addition request rejected`;
+          noDes = `Your credential "${tempCredential.title}" addition requested has been rejected by Approver due to ${req.body.comment ?? ""}`;
+        } else if (contentModificationRequest.action_type == "edit") {
+          noTitle = `Your credential modification request rejected`;
+          noDes = `Your credential "${tempCredential.title}" modification requested has been rejected by Approver due to ${req.body.comment ?? ""}`;
+        } else if (contentModificationRequest.action_type == "delete") {
+          noTitle = `Your credential deletion request rejected`;
+          noDes = `Your credential "${tempCredential.title}" deletion requested has been rejected by Approver due to ${req.body.comment ?? ""}`;
+        }
+        await notificationService.generateNotificationForContentApproval(
+          {
+            created_by: loginUserId,
+            notification_type: "content_approval",
+            type: "alert",
+            title: noTitle,
+            item_id: contentModificationRequest.temp_id,
+            item_description: noDes,
+            item: tempCredential,
+          },
+          requestedBy,
+          [],
+        );
+        retRes = true;
+      }
+    } else if (contentModificationRequest && requestFor == "credential_categories") {
+      const requestedBy = contentModificationRequest.created_by;
+      const tempCredentialCategory = await model.tempCredentialCategory.findOne({
+        where: { id: contentModificationRequest.temp_id },
+      });
+      const [upResp] = await model.contentModificationRequest.update(
+        {
+          status: "rejected",
+          comment: req.body.comment ?? null,
+          updated_at: await customDateTimeHelper.getCurrentDateTime(),
+          updated_by: loginUserId ?? null,
+        },
+        {
+          where: { id: contentModificationRequest.id },
+        },
+      );
+      if (upResp > 0) {
+        let noTitle = "";
+        let noDes = "";
+        if (contentModificationRequest.action_type == "add") {
+          noTitle = `Your credential category addition request rejected`;
+          noDes = `Your credential category "${tempCredentialCategory.name}" addition requested has been rejected by Approver due to ${req.body.comment ?? ""}`;
+        } else if (contentModificationRequest.action_type == "edit") {
+          noTitle = `Your credential category modification request rejected`;
+          noDes = `Your credential category "${tempCredentialCategory.name}" modification requested has been rejected by Approver due to ${req.body.comment ?? ""}`;
+        } else if (contentModificationRequest.action_type == "delete") {
+          noTitle = `Your credential category deletion request rejected`;
+          noDes = `Your credential category "${tempCredentialCategory.name}" deletion requested has been rejected by Approver due to ${req.body.comment ?? ""}`;
+        }
+        await notificationService.generateNotificationForContentApproval(
+          {
+            created_by: loginUserId,
+            notification_type: "content_approval",
+            type: "alert",
+            title: noTitle,
+            item_id: contentModificationRequest.temp_id,
+            item_description: noDes,
+            item: tempCredentialCategory,
+          },
+          requestedBy,
+          [],
+        );
+        retRes = true;
+      }
+    } else if (contentModificationRequest && requestFor == "certificates") {
+      const requestedBy = contentModificationRequest.created_by;
+      const tempCertificate = await model.tempCertificate.findOne({
+        where: { id: contentModificationRequest.temp_id },
+      });
+      const [upResp] = await model.contentModificationRequest.update(
+        {
+          status: "rejected",
+          comment: req.body.comment ?? null,
+          updated_at: await customDateTimeHelper.getCurrentDateTime(),
+          updated_by: loginUserId ?? null,
+        },
+        {
+          where: { id: contentModificationRequest.id },
+        },
+      );
+      if (upResp > 0) {
+        let noTitle = "";
+        let noDes = "";
+        if (contentModificationRequest.action_type == "add") {
+          noTitle = `Your credential certificate addition request rejected`;
+          noDes = `Your credential certificate "${tempCertificate.name}" addition requested has been rejected by Approver due to ${req.body.comment ?? ""}`;
+        } else if (contentModificationRequest.action_type == "edit") {
+          noTitle = `Your credential certificate modification request rejected`;
+          noDes = `Your credential certificate "${tempCertificate.name}" modification requested has been rejected by Approver due to ${req.body.comment ?? ""}`;
+        } else if (contentModificationRequest.action_type == "delete") {
+          noTitle = `Your credential certificate deletion request rejected`;
+          noDes = `Your credential certificate "${tempCertificate.name}" deletion requested has been rejected by Approver due to ${req.body.comment ?? ""}`;
+        }
+        await notificationService.generateNotificationForContentApproval(
+          {
+            created_by: loginUserId,
+            notification_type: "content_approval",
+            type: "alert",
+            title: noTitle,
+            item_id: contentModificationRequest.temp_id,
+            item_description: noDes,
+            item: tempCertificate,
+          },
+          requestedBy,
+          [],
+        );
+        retRes = true;
+      }
     }
   }
   return retRes;

@@ -89,6 +89,26 @@ export const contentDetails = async (req, res, next) => {
           checkId.action_type,
         );
       resultData = { ...resultData, ...jobApplicantContentDetails };
+    } else if (checkId.request_for == "credentials") {
+      const credentialContentDetails = await contentModificationService.credentialContentDetails(
+        checkId.temp_id,
+        checkId.action_type,
+      );
+      resultData = { ...resultData, ...credentialContentDetails };
+    } else if (checkId.request_for == "credential_categories") {
+      const credentialCategoryContentDetails =
+        await contentModificationService.credentialCategoryContentDetails(
+          checkId.temp_id,
+          checkId.action_type,
+        );
+      resultData = { ...resultData, ...credentialCategoryContentDetails };
+    } else if (checkId.request_for == "certificates") {
+      const credentialCertificateContentDetails =
+        await contentModificationService.credentialCertificateContentDetails(
+          checkId.temp_id,
+          checkId.action_type,
+        );
+      resultData = { ...resultData, ...credentialCertificateContentDetails };
     }
 
     res.ok(resultData ? resultData : {});

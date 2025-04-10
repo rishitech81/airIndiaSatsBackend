@@ -68,6 +68,8 @@ const allModel = {
   tempBlog: await import("./tempBlog.js"),
   tempJob: await import("./tempJob.js"),
   tempJobApplicant: await import("./tempJobApplicant.js"),
+  tempCredential: await import("./tempCredential.js"),
+  tempCredentialCategory: await import("./tempCredentialCategory.js"),
 };
 const db = {};
 if (allModel && Object.keys(allModel) && Object.keys(allModel).length > 0) {

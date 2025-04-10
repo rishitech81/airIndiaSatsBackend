@@ -24,6 +24,10 @@ import { jobContentDetails } from "./jobContentDetails.js";
 import { jobApplicantContentDetails } from "./jobApplicantContentDetails.js";
 import { approveJobContent } from "./approveJobContent.js";
 import { approveJobApplicantContent } from "./approveJobApplicantContent.js";
+import { credentialContentDetails } from "./credentialContentDetails.js";
+import { credentialCategoryContentDetails } from "./credentialCategoryContentDetails.js";
+import { credentialCertificateContentDetails } from "./credentialCertificateContentDetails.js";
+import { approveCredentialContent } from "./approveCredentialContent.js";
 
 export {
   addRequest,
@@ -52,4 +56,8 @@ export {
   jobApplicantContentDetails,
   approveJobContent,
   approveJobApplicantContent,
+  credentialContentDetails,
+  credentialCategoryContentDetails,
+  credentialCertificateContentDetails,
+  approveCredentialContent,
 };

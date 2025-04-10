@@ -3,6 +3,11 @@ import { customDateTimeHelper, customFileHelper } from "../../../helpers/index.j
 import { StatusError } from "../../../config/index.js";
 import { v4 as uuidv4 } from "uuid";
 import fs from "fs";
+import {
+  contentModificationService,
+  notificationService,
+  userPermissionService,
+} from "../../../services/index.js";
 
 /**
  * addCredential
@@ -17,6 +22,13 @@ export const addCredential = async (req, res, next) => {
       if (req.file && req.file.path) customFileHelper.customFileUnlink(fs, req.file.path);
       throw StatusError.badRequest(res.__("Invalid user id"));
     }
+    const userRole = req.userDetails.user_type ?? "";
+    const roleId = req.userDetails.user_role_id ?? "";
+    if (!userRole) {
+      if (req.file && req.file.path) customFileHelper.customFileUnlink(fs, req.file.path);
+      throw StatusError.badRequest(res.__("Invalid user role"));
+    }
+
     // checking for credentialCategory existance
     const credentialCategory = await model.credentialCategory.findOne({
       where: { id: reqBody.category_id, status: "active" },
@@ -50,12 +62,46 @@ export const addCredential = async (req, res, next) => {
       created_at: await customDateTimeHelper.getCurrentDateTime(),
       created_by: loginUserId,
     };
-
-    const insRes = await model.credential.create(inputDetails);
-
+    let insRes;
+    let sucMess = "success";
+    if (userRole == "superadmin" || userRole == "administrator" || userRole == "approver") {
+      const check = await userPermissionService.checkUserPermission(roleId, loginUserId, [
+        "credential.add",
+      ]);
+      if (check) {
+        insRes = await model.credential.create(inputDetails);
+      } else {
+        insRes = null;
+      }
+    } else {
+      insRes = await model.tempCredential.create(inputDetails);
+      if (insRes && insRes.id > 0) {
+        sucMess = "Your addition request has been save successfully. Please wait for approval!";
+        await contentModificationService.addRequest({
+          temp_id: insRes.id,
+          request_for: "credentials",
+          action_type: "add",
+          created_at: inputDetails.created_at,
+          created_by: inputDetails.created_by,
+        });
+        await notificationService.generateNotificationForContentApproval(
+          {
+            created_by: loginUserId,
+            notification_type: "content_approval",
+            type: "update",
+            title: `A new credential addition requested`,
+            item_id: insRes.id,
+            item_description: `A new credential,  ${inputDetails.title} addition requested by publisher`,
+            item: inputDetails,
+          },
+          null,
+          ["credential.status_change"],
+        );
+      }
+    }
     if (insRes && insRes.id > 0) {
       res.ok({
-        message: res.__("success"),
+        message: res.__(sucMess),
       });
     } else {
       if (req.file && req.file.path) customFileHelper.customFileUnlink(fs, req.file.path);
