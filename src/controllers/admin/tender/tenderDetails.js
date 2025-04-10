@@ -1,6 +1,6 @@
 import model from "../../../models/index.js";
-import { Op, col, fn } from "sequelize";
-import { StatusError, envs } from "../../../config/index.js";
+import { col, fn } from "sequelize";
+import { StatusError } from "../../../config/index.js";
 
 /**
  * tenderDetails

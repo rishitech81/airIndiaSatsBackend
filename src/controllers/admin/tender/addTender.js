@@ -1,8 +1,13 @@
 import model from "../../../models/index.js";
 import { customDateTimeHelper, customFileHelper } from "../../../helpers/index.js";
-import { StatusError, envs } from "../../../config/index.js";
+import { StatusError } from "../../../config/index.js";
 import { v4 as uuidv4 } from "uuid";
 import fs from "fs";
+import {
+  contentModificationService,
+  notificationService,
+  userPermissionService,
+} from "../../../services/index.js";
 
 /**
  * addTender
@@ -19,6 +24,16 @@ export const addTender = async (req, res, next) => {
       if (req.files && req.files.file_co && req.files.file_co[0].path)
         customFileHelper.customFileUnlink(fs, req.files.file_co[0].path);
       throw StatusError.badRequest(res.__("Invalid user id"));
+    }
+
+    const userRole = req.userDetails.user_type ?? "";
+    const roleId = req.userDetails.user_role_id ?? "";
+    if (!userRole) {
+      if (req.files && req.files.file && req.files.file[0].path)
+        customFileHelper.customFileUnlink(fs, req.files.file[0].path);
+      if (req.files && req.files.file_co && req.files.file_co[0].path)
+        customFileHelper.customFileUnlink(fs, req.files.file_co[0].path);
+      throw StatusError.badRequest(res.__("Invalid user role"));
     }
     const totalRecord = await model.tender.max("list_order");
     let listOrder = (totalRecord ?? 0) + 1;
@@ -69,9 +84,43 @@ export const addTender = async (req, res, next) => {
       created_at: await customDateTimeHelper.getCurrentDateTime(),
       created_by: loginUserId,
     };
-
-    const insRes = await model.tender.create(inputDetails);
-
+    let insRes;
+    let sucMess = "success";
+    if (userRole == "superadmin" || userRole == "administrator" || userRole == "approver") {
+      const check = await userPermissionService.checkUserPermission(roleId, loginUserId, [
+        "tender.add",
+      ]);
+      if (check) {
+        insRes = await model.tender.create(inputDetails);
+      } else {
+        insRes = null;
+      }
+    } else {
+      insRes = await model.tempTender.create(inputDetails);
+      if (insRes && insRes.id > 0) {
+        sucMess = "Your addition request has been save successfully. Please wait for approval!";
+        await contentModificationService.addRequest({
+          temp_id: insRes.id,
+          request_for: "tenders",
+          action_type: "add",
+          created_at: inputDetails.created_at,
+          created_by: inputDetails.created_by,
+        });
+        await notificationService.generateNotificationForContentApproval(
+          {
+            created_by: loginUserId,
+            notification_type: "content_approval",
+            type: "update",
+            title: `A new tender addition requested`,
+            item_id: insRes.id,
+            item_description: `A new tender,  ${inputDetails.name} addition requested by publisher`,
+            item: inputDetails,
+          },
+          null,
+          ["tender.status_change"],
+        );
+      }
+    }
     if (insRes && insRes.id > 0) {
       res.ok({
         message: res.__("success"),

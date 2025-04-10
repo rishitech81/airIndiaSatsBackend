@@ -10,11 +10,6 @@ export default (sequelize, DataTypes) => {
      */
     static associate({ tenderCategory }) {
       // define association here
-      // this.hasMany(emailTemplate, {
-      //   foreignKey: "created_by",
-      //   constraints: true,
-      // });
-
       this.hasOne(tenderCategory, {
         foreignKey: "id",
         sourceKey: "tender_category_id",
@@ -69,6 +64,9 @@ export default (sequelize, DataTypes) => {
       list_order: {
         type: DataTypes.INTEGER,
         defaultValue: 0,
+      },
+      earlier_data: {
+        type: DataTypes.TEXT("long"),
       },
       status: {
         type: DataTypes.ENUM("active", "inactive"),

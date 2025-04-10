@@ -70,6 +70,12 @@ export const contentDetails = async (req, res, next) => {
         checkId.action_type,
       );
       resultData = { ...resultData, ...blogContentDetails };
+    } else if (checkId.request_for == "tenders") {
+      const tenderContentDetails = await contentModificationService.tenderContentDetails(
+        checkId.temp_id,
+        checkId.action_type,
+      );
+      resultData = { ...resultData, ...tenderContentDetails };
     }
 
     res.ok(resultData ? resultData : {});

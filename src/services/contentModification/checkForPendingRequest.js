@@ -41,6 +41,24 @@ export const checkForPendingRequest = async (paramsData) => {
         where: { award_id: paramsData.id },
         required: true,
       });
+    } else if (paramsData.request_for == "news") {
+      includeQuery.push({
+        model: model.tempNews,
+        where: { news_id: paramsData.id },
+        required: true,
+      });
+    } else if (paramsData.request_for == "blogs") {
+      includeQuery.push({
+        model: model.tempBlog,
+        where: { blog_id: paramsData.id },
+        required: true,
+      });
+    } else if (paramsData.request_for == "tenders") {
+      includeQuery.push({
+        model: model.tempTender,
+        where: { tender_id: paramsData.id },
+        required: true,
+      });
     }
     if (includeQuery.length > 0) {
       const retRes = await model.contentModificationRequest.findOne({

@@ -18,6 +18,8 @@ import { approveNewsContent } from "./approveNewsContent.js";
 import { newsContentDetails } from "./newsContentDetails.js";
 import { blogContentDetails } from "./blogContentDetails.js";
 import { approveBlogContent } from "./approveBlogContent.js";
+import { tenderContentDetails } from "./tenderContentDetails.js";
+import { approveTenderContent } from "./approveTenderContent.js";
 
 export {
   addRequest,
@@ -40,4 +42,6 @@ export {
   newsContentDetails,
   blogContentDetails,
   approveBlogContent,
+  tenderContentDetails,
+  approveTenderContent,
 };
