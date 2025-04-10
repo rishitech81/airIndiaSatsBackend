@@ -1,5 +1,4 @@
 import model from "../../../models/index.js";
-import { StatusError } from "../../../config/index.js";
 import { Op } from "sequelize";
 import { generalHelper } from "../../../helpers/index.js";
 /**
@@ -40,22 +39,16 @@ export const siteInfo = async (req, res, next) => {
       }
     }
     //find custom page menu
-    const getCustomPage = await model.cmsPage.findAll({
+    const getCustomPage = await model.cmsCustomPage.findAll({
       where: {
-        type: "custom",
         status: "active",
       },
       attributes: [
-        ["title", "menu_name"],
-        ["slug", "page"],
+        ["page_menu", "menu_name"],
+        ["slug_name", "page"],
       ],
     });
     data.custom_menus = getCustomPage;
-    // if (data) {
-    //   res.ok(data);
-    // } else {
-    //   throw StatusError.notFound(res.__("data not found"));
-    // }
     res.ok(data);
   } catch (error) {
     console.log(error);

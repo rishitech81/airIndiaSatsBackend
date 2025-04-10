@@ -21,6 +21,10 @@ export default (sequelize, DataTypes) => {
       tempTender,
       tempJob,
       tempJobApplicant,
+      tempCredential,
+      tempCredentialCategory,
+      tempCertificate,
+      tempContactPurpose,
     }) {
       // define association here
       this.hasOne(tempTeam, {
@@ -146,6 +150,15 @@ export default (sequelize, DataTypes) => {
         constraints: true,
         scope: {
           "$contentModificationRequest.request_for$": "certificates", // Condition to filter
+        },
+      });
+
+      this.hasOne(tempContactPurpose, {
+        foreignKey: "id",
+        sourceKey: "temp_id",
+        constraints: true,
+        scope: {
+          "$contentModificationRequest.request_for$": "contact_purposes", // Condition to filter
         },
       });
 

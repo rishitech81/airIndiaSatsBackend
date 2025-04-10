@@ -4,6 +4,7 @@ const TABLES = {
   USER_ROLE_TABLE: "user_role",
   ROLE_TABLE: "roles",
   CMS_PAGE_TABLE: "custom_pages",
+  CMS_CUSTOM_PAGE_TABLE: "pages",
   CONTACT_US_TABLE: "contact_us",
   EMAIL_TEMPLATE_TABLE: "mail_templates",
   MENU_TABLE: "menu_items",
