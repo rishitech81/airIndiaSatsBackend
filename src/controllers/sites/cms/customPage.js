@@ -1,6 +1,6 @@
 import model from "../../../models/index.js";
 import { StatusError } from "../../../config/index.js";
-import { Op, fn, col } from "sequelize";
+import { fn, col } from "sequelize";
 
 /**
  * get custom page details
@@ -63,6 +63,8 @@ export const customPage = async (req, res, next) => {
         pageRes.banner.file_path = !getpage.dataValues.file_path
           ? ""
           : getpage.dataValues.file_path;
+      } else {
+        pageRes.banner = null;
       }
 
       if (
@@ -100,12 +102,16 @@ export const customPage = async (req, res, next) => {
         pageRes.block_a.short_quotes = !getpage.dataValues.blone_short_quotes
           ? ""
           : getpage.dataValues.blone_short_quotes;
+      } else {
+        pageRes.block_a = null;
       }
       if (getpage.dataValues.bltwo_strip_file) {
         pageRes.block_b = {};
         pageRes.block_b.strip_file = !getpage.dataValues.bltwo_strip_file
           ? ""
           : getpage.dataValues.bltwo_strip_file;
+      } else {
+        pageRes.block_b = null;
       }
       if (
         getpage.dataValues.blthree_caption_text ||
@@ -126,6 +132,8 @@ export const customPage = async (req, res, next) => {
         pageRes.block_c.feature_list = !getpage.dataValues.blthree_feature_list
           ? ""
           : JSON.parse(getpage.dataValues.blthree_feature_list);
+      } else {
+        pageRes.block_c = null;
       }
 
       if (
@@ -151,6 +159,8 @@ export const customPage = async (req, res, next) => {
         pageRes.block_d.file_path = !getpage.dataValues.blfour_file
           ? ""
           : getpage.dataValues.blfour_file;
+      } else {
+        pageRes.block_d = null;
       }
       if (
         getpage.dataValues.blfive_title ||
@@ -167,6 +177,8 @@ export const customPage = async (req, res, next) => {
         pageRes.block_e.feature_list = !getpage.dataValues.blfive_feature_list
           ? ""
           : JSON.parse(getpage.dataValues.blfive_feature_list);
+      } else {
+        pageRes.block_e = null;
       }
       res.ok(pageRes);
     } else {
