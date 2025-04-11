@@ -27,18 +27,12 @@ export const homeServices = async (req, res, next) => {
         attributes: [
           "uuid",
           ["name", "service_name"],
+          "slug_name",
           ["caption_text", "short_description"],
-          "description",
           [fn("REPLACE", col("file_path"), `public/uploads/`, `public/`), "file_path"],
         ],
       });
     }
-
-    // if (service && service.length > 0) {
-    //   res.ok({ results: service });
-    // } else {
-    //   throw StatusError.notFound(res.__("data not found"));
-    // }
     res.ok({ results: service });
   } catch (error) {
     console.log(error);
