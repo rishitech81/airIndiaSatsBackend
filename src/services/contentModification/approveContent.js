@@ -700,6 +700,55 @@ export const approveContent = async (req) => {
         );
         retRes = true;
       }
+    } else if (contentModificationRequest && requestFor == "contact_purposes") {
+      const requestedBy = contentModificationRequest.created_by;
+      const tempContactPurpose = await model.tempContactPurpose.findOne({
+        where: { id: contentModificationRequest.temp_id },
+      });
+      const [upResp] = await model.contentModificationRequest.update(
+        {
+          status: "approved",
+          comment: req.body.comment ?? null,
+          updated_at: await customDateTimeHelper.getCurrentDateTime(),
+          updated_by: loginUserId ?? null,
+        },
+        {
+          where: { id: contentModificationRequest.id },
+        },
+      );
+      if (upResp > 0) {
+        let noTitle = "";
+        let noDes = "";
+        if (contentModificationRequest.action_type == "add") {
+          noTitle = `Your contact purpose addition request approved`;
+          noDes = `Your contact purpose "${tempContactPurpose.name}" addition requested has been approved by Approver`;
+        } else if (contentModificationRequest.action_type == "edit") {
+          noTitle = `Your contact purpose modification request approved`;
+          noDes = `Your contact purpose "${tempContactPurpose.name}" modification requested has been approved by Approver`;
+        } else if (contentModificationRequest.action_type == "delete") {
+          noTitle = `Your contact purpose deletion request approved`;
+          noDes = `Your contact purpose "${tempContactPurpose.name}" deletion requested has been approved by Approver`;
+        }
+        await contentModificationService.approveContactPurposeContent(
+          contentModificationRequest.action_type,
+          tempContactPurpose,
+          loginUserId,
+        );
+        await notificationService.generateNotificationForContentApproval(
+          {
+            created_by: loginUserId,
+            notification_type: "content_approval",
+            type: "alert",
+            title: noTitle,
+            item_id: contentModificationRequest.temp_id,
+            item_description: noDes,
+            item: tempContactPurpose,
+          },
+          requestedBy,
+          [],
+        );
+        retRes = true;
+      }
     }
   }
   return retRes;

@@ -56,6 +56,7 @@ const allModel = {
   tempCredentialCategory: await import("./tempCredentialCategory.js"),
   tempContactPurpose: await import("./tempContactPurpose.js"),
   cmsCustomPage: await import("./cmsCustomPage.js"),
+  tempCmsCustomPage: await import("./tempCmsCustomPage.js"),
 };
 const db = {};
 if (allModel && Object.keys(allModel) && Object.keys(allModel).length > 0) {

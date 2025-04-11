@@ -146,7 +146,7 @@ export const editTeam = async (req, res, next) => {
               type: "update",
               title: `A team modification requested`,
               item_id: insRes.id,
-              item_description: `A team,  ${insRes.member_name} modification requested by publisher`,
+              item_description: `A team,${insRes.member_name} modification requested by publisher`,
               item: insRes,
             },
             null,

@@ -64,6 +64,7 @@ const TEMP_TABLES = {
   TEAM_TABLE: "temp_teams",
   CREDENTIAL_CATEGORY_TABLE: "temp_credential_categories",
   CREDENTIAL_TABLE: "temp_credentials",
+  CMS_CUSTOM_PAGE_TABLE: "temp_pages",
 };
 
 const consoleColors = {

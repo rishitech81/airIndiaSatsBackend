@@ -3,6 +3,11 @@ import { customDateTimeHelper, generalHelper } from "../../../helpers/index.js";
 import { StatusError } from "../../../config/index.js";
 import { v4 as uuidv4 } from "uuid";
 import { Op } from "sequelize";
+import {
+  contentModificationService,
+  notificationService,
+  userPermissionService,
+} from "../../../services/index.js";
 
 /**
  * addContactPurpose
@@ -14,6 +19,12 @@ export const addContactPurpose = async (req, res, next) => {
     const reqBody = req.body;
     const loginUserId = req.userDetails.userId;
     if (!loginUserId) throw StatusError.badRequest(res.__("Invalid user id"));
+
+    const userRole = req.userDetails.user_type ?? "";
+    const roleId = req.userDetails.user_role_id ?? "";
+    if (!userRole) {
+      throw StatusError.badRequest(res.__("Invalid user role"));
+    }
 
     const searchName = reqBody.name;
     // checking for faqCategory existance
@@ -54,12 +65,46 @@ export const addContactPurpose = async (req, res, next) => {
       created_at: await customDateTimeHelper.getCurrentDateTime(),
       created_by: loginUserId,
     };
-
-    const insRes = await model.contactPurpose.create(inputDetails);
-
+    let insRes;
+    let sucMess = "success";
+    if (userRole == "superadmin" || userRole == "administrator" || userRole == "approver") {
+      const check = await userPermissionService.checkUserPermission(roleId, loginUserId, [
+        "setting.contact_purpose.add",
+      ]);
+      if (check) {
+        insRes = await model.contactPurpose.create(inputDetails);
+      } else {
+        insRes = null;
+      }
+    } else {
+      insRes = await model.tempContactPurpose.create(inputDetails);
+      if (insRes && insRes.id > 0) {
+        sucMess = "Your addition request has been save successfully. Please wait for approval!";
+        await contentModificationService.addRequest({
+          temp_id: insRes.id,
+          request_for: "contact_purposes",
+          action_type: "add",
+          created_at: inputDetails.created_at,
+          created_by: inputDetails.created_by,
+        });
+        await notificationService.generateNotificationForContentApproval(
+          {
+            created_by: loginUserId,
+            notification_type: "content_approval",
+            type: "update",
+            title: `A new contact purpose addition requested`,
+            item_id: insRes.id,
+            item_description: `A new contact purpose, ${inputDetails.name} addition requested by publisher`,
+            item: inputDetails,
+          },
+          null,
+          ["setting.contact_purpose.status_change"],
+        );
+      }
+    }
     if (insRes && insRes.id > 0) {
       res.ok({
-        message: res.__("success"),
+        message: res.__(sucMess),
       });
     } else {
       throw StatusError.badRequest(res.__("SomeThingWentWrong"));

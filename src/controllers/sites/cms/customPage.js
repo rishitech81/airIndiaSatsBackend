@@ -22,25 +22,22 @@ export const customPage = async (req, res, next) => {
         "meta",
         "display_text",
         //["display_text", "banner_text"],
-        [(fn("REPLACE", col("file_path"), `public/uploads/`, `public/`), "file_path")],
+        [fn("REPLACE", col("file_path"), `public/uploads/`, `public/`), "file_path"],
         "blone_caption_text",
         "blone_title",
         "blone_short_quotes",
         "blone_description",
         "blone_feature_list",
-        [(fn("REPLACE", col("blone_file_rec"), `public/uploads/`, `public/`), "blone_file_rec")],
+        [fn("REPLACE", col("blone_file_rec"), `public/uploads/`, `public/`), "blone_file_rec"],
         [
-          (fn("REPLACE", col("blone_file_sqa_up"), `public/uploads/`, `public/`),
-          "blone_file_sqa_up"),
+          fn("REPLACE", col("blone_file_sqa_up"), `public/uploads/`, `public/`),
+          "blone_file_sqa_up",
         ],
         [
-          (fn("REPLACE", col("blone_file_sqa_dn"), `public/uploads/`, `public/`),
-          "blone_file_sqa_dn"),
+          fn("REPLACE", col("blone_file_sqa_dn"), `public/uploads/`, `public/`),
+          "blone_file_sqa_dn",
         ],
-        [
-          (fn("REPLACE", col("bltwo_strip_file"), `public/uploads/`, `public/`),
-          "bltwo_strip_file"),
-        ],
+        [fn("REPLACE", col("bltwo_strip_file"), `public/uploads/`, `public/`), "bltwo_strip_file"],
         "blthree_caption_text",
         "blthree_title",
         "blthree_description",
@@ -49,7 +46,7 @@ export const customPage = async (req, res, next) => {
         "blfour_title",
         "blfour_description",
         "blfour_feature_list",
-        [(fn("REPLACE", col("blfour_file"), `public/uploads/`, `public/`), "blfour_file")],
+        [fn("REPLACE", col("blfour_file"), `public/uploads/`, `public/`), "blfour_file"],
         "blfive_title",
         "blfive_description",
         "blfive_feature_list",
@@ -59,6 +56,7 @@ export const customPage = async (req, res, next) => {
       pageRes.page_title = !getpage.dataValues.page_title ? "" : getpage.dataValues.page_title;
       pageRes.page_meta = !getpage.dataValues.meta ? "" : getpage.dataValues.meta;
       if (getpage.dataValues.display_text || getpage.dataValues.file_path) {
+        pageRes.banner = {};
         pageRes.banner.banner_text = !getpage.dataValues.display_text
           ? ""
           : getpage.dataValues.display_text;
@@ -77,6 +75,7 @@ export const customPage = async (req, res, next) => {
         getpage.dataValues.blone_file_sqa_up ||
         getpage.dataValues.blone_file_sqa_dn
       ) {
+        pageRes.block_a = {};
         pageRes.block_a.caption_text = !getpage.dataValues.blone_caption_text
           ? ""
           : getpage.dataValues.blone_caption_text;
@@ -91,7 +90,7 @@ export const customPage = async (req, res, next) => {
           : JSON.parse(getpage.dataValues.blone_feature_list);
         pageRes.block_a.file_rec = !getpage.dataValues.blone_file_rec
           ? ""
-          : JSON.parse(getpage.dataValues.blone_file_rec);
+          : getpage.dataValues.blone_file_rec;
         pageRes.block_a.file_sqa_up = !getpage.dataValues.blone_file_sqa_up
           ? ""
           : getpage.dataValues.blone_file_sqa_up;
@@ -103,6 +102,7 @@ export const customPage = async (req, res, next) => {
           : getpage.dataValues.blone_short_quotes;
       }
       if (getpage.dataValues.bltwo_strip_file) {
+        pageRes.block_b = {};
         pageRes.block_b.strip_file = !getpage.dataValues.bltwo_strip_file
           ? ""
           : getpage.dataValues.bltwo_strip_file;
@@ -113,6 +113,7 @@ export const customPage = async (req, res, next) => {
         getpage.dataValues.blthree_description ||
         getpage.dataValues.blthree_feature_list
       ) {
+        pageRes.block_c = {};
         pageRes.block_c.caption_text = !getpage.dataValues.blthree_caption_text
           ? ""
           : getpage.dataValues.blthree_caption_text;
@@ -134,6 +135,7 @@ export const customPage = async (req, res, next) => {
         getpage.dataValues.blfour_feature_list ||
         getpage.dataValues.blfour_file
       ) {
+        pageRes.block_d = {};
         pageRes.block_d.caption_text = !getpage.dataValues.blfour_caption_text
           ? ""
           : getpage.dataValues.blfour_caption_text;
@@ -155,6 +157,7 @@ export const customPage = async (req, res, next) => {
         getpage.dataValues.blfive_description ||
         getpage.dataValues.blfive_feature_list
       ) {
+        pageRes.block_e = {};
         pageRes.block_e.title = !getpage.dataValues.blfive_title
           ? ""
           : getpage.dataValues.blfive_title;
@@ -170,6 +173,7 @@ export const customPage = async (req, res, next) => {
       throw StatusError.notFound(res.__("Page not found"));
     }
   } catch (error) {
+    console.log(error);
     next(error);
   }
 };
