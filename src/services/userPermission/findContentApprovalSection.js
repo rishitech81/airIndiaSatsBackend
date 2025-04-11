@@ -84,6 +84,7 @@ export const findContentApprovalSection = async (userId, roleId) => {
       service: "services",
       tender: "tenders",
       team: "teams",
+      contact_purpose: "contact_purposes",
     };
     groupName = groupName.map((row) => {
       return !changeGKey[row] ? row : changeGKey[row];

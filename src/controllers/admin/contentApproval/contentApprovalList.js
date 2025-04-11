@@ -38,10 +38,20 @@ export const contentApprovalList = async (req, res, next) => {
       );
       condition = {
         request_for: {
-          [Op.in]:
-            findContentApprovalSection.group_name.length > 0
-              ? findContentApprovalSection.group_name
-              : ["none"],
+          [Op.or]: [
+            {
+              [Op.in]:
+                findContentApprovalSection.group_name.length > 0
+                  ? findContentApprovalSection.group_name
+                  : ["none"],
+            },
+            {
+              [Op.in]:
+                findContentApprovalSection.sub_group_name.length > 0
+                  ? findContentApprovalSection.sub_group_name
+                  : ["none"],
+            },
+          ],
         },
       };
     }
