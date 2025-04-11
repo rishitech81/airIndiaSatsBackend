@@ -674,6 +674,94 @@ export const rejectContent = async (req) => {
         );
         retRes = true;
       }
+    } else if (contentModificationRequest && requestFor == "faqs") {
+      const requestedBy = contentModificationRequest.created_by;
+      const tempFaq = await model.tempFaq.findOne({
+        where: { id: contentModificationRequest.temp_id },
+      });
+      const [upResp] = await model.contentModificationRequest.update(
+        {
+          status: "rejected",
+          comment: req.body.comment ?? null,
+          updated_at: await customDateTimeHelper.getCurrentDateTime(),
+          updated_by: loginUserId ?? null,
+        },
+        {
+          where: { id: contentModificationRequest.id },
+        },
+      );
+      if (upResp > 0) {
+        let noTitle = "";
+        let noDes = "";
+        if (contentModificationRequest.action_type == "add") {
+          noTitle = `Your faq addition request rejected`;
+          noDes = `Your faq "${tempFaq.question}" addition requested has been rejected by Approver due to ${req.body.comment ?? ""}`;
+        } else if (contentModificationRequest.action_type == "edit") {
+          noTitle = `Your faq modification request rejected`;
+          noDes = `Your faq "${tempFaq.question}" modification requested has been rejected by Approver due to ${req.body.comment ?? ""}`;
+        } else if (contentModificationRequest.action_type == "delete") {
+          noTitle = `Your faq deletion request rejected`;
+          noDes = `Your faq "${tempFaq.question}" deletion requested has been rejected by Approver due to ${req.body.comment ?? ""}`;
+        }
+        await notificationService.generateNotificationForContentApproval(
+          {
+            created_by: loginUserId,
+            notification_type: "content_approval",
+            type: "alert",
+            title: noTitle,
+            item_id: contentModificationRequest.temp_id,
+            item_description: noDes,
+            item: tempFaq,
+          },
+          requestedBy,
+          [],
+        );
+        retRes = true;
+      }
+    } else if (contentModificationRequest && requestFor == "faq_categories") {
+      const requestedBy = contentModificationRequest.created_by;
+      const tempFaqCategory = await model.tempFaqCategory.findOne({
+        where: { id: contentModificationRequest.temp_id },
+      });
+      const [upResp] = await model.contentModificationRequest.update(
+        {
+          status: "rejected",
+          comment: req.body.comment ?? null,
+          updated_at: await customDateTimeHelper.getCurrentDateTime(),
+          updated_by: loginUserId ?? null,
+        },
+        {
+          where: { id: contentModificationRequest.id },
+        },
+      );
+      if (upResp > 0) {
+        let noTitle = "";
+        let noDes = "";
+        if (contentModificationRequest.action_type == "add") {
+          noTitle = `Your faq category addition request rejected`;
+          noDes = `Your faq category "${tempFaqCategory.name}" addition requested has been rejected by Approver due to ${req.body.comment ?? ""}`;
+        } else if (contentModificationRequest.action_type == "edit") {
+          noTitle = `Your faq category modification request rejected`;
+          noDes = `Your faq category "${tempFaqCategory.name}" modification requested has been rejected by Approver due to ${req.body.comment ?? ""}`;
+        } else if (contentModificationRequest.action_type == "delete") {
+          noTitle = `Your faq category deletion request rejected`;
+          noDes = `Your faq category "${tempFaqCategory.name}" deletion requested has been rejected by Approver due to ${req.body.comment ?? ""}`;
+        }
+        await notificationService.generateNotificationForContentApproval(
+          {
+            created_by: loginUserId,
+            notification_type: "content_approval",
+            type: "alert",
+            title: noTitle,
+            item_id: contentModificationRequest.temp_id,
+            item_description: noDes,
+            item: tempFaqCategory,
+          },
+          requestedBy,
+          [],
+        );
+        retRes = true;
+      }
     }
   }
   return retRes;

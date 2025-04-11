@@ -85,6 +85,7 @@ export const findContentApprovalSection = async (userId, roleId) => {
       tender: "tenders",
       team: "teams",
       contact_purpose: "contact_purposes",
+      faq: "faqs",
     };
     groupName = groupName.map((row) => {
       return !changeGKey[row] ? row : changeGKey[row];
@@ -94,6 +95,9 @@ export const findContentApprovalSection = async (userId, roleId) => {
     });
     if (groupName.includes("jobs")) {
       groupName.push("job_applicants");
+    }
+    if (groupName.includes("faqs")) {
+      groupName.push("faq_categories");
     }
     if (groupName.includes("credentials")) {
       groupName.push("certificates");

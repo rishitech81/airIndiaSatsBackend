@@ -10,31 +10,22 @@ export default (sequelize, DataTypes) => {
      */
     static associate({ faqCategory }) {
       // define association here
-      // this.hasOne(faqCategory, {
-      //   foreignKey: "id",
-      //   sourceKey: "faq_category_id",
-      //   constraints: true,
-      // });
-      // this.hasOne(permission, {
-      //   foreignKey: "permission_id",
-      //   constraints: true,
-      // });
+      this.hasOne(faqCategory, {
+        foreignKey: "id",
+        sourceKey: "faq_category_id",
+        constraints: true,
+      });
     }
   }
   tempFaq.init(
     {
       id: {
-        type: DataTypes.INTEGER,
+        type: DataTypes.BIGINT,
         primaryKey: true,
         autoIncrement: true,
       },
       faq_id: {
         type: DataTypes.INTEGER,
-      },
-      id: {
-        type: DataTypes.INTEGER,
-        primaryKey: true,
-        autoIncrement: true,
       },
       uuid: DataTypes.STRING,
       faq_category_id: {
@@ -50,6 +41,9 @@ export default (sequelize, DataTypes) => {
       list_order: {
         type: DataTypes.INTEGER,
         defaultValue: 0,
+      },
+      earlier_data: {
+        type: DataTypes.TEXT("long"),
       },
       status: {
         type: DataTypes.ENUM("active", "inactive"),

@@ -95,6 +95,18 @@ export const checkForPendingRequest = async (paramsData) => {
         where: { contact_purpose_id: paramsData.id },
         required: true,
       });
+    } else if (paramsData.request_for == "faqs") {
+      includeQuery.push({
+        model: model.tempFaq,
+        where: { faq_id: paramsData.id },
+        required: true,
+      });
+    } else if (paramsData.request_for == "faq_categories") {
+      includeQuery.push({
+        model: model.tempFaqCategory,
+        where: { faq_category_id: paramsData.id },
+        required: true,
+      });
     }
     if (includeQuery.length > 0) {
       const retRes = await model.contentModificationRequest.findOne({

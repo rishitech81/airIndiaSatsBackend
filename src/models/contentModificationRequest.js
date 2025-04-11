@@ -26,6 +26,8 @@ export default (sequelize, DataTypes) => {
       tempCertificate,
       tempContactPurpose,
       tempCmsCustomPage,
+      tempFaq,
+      tempFaqCategory,
     }) {
       // define association here
       this.hasOne(tempTeam, {
@@ -169,6 +171,24 @@ export default (sequelize, DataTypes) => {
         constraints: true,
         scope: {
           "$contentModificationRequest.request_for$": "custom_pages", // Condition to filter
+        },
+      });
+
+      this.hasOne(tempFaq, {
+        foreignKey: "id",
+        sourceKey: "temp_id",
+        constraints: true,
+        scope: {
+          "$contentModificationRequest.request_for$": "faqs", // Condition to filter
+        },
+      });
+
+      this.hasOne(tempFaqCategory, {
+        foreignKey: "id",
+        sourceKey: "temp_id",
+        constraints: true,
+        scope: {
+          "$contentModificationRequest.request_for$": "faq_categories", // Condition to filter
         },
       });
 

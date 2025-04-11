@@ -19,6 +19,7 @@ export const customPage = async (req, res, next) => {
       },
       attributes: [
         "page_title",
+        "page_menu",
         "meta",
         "display_text",
         //["display_text", "banner_text"],
@@ -53,6 +54,7 @@ export const customPage = async (req, res, next) => {
       ],
     });
     if (getpage) {
+      pageRes.page_menu = !getpage.dataValues.page_menu ? "" : getpage.dataValues.page_menu;
       pageRes.page_title = !getpage.dataValues.page_title ? "" : getpage.dataValues.page_title;
       pageRes.page_meta = !getpage.dataValues.meta ? "" : getpage.dataValues.meta;
       if (getpage.dataValues.display_text || getpage.dataValues.file_path) {

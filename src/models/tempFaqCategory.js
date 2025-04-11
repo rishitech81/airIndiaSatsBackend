@@ -23,7 +23,7 @@ export default (sequelize, DataTypes) => {
   tempFaqCategory.init(
     {
       id: {
-        type: DataTypes.INTEGER,
+        type: DataTypes.BIGINT,
         primaryKey: true,
         autoIncrement: true,
       },
@@ -38,6 +38,9 @@ export default (sequelize, DataTypes) => {
       list_order: {
         type: DataTypes.INTEGER,
         defaultValue: 0,
+      },
+      earlier_data: {
+        type: DataTypes.TEXT("long"),
       },
       status: {
         type: DataTypes.ENUM("active", "inactive"),

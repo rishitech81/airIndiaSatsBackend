@@ -57,6 +57,8 @@ const allModel = {
   tempContactPurpose: await import("./tempContactPurpose.js"),
   cmsCustomPage: await import("./cmsCustomPage.js"),
   tempCmsCustomPage: await import("./tempCmsCustomPage.js"),
+  tempFaq: await import("./tempFaq.js"),
+  tempFaqCategory: await import("./tempFaqCategory.js"),
 };
 const db = {};
 if (allModel && Object.keys(allModel) && Object.keys(allModel).length > 0) {
