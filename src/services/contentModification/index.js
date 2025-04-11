@@ -31,6 +31,7 @@ import { approveCredentialContent } from "./approveCredentialContent.js";
 import { approveCredentialCategoryContent } from "./approveCredentialCategoryContent.js";
 import { approveCredentialCertificateContent } from "./approveCredentialCertificateContent.js";
 import { approveContactPurposeContent } from "./approveContactPurposeContent.js";
+import { contactPurposeContentDetails } from "./contactPurposeContentDetails.js";
 
 export {
   addRequest,
@@ -66,4 +67,5 @@ export {
   approveCredentialCategoryContent,
   approveCredentialCertificateContent,
   approveContactPurposeContent,
+  contactPurposeContentDetails,
 };

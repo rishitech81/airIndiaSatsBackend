@@ -109,6 +109,13 @@ export const contentDetails = async (req, res, next) => {
           checkId.action_type,
         );
       resultData = { ...resultData, ...credentialCertificateContentDetails };
+    } else if (checkId.request_for == "contact_purposes") {
+      const contactPurposeContentDetails =
+        await contentModificationService.contactPurposeContentDetails(
+          checkId.temp_id,
+          checkId.action_type,
+        );
+      resultData = { ...resultData, ...contactPurposeContentDetails };
     }
 
     res.ok(resultData ? resultData : {});
