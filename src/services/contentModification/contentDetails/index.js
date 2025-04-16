@@ -15,6 +15,7 @@ import { credentialCertificateContentDetails } from "./credentialCertificateCont
 import { contactPurposeContentDetails } from "./contactPurposeContentDetails.js";
 import { faqContentDetails } from "./faqContentDetails.js";
 import { faqCategoryContentDetails } from "./faqCategoryContentDetails.js";
+import { cmsPageContentDetails } from "./cmsPageContentDetails.js";
 
 export {
   teamContentDetails,
@@ -34,4 +35,5 @@ export {
   contactPurposeContentDetails,
   faqContentDetails,
   faqCategoryContentDetails,
+  cmsPageContentDetails,
 };

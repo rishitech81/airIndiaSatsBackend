@@ -86,6 +86,7 @@ export const findContentApprovalSection = async (userId, roleId) => {
       team: "teams",
       contact_purpose: "contact_purposes",
       faq: "faqs",
+      static_page: "custom_pages",
     };
     groupName = groupName.map((row) => {
       return !changeGKey[row] ? row : changeGKey[row];
@@ -113,6 +114,6 @@ export const findContentApprovalSection = async (userId, roleId) => {
     // 'tender'
     returnStr = { group_name: groupName, sub_group_name: subGroupName };
   }
-  console.log(returnStr);
+  //console.log(returnStr);
   return returnStr;
 };

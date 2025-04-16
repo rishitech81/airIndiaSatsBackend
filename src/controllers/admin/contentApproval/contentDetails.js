@@ -136,6 +136,13 @@ export const contentDetails = async (req, res, next) => {
           checkId.action_type,
         );
       resultData = { ...resultData, ...faqCategoryContentDetails };
+    } else if (checkId.request_for == "custom_pages") {
+      const cmsPageContentDetails =
+        await contentModificationService.contentDetails.cmsPageContentDetails(
+          checkId.temp_id,
+          checkId.action_type,
+        );
+      resultData = { ...resultData, ...cmsPageContentDetails };
     }
 
     res.ok(resultData ? resultData : {});

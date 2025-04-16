@@ -192,6 +192,15 @@ export default (sequelize, DataTypes) => {
         },
       });
 
+      this.hasOne(tempCmsPage, {
+        foreignKey: "id",
+        sourceKey: "temp_id",
+        constraints: true,
+        scope: {
+          "$contentModificationRequest.request_for$": "custom_pages", // Condition to filter
+        },
+      });
+
       this.hasOne(user, {
         as: "createdBy",
         foreignKey: "id",
