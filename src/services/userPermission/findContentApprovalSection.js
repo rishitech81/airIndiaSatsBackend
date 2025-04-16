@@ -87,6 +87,7 @@ export const findContentApprovalSection = async (userId, roleId) => {
       contact_purpose: "contact_purposes",
       faq: "faqs",
       static_page: "custom_pages",
+      site_setting: "site_settings",
     };
     groupName = groupName.map((row) => {
       return !changeGKey[row] ? row : changeGKey[row];

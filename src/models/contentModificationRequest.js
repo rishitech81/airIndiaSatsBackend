@@ -28,6 +28,7 @@ export default (sequelize, DataTypes) => {
       tempCmsCustomPage,
       tempFaq,
       tempFaqCategory,
+      tempCmsPage,
     }) {
       // define association here
       this.hasOne(tempTeam, {
