@@ -43,7 +43,7 @@ export const approveContent = async (req) => {
           noTitle = `Your team deletion request approved`;
           noDes = `Your team "${tempTeam.member_name}" deletion requested has been approved by Approver`;
         }
-        await contentModificationService.approveTeamContent(
+        await contentModificationService.approveContents.approveTeamContent(
           contentModificationRequest.action_type,
           tempTeam,
           loginUserId,
@@ -92,7 +92,7 @@ export const approveContent = async (req) => {
           noTitle = `Your clientele deletion request approved`;
           noDes = `Your clientele "${tempClient.client_name}" deletion requested has been approved by Approver`;
         }
-        await contentModificationService.approveClientContent(
+        await contentModificationService.approveContents.approveClientContent(
           contentModificationRequest.action_type,
           tempClient,
           loginUserId,
@@ -141,7 +141,7 @@ export const approveContent = async (req) => {
           noTitle = `Your gallery deletion request approved`;
           noDes = `Your gallery "${tempGallery.title}" deletion requested has been approved by Approver`;
         }
-        await contentModificationService.approveGalleryContent(
+        await contentModificationService.approveContents.approveGalleryContent(
           contentModificationRequest.action_type,
           tempGallery,
           loginUserId,
@@ -190,7 +190,7 @@ export const approveContent = async (req) => {
           noTitle = `Your service deletion request approved`;
           noDes = `Your service "${tempService.name}" deletion requested has been approved by Approver`;
         }
-        await contentModificationService.approveServiceContent(
+        await contentModificationService.approveContents.approveServiceContent(
           contentModificationRequest.action_type,
           tempService,
           loginUserId,
@@ -239,7 +239,7 @@ export const approveContent = async (req) => {
           noTitle = `Your enquiry deletion request approved`;
           noDes = `Your enquiry "${tempContactUs.name}" deletion requested has been approved by Approver`;
         }
-        await contentModificationService.approveEnquiryContent(
+        await contentModificationService.approveContents.approveEnquiryContent(
           contentModificationRequest.action_type,
           tempContactUs,
           loginUserId,
@@ -288,7 +288,7 @@ export const approveContent = async (req) => {
           noTitle = `Your award deletion request approved`;
           noDes = `Your award "${tempAward.award_title}" deletion requested has been approved by Approver`;
         }
-        await contentModificationService.approveAwardContent(
+        await contentModificationService.approveContents.approveAwardContent(
           contentModificationRequest.action_type,
           tempAward,
           loginUserId,
@@ -337,7 +337,7 @@ export const approveContent = async (req) => {
           noTitle = `Your News & Event deletion request approved`;
           noDes = `Your News & Event "${tempNews.title}" deletion requested has been approved by Approver`;
         }
-        await contentModificationService.approveNewsContent(
+        await contentModificationService.approveContents.approveNewsContent(
           contentModificationRequest.action_type,
           tempNews,
           loginUserId,
@@ -386,7 +386,7 @@ export const approveContent = async (req) => {
           noTitle = `Your success story deletion request approved`;
           noDes = `Your success story "${tempBlog.blog_title}" deletion requested has been approved by Approver`;
         }
-        await contentModificationService.approveBlogContent(
+        await contentModificationService.approveContents.approveBlogContent(
           contentModificationRequest.action_type,
           tempBlog,
           loginUserId,
@@ -435,7 +435,7 @@ export const approveContent = async (req) => {
           noTitle = `Your tender deletion request approved`;
           noDes = `Your tender "${tempTender.name}" deletion requested has been approved by Approver`;
         }
-        await contentModificationService.approveTenderContent(
+        await contentModificationService.approveContents.approveTenderContent(
           contentModificationRequest.action_type,
           tempTender,
           loginUserId,
@@ -484,7 +484,7 @@ export const approveContent = async (req) => {
           noTitle = `Your job deletion request approved`;
           noDes = `Your job "${tempJob.title}" deletion requested has been approved by Approver`;
         }
-        await contentModificationService.approveJobContent(
+        await contentModificationService.approveContents.approveJobContent(
           contentModificationRequest.action_type,
           tempJob,
           loginUserId,
@@ -533,7 +533,7 @@ export const approveContent = async (req) => {
           noTitle = `Your job applicant deletion request approved`;
           noDes = `Your job applicant "${tempJobApplicant.applicant_name}" deletion requested has been approved by Approver`;
         }
-        await contentModificationService.approveJobApplicantContent(
+        await contentModificationService.approveContents.approveJobApplicantContent(
           contentModificationRequest.action_type,
           tempJobApplicant,
           loginUserId,
@@ -582,7 +582,7 @@ export const approveContent = async (req) => {
           noTitle = `Your credential deletion request approved`;
           noDes = `Your credential "${tempCredential.title}" deletion requested has been approved by Approver`;
         }
-        await contentModificationService.approveCredentialContent(
+        await contentModificationService.approveContents.approveCredentialContent(
           contentModificationRequest.action_type,
           tempCredential,
           loginUserId,
@@ -631,7 +631,7 @@ export const approveContent = async (req) => {
           noTitle = `Your credential category deletion request approved`;
           noDes = `Your credential category "${tempCredentialCategory.name}" deletion requested has been approved by Approver`;
         }
-        await contentModificationService.approveCredentialCategoryContent(
+        await contentModificationService.approveContents.approveCredentialCategoryContent(
           contentModificationRequest.action_type,
           tempCredentialCategory,
           loginUserId,
@@ -680,7 +680,7 @@ export const approveContent = async (req) => {
           noTitle = `Your credential cartificate deletion request approved`;
           noDes = `Your credential cartificate "${tempCertificate.name}" deletion requested has been approved by Approver`;
         }
-        await contentModificationService.approveCredentialCertificateContent(
+        await contentModificationService.approveContents.approveCredentialCertificateContent(
           contentModificationRequest.action_type,
           tempCertificate,
           loginUserId,
@@ -729,7 +729,7 @@ export const approveContent = async (req) => {
           noTitle = `Your contact purpose deletion request approved`;
           noDes = `Your contact purpose "${tempContactPurpose.name}" deletion requested has been approved by Approver`;
         }
-        await contentModificationService.approveContactPurposeContent(
+        await contentModificationService.approveContents.approveContactPurposeContent(
           contentModificationRequest.action_type,
           tempContactPurpose,
           loginUserId,
@@ -778,7 +778,7 @@ export const approveContent = async (req) => {
           noTitle = `Your faq deletion request approved`;
           noDes = `Your faq "${tempFaq.question}" deletion requested has been approved by Approver`;
         }
-        await contentModificationService.approveFaqContent(
+        await contentModificationService.approveContents.approveFaqContent(
           contentModificationRequest.action_type,
           tempFaq,
           loginUserId,
@@ -792,6 +792,55 @@ export const approveContent = async (req) => {
             item_id: contentModificationRequest.temp_id,
             item_description: noDes,
             item: tempFaq,
+          },
+          requestedBy,
+          [],
+        );
+        retRes = true;
+      }
+    } else if (contentModificationRequest && requestFor == "faq_categories") {
+      const requestedBy = contentModificationRequest.created_by;
+      const tempFaqCategory = await model.tempFaqCategory.findOne({
+        where: { id: contentModificationRequest.temp_id },
+      });
+      const [upResp] = await model.contentModificationRequest.update(
+        {
+          status: "approved",
+          comment: req.body.comment ?? null,
+          updated_at: await customDateTimeHelper.getCurrentDateTime(),
+          updated_by: loginUserId ?? null,
+        },
+        {
+          where: { id: contentModificationRequest.id },
+        },
+      );
+      if (upResp > 0) {
+        let noTitle = "";
+        let noDes = "";
+        if (contentModificationRequest.action_type == "add") {
+          noTitle = `Your faq category addition request approved`;
+          noDes = `Your faq category "${tempFaqCategory.name}" addition requested has been approved by Approver`;
+        } else if (contentModificationRequest.action_type == "edit") {
+          noTitle = `Your faq category modification request approved`;
+          noDes = `Your faq category "${tempFaqCategory.name}" modification requested has been approved by Approver`;
+        } else if (contentModificationRequest.action_type == "delete") {
+          noTitle = `Your faq category deletion request approved`;
+          noDes = `Your faq category "${tempFaqCategory.name}" deletion requested has been approved by Approver`;
+        }
+        await contentModificationService.approveContents.approveFaqCategoryContent(
+          contentModificationRequest.action_type,
+          tempFaqCategory,
+          loginUserId,
+        );
+        await notificationService.generateNotificationForContentApproval(
+          {
+            created_by: loginUserId,
+            notification_type: "content_approval",
+            type: "alert",
+            title: noTitle,
+            item_id: contentModificationRequest.temp_id,
+            item_description: noDes,
+            item: tempFaqCategory,
           },
           requestedBy,
           [],
