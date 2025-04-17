@@ -98,7 +98,16 @@ settingRouter.post(
   validateApiKey,
   validateAccessToken,
   userAdminAccessControl(["setting.static_page.add"]),
-  customFileHelper.customFileUpload(customPageFileUpload.single("file")),
+  customFileHelper.customFileUpload(
+    customPageFileUpload.fields([
+      { name: "file", maxCount: 1 },
+      { name: "blone_file_rec", maxCount: 1 },
+      { name: "blone_file_sqa_up", maxCount: 1 },
+      { name: "blone_file_sqa_dn", maxCount: 1 },
+      { name: "bltwo_strip_file", maxCount: 1 },
+      { name: "blfour_file", maxCount: 1 },
+    ]),
+  ),
   adminValidation.customPageValidation.cmsAdd,
   adminController.customPageController.cmsAdd,
 );
@@ -108,7 +117,16 @@ settingRouter.post(
   validateApiKey,
   validateAccessToken,
   userAdminAccessControl(["setting.static_page.edit"]),
-  customFileHelper.customFileUpload(customPageFileUpload.single("file")),
+  customFileHelper.customFileUpload(
+    customPageFileUpload.fields([
+      { name: "file", maxCount: 1 },
+      { name: "blone_file_rec", maxCount: 1 },
+      { name: "blone_file_sqa_up", maxCount: 1 },
+      { name: "blone_file_sqa_dn", maxCount: 1 },
+      { name: "bltwo_strip_file", maxCount: 1 },
+      { name: "blfour_file", maxCount: 1 },
+    ]),
+  ),
   adminValidation.customPageValidation.cmsEdit,
   adminController.customPageController.cmsEdit,
 );

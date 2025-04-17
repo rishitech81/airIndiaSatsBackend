@@ -807,6 +807,51 @@ export const rejectContent = async (req) => {
         );
         retRes = true;
       }
+    } else if (contentModificationRequest && requestFor == "pages") {
+      const requestedBy = contentModificationRequest.created_by;
+      const tempCmsCustomPage = await model.tempCmsCustomPage.findOne({
+        where: { id: contentModificationRequest.temp_id },
+      });
+      const [upResp] = await model.contentModificationRequest.update(
+        {
+          status: "rejected",
+          comment: req.body.comment ?? null,
+          updated_at: await customDateTimeHelper.getCurrentDateTime(),
+          updated_by: loginUserId ?? null,
+        },
+        {
+          where: { id: contentModificationRequest.id },
+        },
+      );
+      if (upResp > 0) {
+        let noTitle = "";
+        let noDes = "";
+
+        if (contentModificationRequest.action_type == "add") {
+          noTitle = `Your custom page addition request rejected`;
+          noDes = `Your "${tempCmsCustomPage.page_title}" addition requested has been rejected by Approver due to ${req.body.comment ?? ""}`;
+        } else if (contentModificationRequest.action_type == "edit") {
+          noTitle = `Your custom page modification request rejected`;
+          noDes = `Your "${tempCmsCustomPage.page_title}" modification requested has been rejected by Approver due to ${req.body.comment ?? ""}`;
+        } else if (contentModificationRequest.action_type == "delete") {
+          noTitle = `Your custom page deletion request rejected`;
+          noDes = `Your "${tempCmsCustomPage.page_title}" deletion requested has been rejected by Approver due to ${req.body.comment ?? ""}`;
+        }
+        await notificationService.generateNotificationForContentApproval(
+          {
+            created_by: loginUserId,
+            notification_type: "content_approval",
+            type: "alert",
+            title: noTitle,
+            item_id: contentModificationRequest.temp_id,
+            item_description: noDes,
+            item: tempCmsCustomPage,
+          },
+          requestedBy,
+          [],
+        );
+        retRes = true;
+      }
     }
   }
   return retRes;

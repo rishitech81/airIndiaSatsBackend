@@ -16,6 +16,7 @@ import { contactPurposeContentDetails } from "./contactPurposeContentDetails.js"
 import { faqContentDetails } from "./faqContentDetails.js";
 import { faqCategoryContentDetails } from "./faqCategoryContentDetails.js";
 import { cmsPageContentDetails } from "./cmsPageContentDetails.js";
+import { cmsCustomPageContentDetails } from "./cmsCustomPageContentDetails.js";
 
 export {
   teamContentDetails,
@@ -36,4 +37,5 @@ export {
   faqContentDetails,
   faqCategoryContentDetails,
   cmsPageContentDetails,
+  cmsCustomPageContentDetails,
 };

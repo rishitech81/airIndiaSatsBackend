@@ -101,6 +101,9 @@ export const findContentApprovalSection = async (userId, roleId) => {
     if (groupName.includes("faqs")) {
       groupName.push("faq_categories");
     }
+    if (groupName.includes("custom_pages")) {
+      groupName.push("pages");
+    }
     if (groupName.includes("credentials")) {
       groupName.push("certificates");
       groupName.push("credential_categories");

@@ -113,6 +113,12 @@ export const checkForPendingRequest = async (paramsData) => {
         where: { cms_id: paramsData.id },
         required: true,
       });
+    } else if (paramsData.request_for == "pages") {
+      includeQuery.push({
+        model: model.tempCmsCustomPage,
+        where: { custom_page_id: paramsData.id },
+        required: true,
+      });
     }
     if (includeQuery.length > 0) {
       const retRes = await model.contentModificationRequest.findOne({

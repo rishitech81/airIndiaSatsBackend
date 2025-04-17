@@ -13,15 +13,11 @@ export const cmsStatusChange = async (req, res, next) => {
     const userId = req.userDetails.userId;
     const pageId = reqBody.page_id ? reqBody.page_id : "";
     const pageStatus = reqBody.status ? reqBody.status : "";
-    const language = "en";
 
     // check for page id existance in custom pages table
-    const getInformations = await model.cmsPage.findOne({
-      attributes: ["id", "slug", "type", "status"],
+    const getInformations = await model.cmsCustomPage.findOne({
       where: {
         id: pageId,
-        type: "custom",
-        site_language: language,
       },
     });
     if (!getInformations) throw StatusError.badRequest(res.__("Invalid page id or page type"));
@@ -32,7 +28,7 @@ export const cmsStatusChange = async (req, res, next) => {
       updated_at: await customDateTimeHelper.getCurrentDateTime(),
       updated_by: userId,
     };
-    await model.cmsPage.update(updateData, {
+    await model.cmsCustomPage.update(updateData, {
       where: { id: pageId },
     });
 

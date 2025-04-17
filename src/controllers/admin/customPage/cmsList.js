@@ -13,7 +13,6 @@ export const cmsList = async (req, res, next) => {
     const defautlPageNo = 1;
     const page = reqBody.page ? reqBody.page : defautlPageNo;
     const limit = reqBody.limit ? reqBody.limit : PAGINATION_LIMIT;
-    const language = "en";
 
     const searchParams = {
       page: page,
@@ -21,15 +20,20 @@ export const cmsList = async (req, res, next) => {
       sortBy: "created_at",
       sortOrder: "desc",
     };
-    const attributes = ["id", "title", "status", "created_at"];
+    const attributes = [
+      "id",
+      "uuid",
+      "page_menu",
+      "page_title",
+      "slug_name",
+      "status",
+      "created_at",
+    ];
     const includeQuery = [];
-    const condition = {
-      type: "custom",
-      site_language: language,
-    };
+    const condition = {};
     const getCmsPageList = await paginationService.pagination(
       searchParams,
-      model.cmsPage,
+      model.cmsCustomPage,
       includeQuery,
       condition,
       attributes,

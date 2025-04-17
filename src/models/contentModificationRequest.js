@@ -171,7 +171,7 @@ export default (sequelize, DataTypes) => {
         sourceKey: "temp_id",
         constraints: true,
         scope: {
-          "$contentModificationRequest.request_for$": "custom_pages", // Condition to filter
+          "$contentModificationRequest.request_for$": "pages", // Condition to filter
         },
       });
 
