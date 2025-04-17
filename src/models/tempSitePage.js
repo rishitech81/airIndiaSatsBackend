@@ -27,6 +27,9 @@ export default (sequelize, DataTypes) => {
       page_value: {
         type: DataTypes.TEXT("long"),
       },
+      earlier_data: {
+        type: DataTypes.TEXT("long"),
+      },
       status: {
         type: DataTypes.ENUM("active", "inactive"),
         defaultValue: "active",

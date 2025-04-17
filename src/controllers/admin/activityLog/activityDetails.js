@@ -150,6 +150,12 @@ export const activityDetails = async (req, res, next) => {
           checkId.action_type,
         );
       resultData = { ...resultData, ...cmsCustomPageContentDetails };
+    } else if (checkId.request_for == "page_content") {
+      const pageContentDetails = await contentModificationService.contentDetails.pageContentDetails(
+        checkId.temp_id,
+        checkId.action_type,
+      );
+      resultData = { ...resultData, ...pageContentDetails };
     }
 
     res.ok(resultData ? resultData : {});

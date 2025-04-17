@@ -1,6 +1,7 @@
 import model from "../../models/index.js";
 import { customDateTimeHelper } from "../../helpers/index.js";
 import { notificationService } from "../index.js";
+import { GLOBAL_PARAMS } from "../../utils/constants.js";
 
 export const rejectContent = async (req) => {
   let retRes = false;
@@ -846,6 +847,51 @@ export const rejectContent = async (req) => {
             item_id: contentModificationRequest.temp_id,
             item_description: noDes,
             item: tempCmsCustomPage,
+          },
+          requestedBy,
+          [],
+        );
+        retRes = true;
+      }
+    } else if (contentModificationRequest && requestFor == "page_content") {
+      const requestedBy = contentModificationRequest.created_by;
+      const tempSitePage = await model.tempSitePage.findOne({
+        where: { id: contentModificationRequest.temp_id },
+      });
+      const [upResp] = await model.contentModificationRequest.update(
+        {
+          status: "rejected",
+          comment: req.body.comment ?? null,
+          updated_at: await customDateTimeHelper.getCurrentDateTime(),
+          updated_by: loginUserId ?? null,
+        },
+        {
+          where: { id: contentModificationRequest.id },
+        },
+      );
+      if (upResp > 0) {
+        let noTitle = "";
+        let noDes = "";
+
+        if (contentModificationRequest.action_type == "add") {
+          noTitle = `Your page content addition request rejected`;
+          noDes = `Your "${GLOBAL_PARAMS.PAGE_CONTENT_KEY[tempSitePage.key_name]}" addition requested has been rejected by Approver due to ${req.body.comment ?? ""}`;
+        } else if (contentModificationRequest.action_type == "edit") {
+          noTitle = `Your custom page modification request rejected`;
+          noDes = `Your "${GLOBAL_PARAMS.PAGE_CONTENT_KEY[tempSitePage.key_name]}" modification requested has been rejected by Approver due to ${req.body.comment ?? ""}`;
+        } else if (contentModificationRequest.action_type == "delete") {
+          noTitle = `Your custom page deletion request rejected`;
+          noDes = `Your "${GLOBAL_PARAMS.PAGE_CONTENT_KEY[tempSitePage.key_name]}" deletion requested has been rejected by Approver due to ${req.body.comment ?? ""}`;
+        }
+        await notificationService.generateNotificationForContentApproval(
+          {
+            created_by: loginUserId,
+            notification_type: "content_approval",
+            type: "alert",
+            title: noTitle,
+            item_id: contentModificationRequest.temp_id,
+            item_description: noDes,
+            item: tempSitePage,
           },
           requestedBy,
           [],
