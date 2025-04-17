@@ -4,27 +4,142 @@
     "multipart/form-data": {
       "schema": {
         "type": "object",
-        "required": ["page_id", "title", "content", "status"],
+        "required": ["page_id", "page_menu", "page_title", "status"],
         "properties": {
           "page_id": {
             "type": "integer"
           },
-          "title": {
+          "page_menu": {
+            "type": "string",
+            "example": ""
+          },
+          "page_title": {
             "type": "string"
           },
-          "content": {
-            "type": "string"
+          "display_text": {
+            "type": "string",
+            "example": ""
+          },
+          "blone_caption_text": {
+            "type": "string",
+            "example": ""
+          },
+          "blone_title": {
+            "type": "string",
+            "example": ""
+          },
+          "blone_short_quotes": {
+            "type": "string",
+            "example": ""
+          },
+          "blone_description": {
+            "type": "string",
+            "example": ""
+          },
+          "blone_feature_list": {
+            "type": "string",
+            "example": [{ "title": "title one" }]
+          },
+          "blthree_caption_text": {
+            "type": "string",
+            "example": ""
+          },
+          "blthree_title": {
+            "type": "string",
+            "example": ""
+          },
+          "blthree_description": {
+            "type": "string",
+            "example": ""
+          },
+          "blthree_feature_list": {
+            "type": "string",
+            "example": [{ "title": "title", "description": "description" }]
+          },
+          "blfour_caption_text": {
+            "type": "string",
+            "example": ""
+          },
+          "blfour_title": {
+            "type": "string",
+            "example": ""
+          },
+          "blfour_description": {
+            "type": "string",
+            "example": ""
+          },
+          "blfour_feature_list": {
+            "type": "string",
+            "example": [{ "title": "title", "description": "description" }]
+          },
+          "blfive_title": {
+            "type": "string",
+            "example": ""
+          },
+          "blfive_description": {
+            "type": "string",
+            "example": ""
+          },
+          "blfive_feature_list": {
+            "type": "string",
+            "example": [{ "title": "title", "description": "description" }]
           },
           "status": {
             "type": "string",
             "enum": ["active", "inactive"],
             "default": "active"
           },
-          "banner_text": {
+          "is_fdel": {
             "type": "string",
-            "example": ""
+            "enum": ["y", "n"],
+            "default": "n"
           },
           "file": {
+            "type": "string",
+            "format": "binary"
+          },
+          "is_fdel_rec": {
+            "type": "string",
+            "enum": ["y", "n"],
+            "default": "n"
+          },
+          "blone_file_rec": {
+            "type": "string",
+            "format": "binary"
+          },
+          "is_fdel_sqa_up": {
+            "type": "string",
+            "enum": ["y", "n"],
+            "default": "n"
+          },
+          "blone_file_sqa_up": {
+            "type": "string",
+            "format": "binary"
+          },
+          "is_fdel_sqa_dn": {
+            "type": "string",
+            "enum": ["y", "n"],
+            "default": "n"
+          },
+          "blone_file_sqa_dn": {
+            "type": "string",
+            "format": "binary"
+          },
+          "is_fdel_strip": {
+            "type": "string",
+            "enum": ["y", "n"],
+            "default": "n"
+          },
+          "bltwo_strip_file": {
+            "type": "string",
+            "format": "binary"
+          },
+          "is_fdel_four": {
+            "type": "string",
+            "enum": ["y", "n"],
+            "default": "n"
+          },
+          "blfour_file": {
             "type": "string",
             "format": "binary"
           }
@@ -34,27 +149,142 @@
     "application/x-www-form-urlencoded": {
       "schema": {
         "type": "object",
-        "required": ["page_id", "title", "content", "status"],
+        "required": ["page_id", "page_menu", "page_title", "status"],
         "properties": {
           "page_id": {
             "type": "integer"
           },
-          "title": {
+          "page_menu": {
+            "type": "string",
+            "example": ""
+          },
+          "page_title": {
             "type": "string"
           },
-          "content": {
-            "type": "string"
+          "display_text": {
+            "type": "string",
+            "example": ""
+          },
+          "blone_caption_text": {
+            "type": "string",
+            "example": ""
+          },
+          "blone_title": {
+            "type": "string",
+            "example": ""
+          },
+          "blone_short_quotes": {
+            "type": "string",
+            "example": ""
+          },
+          "blone_description": {
+            "type": "string",
+            "example": ""
+          },
+          "blone_feature_list": {
+            "type": "string",
+            "example": [{ "title": "title one" }]
+          },
+          "blthree_caption_text": {
+            "type": "string",
+            "example": ""
+          },
+          "blthree_title": {
+            "type": "string",
+            "example": ""
+          },
+          "blthree_description": {
+            "type": "string",
+            "example": ""
+          },
+          "blthree_feature_list": {
+            "type": "string",
+            "example": [{ "title": "title", "description": "description" }]
+          },
+          "blfour_caption_text": {
+            "type": "string",
+            "example": ""
+          },
+          "blfour_title": {
+            "type": "string",
+            "example": ""
+          },
+          "blfour_description": {
+            "type": "string",
+            "example": ""
+          },
+          "blfour_feature_list": {
+            "type": "string",
+            "example": [{ "title": "title", "description": "description" }]
+          },
+          "blfive_title": {
+            "type": "string",
+            "example": ""
+          },
+          "blfive_description": {
+            "type": "string",
+            "example": ""
+          },
+          "blfive_feature_list": {
+            "type": "string",
+            "example": [{ "title": "title", "description": "description" }]
           },
           "status": {
             "type": "string",
             "enum": ["active", "inactive"],
             "default": "active"
           },
-          "banner_text": {
+          "is_fdel": {
             "type": "string",
-            "example": ""
+            "enum": ["y", "n"],
+            "default": "n"
           },
           "file": {
+            "type": "string",
+            "format": "binary"
+          },
+          "is_fdel_rec": {
+            "type": "string",
+            "enum": ["y", "n"],
+            "default": "n"
+          },
+          "blone_file_rec": {
+            "type": "string",
+            "format": "binary"
+          },
+          "is_fdel_sqa_up": {
+            "type": "string",
+            "enum": ["y", "n"],
+            "default": "n"
+          },
+          "blone_file_sqa_up": {
+            "type": "string",
+            "format": "binary"
+          },
+          "is_fdel_sqa_dn": {
+            "type": "string",
+            "enum": ["y", "n"],
+            "default": "n"
+          },
+          "blone_file_sqa_dn": {
+            "type": "string",
+            "format": "binary"
+          },
+          "is_fdel_strip": {
+            "type": "string",
+            "enum": ["y", "n"],
+            "default": "n"
+          },
+          "bltwo_strip_file": {
+            "type": "string",
+            "format": "binary"
+          },
+          "is_fdel_four": {
+            "type": "string",
+            "enum": ["y", "n"],
+            "default": "n"
+          },
+          "blfour_file": {
             "type": "string",
             "format": "binary"
           }
