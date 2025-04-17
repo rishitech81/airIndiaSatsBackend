@@ -1,6 +1,7 @@
 import model from "../../../models/index.js";
-import { StatusError, envs } from "../../../config/index.js";
-import { Op, fn, col } from "sequelize";
+import { StatusError } from "../../../config/index.js";
+import { fn, col } from "sequelize";
+import { generalHelper } from "../../../helpers/index.js";
 
 /**
  *get team for about page details
@@ -28,6 +29,12 @@ export const team = async (req, res, next) => {
       ],
     });
     if (teams && teams.length > 0) {
+      teams = teams.map((item) => {
+        item.dataValues.description = !item.dataValues.description
+          ? ""
+          : generalHelper.stripHtmlAndLimit(item.dataValues.description);
+        return item;
+      });
       res.ok({ results: teams });
     } else {
       throw StatusError.notFound(res.__("data not found"));
