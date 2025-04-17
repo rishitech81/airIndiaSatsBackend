@@ -250,6 +250,7 @@ export default (sequelize, DataTypes) => {
           "partners",
           "services",
           "site_pages",
+          "pages",
           "site_settings",
           "teams",
           "tenders",
