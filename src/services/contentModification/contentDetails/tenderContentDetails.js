@@ -7,6 +7,7 @@ export const tenderContentDetails = async (tempId, status) => {
     ["id", "temp_id"],
     "tender_id",
     "uuid",
+    "tender_category_id",
     [col("tenderCategory.name"), "category_name"],
     ["name", "tender_name"],
     "tender_no",

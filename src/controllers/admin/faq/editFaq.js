@@ -89,7 +89,7 @@ export const editFaq = async (req, res, next) => {
           ),
         );
       } else {
-        requestDetails.faq_id = id;
+        requestDetails.faq_id = faqId;
         requestDetails.earlier_data = isExists ? JSON.stringify(isExists) : null;
         requestDetails.uuid = isExists.uuid;
         requestDetails.list_order = isExists.list_order;
@@ -132,6 +132,7 @@ export const editFaq = async (req, res, next) => {
       throw StatusError.badRequest(res.__("SomeThingWentWrong"));
     }
   } catch (error) {
+    console.log(error);
     next(error);
   }
 };

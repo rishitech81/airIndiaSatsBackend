@@ -50,7 +50,7 @@ export const approveNewsContent = async (action, tempNews, loginUserId) => {
     const insRes = await model.news.create(inputDetails);
     if (insRes && insRes.id) {
       const newsImage = !tempNews.news_image ? null : JSON.parse(tempNews.news_image);
-      if (newsImage && newsImage?.fileName) {
+      if (newsImage && newsImage?.file_name) {
         const liOrder = await model.newsImage.max("list_order", {
           where: {
             news_id: insRes.id,
@@ -59,9 +59,9 @@ export const approveNewsContent = async (action, tempNews, loginUserId) => {
         const uploadImage = {
           news_id: newsImage.news_id ? newsImage.news_id : insRes.id,
           file_name: newsImage.file_name,
-          file_path: !newsImage.fileLocation
+          file_path: !newsImage.file_path
             ? null
-            : await customFileHelper.getOriginalPathFromTemp(newsImage.fileLocation),
+            : await customFileHelper.getOriginalPathFromTemp(newsImage.file_path),
           list_order: (liOrder ?? 0) + 1,
           created_by: newsImage.created_by ? newsImage.created_by : loginUserId,
           created_at: newsImage.created_at
@@ -72,11 +72,9 @@ export const approveNewsContent = async (action, tempNews, loginUserId) => {
         };
         const resi = await model.newsImage.create(uploadImage);
         if (resi && resi.id) {
-          const checkTemp = !newsImage.fileLocation
-            ? false
-            : newsImage.fileLocation.includes("/temp");
+          const checkTemp = !newsImage.file_path ? false : newsImage.file_path.includes("/temp");
           if (checkTemp)
-            await customFileHelper.copyFile(newsImage.fileLocation, uploadImage.file_path);
+            await customFileHelper.copyFile(newsImage.file_path, uploadImage.file_path);
         }
       }
       await model.tempNews.update(
@@ -111,12 +109,12 @@ export const approveNewsContent = async (action, tempNews, loginUserId) => {
     if (upRes > 0) {
       retStr = true;
       const newsImage = !tempNews.news_image ? null : JSON.parse(tempNews.news_image);
-      if (newsImage && newsImage?.fileName) {
+      if (newsImage && newsImage?.file_name) {
         const oldImage = await model.newsImage.findOne({
           attributes: ["id", "file_name", "created_by"],
           where: { news_id: tempNews.news_id },
         });
-        if (oldImage.file_name != newsImage?.fileName) {
+        if (oldImage.file_name != newsImage?.file_name) {
           const liOrder = await model.newsImage.max("list_order", {
             where: {
               news_id: tempNews.news_id,
@@ -125,9 +123,9 @@ export const approveNewsContent = async (action, tempNews, loginUserId) => {
           const uploadImage = {
             news_id: newsImage.news_id,
             file_name: newsImage.file_name,
-            file_path: !newsImage.fileLocation
+            file_path: !newsImage.file_path
               ? null
-              : await customFileHelper.getOriginalPathFromTemp(newsImage.fileLocation),
+              : await customFileHelper.getOriginalPathFromTemp(newsImage.file_path),
             list_order: (liOrder ?? 0) + 1,
             created_by: newsImage.created_by ? newsImage.created_by : loginUserId,
             created_at: newsImage.created_at

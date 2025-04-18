@@ -42,7 +42,7 @@ blogRouter.post(
   "/edit",
   validateApiKey,
   validateAccessToken,
-  userAdminAccessControl(["success_story.delete"]),
+  userAdminAccessControl(["success_story.edit"]),
   customFileHelper.customFileUpload(blogFileUpload.single("file")),
   adminValidation.blogValidation.editBlog,
   adminController.blogController.editBlog,

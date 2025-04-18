@@ -12,7 +12,7 @@ export const approveCredentialCategoryContent = async (
     const totalCredential = await model.credentialCategory.max("list_order");
     const whl = true;
     let slugName = "";
-    let rslug = searchName;
+    let rslug = tempCredentialCategory.name;
     let regenarate = false;
     while (whl) {
       const generatedSlug = await generalHelper.generateSlugName(rslug, regenarate);

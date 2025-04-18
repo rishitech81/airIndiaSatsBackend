@@ -154,7 +154,7 @@ export const editTender = async (req, res, next) => {
               type: "update",
               title: `A tender modification requested`,
               item_id: insRes.id,
-              item_description: `A tender,  ${insRes.name} modification requested by publisher`,
+              item_description: `A tender, ${insRes.name} modification requested by publisher`,
               item: insRes,
             },
             null,

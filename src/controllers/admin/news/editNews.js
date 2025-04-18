@@ -42,6 +42,12 @@ export const editNews = async (req, res, next) => {
       where: {
         id: newsId,
       },
+      include: [
+        {
+          model: model.newsImage,
+          required: false,
+        },
+      ],
     });
 
     if (!isExistsNews) {
@@ -120,6 +126,7 @@ export const editNews = async (req, res, next) => {
           ),
         );
       } else {
+        let requestDetails = newsDetails;
         if (fileName) {
           const liOrder = await model.newsImage.max("list_order", {
             where: {
@@ -144,9 +151,9 @@ export const editNews = async (req, res, next) => {
           requestDetails.news_image = JSON.stringify(uploadImage);
         }
         requestDetails.news_id = newsId;
-        requestDetails.earlier_data = isExistsRecord ? JSON.stringify(isExistsRecord) : null;
-        requestDetails.uuid = isExistsRecord.uuid;
-        requestDetails.list_order = isExistsRecord.list_order;
+        requestDetails.earlier_data = isExistsNews ? JSON.stringify(isExistsNews) : null;
+        requestDetails.uuid = isExistsNews.uuid;
+        requestDetails.list_order = isExistsNews.list_order;
         requestDetails.created_at = requestDetails.updated_at;
         requestDetails.created_by = requestDetails.updated_by;
         const insRes = await model.tempNews.create(requestDetails);
@@ -216,6 +223,7 @@ export const editNews = async (req, res, next) => {
       throw StatusError.badRequest(res.__("SomeThingWentWrong"));
     }
   } catch (error) {
+    console.log(error);
     if (req.file) customFileHelper.customFileUnlink(fs, req.file.path);
     next(error);
   }

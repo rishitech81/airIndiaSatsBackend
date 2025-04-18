@@ -123,7 +123,7 @@ export const addTender = async (req, res, next) => {
     }
     if (insRes && insRes.id > 0) {
       res.ok({
-        message: res.__("success"),
+        message: res.__(sucMess),
       });
     } else {
       if (req.files && req.files.file && req.files.file[0].path)

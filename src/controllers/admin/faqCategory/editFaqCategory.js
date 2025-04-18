@@ -29,7 +29,7 @@ export const editFaqCategory = async (req, res, next) => {
 
     // check for faq id existance in table
     const isExists = await model.faqCategory.findOne({
-      attributes: ["id", "slug_name", "name", "created_by"],
+      //attributes: ["id", "slug_name", "name", "created_by"],
       where: {
         id: faqCategoryId,
       },

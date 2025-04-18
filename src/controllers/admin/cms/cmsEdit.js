@@ -97,9 +97,10 @@ export const cmsEdit = async (req, res, next) => {
         );
       } else {
         requestDetails.cms_id = pageId;
-        requestDetails.earlier_data = isExistsTitle ? JSON.stringify(isExistsTitle) : null;
+        requestDetails.earlier_data = isExists ? JSON.stringify(isExists) : null;
         requestDetails.created_at = requestDetails.updated_at;
         requestDetails.created_by = requestDetails.updated_by;
+        requestDetails.slug = isExists.slug;
         const insRes = await model.tempCmsPage.create(requestDetails);
 
         if (insRes && insRes.id > 0) {

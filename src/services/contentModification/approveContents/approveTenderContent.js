@@ -97,7 +97,7 @@ export const approveTenderContent = async (action, tempTender, loginUserId) => {
       corrigendum_attachment: !tempTender.corrigendum_attachment
         ? null
         : await customFileHelper.getOriginalPathFromTemp(tempTender.corrigendum_attachment),
-      list_order: listOrder,
+      list_order: tempTender.list_order,
       tender_status: tempTender.tender_status,
       status: tempTender.status,
       updated_at: await customDateTimeHelper.getCurrentDateTime(),

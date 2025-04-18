@@ -108,7 +108,7 @@ export const editCredentialCategory = async (req, res, next) => {
           ),
         );
       } else {
-        requestDetails.credential_id = credentialCategoryId;
+        requestDetails.credential_category_id = credentialCategoryId;
         requestDetails.earlier_data = isExists ? JSON.stringify(isExists) : null;
         requestDetails.uuid = isExists.uuid;
         requestDetails.list_order = isExists.list_order;

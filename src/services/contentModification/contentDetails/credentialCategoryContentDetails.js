@@ -29,7 +29,7 @@ export const credentialCategoryContentDetails = async (tempId, status) => {
     if (resultData.previous_data) {
       resultData.previous_data.temp_id = tempId;
       resultData.previous_data.credential_category_id = resultData.previous_data.id;
-      resultData.previous_data.category_name = resultData.previous_data.previous_data.name;
+      resultData.previous_data.category_name = resultData.previous_data.name;
       delete resultData.previous_data.id;
       delete resultData.previous_data.name;
     }
