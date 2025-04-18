@@ -72,10 +72,15 @@ export const editInquiry = async (req, res, next) => {
         requestDetails.earlier_data = isExists ? JSON.stringify(isExists) : null;
         requestDetails.created_at = requestDetails.updated_at;
         requestDetails.created_by = requestDetails.updated_by;
-        const insRes = await model.tempContactUs.create({
-          ...isExists?.dataValues,
-          ...requestDetails,
-        });
+        requestDetails.name = isExists?.dataValues?.name;
+        requestDetails.email = isExists?.dataValues?.email;
+        requestDetails.company_name = isExists?.dataValues?.company_name;
+        requestDetails.country_id = isExists?.dataValues?.country_id;
+        requestDetails.purpose_type_id = isExists?.dataValues?.purpose_type_id;
+        requestDetails.message = isExists?.dataValues?.message;
+        requestDetails.site_language = isExists?.dataValues?.site_language;
+
+        const insRes = await model.tempContactUs.create(requestDetails);
         if (insRes && insRes.id > 0) {
           sucMess =
             "Your modification request has been save successfully. Please wait for approval!";
