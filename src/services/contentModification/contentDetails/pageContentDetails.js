@@ -46,6 +46,7 @@ export const pageContentDetails = async (tempId, status) => {
 const generateData = async (row) => {
   let data = {};
   const pageName = row.page_name;
+  const keyName = `${pageName}.`;
   let pVa = row.page_value ? JSON.parse(row.page_value) : "";
   //page content
   if (row.key_name == `${pageName}.banner`) {

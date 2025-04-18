@@ -18,6 +18,7 @@ import { approveFaqCategoryContent } from "./approveFaqCategoryContent.js";
 import { approveCmsPageContent } from "./approveCmsPageContent.js";
 import { approveCmsCustomPageContent } from "./approveCmsCustomPageContent.js";
 import { approveSitePageContent } from "./approveSitePageContent.js";
+import { approveHomePageContent } from "./approveHomePageContent.js";
 
 export {
   approveClientContent,
@@ -40,4 +41,5 @@ export {
   approveCmsPageContent,
   approveCmsCustomPageContent,
   approveSitePageContent,
+  approveHomePageContent,
 };

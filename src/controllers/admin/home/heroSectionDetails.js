@@ -26,7 +26,7 @@ export const heroSectionDetails = async (req, res, next) => {
     if (result && result.setting_value) {
       const pData = result.setting_value?JSON.parse(result.setting_value):[];
       resultData = pData.map((record)=>{
-        return { id:record.id??"", setting_id:result.id??"", hero_sec_main_heading:record.heading_text_1??"", hero_sec_sub_heading:record.heading_text_2??"",file_type:record.file_type??"",hero_sec_image_video:record.file_path?record.file_path.replace(`public/uploads/`,`${envs.apiBaseUrl}api/v1/public/`):''};
+        return { id:record.id??"", setting_id:result.id??"", hero_sec_main_heading:record.heading_text_1??"", hero_sec_sub_heading:record.heading_text_2??"",file_type:record.file_type??"",hero_sec_image_video:record.file_path?record.file_path.replace(`public/uploads/`,`public/`):''};
       });
     }
     //  else {

@@ -995,6 +995,55 @@ export const approveContent = async (req) => {
         );
         retRes = true;
       }
+    } else if (contentModificationRequest && requestFor == "home_page") {
+      const requestedBy = contentModificationRequest.created_by;
+      const tempSiteSetting = await model.tempSiteSetting.findOne({
+        where: { id: contentModificationRequest.temp_id },
+      });
+      const [upResp] = await model.contentModificationRequest.update(
+        {
+          status: "approved",
+          comment: req.body.comment ?? null,
+          updated_at: await customDateTimeHelper.getCurrentDateTime(),
+          updated_by: loginUserId ?? null,
+        },
+        {
+          where: { id: contentModificationRequest.id },
+        },
+      );
+      if (upResp > 0) {
+        let noTitle = "";
+        let noDes = "";
+        if (contentModificationRequest.action_type == "add") {
+          noTitle = `Your home content addition request approved`;
+          noDes = `Your "${GLOBAL_PARAMS.SITE_CONTENT_KEY[tempSiteSetting.key_name]}" addition requested has been approved by Approver`;
+        } else if (contentModificationRequest.action_type == "edit") {
+          noTitle = `Your home content  modification request approved`;
+          noDes = `Your "${GLOBAL_PARAMS.SITE_CONTENT_KEY[tempSiteSetting.key_name]}" modification requested has been approved by Approver`;
+        } else if (contentModificationRequest.action_type == "delete") {
+          noTitle = `Your home content deletion request approved`;
+          noDes = `Your "${GLOBAL_PARAMS.SITE_CONTENT_KEY[tempSiteSetting.key_name]}" deletion requested has been approved by Approver`;
+        }
+        await contentModificationService.approveContents.approveHomePageContent(
+          contentModificationRequest.action_type,
+          tempSiteSetting,
+          loginUserId,
+        );
+        await notificationService.generateNotificationForContentApproval(
+          {
+            created_by: loginUserId,
+            notification_type: "content_approval",
+            type: "alert",
+            title: noTitle,
+            item_id: contentModificationRequest.temp_id,
+            item_description: noDes,
+            item: tempSiteSetting,
+          },
+          requestedBy,
+          [],
+        );
+        retRes = true;
+      }
     }
   }
   return retRes;

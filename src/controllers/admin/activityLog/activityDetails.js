@@ -156,6 +156,13 @@ export const activityDetails = async (req, res, next) => {
         checkId.action_type,
       );
       resultData = { ...resultData, ...pageContentDetails };
+    } else if (checkId.request_for == "home_page") {
+      const homePageContentDetails =
+        await contentModificationService.contentDetails.homePageContentDetails(
+          checkId.temp_id,
+          checkId.action_type,
+        );
+      resultData = { ...resultData, ...homePageContentDetails };
     }
 
     res.ok(resultData ? resultData : {});
