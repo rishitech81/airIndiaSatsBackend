@@ -1,6 +1,7 @@
 import model from "../../../models/index.js";
 import { customDateTimeHelper } from "../../../helpers/index.js";
 import { StatusError } from "../../../config/index.js";
+import { GLOBAL_PARAMS } from "../../../utils/constants.js";
 import {
   contentModificationService,
   notificationService,
@@ -29,6 +30,7 @@ export const saveCareerAboutText = async (req, res, next) => {
       page_name: "career",
       key_name: "career.about_text",
     };
+    const pageName = "career";
     if (setId) {
       condition.id = setId;
     }
@@ -75,6 +77,32 @@ export const saveCareerAboutText = async (req, res, next) => {
         } else {
           insRes = null;
         }
+      } else {
+        let inputDetails = reqDetails;
+        insRes = await model.tempSitePage.create(inputDetails);
+        if (insRes && insRes.id > 0) {
+          sucMess = "Your addition request has been save successfully. Please wait for approval!";
+          await contentModificationService.addRequest({
+            temp_id: insRes.id,
+            request_for: "page_content",
+            action_type: "add",
+            created_at: inputDetails.created_at,
+            created_by: inputDetails.created_by,
+          });
+          await notificationService.generateNotificationForContentApproval(
+            {
+              created_by: loginUserId,
+              notification_type: "content_approval",
+              type: "update",
+              title: `A new page content addition requested`,
+              item_id: insRes.id,
+              item_description: `A new ${GLOBAL_PARAMS.PAGE_CONTENT_KEY[insRes.key_name]} addition requested by publisher`,
+              item: inputDetails,
+            },
+            null,
+            [`pages.${pageName}.status_change`],
+          );
+        }
       }
       if (insRes && insRes.id > 0) {
         res.ok({
@@ -93,7 +121,7 @@ export const saveCareerAboutText = async (req, res, next) => {
           `pages.${pageName}.edit`,
         ]);
         if (check) {
-          const [resInfo] = await model.sitePage.update(reqDetails, {
+          const [upResp] = await model.sitePage.update(reqDetails, {
             where: condition,
           });
           if (upResp > 0) {

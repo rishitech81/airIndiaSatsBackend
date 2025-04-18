@@ -1,6 +1,7 @@
 import model from "../../../models/index.js";
 import { customDateTimeHelper } from "../../../helpers/index.js";
 import { StatusError } from "../../../config/index.js";
+import { GLOBAL_PARAMS } from "../../../utils/constants.js";
 import {
   contentModificationService,
   notificationService,
@@ -29,6 +30,7 @@ export const saveContactUsAboutText = async (req, res, next) => {
       page_name: "contact_us",
       key_name: "contact_us.about_text",
     };
+    const pageName = "contact_us";
     if (setId) {
       condition.id = setId;
     }
@@ -83,7 +85,7 @@ export const saveContactUsAboutText = async (req, res, next) => {
               type: "update",
               title: `A new page content addition requested`,
               item_id: insRes.id,
-              item_description: `A new ${GLOBAL_PARAMS.PAGE_CONTENT_KEY[tempSitePage.key_name]} addition requested by publisher`,
+              item_description: `A new ${GLOBAL_PARAMS.PAGE_CONTENT_KEY[insRes.key_name]} addition requested by publisher`,
               item: inputDetails,
             },
             null,

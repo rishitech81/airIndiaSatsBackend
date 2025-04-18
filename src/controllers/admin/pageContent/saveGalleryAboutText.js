@@ -1,6 +1,7 @@
 import model from "../../../models/index.js";
 import { customDateTimeHelper } from "../../../helpers/index.js";
 import { StatusError } from "../../../config/index.js";
+import { GLOBAL_PARAMS } from "../../../utils/constants.js";
 import {
   contentModificationService,
   notificationService,
@@ -29,6 +30,7 @@ export const saveGalleryAboutText = async (req, res, next) => {
       page_name: "gallery",
       key_name: "gallery.about_text",
     };
+    const pageName = "gallery";
     if (setId) {
       condition.id = setId;
     }
@@ -82,7 +84,7 @@ export const saveGalleryAboutText = async (req, res, next) => {
               type: "update",
               title: `A new page content addition requested`,
               item_id: insRes.id,
-              item_description: `A new ${GLOBAL_PARAMS.PAGE_CONTENT_KEY[tempSitePage.key_name]} addition requested by publisher`,
+              item_description: `A new ${GLOBAL_PARAMS.PAGE_CONTENT_KEY[insRes.key_name]} addition requested by publisher`,
               item: inputDetails,
             },
             null,

@@ -87,7 +87,7 @@ export const savePageMiddleAboutText = async (req, res, next) => {
               type: "update",
               title: `A new page content addition requested`,
               item_id: insRes.id,
-              item_description: `A new ${GLOBAL_PARAMS.PAGE_CONTENT_KEY[tempSitePage.key_name]} addition requested by publisher`,
+              item_description: `A new ${GLOBAL_PARAMS.PAGE_CONTENT_KEY[insRes.key_name]} addition requested by publisher`,
               item: inputDetails,
             },
             null,

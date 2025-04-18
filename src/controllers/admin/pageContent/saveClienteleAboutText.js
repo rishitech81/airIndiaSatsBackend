@@ -1,6 +1,7 @@
 import model from "../../../models/index.js";
 import { customDateTimeHelper } from "../../../helpers/index.js";
 import { StatusError } from "../../../config/index.js";
+import { GLOBAL_PARAMS } from "../../../utils/constants.js";
 import {
   contentModificationService,
   notificationService,
@@ -29,6 +30,7 @@ export const saveClienteleAboutText = async (req, res, next) => {
       page_name: "clientele",
       key_name: "clientele.about_text",
     };
+    const pageName = "clientele";
     if (setId) {
       condition.id = setId;
     }
@@ -83,7 +85,7 @@ export const saveClienteleAboutText = async (req, res, next) => {
               type: "update",
               title: `A new page content addition requested`,
               item_id: insRes.id,
-              item_description: `A new ${GLOBAL_PARAMS.PAGE_CONTENT_KEY[tempSitePage.key_name]} addition requested by publisher`,
+              item_description: `A new ${GLOBAL_PARAMS.PAGE_CONTENT_KEY[insRes.key_name]} addition requested by publisher`,
               item: inputDetails,
             },
             null,
@@ -162,9 +164,9 @@ export const saveClienteleAboutText = async (req, res, next) => {
           }
         }
       }
-      if (resInfo > 0) {
+      if (updt > 0) {
         res.ok({
-          message: res.__("success"),
+          message: res.__(sucMess),
         });
       } else {
         throw StatusError.badRequest(res.__("SomeThingWentWrong"));

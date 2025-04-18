@@ -47,7 +47,7 @@ const generateData = async (row) => {
   let data = {};
   const pageName = row.page_name;
   let pVa = row.page_value ? JSON.parse(row.page_value) : "";
-
+  //page content
   if (row.key_name == `${pageName}.banner`) {
     if (pVa && pVa.file_path) {
       pVa.file_path = pVa.file_path.replace(`public/uploads/`, `public/`);
@@ -89,6 +89,60 @@ const generateData = async (row) => {
       pVa.file_path = pVa.file_path.replace(`public/uploads/`, `public/`);
     }
   }
+
+  //about us page
+  if (row.key_name == "about_us.banner") {
+    if (pVa && pVa.file_path) {
+      pVa.file_path = pVa.file_path.replace(`public/uploads/`, `public/`);
+    }
+  }
+  if (row.key_name == "about_us.about_text") {
+    if (pVa && pVa.file_path) {
+      pVa.file_path = pVa.file_path.replace(`public/uploads/`, `public/`);
+    }
+  }
+  if (row.key_name == "about_us.main_content") {
+    if (pVa && pVa.file_path) {
+      pVa.file_path = pVa.file_path.replace(`public/uploads/`, `public/`);
+    }
+    if (pVa && pVa.file_path_1) {
+      pVa.file_path_1 = pVa.file_path_1.replace(`public/uploads/`, `public/`);
+    }
+  }
+  if (row.key_name == "about_us.career_cta") {
+    if (pVa && pVa.files && pVa.files.length) {
+      pVa.files = pVa.files.map((record) => {
+        record.image_id = record.image_id ?? "";
+        record.file_path = record.file_path.replace(`public/uploads/`, `public/`);
+        return record;
+      });
+    }
+  }
+  if (row.key_name == "about_us.news_event") {
+    pVa = { list: pVa };
+  }
+  //more about us
+  if (row.key_name == "more_about_us.banner") {
+    if (pVa && pVa.file_path) {
+      pVa.file_path = pVa.file_path.replace(`public/uploads/`, `public/`);
+    }
+  }
+  if (row.key_name == "more_about_us.about_text") {
+    if (pVa && pVa.file_path) {
+      pVa.file_path = pVa.file_path.replace(`public/uploads/`, `public/`);
+    }
+    if (pVa && pVa.file_path_1) {
+      pVa.file_path_1 = pVa.file_path_1.replace(`public/uploads/`, `public/`);
+    }
+  }
+  if (row.key_name == "more_about_us.clients") {
+    pVa = { list: pVa };
+  }
+  if (row.key_name == "more_about_us.our_reviews") {
+    pVa = { list: pVa };
+  }
+
   data[row.key_name.replace(keyName, "")] = { ...pVa };
+
   return data;
 };

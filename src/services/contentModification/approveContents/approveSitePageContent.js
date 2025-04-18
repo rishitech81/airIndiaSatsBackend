@@ -52,8 +52,7 @@ const addContent = async (tempSitePage, loginUserId, pageName, pageKey) => {
       );
       retStr = true;
     }
-  }
-  if (pageKey == `${pageName}.bottom_content`) {
+  } else if (pageKey == `${pageName}.bottom_content`) {
     const oldData = tempSitePage.page_value ? JSON.parse(tempSitePage.page_value) : [];
     let oldImag = "";
     let oldImagC = "";
@@ -115,8 +114,7 @@ const addContent = async (tempSitePage, loginUserId, pageName, pageKey) => {
       const checkTempC2 = !oldImagC2 ? false : oldImagC2.includes("/temp");
       if (checkTempC2) await customFileHelper.copyFile(oldImagC2, oldData.list_content_3.file_path);
     }
-  }
-  if (pageKey == `${pageName}.banner`) {
+  } else if (pageKey == `${pageName}.banner`) {
     const oldData = tempSitePage.page_value ? JSON.parse(tempSitePage.page_value) : [];
     let oldImag = "";
     if (oldData && oldData.file_path) {
@@ -151,18 +149,19 @@ const addContent = async (tempSitePage, loginUserId, pageName, pageKey) => {
       const checkTemp = !oldImag ? false : oldImag.includes("/temp");
       if (checkTemp) await customFileHelper.copyFile(oldImag, oldData.file_path);
     }
-  }
-  if (pageKey == `${pageName}.about_text`) {
+  } else if (pageKey == `${pageName}.about_text`) {
     const oldData = tempSitePage.page_value ? JSON.parse(tempSitePage.page_value) : [];
     let oldImag = "";
-    if (oldData && oldData.file_path) {
-      oldImag = oldData.file_path ?? "";
-      oldData.file_path = !oldData.file_path
-        ? null
-        : await customFileHelper.getOriginalPathFromTemp(oldData.file_path);
+    if (pageName == "service" || pageName == "success_story") {
+      if (oldData && oldData.file_path) {
+        oldImag = oldData.file_path ?? "";
+        oldData.file_path = !oldData.file_path
+          ? null
+          : await customFileHelper.getOriginalPathFromTemp(oldData.file_path);
+      }
     }
     let oldImagC = "";
-    if (pageName == "awards" && pageName == "news_event") {
+    if (pageName == "more_about_us" || pageName == "awards" || pageName == "news_event") {
       if (oldData && oldData.file_path_1) {
         oldImagC = oldData.file_path_1 ?? "";
         oldData.file_path_1 = !oldData.file_path_1
@@ -193,15 +192,146 @@ const addContent = async (tempSitePage, loginUserId, pageName, pageKey) => {
         },
       );
       retStr = true;
-      const checkTemp = !oldImag ? false : oldImag.includes("/temp");
-      if (checkTemp) await customFileHelper.copyFile(oldImag, oldData.file_path);
-      if (pageName == "awards" && pageName == "news_event") {
+      if (pageName == "service" || pageName == "success_story") {
+        const checkTemp = !oldImag ? false : oldImag.includes("/temp");
+        if (checkTemp) await customFileHelper.copyFile(oldImag, oldData.file_path);
+      }
+      if (pageName == "more_about_us" || pageName == "awards" || pageName == "news_event") {
         const checkTempC = !oldImagC ? false : oldImagC.includes("/temp");
         if (checkTempC) await customFileHelper.copyFile(oldImagC, oldData.file_path_1);
       }
     }
-  }
-  if (pageKey == `${pageName}.contact_info`) {
+  } else if (pageKey == `${pageName}.contact_info`) {
+    let inputDetails = {
+      page_name: tempSitePage.page_name,
+      key_name: tempSitePage.key_name,
+      page_value: tempSitePage.page_value,
+      status: !tempSitePage.status ? null : tempSitePage.status,
+      created_at: tempSitePage.created_at,
+      created_by: tempSitePage.created_by,
+      updated_at: await customDateTimeHelper.getCurrentDateTime(),
+      updated_by: loginUserId,
+    };
+    const insRes = await model.sitePage.create(inputDetails);
+    if (insRes && insRes.id) {
+      await model.tempSitePage.update(
+        {
+          site_page_id: insRes.id,
+          updated_at: await customDateTimeHelper.getCurrentDateTime(),
+          updated_by: loginUserId,
+        },
+        {
+          where: { id: tempSitePage.id },
+        },
+      );
+      retStr = true;
+    }
+  } else if (pageKey == `${pageName}.partner_text`) {
+    let inputDetails = {
+      page_name: tempSitePage.page_name,
+      key_name: tempSitePage.key_name,
+      page_value: tempSitePage.page_value,
+      status: !tempSitePage.status ? null : tempSitePage.status,
+      created_at: tempSitePage.created_at,
+      created_by: tempSitePage.created_by,
+      updated_at: await customDateTimeHelper.getCurrentDateTime(),
+      updated_by: loginUserId,
+    };
+    const insRes = await model.sitePage.create(inputDetails);
+    if (insRes && insRes.id) {
+      await model.tempSitePage.update(
+        {
+          site_page_id: insRes.id,
+          updated_at: await customDateTimeHelper.getCurrentDateTime(),
+          updated_by: loginUserId,
+        },
+        {
+          where: { id: tempSitePage.id },
+        },
+      );
+      retStr = true;
+    }
+  } else if (pageKey == `about_us.main_content`) {
+    const oldData = tempSitePage.page_value ? JSON.parse(tempSitePage.page_value) : [];
+    let oldImag = "";
+    if (oldData && oldData.file_path) {
+      oldImag = oldData.file_path ?? "";
+      oldData.file_path = !oldData.file_path
+        ? null
+        : await customFileHelper.getOriginalPathFromTemp(oldData.file_path);
+    }
+    let oldImagC = "";
+    if (oldData && oldData.file_path_1) {
+      oldImagC = oldData.file_path_1 ?? "";
+      oldData.file_path_1 = !oldData.file_path_1
+        ? null
+        : await customFileHelper.getOriginalPathFromTemp(oldData.file_path_1);
+    }
+    let inputDetails = {
+      page_name: tempSitePage.page_name,
+      key_name: tempSitePage.key_name,
+      page_value: oldData ? JSON.stringify(oldData) : null,
+      status: !tempSitePage.status ? null : tempSitePage.status,
+      created_at: tempSitePage.created_at,
+      created_by: tempSitePage.created_by,
+      updated_at: await customDateTimeHelper.getCurrentDateTime(),
+      updated_by: loginUserId,
+    };
+    const insRes = await model.sitePage.create(inputDetails);
+    if (insRes && insRes.id) {
+      await model.tempSitePage.update(
+        {
+          site_page_id: insRes.id,
+          updated_at: await customDateTimeHelper.getCurrentDateTime(),
+          updated_by: loginUserId,
+        },
+        {
+          where: { id: tempSitePage.id },
+        },
+      );
+      retStr = true;
+      const checkTemp = !oldImag ? false : oldImag.includes("/temp");
+      if (checkTemp) await customFileHelper.copyFile(oldImag, oldData.file_path);
+      const checkTempC = !oldImagC ? false : oldImagC.includes("/temp");
+      if (checkTempC) await customFileHelper.copyFile(oldImagC, oldData.file_path_1);
+    }
+  } else if (pageKey == `about_us.career_cta`) {
+    const oldData = tempSitePage.page_value ? JSON.parse(tempSitePage.page_value) : [];
+    let fileMoves = [];
+    let files = [];
+    if (oldData && oldData.files && oldData.files.length > 0) {
+      for (const eachFile of oldData.files) {
+        let fileDetails = eachFile;
+        fileDetails.file_path = !fileDetails.file_path
+          ? null
+          : await customFileHelper.getOriginalPathFromTemp(fileDetails.file_path);
+        fileMoves.push({
+          source_file: eachFile.file_path,
+          destination_file: fileDetails.file_path,
+        });
+        files.push(fileDetails);
+      }
+    }
+    oldData.files = files;
+    let requestDetails = {
+      page_value: oldData ? JSON.stringify(oldData) : null,
+      updated_at: await customDateTimeHelper.getCurrentDateTime(),
+      updated_by: loginUserId,
+    };
+    const [upRes] = await model.sitePage.update(requestDetails, {
+      where: { id: tempSitePage.site_page_id },
+    });
+    if (upRes > 0) {
+      retStr = true;
+      if (fileMoves && fileMoves.length > 0) {
+        for (const eachFile of fileMoves) {
+          const checkTemp = !eachFile.source_file ? false : eachFile.source_file.includes("/temp");
+          if (checkTemp)
+            await customFileHelper.copyFile(eachFile.source_file, eachFile.destination_file);
+        }
+      }
+    }
+  } else {
     let inputDetails = {
       page_name: tempSitePage.page_name,
       key_name: tempSitePage.key_name,
@@ -245,8 +375,7 @@ const editContent = async (tempSitePage, loginUserId, pageName, pageKey) => {
     if (upRes > 0) {
       retStr = true;
     }
-  }
-  if (pageKey == `${pageName}.bottom_content`) {
+  } else if (pageKey == `${pageName}.bottom_content`) {
     const oldData = tempSitePage.page_value ? JSON.parse(tempSitePage.page_value) : [];
     let oldImag = "";
     let oldImagC = "";
@@ -295,8 +424,7 @@ const editContent = async (tempSitePage, loginUserId, pageName, pageKey) => {
       const checkTempC2 = !oldImagC2 ? false : oldImagC2.includes("/temp");
       if (checkTempC2) await customFileHelper.copyFile(oldImagC2, oldData.list_content_3.file_path);
     }
-  }
-  if (pageKey == `${pageName}.banner`) {
+  } else if (pageKey == `${pageName}.banner`) {
     const oldData = tempSitePage.page_value ? JSON.parse(tempSitePage.page_value) : [];
     let oldImag = "";
     if (oldData && oldData.file_path) {
@@ -318,11 +446,10 @@ const editContent = async (tempSitePage, loginUserId, pageName, pageKey) => {
       const checkTemp = !oldImag ? false : oldImag.includes("/temp");
       if (checkTemp) await customFileHelper.copyFile(oldImag, oldData.file_path);
     }
-  }
-  if (pageKey == `${pageName}.about_text`) {
+  } else if (pageKey == `${pageName}.about_text`) {
     const oldData = tempSitePage.page_value ? JSON.parse(tempSitePage.page_value) : [];
     let oldImag = "";
-    if (pageName == "service" && pageName == "success_story") {
+    if (pageName == "service" || pageName == "success_story") {
       if (oldData && oldData.file_path) {
         oldImag = oldData.file_path ?? "";
         oldData.file_path = !oldData.file_path
@@ -331,7 +458,7 @@ const editContent = async (tempSitePage, loginUserId, pageName, pageKey) => {
       }
     }
     let oldImagC = "";
-    if (pageName == "awards" && pageName == "news_event") {
+    if (pageName == "more_about_us" || pageName == "awards" || pageName == "news_event") {
       if (oldData && oldData.file_path_1) {
         oldImagC = oldData.file_path_1 ?? "";
         oldData.file_path_1 = !oldData.file_path_1
@@ -349,17 +476,107 @@ const editContent = async (tempSitePage, loginUserId, pageName, pageKey) => {
     });
     if (upRes > 0) {
       retStr = true;
-      if (pageName == "service" && pageName == "success_story") {
+      if (pageName == "service" || pageName == "success_story") {
         const checkTemp = !oldImag ? false : oldImag.includes("/temp");
         if (checkTemp) await customFileHelper.copyFile(oldImag, oldData.file_path);
       }
-      if (pageName == "awards" && pageName == "news_event") {
+      if (pageName == "more_about_us" || pageName == "awards" || pageName == "news_event") {
         const checkTempC = !oldImagC ? false : oldImagC.includes("/temp");
         if (checkTempC) await customFileHelper.copyFile(oldImagC, oldData.file_path_1);
       }
     }
-  }
-  if (pageKey == `${pageName}.contact_info`) {
+  } else if (pageKey == `${pageName}.contact_info`) {
+    let requestDetails = {
+      page_value: tempSitePage.page_value,
+      updated_at: await customDateTimeHelper.getCurrentDateTime(),
+      updated_by: loginUserId,
+    };
+    const [upRes] = await model.sitePage.update(requestDetails, {
+      where: { id: tempSitePage.site_page_id },
+    });
+    if (upRes > 0) {
+      retStr = true;
+    }
+  } else if (pageKey == `${pageName}.partner_text`) {
+    let requestDetails = {
+      page_value: tempSitePage.page_value,
+      updated_at: await customDateTimeHelper.getCurrentDateTime(),
+      updated_by: loginUserId,
+    };
+    const [upRes] = await model.sitePage.update(requestDetails, {
+      where: { id: tempSitePage.site_page_id },
+    });
+    if (upRes > 0) {
+      retStr = true;
+    }
+  } else if (pageKey == `about_us.main_content`) {
+    const oldData = tempSitePage.page_value ? JSON.parse(tempSitePage.page_value) : [];
+    let oldImag = "";
+    if (oldData && oldData.file_path) {
+      oldImag = oldData.file_path ?? "";
+      oldData.file_path = !oldData.file_path
+        ? null
+        : await customFileHelper.getOriginalPathFromTemp(oldData.file_path);
+    }
+    let oldImagC = "";
+    if (oldData && oldData.file_path_1) {
+      oldImagC = oldData.file_path_1 ?? "";
+      oldData.file_path_1 = !oldData.file_path_1
+        ? null
+        : await customFileHelper.getOriginalPathFromTemp(oldData.file_path_1);
+    }
+    let requestDetails = {
+      page_value: oldData ? JSON.stringify(oldData) : null,
+      updated_at: await customDateTimeHelper.getCurrentDateTime(),
+      updated_by: loginUserId,
+    };
+    const [upRes] = await model.sitePage.update(requestDetails, {
+      where: { id: tempSitePage.site_page_id },
+    });
+    if (upRes > 0) {
+      retStr = true;
+      const checkTemp = !oldImag ? false : oldImag.includes("/temp");
+      if (checkTemp) await customFileHelper.copyFile(oldImag, oldData.file_path);
+      const checkTempC = !oldImagC ? false : oldImagC.includes("/temp");
+      if (checkTempC) await customFileHelper.copyFile(oldImagC, oldData.file_path_1);
+    }
+  } else if (pageKey == `about_us.career_cta`) {
+    const oldData = tempSitePage.page_value ? JSON.parse(tempSitePage.page_value) : [];
+    let fileMoves = [];
+    let files = [];
+    if (oldData && oldData.files && oldData.files.length > 0) {
+      for (const eachFile of oldData.files) {
+        let fileDetails = eachFile;
+        fileDetails.file_path = !fileDetails.file_path
+          ? null
+          : await customFileHelper.getOriginalPathFromTemp(fileDetails.file_path);
+        fileMoves.push({
+          source_file: eachFile.file_path,
+          destination_file: fileDetails.file_path,
+        });
+        files.push(fileDetails);
+      }
+    }
+    oldData.files = files;
+    let requestDetails = {
+      page_value: oldData ? JSON.stringify(oldData) : null,
+      updated_at: await customDateTimeHelper.getCurrentDateTime(),
+      updated_by: loginUserId,
+    };
+    const [upRes] = await model.sitePage.update(requestDetails, {
+      where: { id: tempSitePage.site_page_id },
+    });
+    if (upRes > 0) {
+      retStr = true;
+      if (fileMoves && fileMoves.length > 0) {
+        for (const eachFile of fileMoves) {
+          const checkTemp = !eachFile.source_file ? false : eachFile.source_file.includes("/temp");
+          if (checkTemp)
+            await customFileHelper.copyFile(eachFile.source_file, eachFile.destination_file);
+        }
+      }
+    }
+  } else {
     let requestDetails = {
       page_value: tempSitePage.page_value,
       updated_at: await customDateTimeHelper.getCurrentDateTime(),

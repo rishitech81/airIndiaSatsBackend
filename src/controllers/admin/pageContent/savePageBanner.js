@@ -2,6 +2,7 @@ import model from "../../../models/index.js";
 import { customDateTimeHelper, customFileHelper } from "../../../helpers/index.js";
 import { StatusError } from "../../../config/index.js";
 import fs from "fs";
+import { GLOBAL_PARAMS } from "../../../utils/constants.js";
 import {
   contentModificationService,
   notificationService,
@@ -43,6 +44,7 @@ export const savePageBanner = async (req, res, next) => {
       page_name: setPageName,
       key_name: `${setPageName}.banner`,
     };
+    const pageName = setPageName;
     if (setId) {
       condition.id = setId;
     }
@@ -110,7 +112,7 @@ export const savePageBanner = async (req, res, next) => {
               type: "update",
               title: `A new page content addition requested`,
               item_id: insRes.id,
-              item_description: `A new ${GLOBAL_PARAMS.PAGE_CONTENT_KEY[tempSitePage.key_name]} addition requested by publisher`,
+              item_description: `A new ${GLOBAL_PARAMS.PAGE_CONTENT_KEY[insRes.key_name]} addition requested by publisher`,
               item: inputDetails,
             },
             null,
@@ -190,7 +192,7 @@ export const savePageBanner = async (req, res, next) => {
           }
         }
       }
-      if (resInfo > 0) {
+      if (updt > 0) {
         // if (((req.file && req.file.path) || isFileDeleted == "y") && oldImag)
         //   customFileHelper.customFileUnlink(fs, oldImag);
         res.ok({
