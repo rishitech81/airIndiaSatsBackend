@@ -19,6 +19,7 @@ import { approveCmsPageContent } from "./approveCmsPageContent.js";
 import { approveCmsCustomPageContent } from "./approveCmsCustomPageContent.js";
 import { approveSitePageContent } from "./approveSitePageContent.js";
 import { approveHomePageContent } from "./approveHomePageContent.js";
+import { approveSiteSettingInfo } from "./approveSiteSettingInfo.js";
 
 export {
   approveClientContent,
@@ -42,4 +43,5 @@ export {
   approveCmsCustomPageContent,
   approveSitePageContent,
   approveHomePageContent,
+  approveSiteSettingInfo,
 };

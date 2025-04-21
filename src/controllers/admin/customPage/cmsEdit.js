@@ -103,7 +103,7 @@ export const cmsEdit = async (req, res, next) => {
     const pageTitle = reqBody.page_title ? reqBody.page_title : "";
     const pageMenu = reqBody.page_menu ? reqBody.page_menu : "";
     const pageStatus = reqBody.status ? reqBody.status : "";
-    const pageBannerTitle = reqBody.banner_text ? reqBody.banner_text : "";
+    const pageBannerTitle = reqBody.display_text ? reqBody.display_text : "";
 
     let isFileDeleted = reqBody.is_fdel ? reqBody.is_fdel : "";
     isFileDeleted = isFileDeleted == "" ? "n" : isFileDeleted;
@@ -367,8 +367,8 @@ export const cmsEdit = async (req, res, next) => {
         "setting.site_setting.edit",
       ]);
       if (check) {
-        requestDetails.updated_at = await customDateTimeHelper.getCurrentDateTime();
-        requestDetails.updated_by = loginUserId;
+        updateData.updated_at = await customDateTimeHelper.getCurrentDateTime();
+        updateData.updated_by = loginUserId;
         const [upResp] = await model.cmsCustomPage.update(updateData, {
           where: { id: pageId },
         });
@@ -426,12 +426,12 @@ export const cmsEdit = async (req, res, next) => {
           ),
         );
       } else {
-        requestDetails.custom_page_id = pageId;
-        requestDetails.earlier_data = isExists ? JSON.stringify(isExists) : null;
-        requestDetails.uuid = isExists.uuid;
-        requestDetails.created_at = requestDetails.updated_at;
-        requestDetails.created_by = requestDetails.updated_by;
-        const insRes = await model.tempCmsCustomPage.create(requestDetails);
+        updateData.custom_page_id = pageId;
+        updateData.earlier_data = isExists ? JSON.stringify(isExists) : null;
+        updateData.uuid = isExists.uuid;
+        updateData.created_at = updateData.updated_at;
+        updateData.created_by = updateData.updated_by;
+        const insRes = await model.tempCmsCustomPage.create(updateData);
 
         if (insRes && insRes.id > 0) {
           sucMess =
@@ -440,8 +440,8 @@ export const cmsEdit = async (req, res, next) => {
             temp_id: insRes.id,
             request_for: "pages",
             action_type: "edit",
-            created_at: requestDetails.updated_at,
-            created_by: requestDetails.updated_by,
+            created_at: updateData.updated_at,
+            created_by: updateData.updated_by,
           });
           await notificationService.generateNotificationForContentApproval(
             {

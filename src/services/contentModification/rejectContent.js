@@ -943,6 +943,51 @@ export const rejectContent = async (req) => {
         );
         retRes = true;
       }
+    } else if (contentModificationRequest && requestFor == "site_info") {
+      const requestedBy = contentModificationRequest.created_by;
+      const tempSiteSettingInfo = await model.tempSiteSettingInfo.findOne({
+        where: { id: contentModificationRequest.temp_id },
+      });
+      const [upResp] = await model.contentModificationRequest.update(
+        {
+          status: "rejected",
+          comment: req.body.comment ?? null,
+          updated_at: await customDateTimeHelper.getCurrentDateTime(),
+          updated_by: loginUserId ?? null,
+        },
+        {
+          where: { id: contentModificationRequest.id },
+        },
+      );
+      if (upResp > 0) {
+        let noTitle = "";
+        let noDes = "";
+
+        if (contentModificationRequest.action_type == "add") {
+          noTitle = `Your site content addition request rejected`;
+          noDes = `Your site info addition requested has been rejected by Approver due to ${req.body.comment ?? ""}`;
+        } else if (contentModificationRequest.action_type == "edit") {
+          noTitle = `Your site content modification request rejected`;
+          noDes = `Your site info modification requested has been rejected by Approver due to ${req.body.comment ?? ""}`;
+        } else if (contentModificationRequest.action_type == "delete") {
+          noTitle = `Your site content deletion request rejected`;
+          noDes = `Your site info deletion requested has been rejected by Approver due to ${req.body.comment ?? ""}`;
+        }
+        await notificationService.generateNotificationForContentApproval(
+          {
+            created_by: loginUserId,
+            notification_type: "content_approval",
+            type: "alert",
+            title: noTitle,
+            item_id: contentModificationRequest.temp_id,
+            item_description: noDes,
+            item: tempSiteSettingInfo,
+          },
+          requestedBy,
+          [],
+        );
+        retRes = true;
+      }
     }
   }
   return retRes;

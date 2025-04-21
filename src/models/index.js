@@ -60,6 +60,7 @@ const allModel = {
   tempFaq: await import("./tempFaq.js"),
   tempFaqCategory: await import("./tempFaqCategory.js"),
   tempCmsPage: await import("./tempCmsPage.js"),
+  tempSiteSettingInfo: await import("./tempSiteSettingInfo.js"),
 };
 const db = {};
 if (allModel && Object.keys(allModel) && Object.keys(allModel).length > 0) {

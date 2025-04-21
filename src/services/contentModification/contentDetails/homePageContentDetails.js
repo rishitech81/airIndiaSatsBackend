@@ -20,9 +20,17 @@ export const homePageContentDetails = async (tempId, status) => {
   });
   if (status == "add") {
     resultData.changes_data = !tempSiteSetting ? {} : await generateData(tempSiteSetting);
+    resultData.changes_data.temp_id = !tempSiteSetting.temp_id ? "" : tempSiteSetting.temp_id;
+    resultData.changes_data.setting_id = !tempSiteSetting.setting_id
+      ? ""
+      : tempSiteSetting.setting_id;
     resultData.previous_data = {};
   } else if (status == "edit") {
     resultData.changes_data = !tempSiteSetting ? {} : await generateData(tempSiteSetting);
+    resultData.changes_data.temp_id = !tempSiteSetting.temp_id ? "" : tempSiteSetting.temp_id;
+    resultData.changes_data.setting_id = !tempSiteSetting.setting_id
+      ? ""
+      : tempSiteSetting.setting_id;
     resultData.previous_data = tempSiteSetting.earlier_data
       ? await generateData(JSON.parse(tempSiteSetting.earlier_data))
       : {};
@@ -34,6 +42,10 @@ export const homePageContentDetails = async (tempId, status) => {
   } else if (status == "delete") {
     resultData.changes_data = {};
     resultData.previous_data = !tempSiteSetting ? {} : await generateData(tempSiteSetting);
+    resultData.previous_data.temp_id = !tempSiteSetting.temp_id ? "" : tempSiteSetting.temp_id;
+    resultData.previous_data.setting_id = !tempSiteSetting.setting_id
+      ? ""
+      : tempSiteSetting.setting_id;
   } else {
     resultData.changes_data = {};
     resultData.previous_data = {};

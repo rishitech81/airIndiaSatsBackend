@@ -3,6 +3,11 @@ import { customDateTimeHelper, generalHelper, customFileHelper } from "../../../
 import { StatusError, StatusSuccess } from "../../../config/index.js";
 import { Op } from "sequelize";
 import fs from "fs";
+import {
+  contentModificationService,
+  notificationService,
+  userPermissionService,
+} from "../../../services/index.js";
 
 /**
  * updateSetting
@@ -13,6 +18,18 @@ export const updateSetting = async (req, res, next) => {
   try {
     const reqBody = req.body;
     const loginUserId = req.userDetails.userId;
+
+    if (!loginUserId) {
+      if (req.file && req.file.path) customFileHelper.customFileUnlink(fs, req.file.path);
+      throw StatusError.badRequest(res.__("Invalid user id"));
+    }
+    const userRole = req.userDetails.user_type ?? "";
+    const roleId = req.userDetails.user_role_id ?? "";
+    if (!userRole) {
+      if (req.file && req.file.path) customFileHelper.customFileUnlink(fs, req.file.path);
+      throw StatusError.badRequest(res.__("Invalid user role"));
+    }
+
     let isFileDeleted = reqBody.is_fdel ? reqBody.is_fdel : "";
     isFileDeleted = isFileDeleted == "" ? "n" : isFileDeleted;
     let fileLocation = "";
@@ -29,9 +46,21 @@ export const updateSetting = async (req, res, next) => {
       where: {
         key_name: { [Op.like]: `%${keyName}%` },
       },
-      attributes: ["key_name", "setting_value"],
+      //attributes: ["key_name", "setting_value"],
     });
     let errRet = [];
+    let sucMess = "success";
+    let updt = 0;
+    let inup = false;
+    let tempData = [];
+    if (userRole == "superadmin" || userRole == "administrator" || userRole == "approver") {
+      const check = await userPermissionService.checkUserPermission(roleId, loginUserId, [
+        `setting.site_setting.edit`,
+      ]);
+      if (check) {
+        inup = true;
+      }
+    }
     if (isExistsRe && isExistsRe.length > 0) {
       //const oldData = isExists.setting_value ? JSON.parse(isExists.setting_value) : "";
       for (const row of isExistsRe) {
@@ -66,17 +95,26 @@ export const updateSetting = async (req, res, next) => {
             pVa = fpath;
           }
           reqDetails.setting_value = pVa;
+
           if (pVa) {
-            console.log(pVa);
-            const [resInfo] = await model.siteSetting.update(reqDetails, {
-              where: { key_name: row.key_name },
-            });
-            if (resInfo > 0 && row.key_name == "site.logo") {
-              if (((req.file && req.file.path) || isFileDeleted == "y") && oldImag)
-                customFileHelper.customFileUnlink(fs, oldImag);
-            }
-            if (resInfo == 0) {
-              errRet.push(row.key_name);
+            //console.log(pVa);
+            if (inup) {
+              const [resInfo] = await model.siteSetting.update(reqDetails, {
+                where: { key_name: row.key_name },
+              });
+              // if (resInfo > 0 && row.key_name == "site.logo") {
+              //   if (((req.file && req.file.path) || isFileDeleted == "y") && oldImag)
+              //     customFileHelper.customFileUnlink(fs, oldImag);
+              // }
+              //
+              if (resInfo > 0) {
+                updt = 1;
+              }
+              if (resInfo == 0) {
+                errRet.push(row.key_name);
+              }
+            } else {
+              tempData.push({ ...row, setting_value: pVa });
             }
           }
         }
@@ -84,9 +122,61 @@ export const updateSetting = async (req, res, next) => {
     } else {
       if (req.file && req.file.path) customFileHelper.customFileUnlink(fs, req.file.path);
     }
-    res.ok({
-      message: res.__("success"),
-    });
+    if (inup && tempData && tempData.length > 0 && updt == 0) {
+      const checkForPendingRequest = await contentModificationService.checkForPendingRequest({
+        id: setId,
+        request_for: "site_info",
+        action_type: "edit",
+      });
+      if (checkForPendingRequest) {
+        throw StatusError.badRequest(
+          res.__(
+            "A modification request is already in progress. Please wait for the approval response and try again later.",
+          ),
+        );
+      } else {
+        let requestDetails = {};
+        requestDetails.setting_id = !isExistsRe[0].id ? "" : isExistsRe[0].id;
+        requestDetails.setting_value = tempData ? JSON.stringify(tempData) : null;
+        requestDetails.earlier_data = isExistsRe ? JSON.stringify(isExistsRe) : null;
+        requestDetails.created_at = requestDetails.updated_at;
+        requestDetails.created_by = requestDetails.updated_by;
+        const insRes = await model.tempSiteSetting.create(requestDetails);
+
+        if (insRes && insRes.id > 0) {
+          sucMess =
+            "Your modification request has been save successfully. Please wait for approval!";
+          await contentModificationService.addRequest({
+            temp_id: insRes.id,
+            request_for: "site_info",
+            action_type: "edit",
+            created_at: requestDetails.updated_at,
+            created_by: requestDetails.updated_by,
+          });
+          await notificationService.generateNotificationForContentApproval(
+            {
+              created_by: loginUserId,
+              notification_type: "content_approval",
+              type: "update",
+              title: `A site content modification requested`,
+              item_id: insRes.id,
+              item_description: `A site info modification requested by publisher`,
+              item: insRes,
+            },
+            null,
+            [`setting.site_setting.status_change`],
+          );
+          updt = 1;
+        }
+      }
+    }
+    if (updt > 0) {
+      res.ok({
+        message: res.__(sucMess),
+      });
+    } else {
+      throw StatusError.badRequest(res.__("SomeThingWentWrong"));
+    }
   } catch (error) {
     console.log(error);
     if (req.file && req.file.path) customFileHelper.customFileUnlink(fs, req.file.path);

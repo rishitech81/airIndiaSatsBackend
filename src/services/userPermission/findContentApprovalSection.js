@@ -88,6 +88,7 @@ export const findContentApprovalSection = async (userId, roleId) => {
       faq: "faqs",
       static_page: "custom_pages",
       site_setting: "site_settings",
+      pages: "page_content",
     };
     groupName = groupName.map((row) => {
       return !changeGKey[row] ? row : changeGKey[row];
@@ -103,6 +104,12 @@ export const findContentApprovalSection = async (userId, roleId) => {
     }
     if (groupName.includes("custom_pages")) {
       groupName.push("pages");
+    }
+    if (groupName.includes("page_content")) {
+      groupName.push("home_page");
+    }
+    if (groupName.includes("site_settings")) {
+      groupName.push("site_info");
     }
     if (groupName.includes("credentials")) {
       groupName.push("certificates");

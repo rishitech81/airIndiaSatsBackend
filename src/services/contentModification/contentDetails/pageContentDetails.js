@@ -19,9 +19,17 @@ export const pageContentDetails = async (tempId, status) => {
   });
   if (status == "add") {
     resultData.changes_data = !tempSitePage ? {} : await generateData(tempSitePage);
+    resultData.changes_data.temp_id = !tempSiteSetting.temp_id ? "" : tempSiteSetting.temp_id;
+    resultData.changes_data.site_page_id = !tempSiteSetting.site_page_id
+      ? ""
+      : tempSiteSetting.site_page_id;
     resultData.previous_data = {};
   } else if (status == "edit") {
     resultData.changes_data = !tempSitePage ? {} : await generateData(tempSitePage);
+    resultData.changes_data.temp_id = !tempSiteSetting.temp_id ? "" : tempSiteSetting.temp_id;
+    resultData.changes_data.site_page_id = !tempSiteSetting.site_page_id
+      ? ""
+      : tempSiteSetting.site_page_id;
     resultData.previous_data = tempSitePage.earlier_data
       ? await generateData(JSON.parse(tempSitePage.earlier_data))
       : {};
@@ -33,6 +41,10 @@ export const pageContentDetails = async (tempId, status) => {
   } else if (status == "delete") {
     resultData.changes_data = {};
     resultData.previous_data = !tempSitePage ? {} : await generateData(tempSitePage);
+    resultData.previous_data.temp_id = !tempSiteSetting.temp_id ? "" : tempSiteSetting.temp_id;
+    resultData.previous_data.site_page_id = !tempSiteSetting.site_page_id
+      ? ""
+      : tempSiteSetting.site_page_id;
   } else {
     resultData.changes_data = {};
     resultData.previous_data = {};

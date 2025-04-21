@@ -131,6 +131,12 @@ export const checkForPendingRequest = async (paramsData) => {
         where: { setting_id: paramsData.id },
         required: true,
       });
+    } else if (paramsData.request_for == "site_info") {
+      includeQuery.push({
+        model: model.tempSiteSettingInfo,
+        where: { setting_id: paramsData.id },
+        required: true,
+      });
     }
     if (includeQuery.length > 0) {
       const retRes = await model.contentModificationRequest.findOne({

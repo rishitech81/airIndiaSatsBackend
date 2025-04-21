@@ -101,7 +101,7 @@ export const cmsAdd = async (req, res, next) => {
     const reqBody = req.body;
     const pageTitle = reqBody.page_title ? reqBody.page_title : "";
     const pageMenu = reqBody.page_menu ? reqBody.page_menu : "";
-    const pageBannerTitle = reqBody.banner_text ? reqBody.banner_text : "";
+    const pageBannerTitle = reqBody.display_text ? reqBody.display_text : "";
     const pageStatus = reqBody.status ? reqBody.status : "";
 
     let fileLocation = "";

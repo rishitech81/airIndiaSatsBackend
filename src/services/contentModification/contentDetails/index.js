@@ -19,6 +19,7 @@ import { cmsPageContentDetails } from "./cmsPageContentDetails.js";
 import { cmsCustomPageContentDetails } from "./cmsCustomPageContentDetails.js";
 import { pageContentDetails } from "./pageContentDetails.js";
 import { homePageContentDetails } from "./homePageContentDetails.js";
+import { siteSettingInfoDetails } from "./siteSettingInfoDetails.js";
 
 export {
   teamContentDetails,
@@ -42,4 +43,5 @@ export {
   cmsCustomPageContentDetails,
   pageContentDetails,
   homePageContentDetails,
+  siteSettingInfoDetails,
 };

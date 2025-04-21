@@ -31,6 +31,7 @@ export default (sequelize, DataTypes) => {
       tempCmsPage,
       tempSitePage,
       tempSiteSetting,
+      tempSiteSettingInfo,
     }) {
       // define association here
       this.hasOne(tempTeam, {
@@ -219,6 +220,14 @@ export default (sequelize, DataTypes) => {
         constraints: true,
         scope: {
           "$contentModificationRequest.request_for$": "home_page", // Condition to filter
+        },
+      });
+      this.hasOne(tempSiteSettingInfo, {
+        foreignKey: "id",
+        sourceKey: "temp_id",
+        constraints: true,
+        scope: {
+          "$contentModificationRequest.request_for$": "site_info", // Condition to filter
         },
       });
 

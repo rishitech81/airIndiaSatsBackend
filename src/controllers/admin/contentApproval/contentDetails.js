@@ -163,6 +163,13 @@ export const contentDetails = async (req, res, next) => {
           checkId.action_type,
         );
       resultData = { ...resultData, ...homePageContentDetails };
+    } else if (checkId.request_for == "site_info") {
+      const siteSettingInfoDetails =
+        await contentModificationService.contentDetails.siteSettingInfoDetails(
+          checkId.temp_id,
+          checkId.action_type,
+        );
+      resultData = { ...resultData, ...siteSettingInfoDetails };
     }
 
     res.ok(resultData ? resultData : {});
