@@ -23,6 +23,8 @@ export const pageContentDetails = async (tempId, status) => {
     resultData.changes_data.site_page_id = !tempSiteSetting.site_page_id
       ? ""
       : tempSiteSetting.site_page_id;
+    resultData.type = !tempSiteSetting.key_name ? "" : tempSiteSetting.key_name;
+    resultData.page = !tempSiteSetting.page_name ? "" : tempSiteSetting.page_name;
     resultData.previous_data = {};
   } else if (status == "edit") {
     resultData.changes_data = !tempSitePage ? {} : await generateData(tempSitePage);
@@ -38,6 +40,8 @@ export const pageContentDetails = async (tempId, status) => {
       resultData.previous_data.site_page_id = resultData.previous_data.id;
       delete resultData.previous_data.id;
     }
+    resultData.type = !tempSiteSetting.key_name ? "" : tempSiteSetting.key_name;
+    resultData.page = !tempSiteSetting.page_name ? "" : tempSiteSetting.page_name;
   } else if (status == "delete") {
     resultData.changes_data = {};
     resultData.previous_data = !tempSitePage ? {} : await generateData(tempSitePage);
@@ -45,6 +49,8 @@ export const pageContentDetails = async (tempId, status) => {
     resultData.previous_data.site_page_id = !tempSiteSetting.site_page_id
       ? ""
       : tempSiteSetting.site_page_id;
+    resultData.type = !tempSiteSetting.key_name ? "" : tempSiteSetting.key_name;
+    resultData.page = !tempSiteSetting.page_name ? "" : tempSiteSetting.page_name;
   } else {
     resultData.changes_data = {};
     resultData.previous_data = {};
