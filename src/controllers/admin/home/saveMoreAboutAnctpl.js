@@ -137,6 +137,8 @@ export const saveMoreAboutAnctpl = async (req, res, next) => {
       } else {
         let requestDetails = reqDetails;
         requestDetails.setting_id = setId;
+        requestDetails.setting_name = !isExists.setting_name ? "" : isExists.setting_name;
+        requestDetails.key_name = "home.page.transport_solutions";
         requestDetails.earlier_data = isExists ? JSON.stringify(isExists) : null;
         requestDetails.created_at = requestDetails.updated_at;
         requestDetails.created_by = requestDetails.updated_by;
@@ -173,7 +175,7 @@ export const saveMoreAboutAnctpl = async (req, res, next) => {
       if (((req.file && req.file.path) || isFileDeleted == "y") && oldImag)
         customFileHelper.customFileUnlink(fs, oldImag);
       res.ok({
-        message: res.__("success"),
+        message: res.__(sucMess),
       });
     } else {
       if (req.file && req.file.path) customFileHelper.customFileUnlink(fs, req.file.path);

@@ -200,6 +200,8 @@ export const saveMoreAboutAirIndiaSats = async (req, res, next) => {
         } else {
           let requestDetails = reqDetails;
           requestDetails.setting_id = setnId;
+          requestDetails.setting_name = !isExists.setting_name ? "" : isExists.setting_name;
+          requestDetails.key_name = "home.aboutAirIndiaSatsGallery";
           requestDetails.earlier_data = isExists ? JSON.stringify(isExists) : null;
           requestDetails.created_at = requestDetails.updated_at;
           requestDetails.created_by = requestDetails.updated_by;

@@ -165,11 +165,19 @@ export const approveCmsCustomPageContent = async (action, tempCmsCustomPage, log
         ? null
         : await customFileHelper.getOriginalPathFromTemp(tempCmsCustomPage.file_path),
 
-      blone_caption_text: !reqBody.blone_caption_text ? null : reqBody.blone_caption_text,
-      blone_title: !reqBody.blone_title ? null : reqBody.blone_title,
-      blone_short_quotes: !reqBody.blone_short_quotes ? null : reqBody.blone_short_quotes,
-      blone_description: !reqBody.blone_description ? null : reqBody.blone_description,
-      blone_feature_list: !reqBody.blone_feature_list ? null : reqBody.blone_feature_list,
+      blone_caption_text: !tempCmsCustomPage.blone_caption_text
+        ? null
+        : tempCmsCustomPage.blone_caption_text,
+      blone_title: !tempCmsCustomPage.blone_title ? null : tempCmsCustomPage.blone_title,
+      blone_short_quotes: !tempCmsCustomPage.blone_short_quotes
+        ? null
+        : tempCmsCustomPage.blone_short_quotes,
+      blone_description: !tempCmsCustomPage.blone_description
+        ? null
+        : tempCmsCustomPage.blone_description,
+      blone_feature_list: !tempCmsCustomPage.blone_feature_list
+        ? null
+        : tempCmsCustomPage.blone_feature_list,
       blone_file_rec: !tempCmsCustomPage.blone_file_rec
         ? null
         : await customFileHelper.getOriginalPathFromTemp(tempCmsCustomPage.blone_file_rec),
@@ -182,20 +190,36 @@ export const approveCmsCustomPageContent = async (action, tempCmsCustomPage, log
       bltwo_strip_file: !tempCmsCustomPage.bltwo_strip_file
         ? null
         : await customFileHelper.getOriginalPathFromTemp(tempCmsCustomPage.bltwo_strip_file),
-      blthree_caption_text: !reqBody.blthree_caption_text ? null : reqBody.blthree_caption_text,
-      blthree_title: !reqBody.blthree_title ? null : reqBody.blthree_title,
-      blthree_description: !reqBody.blthree_description ? null : reqBody.blthree_description,
-      blthree_feature_list: !reqBody.blthree_feature_list ? null : reqBody.blthree_feature_list,
-      blfour_caption_text: !reqBody.blfour_caption_text ? null : reqBody.blfour_caption_text,
-      blfour_title: !reqBody.blfour_title ? null : reqBody.blfour_title,
-      blfour_description: !reqBody.blfour_description ? null : reqBody.blfour_description,
-      blfour_feature_list: !reqBody.blfour_feature_list ? null : reqBody.blfour_feature_list,
+      blthree_caption_text: !tempCmsCustomPage.blthree_caption_text
+        ? null
+        : tempCmsCustomPage.blthree_caption_text,
+      blthree_title: !tempCmsCustomPage.blthree_title ? null : tempCmsCustomPage.blthree_title,
+      blthree_description: !tempCmsCustomPage.blthree_description
+        ? null
+        : tempCmsCustomPage.blthree_description,
+      blthree_feature_list: !tempCmsCustomPage.blthree_feature_list
+        ? null
+        : tempCmsCustomPage.blthree_feature_list,
+      blfour_caption_text: !tempCmsCustomPage.blfour_caption_text
+        ? null
+        : tempCmsCustomPage.blfour_caption_text,
+      blfour_title: !tempCmsCustomPage.blfour_title ? null : tempCmsCustomPage.blfour_title,
+      blfour_description: !tempCmsCustomPage.blfour_description
+        ? null
+        : tempCmsCustomPage.blfour_description,
+      blfour_feature_list: !tempCmsCustomPage.blfour_feature_list
+        ? null
+        : tempCmsCustomPage.blfour_feature_list,
       blfour_file: !tempCmsCustomPage.blfour_file
         ? null
         : await customFileHelper.getOriginalPathFromTemp(tempCmsCustomPage.blfour_file),
-      blfive_title: !reqBody.blfive_title ? null : reqBody.blfive_title,
-      blfive_description: !reqBody.blfive_description ? null : reqBody.blfive_description,
-      blfive_feature_list: !reqBody.blfive_feature_list ? null : reqBody.blfive_feature_list,
+      blfive_title: !tempCmsCustomPage.blfive_title ? null : tempCmsCustomPage.blfive_title,
+      blfive_description: !tempCmsCustomPage.blfive_description
+        ? null
+        : tempCmsCustomPage.blfive_description,
+      blfive_feature_list: !tempCmsCustomPage.blfive_feature_list
+        ? null
+        : tempCmsCustomPage.blfive_feature_list,
 
       updated_at: await customDateTimeHelper.getCurrentDateTime(),
       updated_by: loginUserId,
