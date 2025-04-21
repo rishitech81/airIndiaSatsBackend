@@ -1,7 +1,6 @@
 import model from "../../../models/index.js";
-import { customDateTimeHelper, generalHelper, customFileHelper } from "../../../helpers/index.js";
-import { StatusError, envs } from "../../../config/index.js";
-import { Op } from "sequelize";
+import { customDateTimeHelper, customFileHelper } from "../../../helpers/index.js";
+import { StatusError } from "../../../config/index.js";
 import fs from "fs";
 import { GLOBAL_PARAMS } from "../../../utils/constants.js";
 import {

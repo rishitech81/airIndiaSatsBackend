@@ -1,8 +1,7 @@
 import model from "../../../models/index.js";
-import { customDateTimeHelper, generalHelper, customFileHelper } from "../../../helpers/index.js";
-import { StatusError, envs } from "../../../config/index.js";
+import { customDateTimeHelper } from "../../../helpers/index.js";
+import { StatusError } from "../../../config/index.js";
 import { Op } from "sequelize";
-import fs from "fs";
 import { GLOBAL_PARAMS } from "../../../utils/constants.js";
 import {
   contentModificationService,
@@ -104,7 +103,17 @@ export const saveAwardCertification = async (req, res, next) => {
         const isExistAwa = await model.siteSetting.findOne({
           where: conditionA,
         });
+        isExists.awards = isExistAwa ? { id: isExistAwa.id, list: isExistAwa.setting_value } : {};
         let requestDetails = reqDetails;
+        requestDetails.setting_value = JSON.stringify({
+          heading_text_1: reqBody.heading_text_1 ?? "",
+          heading_text_2: reqBody.heading_text_2 ?? "",
+          certificate: reqBody.certificate ?? "",
+          awards: reqBody.awards
+            ? { id: !isExistAwa.id ? "" : isExistAwa.id, list: reqBody.awards }
+            : {},
+        });
+
         requestDetails.setting_id = setId;
         requestDetails.earlier_data = isExists ? JSON.stringify(isExists) : null;
         requestDetails.created_at = requestDetails.updated_at;
@@ -143,17 +152,16 @@ export const saveAwardCertification = async (req, res, next) => {
       const isExistsA = await model.siteSetting.findOne({
         where: conditionA,
       });
-      if (isExistsA) {
+      if (isExistsA && inup) {
         let reqDetailsA = {
           setting_value: reqBody.awards ? JSON.stringify(reqBody.awards) : null,
         };
         reqDetailsA.updated_at = await customDateTimeHelper.getCurrentDateTime();
         reqDetailsA.updated_by = loginUserId;
-        if (inup) {
-          const [resInfoA] = await model.siteSetting.update(reqDetailsA, {
-            where: conditionA,
-          });
-        }
+
+        const [resInfoA] = await model.siteSetting.update(reqDetailsA, {
+          where: conditionA,
+        });
       }
       res.ok({
         message: res.__(sucMess),

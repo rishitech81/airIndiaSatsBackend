@@ -205,6 +205,64 @@ const addContent = async (tempSiteSetting, loginUserId, pageName, pageKey) => {
         }
       }
     }
+  } else if (pageKey == "home.page.awards_certificates") {
+    const settingValueRaw = tempSiteSetting.setting_value
+      ? JSON.parse(tempSiteSetting.setting_value)
+      : null;
+    if (settingValueRaw) {
+      const awardObj = settingValueRaw.awards;
+      delete settingValueRaw.awards;
+      const certificate = settingValueRaw ? JSON.stringify(settingValueRaw) : JSON.stringify([]);
+      let inputDetails = {
+        setting_name: tempSiteSetting.setting_name,
+        key_name: tempSiteSetting.key_name,
+        setting_value: certificate,
+        status: !tempSiteSetting.status ? null : tempSiteSetting.status,
+        created_at: tempSiteSetting.created_at,
+        created_by: tempSiteSetting.created_by,
+        updated_at: await customDateTimeHelper.getCurrentDateTime(),
+        updated_by: loginUserId,
+      };
+      const insRes = await model.siteSetting.create(inputDetails);
+      if (insRes && insRes.id) {
+        await model.tempSiteSetting.update(
+          {
+            setting_id: insRes.id,
+            updated_at: await customDateTimeHelper.getCurrentDateTime(),
+            updated_by: loginUserId,
+          },
+          {
+            where: { id: tempSiteSetting.id },
+          },
+        );
+        let conditionA = {
+          key_name: "home.award",
+        };
+        let reqDetailsA = {
+          setting_value: awardObj.list ? JSON.stringify(awardObj.list) : JSON.stringify([]),
+        };
+        if (awardObj.id) conditionA.id = awardObj.id;
+        const isExists = await model.siteSetting.findOne({
+          where: {
+            key_name: "home.award",
+          },
+        });
+        if (isExists) {
+          reqDetailsA.updated_at = await customDateTimeHelper.getCurrentDateTime();
+          reqDetailsA.updated_by = loginUserId;
+          const [resInfoA] = await model.siteSetting.update(reqDetailsA, {
+            where: conditionA,
+          });
+        } else {
+          reqDetailsA.setting_name = "Home Awards";
+          reqDetailsA.key_name = "home.award";
+          reqDetailsA.created_at = await customDateTimeHelper.getCurrentDateTime();
+          reqDetailsA.created_by = loginUserId;
+          await model.siteSetting.create(reqDetailsA);
+        }
+        retStr = true;
+      }
+    }
   } else {
     let inputDetails = {
       setting_name: tempSiteSetting.setting_name,
@@ -375,6 +433,51 @@ const editContent = async (tempSiteSetting, loginUserId, pageName, pageKey) => {
           if (checkTemp)
             await customFileHelper.copyFile(eachFile.source_file, eachFile.destination_file);
         }
+      }
+    }
+  } else if (pageKey == "home.page.awards_certificates") {
+    const settingValueRaw = tempSiteSetting.setting_value
+      ? JSON.parse(tempSiteSetting.setting_value)
+      : null;
+    if (settingValueRaw) {
+      const awardObj = settingValueRaw.awards;
+      delete settingValueRaw.awards;
+      const certificate = settingValueRaw ? JSON.stringify(settingValueRaw) : JSON.stringify([]);
+      let requestDetails = {
+        setting_value: certificate,
+        updated_at: await customDateTimeHelper.getCurrentDateTime(),
+        updated_by: loginUserId,
+      };
+      const [upRes] = await model.siteSetting.update(requestDetails, {
+        where: { id: tempSiteSetting.setting_id },
+      });
+      if (upRes > 0) {
+        let conditionA = {
+          key_name: "home.award",
+        };
+        let reqDetailsA = {
+          setting_value: awardObj.list ? JSON.stringify(awardObj.list) : JSON.stringify([]),
+        };
+        if (awardObj.id) conditionA.id = awardObj.id;
+        const isExists = await model.siteSetting.findOne({
+          where: {
+            key_name: "home.award",
+          },
+        });
+        if (isExists) {
+          reqDetailsA.updated_at = await customDateTimeHelper.getCurrentDateTime();
+          reqDetailsA.updated_by = loginUserId;
+          await model.siteSetting.update(reqDetailsA, {
+            where: conditionA,
+          });
+        } else {
+          reqDetailsA.setting_name = "Home Awards";
+          reqDetailsA.key_name = "home.award";
+          reqDetailsA.created_at = await customDateTimeHelper.getCurrentDateTime();
+          reqDetailsA.created_by = loginUserId;
+          await model.siteSetting.create(reqDetailsA);
+        }
+        retStr = true;
       }
     }
   } else {
