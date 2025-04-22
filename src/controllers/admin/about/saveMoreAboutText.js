@@ -194,6 +194,8 @@ export const saveMoreAboutText = async (req, res, next) => {
         } else {
           let requestDetails = reqDetails;
           requestDetails.site_page_id = setId;
+          requestDetails.key_name = "more_about_us.about_text";
+          requestDetails.page_name = "more_about_us";
           requestDetails.earlier_data = isExists ? JSON.stringify(isExists) : null;
           requestDetails.created_at = requestDetails.updated_at;
           requestDetails.created_by = requestDetails.updated_by;
@@ -240,7 +242,7 @@ export const saveMoreAboutText = async (req, res, next) => {
         // )
         //   customFileHelper.customFileUnlink(fs, oldImagC);
         res.ok({
-          message: res.__("success"),
+          message: res.__(sucMess),
         });
       } else {
         if (req.files && req.files.file && req.files.file[0] && req.files.file[0].path)

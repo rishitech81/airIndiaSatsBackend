@@ -206,7 +206,7 @@ const generateData = async (row) => {
     if (row && row.setting_value) {
       const pData = JSON.parse(row.setting_value);
       data.setting_id = row.id ?? "";
-      data = { ...resultData, ...pData };
+      data = { ...data, ...pData };
       let getGallery = [];
       if (pData && pData.gallery && pData.gallery.length > 0) {
         getGallery = await model.gallery.findAll({
@@ -519,7 +519,7 @@ const generatePrevData = async (row) => {
     if (row && JSON.parse(row.setting_value)) {
       const pData = JSON.parse(row.setting_value);
       data.setting_id = row.id ?? "";
-      data = { ...resultData, ...pData };
+      data = { ...data, ...pData };
       let getGallery = [];
       if (pData && pData.gallery && pData.gallery.length > 0) {
         getGallery = await model.gallery.findAll({

@@ -143,6 +143,8 @@ export const saveCareerAboutText = async (req, res, next) => {
         } else {
           let requestDetails = reqDetails;
           requestDetails.site_page_id = setId;
+          requestDetails.key_name = "career.about_text";
+          requestDetails.page_name = "career";
           requestDetails.earlier_data = isExists ? JSON.stringify(isExists) : null;
           requestDetails.created_at = requestDetails.updated_at;
           requestDetails.created_by = requestDetails.updated_by;

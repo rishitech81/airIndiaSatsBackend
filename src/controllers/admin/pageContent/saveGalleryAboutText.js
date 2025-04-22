@@ -131,6 +131,8 @@ export const saveGalleryAboutText = async (req, res, next) => {
         } else {
           let requestDetails = reqDetails;
           requestDetails.site_page_id = setId;
+          requestDetails.key_name = "gallery.about_text";
+          requestDetails.page_name = "gallery";
           requestDetails.earlier_data = isExists ? JSON.stringify(isExists) : null;
           requestDetails.created_at = requestDetails.updated_at;
           requestDetails.created_by = requestDetails.updated_by;

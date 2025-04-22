@@ -71,7 +71,7 @@ export const saveNewsEvent = async (req, res, next) => {
       }),
     };
     if (!isExists && !setId) {
-      reqDetails.key_name = "home.page.news_event";
+      reqDetails.key_name = "home.news_event";
       reqDetails.created_at = await customDateTimeHelper.getCurrentDateTime();
       reqDetails.created_by = loginUserId;
     } else {
@@ -108,7 +108,7 @@ export const saveNewsEvent = async (req, res, next) => {
         let requestDetails = reqDetails;
         requestDetails.setting_id = setId;
         requestDetails.setting_name = !isExists.setting_name ? "" : isExists.setting_name;
-        requestDetails.key_name = "home.page.news_event";
+        requestDetails.key_name = "home.news_event";
         requestDetails.earlier_data = isExists ? JSON.stringify(isExists) : null;
         requestDetails.created_at = requestDetails.updated_at;
         requestDetails.created_by = requestDetails.updated_by;

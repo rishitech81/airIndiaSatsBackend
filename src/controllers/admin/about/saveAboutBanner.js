@@ -160,6 +160,8 @@ export const saveAboutBanner = async (req, res, next) => {
           let requestDetails = reqDetails;
           requestDetails.site_page_id = setId;
           requestDetails.earlier_data = isExists ? JSON.stringify(isExists) : null;
+          requestDetails.key_name = "about_us.banner";
+          requestDetails.page_name = "about_us";
           requestDetails.created_at = requestDetails.updated_at;
           requestDetails.created_by = requestDetails.updated_by;
           const insRes = await model.tempSitePage.create(requestDetails);
