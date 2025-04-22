@@ -103,9 +103,11 @@ export const saveAwardCertification = async (req, res, next) => {
         const isExistAwa = await model.siteSetting.findOne({
           where: conditionA,
         });
-        isExists.awards = isExistAwa
+        isExists.setting_value = JSON.parse(isExists.setting_value);
+        isExists.setting_value.awards = isExistAwa
           ? { id: isExistAwa.id ?? "", list: JSON.parse(isExistAwa.setting_value) ?? [] }
           : {};
+        isExists.setting_value = JSON.stringify(isExists.setting_value);
         let requestDetails = reqDetails;
         requestDetails.setting_value = JSON.stringify({
           heading_text_1: reqBody.heading_text_1 ?? "",
