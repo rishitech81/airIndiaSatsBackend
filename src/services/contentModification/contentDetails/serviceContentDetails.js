@@ -38,14 +38,12 @@ export const serviceContentDetails = async (tempId, status) => {
         "public/uploads/",
         "public/",
       );
-      resultData.previous_data.detail_file_path = resultData.previous_data.detail_file_path.replace(
-        "public/uploads/",
-        "public/",
-      );
-      resultData.previous_data.why_file_path = resultData.previous_data.why_file_path.replace(
-        "public/uploads/",
-        "public/",
-      );
+      resultData.previous_data.detail_file_path = resultData.previous_data.detail_file_path
+        ? resultData.previous_data.detail_file_path.replace("public/uploads/", "public/")
+        : "";
+      resultData.previous_data.why_file_path = resultData.previous_data.why_file_path
+        ? resultData.previous_data.why_file_path.replace("public/uploads/", "public/")
+        : "";
       resultData.previous_data.temp_id = tempId;
       resultData.previous_data.service_id = resultData.previous_data.id;
       delete resultData.previous_data.id;

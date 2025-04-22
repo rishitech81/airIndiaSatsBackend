@@ -31,6 +31,7 @@ export const saveAboutAirIndiaSats = async (req, res, next) => {
     let condition = {
       key_name: "home.aboutAirIndiaSats",
     };
+    const pageName = "home";
     if (setId) {
       condition.id = setId;
     }

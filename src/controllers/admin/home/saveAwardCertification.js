@@ -39,7 +39,7 @@ export const saveAwardCertification = async (req, res, next) => {
     }
 
     // check for settings id existance in table
-    const isExists = await model.siteSetting.findOne({
+    let isExists = await model.siteSetting.findOne({
       where: condition,
     });
     if (reqBody.awards) {
@@ -103,7 +103,9 @@ export const saveAwardCertification = async (req, res, next) => {
         const isExistAwa = await model.siteSetting.findOne({
           where: conditionA,
         });
-        isExists.awards = isExistAwa ? { id: isExistAwa.id, list: isExistAwa.setting_value } : {};
+        isExists.awards = isExistAwa
+          ? { id: isExistAwa.id ?? "", list: JSON.parse(isExistAwa.setting_value) ?? [] }
+          : {};
         let requestDetails = reqDetails;
         requestDetails.setting_value = JSON.stringify({
           heading_text_1: reqBody.heading_text_1 ?? "",

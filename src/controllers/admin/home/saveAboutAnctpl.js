@@ -43,6 +43,7 @@ export const saveAboutAnctpl = async (req, res, next) => {
     let condition = {
       key_name: "home.page.sat_offer",
     };
+    const pageName = "home";
     if (setId) {
       condition.id = setId;
       // if(req.file.path)

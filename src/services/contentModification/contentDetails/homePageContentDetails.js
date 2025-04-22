@@ -104,7 +104,7 @@ const generateData = async (row) => {
       data.setting_id = "";
     }
     let awardIds = [];
-    awardIds = !data.awards.list ? [] : data.awards.list;
+    awardIds = !data?.awards?.list ? [] : data.awards.list;
 
     let getAwards = [];
     if (awardIds && awardIds.length > 0) {
@@ -186,7 +186,7 @@ const generateData = async (row) => {
       data.description = pData.description ?? "";
       data.file_path = pData.file_path ? pData.file_path.replace(`public/uploads/`, `public/`) : "";
       data.certifcates =
-        pData.certifcates.length > 0
+        pData.certifcates && pData.certifcates.length > 0
           ? pData.certifcates.map((rec) => {
               rec.file_path = rec.file_path
                 ? rec.file_path.replace(`public/uploads/`, `public/`)
@@ -235,7 +235,7 @@ const generateData = async (row) => {
       data = pData.map((record) => {
         return {
           id: record.id ?? "",
-          setting_id: result.id ?? "",
+          setting_id: row.id ?? "",
           hero_sec_main_heading: record.heading_text_1 ?? "",
           hero_sec_sub_heading: record.heading_text_2 ?? "",
           file_type: record.file_type ?? "",
@@ -383,7 +383,7 @@ const generatePrevData = async (row) => {
   let data = {};
   if (row.key_name == "home.aboutAirIndiaSats") {
     if (row && row.setting_value) {
-      const pData = row.setting_value;
+      const pData = JSON.parse(row.setting_value);
       data.setting_id = row.id ?? "";
       data = { ...data, ...pData };
     } else {
@@ -391,8 +391,8 @@ const generatePrevData = async (row) => {
     }
   }
   if (row.key_name == "home.page.sat_offer") {
-    if (row && row.setting_value) {
-      const pData = row.setting_value;
+    if (row && JSON.parse(row.setting_value)) {
+      const pData = JSON.parse(row.setting_value);
       data.setting_id = row.id ?? "";
       data.homeSec2_main_heading = pData.heading_text_1 ?? "";
       data.homeSec2_sub_heading = pData.heading_text_2 ?? "";
@@ -409,15 +409,15 @@ const generatePrevData = async (row) => {
     }
   }
   if (row.key_name == "home.page.awards_certificates") {
-    if (row && row.setting_value) {
-      const pData = row.setting_value;
+    if (row && JSON.parse(row.setting_value)) {
+      const pData = JSON.parse(row.setting_value);
       data.setting_id = row.id ?? "";
       data = { ...data, ...pData };
     } else {
       data.setting_id = "";
     }
     let awardIds = [];
-    awardIds = !data.awards.list ? [] : data.awards.list;
+    awardIds = !data?.awards?.list ? [] : data.awards.list;
 
     let getAwards = [];
     if (awardIds && awardIds.length > 0) {
@@ -455,11 +455,11 @@ const generatePrevData = async (row) => {
   }
   if (row.key_name == "home.blog") {
     let getBlog = [];
-    if (row && row.setting_value && row.setting_value.length > 0) {
+    if (row && row.setting_value && JSON.parse(row.setting_value).length > 0) {
       getBlog = await model.blog.findAll({
         where: {
           status: "active",
-          id: { [Op.in]: row.setting_value },
+          id: { [Op.in]: JSON.parse(row.setting_value) },
         },
         attributes: ["id", "uuid", "blog_title", "slug_name", "blog_short_description"],
         include: [
@@ -492,14 +492,14 @@ const generatePrevData = async (row) => {
     data = { setting_id: !row.id ? "" : row.id, results: getBlog };
   }
   if (row.key_name == "home.page.career") {
-    if (row && row.setting_value) {
-      const pData = row.setting_value;
+    if (row && JSON.parse(row.setting_value)) {
+      const pData = JSON.parse(row.setting_value);
       data.setting_id = row.id ?? "";
       data.title = pData.title ?? "";
       data.description = pData.description ?? "";
       data.file_path = pData.file_path ? pData.file_path.replace(`public/uploads/`, `public/`) : "";
       data.certifcates =
-        pData.certifcates.length > 0
+        pData.certifcates && pData.certifcates.length > 0
           ? pData.certifcates.map((rec) => {
               rec.file_path = rec.file_path
                 ? rec.file_path.replace(`public/uploads/`, `public/`)
@@ -516,8 +516,8 @@ const generatePrevData = async (row) => {
     }
   }
   if (row.key_name == "home.gallery") {
-    if (row && row.setting_value) {
-      const pData = row.setting_value;
+    if (row && JSON.parse(row.setting_value)) {
+      const pData = JSON.parse(row.setting_value);
       data.setting_id = row.id ?? "";
       data = { ...resultData, ...pData };
       let getGallery = [];
@@ -544,11 +544,11 @@ const generatePrevData = async (row) => {
   }
   if (row.key_name == "home.page.landing_info") {
     if (row && row.setting_value) {
-      const pData = row.setting_value ? row.setting_value : [];
+      const pData = row.setting_value ? JSON.parse(row.setting_value) : [];
       data = pData.map((record) => {
         return {
           id: record.id ?? "",
-          setting_id: result.id ?? "",
+          setting_id: row.id ?? "",
           hero_sec_main_heading: record.heading_text_1 ?? "",
           hero_sec_sub_heading: record.heading_text_2 ?? "",
           file_type: record.file_type ?? "",
@@ -560,8 +560,8 @@ const generatePrevData = async (row) => {
     }
   }
   if (row.key_name == "home.aboutAirIndiaSatsGallery") {
-    if (row && row.setting_value) {
-      const pData = row.setting_value ? row.setting_value : {};
+    if (row && JSON.parse(row.setting_value)) {
+      const pData = row.setting_value ? JSON.parse(row.setting_value) : {};
       data = pData;
       data.setting_id = row.id ?? "";
       data.images = pData.images.map((record) => {
@@ -574,20 +574,23 @@ const generatePrevData = async (row) => {
     }
   }
   if (row.key_name == "home.page.transport_solutions") {
-    if (row && row.setting_value) {
-      const pData = row.setting_value;
+    if (row && JSON.parse(row.setting_value)) {
+      const pData = JSON.parse(row.setting_value);
       data.setting_id = row.id ?? "";
       data.sec3_main_heading = pData.heading_text_1 ?? "";
       data.sec3_sub_heading = pData.heading_text_2 ?? "";
-      data.sec3_title1 = pData.list[0].name ?? "";
-      data.sec3_des1 = pData.list[0].short_description ?? "";
-      data.sec3_link1 = pData.list[0].detail_link ?? "";
-      data.sec3_title2 = pData.list[1].name ?? "";
-      data.sec3_des2 = pData.list[1].short_description ?? "";
-      data.sec3_link2 = pData.list[1].detail_link ?? "";
-      data.sec3_title3 = pData.list[2].name ?? "";
-      data.sec3_des3 = pData.list[2].short_description ?? "";
-      data.sec3_link3 = pData.list[2].detail_link ?? "";
+      data.sec3_title1 = pData.list && pData.list[0].name ? pData.list[0].name : "";
+      data.sec3_des1 =
+        pData.list && pData.list[0].short_description ? pData.list[0].short_description : "";
+      data.sec3_link1 = pData.list && pData.list[0].detail_link ? pData.list[0].detail_link : "";
+      data.sec3_title2 = pData.list && pData.list[1].name ? pData.list[1].name : "";
+      data.sec3_des2 =
+        pData.list && pData.list[1].short_description ? pData.list[1].short_description : "";
+      data.sec3_link2 = pData.list && pData.list[1].detail_link ? pData.list[1].detail_link : "";
+      data.sec3_title3 = pData.list && pData.list[2].name ? pData.list[2].name : "";
+      data.sec3_des3 =
+        pData.list && pData.list[2].short_description ? pData.list[2].short_description : "";
+      data.sec3_link3 = pData.list && pData.list[2].detail_link ? pData.list[2].detail_link : "";
       data.homeSec3_image = pData.file_path
         ? pData.file_path.replace(`public/uploads/`, `public/`)
         : "";
@@ -608,8 +611,8 @@ const generatePrevData = async (row) => {
     }
   }
   if (row.key_name == "home.news_event") {
-    if (row && row.setting_value) {
-      const pData = row.setting_value;
+    if (row && JSON.parse(row.setting_value)) {
+      const pData = JSON.parse(row.setting_value);
       data.setting_id = row.id ?? "";
       data.title = pData.title ?? "";
       data.description = pData.description ?? "";
@@ -672,11 +675,11 @@ const generatePrevData = async (row) => {
   }
   if (row.key_name == "home.popular_services") {
     let getServices = [];
-    if (row && row.setting_value.length > 0) {
+    if (row && JSON.parse(row.setting_value).length > 0) {
       getServices = await model.service.findAll({
         where: {
           status: "active",
-          id: { [Op.in]: row.setting_value },
+          id: { [Op.in]: JSON.parse(row.setting_value) },
         },
         attributes: [
           "id",

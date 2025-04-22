@@ -24,7 +24,7 @@ export const approveHomePageContent = async (
   return retStr;
 };
 const addContent = async (tempSiteSetting, loginUserId, pageName, pageKey) => {
-  const retStr = false;
+  let retStr = false;
   pageName = pageName ? pageName : tempSiteSetting.setting_name;
   pageKey = pageKey ? pageKey : tempSiteSetting.key_name;
 
@@ -291,8 +291,9 @@ const addContent = async (tempSiteSetting, loginUserId, pageName, pageKey) => {
   }
   return retStr;
 };
+
 const editContent = async (tempSiteSetting, loginUserId, pageName, pageKey) => {
-  const retStr = false;
+  let retStr = false;
   pageName = pageName ? pageName : tempSiteSetting.page_name;
   pageKey = pageKey ? pageKey : tempSiteSetting.key_name;
 
@@ -355,7 +356,7 @@ const editContent = async (tempSiteSetting, loginUserId, pageName, pageKey) => {
       }
     }
   } else if (pageKey == "home.page.landing_info") {
-    const oldData = tempSiteSetting.setting_value ? JSON.parse(tempSiteSetting.setting_value) : [];
+    let oldData = tempSiteSetting.setting_value ? JSON.parse(tempSiteSetting.setting_value) : [];
     let fileMoves = [];
     let files = [];
     if (oldData && oldData.length > 0) {
