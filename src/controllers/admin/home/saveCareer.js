@@ -105,7 +105,7 @@ export const saveCareer = async (req, res, next) => {
       }
       if (
         oldData.certifcates &&
-        oldData.certifcates.lenght > 0 &&
+        oldData.certifcates.length > 0 &&
         oldData.certifcates[0].file_path
       ) {
         oldImagC = oldData.certifcates[0].file_path ?? "";
