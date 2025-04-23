@@ -15,7 +15,13 @@ export const checkPermissionForPageContent = async (req, roleId, permission) => 
   //   condition.name = permission;
   // }
   const reqPer = permission[0] ? permission[0].replace("page_content.", "") : "";
-  const pageName = req.query.page_name ?? "";
+  let pageName = "";
+  if (reqPer == "list" && reqPer == "view") {
+    pageName = req.query.page_name ?? "";
+  } else {
+    pageName = req.body.page_name ?? "";
+  }
+
   if (reqPer && pageName) {
     permission.push(`pages.${pageName}.${reqPer}`);
   }

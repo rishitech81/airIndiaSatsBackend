@@ -24,7 +24,7 @@ export const approveSitePageContent = async (
   return retStr;
 };
 const addContent = async (tempSitePage, loginUserId, pageName, pageKey) => {
-  const retStr = false;
+  let retStr = false;
   pageName = pageName ? pageName : tempSitePage.page_name;
   pageKey = pageKey ? pageKey : tempSitePage.key_name;
   if (pageKey == `${pageName}.middle_content`) {
@@ -360,7 +360,7 @@ const addContent = async (tempSitePage, loginUserId, pageName, pageKey) => {
   return retStr;
 };
 const editContent = async (tempSitePage, loginUserId, pageName, pageKey) => {
-  const retStr = false;
+  let retStr = false;
   pageName = pageName ? pageName : tempSitePage.page_name;
   pageKey = pageKey ? pageKey : tempSitePage.key_name;
   if (pageKey == `${pageName}.middle_content`) {
