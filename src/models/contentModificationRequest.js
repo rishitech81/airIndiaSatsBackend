@@ -286,6 +286,7 @@ export default (sequelize, DataTypes) => {
           "tender_categories",
           "page_content",
           "home_page",
+          "site_info",
         ),
       },
       action_type: {

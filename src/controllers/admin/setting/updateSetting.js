@@ -1,6 +1,6 @@
 import model from "../../../models/index.js";
 import { customDateTimeHelper, generalHelper, customFileHelper } from "../../../helpers/index.js";
-import { StatusError, StatusSuccess } from "../../../config/index.js";
+import { StatusError } from "../../../config/index.js";
 import { Op } from "sequelize";
 import fs from "fs";
 import {
@@ -114,7 +114,7 @@ export const updateSetting = async (req, res, next) => {
                 errRet.push(row.key_name);
               }
             } else {
-              tempData.push({ ...row, setting_value: pVa });
+              tempData.push({ ...row.dataValues, setting_value: pVa });
             }
           }
         }
@@ -122,9 +122,9 @@ export const updateSetting = async (req, res, next) => {
     } else {
       if (req.file && req.file.path) customFileHelper.customFileUnlink(fs, req.file.path);
     }
-    if (inup && tempData && tempData.length > 0 && updt == 0) {
+    if (inup == false && tempData && tempData.length > 0 && updt == 0) {
       const checkForPendingRequest = await contentModificationService.checkForPendingRequest({
-        id: setId,
+        id: !isExistsRe[0].id ? "" : isExistsRe[0].id,
         request_for: "site_info",
         action_type: "edit",
       });
@@ -139,9 +139,9 @@ export const updateSetting = async (req, res, next) => {
         requestDetails.setting_id = !isExistsRe[0].id ? "" : isExistsRe[0].id;
         requestDetails.setting_value = tempData ? JSON.stringify(tempData) : null;
         requestDetails.earlier_data = isExistsRe ? JSON.stringify(isExistsRe) : null;
-        requestDetails.created_at = requestDetails.updated_at;
-        requestDetails.created_by = requestDetails.updated_by;
-        const insRes = await model.tempSiteSetting.create(requestDetails);
+        requestDetails.created_at = await customDateTimeHelper.getCurrentDateTime();
+        requestDetails.created_by = loginUserId;
+        const insRes = await model.tempSiteSettingInfo.create(requestDetails);
 
         if (insRes && insRes.id > 0) {
           sucMess =
@@ -150,8 +150,8 @@ export const updateSetting = async (req, res, next) => {
             temp_id: insRes.id,
             request_for: "site_info",
             action_type: "edit",
-            created_at: requestDetails.updated_at,
-            created_by: requestDetails.updated_by,
+            created_at: requestDetails.created_at,
+            created_by: requestDetails.created_by,
           });
           await notificationService.generateNotificationForContentApproval(
             {

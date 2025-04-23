@@ -83,8 +83,8 @@ app.use(
  * parsing request body
  * `bearerToken` = For `Basic Auth` token
  */
+app.use(express.urlencoded({ extended: true }));
 app.use(express.json({ extended: false, limit: "100mb" }));
-app.use(express.urlencoded({ extended: false }));
 app.use(bearerToken());
 app.use(StatusSuccess);
 /**

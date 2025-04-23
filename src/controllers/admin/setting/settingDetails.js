@@ -1,6 +1,5 @@
 import model from "../../../models/index.js";
-import { Sequelize, Op, col } from "sequelize";
-import { StatusError } from "../../../config/index.js";
+import { Op } from "sequelize";
 
 /**
  * settingDetails
@@ -38,6 +37,7 @@ export const settingDetails = async (req, res, next) => {
     }
     res.ok(resultData ? resultData : {});
   } catch (error) {
+    console.log(error);
     next(error);
   }
 };

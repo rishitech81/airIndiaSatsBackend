@@ -531,6 +531,7 @@ const GLOBAL_PARAMS = {
     site_settings: "Site Settings",
     teams: "Teams",
     tenders: "Tenders",
+    site_info: "Site Info",
   },
   PAGE_CONTENT_KEY: {
     about_us: "About Us",

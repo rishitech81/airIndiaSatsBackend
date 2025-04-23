@@ -33,6 +33,7 @@ export const userAdminAccessControl = (permission = []) => {
             permission.includes("page_content.list") ||
             permission.includes("page_content.delete")
           ) {
+            console.log("req.body1", req.body);
             checkPermission = await userPermissionService.checkPermissionForPageContent(
               req,
               userRoleId,
