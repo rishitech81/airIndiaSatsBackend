@@ -19,19 +19,19 @@ export const pageContentDetails = async (tempId, status) => {
   });
   if (status == "add") {
     resultData.changes_data = !tempSitePage ? {} : await generateData(tempSitePage);
-    resultData.changes_data.temp_id = !tempSiteSetting.temp_id ? "" : tempSiteSetting.temp_id;
-    resultData.changes_data.site_page_id = !tempSiteSetting.site_page_id
+    resultData.changes_data.temp_id = !tempSitePage.temp_id ? "" : tempSitePage.temp_id;
+    resultData.changes_data.site_page_id = !tempSitePage.site_page_id
       ? ""
-      : tempSiteSetting.site_page_id;
-    resultData.type = !tempSiteSetting.key_name ? "" : tempSiteSetting.key_name;
-    resultData.page = !tempSiteSetting.page_name ? "" : tempSiteSetting.page_name;
+      : tempSitePage.site_page_id;
+    resultData.type = !tempSitePage.key_name ? "" : tempSitePage.key_name;
+    resultData.page = !tempSitePage.page_name ? "" : tempSitePage.page_name;
     resultData.previous_data = {};
   } else if (status == "edit") {
     resultData.changes_data = !tempSitePage ? {} : await generateData(tempSitePage);
-    resultData.changes_data.temp_id = !tempSiteSetting.temp_id ? "" : tempSiteSetting.temp_id;
-    resultData.changes_data.site_page_id = !tempSiteSetting.site_page_id
+    resultData.changes_data.temp_id = !tempSitePage.temp_id ? "" : tempSitePage.temp_id;
+    resultData.changes_data.site_page_id = !tempSitePage.site_page_id
       ? ""
-      : tempSiteSetting.site_page_id;
+      : tempSitePage.site_page_id;
     resultData.previous_data = tempSitePage.earlier_data
       ? await generatePrevData(JSON.parse(tempSitePage.earlier_data))
       : {};
@@ -40,17 +40,17 @@ export const pageContentDetails = async (tempId, status) => {
       resultData.previous_data.site_page_id = resultData.previous_data.id;
       delete resultData.previous_data.id;
     }
-    resultData.type = !tempSiteSetting.key_name ? "" : tempSiteSetting.key_name;
-    resultData.page = !tempSiteSetting.page_name ? "" : tempSiteSetting.page_name;
+    resultData.type = !tempSitePage.key_name ? "" : tempSitePage.key_name;
+    resultData.page = !tempSitePage.page_name ? "" : tempSitePage.page_name;
   } else if (status == "delete") {
     resultData.changes_data = {};
     resultData.previous_data = !tempSitePage ? {} : await generateData(tempSitePage);
-    resultData.previous_data.temp_id = !tempSiteSetting.temp_id ? "" : tempSiteSetting.temp_id;
-    resultData.previous_data.site_page_id = !tempSiteSetting.site_page_id
+    resultData.previous_data.temp_id = !tempSitePage.temp_id ? "" : tempSitePage.temp_id;
+    resultData.previous_data.site_page_id = !tempSitePage.site_page_id
       ? ""
-      : tempSiteSetting.site_page_id;
-    resultData.type = !tempSiteSetting.key_name ? "" : tempSiteSetting.key_name;
-    resultData.page = !tempSiteSetting.page_name ? "" : tempSiteSetting.page_name;
+      : tempSitePage.site_page_id;
+    resultData.type = !tempSitePage.key_name ? "" : tempSitePage.key_name;
+    resultData.page = !tempSitePage.page_name ? "" : tempSitePage.page_name;
   } else {
     resultData.changes_data = {};
     resultData.previous_data = {};
