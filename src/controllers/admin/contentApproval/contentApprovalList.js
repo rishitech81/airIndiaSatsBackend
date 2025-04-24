@@ -98,7 +98,7 @@ export const contentApprovalList = async (req, res, next) => {
     if (resultData.rows.length > 0) {
       for (let eachRow of resultData.rows) {
         if (eachRow.dataValues.request_for && eachRow.dataValues.temp_id) {
-          eachRow.display_request_for = eachRow.dataValues.request_for
+          eachRow.dataValues.display_request_for = eachRow.dataValues.request_for
             ? (GLOBAL_PARAMS.FOR_LIST[eachRow.dataValues.request_for] ?? "")
             : "";
         }
