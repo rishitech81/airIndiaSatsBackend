@@ -2,6 +2,11 @@ import model from "../../../models/index.js";
 import { customDateTimeHelper, generalHelper, customFileHelper } from "../../../helpers/index.js";
 import { StatusError } from "../../../config/index.js";
 import fs from "fs";
+import {
+  contentModificationService,
+  notificationService,
+  userPermissionService,
+} from "../../../services/index.js";
 
 /**
  * editBlog
@@ -132,7 +137,7 @@ export const editBlog = async (req, res, next) => {
           };
           requestDetails.blog_image = JSON.stringify(uploadImage);
         } else {
-          const uploadImage = await model.awardImage.findOne({
+          const uploadImage = await model.blogImage.findOne({
             where: {
               blog_id: blogId,
             },
@@ -174,7 +179,7 @@ export const editBlog = async (req, res, next) => {
         }
       }
     }
-    if (upResp > 0) {
+    if (updt > 0) {
       if (fileName && adi) {
         const oldImage = await model.blogImage.findOne({
           attributes: ["id", "created_by"],
@@ -211,6 +216,7 @@ export const editBlog = async (req, res, next) => {
       throw StatusError.badRequest(res.__("SomeThingWentWrong"));
     }
   } catch (error) {
+    console.log(error);
     if (req.file) customFileHelper.customFileUnlink(fs, req.file.path);
     next(error);
   }
