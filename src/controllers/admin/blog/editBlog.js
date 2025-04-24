@@ -39,6 +39,12 @@ export const editBlog = async (req, res, next) => {
     // check for blog id existance in table
     const isExistsRecord = await model.blog.findOne({
       //attributes: ["id", "blog_title", "slug_name", "created_by"],
+      include: [
+        {
+          model: model.blogImage,
+          required: false,
+        },
+      ],
       where: {
         id: blogId,
       },
