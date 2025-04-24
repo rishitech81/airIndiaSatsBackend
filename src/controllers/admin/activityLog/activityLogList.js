@@ -77,7 +77,9 @@ export const activityLogList = async (req, res, next) => {
             : "";
           if (
             eachRow.dataValues.request_for == "home_page" ||
-            eachRow.dataValues.request_for == "page_content"
+            eachRow.dataValues.request_for == "page_content" ||
+            eachRow.dataValues.request_for == "custom_pages" ||
+            eachRow.dataValues.request_for == "pages"
           ) {
             eachRow.dataValues.display_request_for =
               await contentModificationService.getApprovalListType(

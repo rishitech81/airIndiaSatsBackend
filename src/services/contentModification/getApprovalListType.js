@@ -26,6 +26,21 @@ export const getApprovalListType = async (tempId, requestFor) => {
       retStr = tempSitePage.key_name ? GLOBAL_PARAMS.PAGE_CONTENT_KEY[tempSitePage.key_name] : "";
     }
 
+    if (requestFor == "custom_pages") {
+      const tempSitePage = await model.tempCmsPage.findOne({
+        attributes: ["title"],
+        where: { id: tempId },
+      });
+      retStr = tempSitePage.title ? `${tempSitePage.title}(CMS Page)` : "";
+    }
+    if (requestFor == "pages") {
+      const tempSitePage = await model.tempCmsCustomPage.findOne({
+        attributes: ["page_title"],
+        where: { id: tempId },
+      });
+      retStr = tempSitePage.page_title ? `${tempSitePage.page_title} (Custom Page)` : "";
+    }
+
     return retStr;
   } catch (error) {
     console.log(error);

@@ -521,7 +521,7 @@ const GLOBAL_PARAMS = {
     credentials: "Credentials",
     credential_categories: "Credential Category",
     custom_pages: "CMS Page",
-    faqs: "FAQs",
+    faq: "FAQs",
     faq_categories: "Faq Category",
     galleries: "Gallery",
     jobs: "Career",

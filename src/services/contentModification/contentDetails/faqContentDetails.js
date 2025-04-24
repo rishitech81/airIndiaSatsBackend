@@ -1,4 +1,5 @@
 import model from "../../../models/index.js";
+import { col } from "sequelize";
 
 export const faqContentDetails = async (tempId, status) => {
   let resultData = {};

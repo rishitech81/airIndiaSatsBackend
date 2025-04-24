@@ -1,5 +1,6 @@
 import model from "../../../models/index.js";
 import { generalHelper } from "../../../helpers/index.js";
+import { Sequelize, fn, col } from "sequelize";
 
 export const jobApplicantContentDetails = async (tempId, status) => {
   let resultData = {};
@@ -41,7 +42,6 @@ export const jobApplicantContentDetails = async (tempId, status) => {
   let jobNo = "";
   if (tempJobApplicant && tempJobApplicant.job_id) {
     const job = await model.job.findOne({
-      attributes: attributes,
       where: { id: tempJobApplicant.job_id },
     });
     jobName = job && job.title ? job.title : "";
