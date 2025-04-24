@@ -1,6 +1,6 @@
 import model from "../../../models/index.js";
 import { PAGINATION_LIMIT, GLOBAL_PARAMS } from "../../../utils/constants.js";
-import { paginationService } from "../../../services/index.js";
+import { paginationService, contentModificationService } from "../../../services/index.js";
 import { Sequelize, Op } from "sequelize";
 
 /**

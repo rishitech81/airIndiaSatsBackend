@@ -1,4 +1,4 @@
-import model from "../../../models/index.js";
+import model from "../../models/index.js";
 import { GLOBAL_PARAMS } from "../../utils/constants.js";
 
 /**
