@@ -4,6 +4,7 @@ import { approveContent } from "./approveContent.js";
 import { checkForPendingRequest } from "./checkForPendingRequest.js";
 import * as contentDetails from "./contentDetails/index.js";
 import * as approveContents from "./approveContents/index.js";
+import { getApprovalListType } from "./getApprovalListType.js";
 
 export {
   addRequest,
@@ -12,4 +13,5 @@ export {
   checkForPendingRequest,
   contentDetails,
   approveContents,
+  getApprovalListType,
 };

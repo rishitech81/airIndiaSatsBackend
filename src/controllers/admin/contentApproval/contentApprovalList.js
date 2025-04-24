@@ -1,6 +1,10 @@
 import model from "../../../models/index.js";
 import { PAGINATION_LIMIT, GLOBAL_PARAMS } from "../../../utils/constants.js";
-import { paginationService, userPermissionService } from "../../../services/index.js";
+import {
+  paginationService,
+  userPermissionService,
+  contentModificationService,
+} from "../../../services/index.js";
 import { Sequelize, Op } from "sequelize";
 
 /**
@@ -101,6 +105,16 @@ export const contentApprovalList = async (req, res, next) => {
           eachRow.dataValues.display_request_for = eachRow.dataValues.request_for
             ? (GLOBAL_PARAMS.FOR_LIST[eachRow.dataValues.request_for] ?? "")
             : "";
+          if (
+            eachRow.dataValues.request_for == "home_page" ||
+            eachRow.dataValues.request_for == "page_content"
+          ) {
+            eachRow.dataValues.display_request_for =
+              await contentModificationService.getApprovalListType(
+                eachRow.dataValues.temp_id,
+                eachRow.dataValues.request_for,
+              );
+          }
         }
         eachRow.dataValues.display_action_type = eachRow.dataValues.action_type
           ? (GLOBAL_PARAMS.ACTION_LIST[eachRow.dataValues.action_type] ?? "")
