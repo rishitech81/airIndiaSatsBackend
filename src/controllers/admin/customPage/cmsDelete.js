@@ -38,7 +38,7 @@ export const cmsDelete = async (req, res, next) => {
         "setting.site_setting.delete",
       ]);
       if (check) {
-        await model.cmsCustomPage.destroy({
+        desRes = await model.cmsCustomPage.destroy({
           where: { id: pageId },
         });
       } else {
@@ -95,6 +95,7 @@ export const cmsDelete = async (req, res, next) => {
       throw StatusError.badRequest(res.__("SomeThingWentWrong"));
     }
   } catch (error) {
+    console.log(error);
     next(error);
   }
 };
