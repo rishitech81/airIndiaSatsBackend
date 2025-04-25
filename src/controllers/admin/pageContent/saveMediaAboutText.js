@@ -123,7 +123,7 @@ export const saveMediaAboutText = async (req, res, next) => {
       let sucMess = "success";
       if (userRole == "superadmin" || userRole == "administrator" || userRole == "approver") {
         const check = await userPermissionService.checkUserPermission(roleId, loginUserId, [
-          `pages.${pageName}.add`,
+          `pages.${pageName == "awards" ? "award" : pageName}.add`,
         ]);
         if (check) {
           insRes = await model.sitePage.create(reqDetails);
@@ -175,7 +175,7 @@ export const saveMediaAboutText = async (req, res, next) => {
       let sucMess = "success";
       if (userRole == "superadmin" || userRole == "administrator" || userRole == "approver") {
         const check = await userPermissionService.checkUserPermission(roleId, loginUserId, [
-          `pages.${pageName}.edit`,
+          `pages.${pageName == "awards" ? "award" : pageName}.edit`,
         ]);
         if (check) {
           const [upResp] = await model.sitePage.update(reqDetails, {
@@ -206,7 +206,6 @@ export const saveMediaAboutText = async (req, res, next) => {
           requestDetails.created_at = requestDetails.updated_at;
           requestDetails.created_by = requestDetails.updated_by;
           const insRes = await model.tempSitePage.create(requestDetails);
-
           if (insRes && insRes.id > 0) {
             sucMess =
               "Your modification request has been save successfully. Please wait for approval!";
