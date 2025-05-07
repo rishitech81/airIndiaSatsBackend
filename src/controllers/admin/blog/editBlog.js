@@ -105,7 +105,7 @@ export const editBlog = async (req, res, next) => {
       if (check) {
         requestDetails.updated_at = await customDateTimeHelper.getCurrentDateTime();
         requestDetails.updated_by = loginUserId;
-        const [upResp] = await model.blog.update(reqDetails, {
+        const [upResp] = await model.blog.update(requestDetails, {
           where: { id: blogId },
         });
         if (upResp > 0) {
