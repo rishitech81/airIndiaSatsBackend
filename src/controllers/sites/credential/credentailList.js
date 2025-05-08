@@ -45,7 +45,14 @@ export const credentailList = async (req, res, next) => {
           return acc;
         }, {});
         credentials = credential;
+        if (credentials) {
+          credentials = Object.entries(credential).map(([name, items]) => ({
+            name,
+            items,
+          }));
+        }
       }
+
       res.ok({ credentials: credentials ?? [], certificates: certificates ?? [] });
     } else {
       throw StatusError.notFound(res.__("data not found"));
