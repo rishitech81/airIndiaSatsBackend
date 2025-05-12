@@ -2,6 +2,7 @@ import model from "../../../models/index.js";
 import { PAGINATION_LIMIT } from "../../../utils/constants.js";
 import { paginationService } from "../../../services/index.js";
 import { Sequelize, Op, col, fn } from "sequelize";
+import { customDateTimeHelper } from "../../../helpers/index.js";
 
 /**
  * tenderList
@@ -17,12 +18,14 @@ export const tenderList = async (req, res, next) => {
     const defautlPageNo = 1;
     const page = reqBody.page ? reqBody.page : defautlPageNo;
     const limit = reqBody.limit ? reqBody.limit : PAGINATION_LIMIT;
+    const currentDate = await customDateTimeHelper.getCurrentDateTime("YYYY-MM-DD");
     const searchParams = {
       page: page,
       limit: limit,
     };
     let condition = {
       status: "active",
+      //tender_status: "open",
     };
     const attributes = [
       "uuid",
@@ -30,12 +33,33 @@ export const tenderList = async (req, res, next) => {
       ["description", "tender_description"],
       [fn("REPLACE", col("tenderCategory.name"), "Both", ""), "category_name"],
       //"tender_status",
+      // [
+      //   Sequelize.literal(
+      //     `CASE
+      //       WHEN tender_status = 'open' THEN 'Open'
+      //       WHEN tender_status = 'closed' THEN 'Closed'
+      //       ELSE ''
+      //      END`,
+      //   ),
+      //   "tender_status",
+      // ],
       [
         Sequelize.literal(
           `CASE 
-            WHEN tender_status = 'open' THEN 'Open'
-            WHEN tender_status = 'closed' THEN 'Closed'
-           END`,
+            WHEN (
+                (start_at <= '${currentDate}' AND end_at >= '${currentDate}') AND corrigendum_tender = 'no'
+            ) THEN 'Open'
+             WHEN (
+                (start_at > '${currentDate}') AND corrigendum_tender = 'no'
+            ) THEN null
+            WHEN (
+                (corrigendum_start_at <= '${currentDate}' AND corrigendum_end_at >= '${currentDate}') AND corrigendum_tender = 'yes'
+            ) THEN 'Open'
+            WHEN (
+                (corrigendum_start_at > '${currentDate}') AND corrigendum_tender = 'yes'
+            ) THEN null
+            ELSE 'Closed'
+          END`,
         ),
         "tender_status",
       ],
@@ -83,6 +107,29 @@ export const tenderList = async (req, res, next) => {
       //   }
       condition[Op.or] = orArr;
     }
+
+    condition[Op.and] = {
+      [Op.or]: [
+        {
+          start_at: {
+            [Op.lte]: currentDate, // Start date is less than or equal to current date
+          },
+          end_at: {
+            [Op.gte]: currentDate, // End date is greater than or equal to current date
+          },
+          corrigendum_tender: "no",
+        },
+        {
+          corrigendum_start_at: {
+            [Op.lte]: currentDate, // Start date is less than or equal to current date
+          },
+          corrigendum_end_at: {
+            [Op.gte]: currentDate, // End date is greater than or equal to current date
+          },
+          corrigendum_tender: "yes",
+        },
+      ],
+    };
 
     resultData = await paginationService.pagination(
       searchParams,

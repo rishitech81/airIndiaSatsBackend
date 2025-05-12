@@ -2,6 +2,7 @@ import model from "../../../models/index.js";
 import { PAGINATION_LIMIT } from "../../../utils/constants.js";
 import { paginationService } from "../../../services/index.js";
 import { Sequelize, Op, col, fn } from "sequelize";
+import { customDateTimeHelper } from "../../../helpers/index.js";
 
 /**
  * tenderList
@@ -11,7 +12,7 @@ import { Sequelize, Op, col, fn } from "sequelize";
 export const tenderList = async (req, res, next) => {
   try {
     const reqBody = req.query;
-
+    const currentDate = await customDateTimeHelper.getCurrentDateTime("YYYY-MM-DD");
     const searchName = reqBody.name ? reqBody.name.trim() : "";
     let resultData = [];
     const defautlPageNo = 1;
@@ -47,7 +48,27 @@ export const tenderList = async (req, res, next) => {
         fn("REPLACE", col("corrigendum_attachment"), `public/uploads/`, `public/`),
         "corrigendum_attachment",
       ],
-      "tender_status",
+      //"tender_status",
+      [
+        Sequelize.literal(
+          `CASE 
+            WHEN (
+                (start_at <= '${currentDate}' AND end_at >= '${currentDate}') AND corrigendum_tender = 'no'
+            ) THEN 'Open'
+             WHEN (
+                (start_at > '${currentDate}') AND corrigendum_tender = 'no'
+            ) THEN null
+            WHEN (
+                (corrigendum_start_at <= '${currentDate}' AND corrigendum_end_at >= '${currentDate}') AND corrigendum_tender = 'yes'
+            ) THEN 'Open'
+            WHEN (
+                (corrigendum_start_at > '${currentDate}') AND corrigendum_tender = 'yes'
+            ) THEN null
+            ELSE 'Closed'
+          END`,
+        ),
+        "tender_status",
+      ],
       "status",
       "list_order",
       "created_at",
