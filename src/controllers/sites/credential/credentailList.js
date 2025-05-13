@@ -23,6 +23,9 @@ export const credentailList = async (req, res, next) => {
       include: [
         {
           model: model.credentialCategory,
+          where: {
+            status: "active",
+          },
           attributes: [],
           required: true,
         },
