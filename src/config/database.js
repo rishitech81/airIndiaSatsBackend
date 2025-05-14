@@ -19,14 +19,16 @@ export const connect = () => {
     .authenticate()
     .then(() => {
       console.log(`Connection(${envs.db.dialect}) has been established successfully.`);
-      sequelize
-        .sync()
-        .then(() => {
-          console.log("DB Structure Sync successfully");
-        })
-        .catch((error) => {
-          console.error("Error creating tables:", error);
-        });
+      if (envs.db.sync == "true") {
+        sequelize
+          .sync()
+          .then(() => {
+            console.log("DB Structure Sync successfully");
+          })
+          .catch((error) => {
+            console.error("Error creating tables:", error);
+          });
+      }
     })
     .catch((err) => {
       console.error("Unable to connect to the database:", err);

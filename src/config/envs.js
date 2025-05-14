@@ -11,6 +11,7 @@ export const envs = {
     username: process.env.MYSQL_USERNAME,
     password: process.env.MYSQL_PASSWORD,
     dialect: process.env.DIALECT || "mysql",
+    sync: process.env.DB_SYNC || "false",
   },
   apiKey: process.env.API_KEY || "",
   passwordSalt: Number(process.env.PASSWORD_SALT_ROUND) || 12,
@@ -57,5 +58,5 @@ export const envs = {
     USER: process.env.SWAGGER_API_USER || "",
     PASSWORD: process.env.SWAGGER_API_PASSWORD || "",
   },
-  IS_HTTPS:!process.env.IS_HTTPS?"false":process.env.IS_HTTPS
+  IS_HTTPS: !process.env.IS_HTTPS ? "false" : process.env.IS_HTTPS,
 };
