@@ -14,7 +14,7 @@ export const blogDetails = async (req, res, next) => {
     const uuid = reqBody.id ? reqBody.id : "";
     if (!uuid) throw StatusError.badRequest(res.__("Invalid success story"));
     const checkRecordId = await model.blog.count({
-      where: { slug_name: uuid },
+      where: { slug_name: uuid, status: "active" },
     });
     if (checkRecordId == 0) throw StatusError.badRequest(res.__("Invalid success story"));
     let getBlog = await model.blog.findOne({

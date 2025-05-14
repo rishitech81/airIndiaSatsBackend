@@ -13,12 +13,12 @@ export const awardDetails = async (req, res, next) => {
     const awardId = reqBody.id ? reqBody.id : "";
     if (!awardId) throw StatusError.badRequest(res.__("Invalid awards"));
     const checkRecordId = await model.award.count({
-      where: { slug_name: awardId },
+      where: { slug_name: awardId, status: "active" },
     });
     if (checkRecordId == 0) throw StatusError.badRequest(res.__("Invalid awards"));
 
     let resultData = {};
-    const condition = { slug_name: awardId };
+    const condition = { slug_name: awardId, status: "active" };
     const attributes = ["uuid", "award_title", "award_description", "website_link"];
 
     const includeQuery = [

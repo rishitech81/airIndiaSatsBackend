@@ -14,7 +14,7 @@ export const galleryDetails = async (req, res, next) => {
     const uuid = reqBody.id ? reqBody.id : "";
     if (!uuid) throw StatusError.badRequest(res.__("Invalid id"));
     const checkRecordId = await model.gallery.count({
-      where: { uuid: uuid },
+      where: { uuid: uuid, status: "active" },
     });
     if (checkRecordId == 0) throw StatusError.badRequest(res.__("Invalid id"));
     let gallery = await model.gallery.findOne({
