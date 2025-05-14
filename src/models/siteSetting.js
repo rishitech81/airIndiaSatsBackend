@@ -22,26 +22,26 @@ export default (sequelize, DataTypes) => {
       setting_name: DataTypes.STRING,
       key_name: DataTypes.STRING,
       setting_value: {
-        type: DataTypes.TEXT('long'),
+        type: DataTypes.TEXT("long"),
       },
       status: {
         type: DataTypes.ENUM("active", "inactive"),
         defaultValue: "active",
       },
       created_by: {
-        type: DataTypes.BIGINT
+        type: DataTypes.BIGINT,
       },
       created_at: DataTypes.DATE,
       updated_by: {
-        type: DataTypes.BIGINT
+        type: DataTypes.BIGINT,
       },
       updated_at: DataTypes.DATE,
       // Custom deletedAt column
       customDeletedAt: {
         type: DataTypes.DATE,
         allowNull: true,
-        field: 'deleted_at', // This is the actual column name in the database
-      }
+        field: "deleted_at", // This is the actual column name in the database
+      },
     },
     {
       sequelize,
@@ -49,11 +49,13 @@ export default (sequelize, DataTypes) => {
       tableName: TABLES.SITE_SETTING,
       paranoid: true,
       // If you want to give a custom name to the deletedAt column
-      deletedAt: 'customDeletedAt',
+      deletedAt: "customDeletedAt",
       // don't add the timestamp attributes (updatedAt, createdAt)
       //timestamps: false,
       createdAt: false,
       updatedAt: false,
+      charset: "utf8mb4",
+      collate: "utf8mb4_general_ci",
     },
   );
   return siteSetting;

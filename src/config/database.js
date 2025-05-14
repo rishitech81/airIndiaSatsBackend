@@ -11,7 +11,7 @@ export const sequelize = new Sequelize(envs.db.database, envs.db.username, envs.
     acquire: 30000,
     idle: 10000,
   },
-  dialectOptions: { multipleStatements: true, charset: "utf8mb4", collate: "utf8mb4_general_ci" },
+  dialectOptions: { multipleStatements: true },
   logging: false,
 });
 export const connect = () => {

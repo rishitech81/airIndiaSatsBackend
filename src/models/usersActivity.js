@@ -11,10 +11,10 @@ export default (sequelize, DataTypes) => {
     static associate({ news }) {
       // define association here
       this.belongsTo(news, {
-        as:"newsLog",
-        foreignKey: "item_id",   // The foreign key in the current model
-        targetKey: "id",         // The primary key in the 'news' model
-        constraints: true,       // Enforces foreign key constraints
+        as: "newsLog",
+        foreignKey: "item_id", // The foreign key in the current model
+        targetKey: "id", // The primary key in the 'news' model
+        constraints: true, // Enforces foreign key constraints
       });
     }
   }
@@ -44,8 +44,8 @@ export default (sequelize, DataTypes) => {
       customDeletedAt: {
         type: DataTypes.DATE,
         allowNull: true,
-        field: 'deleted_at', // This is the actual column name in the database
-      }
+        field: "deleted_at", // This is the actual column name in the database
+      },
     },
     {
       sequelize,
@@ -53,11 +53,13 @@ export default (sequelize, DataTypes) => {
       tableName: TABLES.USERS_ACTIVITY_TABLE,
       paranoid: true,
       // If you want to give a custom name to the deletedAt column
-      deletedAt: 'customDeletedAt',
+      deletedAt: "customDeletedAt",
       // don't add the timestamp attributes (updatedAt, createdAt)
       //timestamps: false,
       createdAt: false,
       updatedAt: false,
+      charset: "utf8mb4",
+      collate: "utf8mb4_general_ci",
     },
   );
   return usersActivity;

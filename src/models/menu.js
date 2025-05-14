@@ -43,11 +43,11 @@ export default (sequelize, DataTypes) => {
         defaultValue: "active",
       },
       created_by: {
-        type: DataTypes.BIGINT
+        type: DataTypes.BIGINT,
       },
       created_at: DataTypes.DATE,
       updated_by: {
-        type: DataTypes.BIGINT
+        type: DataTypes.BIGINT,
       },
       updated_at: DataTypes.DATE,
       deleted_by: DataTypes.INTEGER,
@@ -61,6 +61,8 @@ export default (sequelize, DataTypes) => {
       timestamps: false,
       createdAt: false,
       updatedAt: false,
+      charset: "utf8mb4",
+      collate: "utf8mb4_general_ci",
     },
   );
   return menu;

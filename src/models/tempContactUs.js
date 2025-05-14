@@ -94,9 +94,11 @@ export default (sequelize, DataTypes) => {
       // If you want to give a custom name to the deletedAt column
       deletedAt: "customDeletedAt",
       // don't add the timestamp attributes (updatedAt, createdAt)
-      timestamps: false,
+      //timestamps: false,
       createdAt: false,
       updatedAt: false,
+      charset: "utf8mb4",
+      collate: "utf8mb4_general_ci",
     },
   );
   return tempContactUs;
