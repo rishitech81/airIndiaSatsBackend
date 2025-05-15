@@ -11,7 +11,7 @@ export const approveCmsPageContent = async (action, tempCmsPage, loginUserId) =>
       meta: tempCmsPage.title,
       site_language: tempCmsPage.site_language,
       user_id: tempCmsPage.user_id,
-      status: !tempCmsPage.status ? "active" : tempCmsPage.status,
+      status: !tempCmsPage.status ? null : tempCmsPage.status,
       created_at: tempCmsPage.created_at,
       created_by: tempCmsPage.created_by,
       updated_at: await customDateTimeHelper.getCurrentDateTime(),
@@ -37,7 +37,7 @@ export const approveCmsPageContent = async (action, tempCmsPage, loginUserId) =>
       slug: !tempCmsPage.slug ? null : tempCmsPage.slug,
       meta: !tempCmsPage.meta ? null : tempCmsPage.meta,
       body: !tempCmsPage.body ? null : tempCmsPage.body,
-      status: !tempCmsPage.status ? "active" : tempCmsPage.status,
+      status: !tempCmsPage.status ? null : tempCmsPage.status,
       updated_at: await customDateTimeHelper.getCurrentDateTime(),
       updated_by: loginUserId,
     };

@@ -33,7 +33,7 @@ export const cmsEdit = async (req, res, next) => {
     }
     // check for page id existance in custom pages table
     const isExists = await model.cmsPage.findOne({
-      attributes: ["id", "title", "slug", "type"],
+      //attributes: ["id", "title", "slug", "type"],
       where: {
         id: pageId,
         slug: pageType,
@@ -101,6 +101,7 @@ export const cmsEdit = async (req, res, next) => {
         requestDetails.created_at = requestDetails.updated_at;
         requestDetails.created_by = requestDetails.updated_by;
         requestDetails.slug = isExists.slug;
+        requestDetails.status = isExists.status;
         const insRes = await model.tempCmsPage.create(requestDetails);
 
         if (insRes && insRes.id > 0) {
