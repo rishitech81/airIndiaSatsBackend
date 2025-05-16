@@ -57,7 +57,10 @@ export const customPage = async (req, res, next) => {
       pageRes.page_menu = !getpage.dataValues.page_menu ? "" : getpage.dataValues.page_menu;
       pageRes.page_title = !getpage.dataValues.page_title ? "" : getpage.dataValues.page_title;
       pageRes.page_meta = !getpage.dataValues.meta ? "" : getpage.dataValues.meta;
-      if (getpage.dataValues.display_text || getpage.dataValues.file_path) {
+      if (
+        (getpage.dataValues.display_text && getpage.dataValues.display_text != "") ||
+        (getpage.dataValues.file_path && getpage.dataValues.file_path != "")
+      ) {
         pageRes.banner = {};
         pageRes.banner.banner_text = !getpage.dataValues.display_text
           ? ""
@@ -70,14 +73,14 @@ export const customPage = async (req, res, next) => {
       }
 
       if (
-        getpage.dataValues.blone_caption_text ||
-        getpage.dataValues.blone_title ||
-        getpage.dataValues.blone_short_quotes ||
-        getpage.dataValues.blone_description ||
-        getpage.dataValues.blone_feature_list ||
-        getpage.dataValues.blone_file_rec ||
-        getpage.dataValues.blone_file_sqa_up ||
-        getpage.dataValues.blone_file_sqa_dn
+        (getpage.dataValues.blone_caption_text && getpage.dataValues.blone_caption_text != "") ||
+        (getpage.dataValues.blone_title && getpage.dataValues.blone_title != "") ||
+        (getpage.dataValues.blone_short_quotes && getpage.dataValues.blone_short_quotes != "") ||
+        (getpage.dataValues.blone_description && getpage.dataValues.blone_description != "") ||
+        (getpage.dataValues.blone_feature_list && getpage.dataValues.blone_feature_list != "[]") ||
+        (getpage.dataValues.blone_file_rec && getpage.dataValues.blone_file_rec != "") ||
+        (getpage.dataValues.blone_file_sqa_up && getpage.dataValues.blone_file_sqa_up != "") ||
+        (getpage.dataValues.blone_file_sqa_dn && getpage.dataValues.blone_file_sqa_dn != "")
       ) {
         pageRes.block_a = {};
         pageRes.block_a.caption_text = !getpage.dataValues.blone_caption_text
@@ -107,7 +110,7 @@ export const customPage = async (req, res, next) => {
       } else {
         pageRes.block_a = null;
       }
-      if (getpage.dataValues.bltwo_strip_file) {
+      if (getpage.dataValues.bltwo_strip_file && getpage.dataValues.bltwo_strip_file != "") {
         pageRes.block_b = {};
         pageRes.block_b.strip_file = !getpage.dataValues.bltwo_strip_file
           ? ""
@@ -116,10 +119,11 @@ export const customPage = async (req, res, next) => {
         pageRes.block_b = null;
       }
       if (
-        getpage.dataValues.blthree_caption_text ||
-        getpage.dataValues.blthree_title ||
-        getpage.dataValues.blthree_description ||
-        getpage.dataValues.blthree_feature_list
+        (getpage.dataValues.blthree_caption_text &&
+          getpage.dataValues.blthree_caption_text != "") ||
+        (getpage.dataValues.blthree_title && getpage.dataValues.blthree_title != "") ||
+        (getpage.dataValues.blthree_description && getpage.dataValues.blthree_description != "") ||
+        (getpage.dataValues.blthree_feature_list && getpage.dataValues.blthree_feature_list != "[]")
       ) {
         pageRes.block_c = {};
         pageRes.block_c.caption_text = !getpage.dataValues.blthree_caption_text
@@ -139,11 +143,12 @@ export const customPage = async (req, res, next) => {
       }
 
       if (
-        getpage.dataValues.blfour_caption_text ||
-        getpage.dataValues.blfour_title ||
-        getpage.dataValues.blfour_description ||
-        getpage.dataValues.blfour_feature_list ||
-        getpage.dataValues.blfour_file
+        (getpage.dataValues.blfour_caption_text && getpage.dataValues.blfour_caption_text != "") ||
+        (getpage.dataValues.blfour_title && getpage.dataValues.blfour_title != "") ||
+        (getpage.dataValues.blfour_description && getpage.dataValues.blfour_description != "") ||
+        (getpage.dataValues.blfour_feature_list &&
+          getpage.dataValues.blfour_feature_list != "[]") ||
+        (getpage.dataValues.blfour_file && getpage.dataValues.blfour_file != "")
       ) {
         pageRes.block_d = {};
         pageRes.block_d.caption_text = !getpage.dataValues.blfour_caption_text
@@ -165,9 +170,9 @@ export const customPage = async (req, res, next) => {
         pageRes.block_d = null;
       }
       if (
-        getpage.dataValues.blfive_title ||
-        getpage.dataValues.blfive_description ||
-        getpage.dataValues.blfive_feature_list
+        (getpage.dataValues.blfive_title && getpage.dataValues.blfive_title != "") ||
+        (getpage.dataValues.blfive_description && getpage.dataValues.blfive_description != "") ||
+        (getpage.dataValues.blfive_feature_list && getpage.dataValues.blfive_feature_list != "[]")
       ) {
         pageRes.block_e = {};
         pageRes.block_e.title = !getpage.dataValues.blfive_title
