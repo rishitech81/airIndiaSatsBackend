@@ -238,4 +238,21 @@ homeRouter.post(
   adminController.homeController.saveGallery,
 );
 
+homeRouter.get(
+  "/section/info/contact-us",
+  validateApiKey,
+  validateAccessToken,
+  userAdminAccessControl(["pages.home.view"]),
+  adminController.homeController.contactUs,
+);
+
+homeRouter.post(
+  "/section/save/contact-us",
+  validateApiKey,
+  validateAccessToken,
+  userAdminAccessControl(["pages.home.edit"]),
+  adminValidation.homeValidation.saveContactUs,
+  adminController.homeController.saveContactUs,
+);
+
 export { homeRouter };

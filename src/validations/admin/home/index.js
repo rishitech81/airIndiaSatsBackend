@@ -18,6 +18,7 @@ import { blogList } from "./blogList.js";
 import { savePopularService } from "./savePopularService.js";
 import { galleryList } from "./galleryList.js";
 import { saveGallery } from "./saveGallery.js";
+import { saveContactUs } from "./saveContactUs.js";
 
 export {
   saveHeroSection,
@@ -40,4 +41,5 @@ export {
   savePopularService,
   galleryList,
   saveGallery,
+  saveContactUs,
 };

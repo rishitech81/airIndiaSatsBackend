@@ -616,6 +616,7 @@ const GLOBAL_PARAMS = {
     "home.aboutAirIndiaSats": "Home About Air India Sats- 1",
     "home.aboutAirIndiaSatsGallery": "Home About Air India Sats-2",
     "home.popular_services": "Home Services",
+    "home.page.contact_us": "Home Contact Us",
   },
   SITE_KEY: {
     "site.name": "name",
@@ -643,6 +644,7 @@ const GLOBAL_PARAMS = {
     "home.aboutAirIndiaSats": "aboutAirIndiaSats",
     "home.aboutAirIndiaSatsGallery": "aboutAirIndiaSatsGallery",
     "home.popular_services": "popular_services",
+    "home.page.contact_us": "contact_us",
   },
 };
 export {

@@ -376,6 +376,19 @@ const generateData = async (row) => {
     }
     data = { setting_id: !row.id ? "" : row.id, results: getServices ?? [] };
   }
+   if (row.key_name == "home.page.contact_us") {
+    if (row && row.setting_value) {
+      const pData = JSON.parse(row.setting_value);
+      data.setting_id = row.id ?? "";
+      data.heading_text_1 = pData.heading_text_1 ?? "";
+      data.heading_text_2 = pData.heading_text_2 ?? "";
+      
+    } else {
+      data.setting_id = "";
+      data.heading_text_1 = "";
+      data.heading_text_2 = "";
+    }
+  }
   return data;
 };
 
@@ -692,5 +705,14 @@ const generatePrevData = async (row) => {
     }
     data = { setting_id: !row.id ? "" : row.id, results: getServices ?? [] };
   }
+  if (row.key_name == "home.page.contact_us") {
+  if (row && row.setting_value) {
+        const pData = JSON.parse(row.setting_value);
+        data.setting_id = row.id ?? "";
+        data = { ...data, ...pData };
+      } else {
+        data.setting_id = "";
+      }
+    }
   return data;
 };

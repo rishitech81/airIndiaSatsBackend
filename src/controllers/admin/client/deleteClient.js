@@ -14,6 +14,10 @@ import {
 export const deleteClient = async (req, res, next) => {
   try {
     const reqBody = req.body;
+    const loginUserId = req.userDetails.userId;
+    if (!loginUserId) {
+          throw StatusError.badRequest(res.__("Invalid user id"));
+    }
     const delId = reqBody.id ? reqBody.id : "";
     if (!delId) throw StatusError.badRequest(res.__("Invalid id"));
 

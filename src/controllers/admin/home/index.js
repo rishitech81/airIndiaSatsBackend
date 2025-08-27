@@ -28,6 +28,8 @@ import { popularServiceDetails } from "./popularServiceDetails.js";
 import { saveGallery } from "./saveGallery.js";
 import { galleryDetails } from "./galleryDetails.js";
 import { galleryList } from "./galleryList.js";
+import { contactUs } from "./contactUs.js";
+import { saveContactUs } from "./saveContactUs.js";
 
 export {
   heroSectionDetails,
@@ -60,4 +62,6 @@ export {
   saveGallery,
   galleryDetails,
   galleryList,
+  contactUs,
+  saveContactUs
 };
